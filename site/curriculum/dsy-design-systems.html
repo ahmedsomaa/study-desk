@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design systems — Study Desk</title>
+    <meta name="description" content="The design systems road: what to learn, in order." />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../curriculum/index.html">Paths</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">Design systems · 6 lessons</p>
+        <h1>Design systems</h1>
+        <p class="subtitle">One set of decisions, used by every page.</p>
+        <hr />
+        <div class="progress" data-progress>
+          <div class="progress__label"><span data-progress-text>0 of 6 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+        </div>
+        <div class="cols">
+          <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a frontend developer whose second page already disagrees with the first.</p></section>
+          <section class="cell" aria-labelledby="what-road"><h2 id="what-road">What it assumes</h2><p>DSE Part 2: you can compose one page with a type scale, colour roles and states.</p></section>
+          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>DSY.01, after <a href="dse-design-engineering.html#DSE.11">DSE.11 States</a>.</p></section>
+        </div>
+        <p class="path-note"><strong>The analogy for the road:</strong> a design system is a kitchen's mise en place: everything measured and in its place before service, so every plate comes out the same. It breaks where the analogy ends: a kitchen's dishes don't change; a product's components do, and the system has to change with them.</p>
+        <p class="path-note"><strong>How to use this index:</strong> each line is one lesson, and the tags are the concepts inside it. The build at the end is this site's own system, from <a href="../../docs/DESIGN.md">DESIGN.md</a>. Sources are in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.</p>
+        <p class="continue" data-continue hidden></p>
+
+        <h2>Part 1 — Make it a system</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DSY.01" data-id="DSY.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSY.01</span><span class="lesson__title">Component API</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="dse-design-engineering.html#DSE.11">DSE.11</a></p>
+            <p class="lesson__tags"><code class="tag">props and variants</code> <code class="tag">slots</code> <code class="tag">escape hatches</code></p>
+            <p class="lesson__desc">A good component is easy to use correctly and awkward to use wrongly.</p>
+          </li>
+          <li class="lesson" id="DSY.02" data-id="DSY.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSY.02</span><span class="lesson__title">Tokens</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">source of truth</code> <code class="tag">CSS variables</code> <code class="tag">no hex in components</code></p>
+            <p class="lesson__desc">A token is a decision with a name. Change the decision once, and every component follows.</p>
+          </li>
+          <li class="lesson" id="DSY.03" data-id="DSY.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSY.03</span><span class="lesson__title">Theming</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSY.02">DSY.02</a></p>
+            <p class="lesson__tags"><code class="tag">values change, components don't</code> <code class="tag">dark mode</code> <code class="tag">multi-brand</code></p>
+            <p class="lesson__desc">A theme is a different set of values for the same system. If a component knows the theme, the system is broken.</p>
+          </li>
+          <li class="lesson" id="DSY.04" data-id="DSY.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSY.04</span><span class="lesson__title">Documentation</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSY.01">DSY.01</a></p>
+            <p class="lesson__tags"><code class="tag">when to use</code> <code class="tag">when not to</code> <code class="tag">live examples</code></p>
+            <p class="lesson__desc">Docs that list props are a manual. Docs that say "don't use this here" are help.</p>
+          </li>
+          <li class="lesson" id="DSY.05" data-id="DSY.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSY.05</span><span class="lesson__title">Adoption and drift</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSY.02">DSY.02</a></p>
+            <p class="lesson__tags"><code class="tag">hard-coded values</code> <code class="tag">one-off components</code> <code class="tag">the migration plan</code></p>
+            <p class="lesson__desc">A design system is not what you built. It is what the team actually uses.</p>
+          </li>
+        </ul>
+
+        <h2>Part 2 — Build</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DSY.06" data-id="DSY.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSY.06</span><span class="lesson__title">Build: Study Desk as a design system</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSY.05">DSY.05</a></p>
+            <p class="lesson__tags"><code class="tag">tokens from DESIGN.md</code> <code class="tag">Tailwind v4 @theme</code> <code class="tag">Base UI components</code> <code class="tag">a docs page</code></p>
+            <p class="lesson__desc">Turn this site's DESIGN.md into tokens and five components, React + Vite + Tailwind v4 + Base UI, with one documentation page.</p>
+          </li>
+        </ul>
+
+        <h2>What this road is not</h2>
+        <p>Not a component library for its own sake. A system nobody adopts is a folder.</p>
+
+        <h2>Where to go next</h2>
+        <p><a href="mot-motion.html">MOT — Animation with Motion</a>. The parts agree. Next is how they move.</p>
+
+        <p class="lesson-meta">
+          Sources and courses live in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.
+          The cross-session record is <a href="../../docs/PROGRESS.md">PROGRESS.md</a>.
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="index.html">← All paths</a></span>
+          <span>Design systems</span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="progress.js"></script>
+  </body>
+</html>

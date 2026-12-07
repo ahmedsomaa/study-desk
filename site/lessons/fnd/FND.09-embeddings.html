@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Embeddings — Study Desk</title>
+    <meta
+      name="description"
+      content="A token id is a row number. An embedding is a coordinate for meaning, and distance only means similar use."
+    />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.09" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.09-embeddings.html" aria-current="page">FND.09</a></li>
+        </ol>
+      </nav>
+      <article>
+        <p class="lesson-meta">AI foundations · Lesson FND.09 · 6 min</p>
+        <h1>Embeddings</h1>
+        <p class="subtitle">
+          After this you can say what an embedding is, and why "these two are
+          close" means less than it sounds.
+        </p>
+        <p class="lesson-meta">
+          Before this: <a href="FND.08-tokens.html">FND.08 Tokens</a>
+        </p>
+        <hr />
+
+        <p class="lede">
+          The tokenizer hands the model an integer. That integer is a row number,
+          nothing more. To do anything useful, the model needs a place to put it —
+          a point in space where distance means something.
+        </p>
+
+        <h2>The id carries no meaning</h2>
+        <p>
+          Suppose <code>cat</code> is token 4211 and <code>dog</code> is 5512. The
+          difference, 1301, means nothing. You could shuffle the whole vocabulary
+          and the model would be no worse for it, as long as the shuffle stayed
+          consistent.
+        </p>
+        <p>
+          So the first layer is a lookup table: one row of numbers per token. That
+          row is the token's <strong>embedding</strong>. It is not typed by a
+          person. It is learned during training, like every other weight
+          (<a href="FND.05-model-vs-program.html">FND.05</a>).
+        </p>
+        <p>
+          If the table has 768 numbers per token, the model has a 768-dimensional
+          coordinate for every token it knows. You cannot picture 768 dimensions.
+          You do not have to: distance and angle work the same way they do in two.
+        </p>
+
+        <figure>
+          <svg
+            viewBox="0 0 760 240"
+            role="img"
+            aria-label="Token ids on the left point into a lookup table, which gives each token a row of numbers, which is a point in space. On the right, points for king, queen, prince sit together, cat and dog sit elsewhere, and one group is outlined in blue."
+          >
+            <defs>
+              <marker id="e-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#15171C" />
+              </marker>
+            </defs>
+
+            <text x="10" y="20" font-family="Monaco, Menlo, Consolas, monospace" font-size="11" fill="#8A8F99">IDS</text>
+            <rect x="10" y="30" width="110" height="30" rx="3" fill="#F2F3EF" stroke="#8A8F99" />
+            <text x="20" y="50" font-family="Monaco, Menlo, Consolas, monospace" font-size="12" fill="#4A4F5A">cat → 4211</text>
+            <rect x="10" y="66" width="110" height="30" rx="3" fill="#F2F3EF" stroke="#8A8F99" />
+            <text x="20" y="86" font-family="Monaco, Menlo, Consolas, monospace" font-size="12" fill="#4A4F5A">king → 7102</text>
+            <rect x="10" y="102" width="110" height="30" rx="3" fill="#F2F3EF" stroke="#8A8F99" />
+            <text x="20" y="122" font-family="Monaco, Menlo, Consolas, monospace" font-size="12" fill="#4A4F5A">queen → 3310</text>
+
+            <line x1="120" y1="84" x2="151" y2="84" stroke="#15171C" stroke-width="1.5" marker-end="url(#e-arrow)" />
+
+            <rect x="155" y="30" width="140" height="102" rx="3" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="225" y="50" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">lookup table</text>
+            <text x="225" y="68" text-anchor="middle" font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#4A4F5A">one row per token</text>
+            <text x="225" y="92" text-anchor="middle" font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#4A4F5A">0.12 −0.44 0.03 …</text>
+            <text x="225" y="108" text-anchor="middle" font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#4A4F5A">−0.31 0.08 0.55 …</text>
+
+            <line x1="295" y1="84" x2="326" y2="84" stroke="#15171C" stroke-width="1.5" marker-end="url(#e-arrow)" />
+
+            <rect x="330" y="30" width="410" height="180" rx="3" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="345" y="50" font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#8A8F99">MEANING SPACE (2 OF 768 DIMENSIONS)</text>
+
+            <circle cx="410" cy="100" r="4" fill="#8A8F99" />
+            <text x="420" y="104" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">cat</text>
+            <circle cx="470" cy="132" r="4" fill="#8A8F99" />
+            <text x="480" y="136" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">dog</text>
+
+            <rect x="560" y="76" width="150" height="76" rx="3" fill="none" stroke="#2A55E5" stroke-width="2" stroke-dasharray="4 3" />
+            <circle cx="600" cy="98" r="5" fill="#2A55E5" />
+            <text x="612" y="102" font-family="Gentium Book Plus, serif" font-size="12" fill="#15171C">king</text>
+            <circle cx="640" cy="120" r="5" fill="#2A55E5" />
+            <text x="652" y="124" font-family="Gentium Book Plus, serif" font-size="12" fill="#15171C">queen</text>
+            <circle cx="590" cy="140" r="5" fill="#2A55E5" />
+            <text x="602" y="144" font-family="Gentium Book Plus, serif" font-size="12" fill="#15171C">prince</text>
+          </svg>
+          <figcaption>
+            Ids are arbitrary. The learned vector is the useful part. Blue marks one
+            group that happens to share usage — not one that shares an exact meaning.
+          </figcaption>
+        </figure>
+
+        <h2>Why nearby things are nearby</h2>
+        <p>
+          The numbers become meaningful because training pushes them. In word2vec,
+          a small network is trained to predict a word's neighbours from the word
+          itself. Words that keep appearing in the same contexts end up with
+          similar vectors, because the same prediction works for both
+          (<a href="https://arxiv.org/abs/1301.3781">Mikolov et al., 2013</a>).
+        </p>
+        <p>
+          That paper reported something better than similarity: vector offsets
+          carried relations. The famous example is <em>king − man + woman</em>
+          landing near <em>queen</em>. It is a real reported result. It is also
+          noisier than the demo suggests, and it depends on the corpus. It is
+          evidence that geometry holds some meaning, not a law you can rely on for
+          every pair.
+        </p>
+
+        <h2>"Near" means "used alike"</h2>
+        <p>
+          Look up the nearest neighbours of <code>king</code> and you get
+          <em>queen</em>, <em>monarch</em>, <em>prince</em> — and also
+          <em>throne</em>, <em>crown</em> and <em>chess</em>. All of those are
+          "words that show up in similar company". None of them is a synonym, and
+          the set is not a tidy taxonomy.
+        </p>
+        <p>Two traps follow from that.</p>
+        <ul>
+          <li>
+            <strong>The axes are not labelled.</strong> No single number means
+            "royalty" or "female". The meaning is spread across the whole row, so
+            you cannot read a dimension and explain it.
+          </li>
+          <li>
+            <strong>A 2D plot is a projection.</strong> When you see embeddings
+            drawn as a scatter, distances on the screen are not the real
+            distances. Two clusters that look adjacent may be far apart in 768
+            dimensions
+            (<a href="https://distill.pub/2016/misread-tsne/">How to Use t-SNE Effectively</a>).
+          </li>
+        </ul>
+
+        <aside class="warning">
+          <p>
+            <strong>Common mistake.</strong> Treating an embedding space as a map
+            of truth. "These two are close, so they mean the same thing." They are
+            close because the training text used them in similar places. That is a
+            statement about the corpus, not about the world.
+          </p>
+        </aside>
+
+        <h2>Where you meet them</h2>
+        <p>
+          Semantic search is the common one: embed every document, embed the query,
+          return the nearest vectors. It finds pages that share meaning without
+          sharing wording.
+        </p>
+        <p>
+          Inside a language model, the lookup table is only the entry point. It
+          gives one fixed vector per token, so <code>bank</code> in "river bank"
+          and <code>bank</code> in "bank loan" start identical. What makes them
+          differ is the next step, attention (FND.15, planned). Keep that in mind: the
+          embedding is a starting coordinate, not the final meaning.
+        </p>
+
+        <div class="try">
+          <h2>Try it</h2>
+          <p>
+            Take two sentences: <em>"I sat on the river bank"</em> and
+            <em>"I went to the bank for a loan"</em>. If you have an embeddings
+            endpoint, embed both whole sentences and compare each to
+            <em>"shore"</em> and to <em>"money"</em>. Then embed just the word
+            <code>bank</code> on its own and compare. The single word cannot pick a
+            side. The sentence can. That gap is what context adds.
+          </p>
+        </div>
+
+        <p class="takeaway">
+          <strong>Remember this:</strong> an embedding is a learned coordinate. Two
+          tokens are close when the training text used them alike — not when they
+          mean the same thing.
+        </p>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What is an embedding?</legend>
+            <label><input type="radio" name="q-FND.09-1" value="a" /> The token's id number</label>
+            <label><input type="radio" name="q-FND.09-1" value="b" /> A learned vector for a token, placed so that similar use is nearby</label>
+            <label><input type="radio" name="q-FND.09-1" value="c" /> A dictionary definition stored in the model</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the id is arbitrary. The vector is learned, and its geometry comes from how the text was used.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Two words sit close in the embedding space. What does that tell you?</legend>
+            <label><input type="radio" name="q-FND.09-2" value="a" /> They are exact synonyms</label>
+            <label><input type="radio" name="q-FND.09-2" value="b" /> They have the same number of letters</label>
+            <label><input type="radio" name="q-FND.09-2" value="c" /> They appeared in similar contexts in the training text</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the vector is fitted to prediction. Similar contexts give similar vectors. Synonymy is one cause, not the rule.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Why can a 2D scatter plot mislead you?</legend>
+            <label><input type="radio" name="q-FND.09-3" value="a" /> It is a projection, so on-screen distance is not the real distance</label>
+            <label><input type="radio" name="q-FND.09-3" value="b" /> The points are drawn in the wrong order</label>
+            <label><input type="radio" name="q-FND.09-3" value="c" /> The labels are missing</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> 768 dimensions cannot be flattened without loss. Nearby on the page does not mean nearby in the space.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <p class="lesson-meta">
+          Sources:
+          <a href="https://jalammar.github.io/illustrated-word2vec/">The Illustrated Word2vec</a>,
+          <a href="https://arxiv.org/abs/1301.3781">Efficient Estimation of Word Representations in Vector Space</a>,
+          <a href="https://distill.pub/2016/misread-tsne/">How to Use t-SNE Effectively</a>
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="FND.08-tokens.html">← FND.08 Tokens</a></span>
+          <span><a href="FND.10-context-window.html">FND.10 The context window →</a></span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>From rules to learning — Study Desk</title>
+    <meta name="description" content="Why writing intelligence down as rules runs out, Turing's child machine, and Rosenblatt's perceptron (1958)." />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.02" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.02-from-rules-to-learning.html" aria-current="page">FND.02</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.02 · about 5 min · 3 checks</p>
+          <h1>From rules to learning</h1>
+          <p class="subtitle">After this you can explain the difference between writing a machine's rules and letting it learn them, and what the first learning machine did.</p>
+          <p class="lesson-meta">Before this: <a href="FND.01-where-it-started.html">FND.01 Where it started</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Writing every rule of intelligence down by hand is a huge job, and it can't cover cases nobody thought of.</dd>
+            <dt>What</dt><dd>Turing proposed teaching a simple “child machine” instead of programming an adult mind.</dd>
+            <dt>How</dt><dd>Rosenblatt's perceptron (1958) learned from its mistakes: when it was wrong, it changed its own numbers.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>child machine</dfn></dt><dd>Turing's idea: a program with little built in, which you then teach.</dd>
+            <dt><dfn>perceptron</dfn></dt><dd>A single-layer neural network that sorts an input into one of two groups and adjusts itself when it gets one wrong.</dd>
+            <dt><a href="FND.01-where-it-started.html">imitation game</a></dt><dd>from FND.01</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.02-0" data-accept="imitation game|imitation|game" data-hint="Not yet. It had an interrogator and a teleprinter.">
+            <fieldset>
+              <legend>Your turn. From memory: what did Turing put in place of “Can machines think?”</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The imitation game: can an interrogator, asking typed questions, tell the machine from a person?</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: rules run out</h2>
+          <p>The Dartmouth proposal bet that every feature of intelligence “can in principle be so precisely described that a machine can be made to simulate it.” Describe it, write it down, and the machine follows.</p>
+          <p>Try that with one small task: telling a handwritten 7 from a 1. You write rules. A 7 has a bar on top. A 1 is a single stroke. Then someone writes a 1 with a flag on top.</p>
+          <form class="check" data-check="FND.02-1">
+            <fieldset>
+              <legend>Your turn. Predict: what happens to your rule list the first time it meets handwriting you never planned for?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It gets it wrong, and the only fix is another hand-written rule. (This example is my own, not from the sources.) Turing's answer to this problem is the next section.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: teach a child machine</h2>
+          <p>In the same 1950 paper, Turing asked: “Instead of trying to produce a programme to simulate the adult mind, why not rather try to produce one which simulates the child's?” Then give it “an appropriate course of education”.</p>
+          <p>He split the problem in two: the child program, and the education process. And he expected trial and error: “We cannot expect to find a good child machine at the first attempt.”</p>
+          <p>A learning machine sounds like a paradox. A program's rules are fixed. Turing's answer: the rules that change while it learns are “of a rather less pretentious kind, claiming only an ephemeral validity.” The machine stays fixed. What it learned can change.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Turing's own: a child's brain is “something like a notebook as one buys it from the stationer's. Rather little mechanism, and lots of blank sheets.” You don't write the book; you fill the sheets by teaching.</p>
+            <p>Where the analogy breaks: a notebook stores what you write in it. A learning machine doesn't store the lessons. It changes how it responds.</p>
+          </aside>
+          <form class="check" data-check="FND.02-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why did Turing want to build a child machine instead of an adult one?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A child machine needs little built in, so it is easier to program. The rest comes from education, which can be tested and repeated until a machine learns well.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the perceptron</h2>
+          <p>In July 1958 the U.S. Office of Naval Research showed a learning machine. It ran on an IBM 704, a 5-ton computer the size of a room. Frank Rosenblatt of Cornell called it the perceptron.</p>
+          <p>It was shown punch cards marked on the left or on the right. “After 50 trials, the computer taught itself to distinguish cards marked on the left from cards marked on the right.” Nobody wrote a rule for left and right.</p>
+          <p>The perceptron is a single-layer neural network that sorts its input into one of two groups. When it sorts one wrong, it tweaks itself. Over many rounds it gets more accurate. As a loop:</p>
+          <pre><code>for card in cards:
+    guess = perceptron(card)     # "left" or "right"
+    if guess != card.answer:
+        perceptron.adjust()      # change its own numbers a little
+    # right answers change nothing</code></pre>
+          <p>The method is the opposite of Dartmouth's. Nobody describes “left” precisely. The machine is shown examples and corrected until it gets them right.</p>
+          <form class="check" data-check="FND.02-3" data-accept="adjust|adjusts|tweak|tweaks|change|changes|update|updates|correct|corrects|weights" data-hint="Not yet. Look at the line under “if guess != card.answer”.">
+            <fieldset>
+              <legend>Your turn. A perceptron sorts emails into spam and not spam. It marks a real email from your boss as spam. What does it do next?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It adjusts itself, changing its numbers a little so that email is less likely to land in spam next time. A right answer would have changed nothing.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The perceptron had one layer, and that limited what it could learn. In 1969 Marvin Minsky and Seymour Papert published a book called <cite>Perceptrons</cite> that attacked the work. Enthusiasm faded, and the Cornell story links this to the “AI winter”. Learning from examples came back later; FND.03 picks up the road.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick a small task you do by eye, like spotting a ripe banana. Spend three minutes writing it as rules. Then list five bananas your rules would get wrong. That list is the reason people moved to learning from examples.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> rules are written by people; learning machines are corrected by examples, and the perceptron was the first to show it working.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">1950</span> Turing proposes the child machine. <span class="lesson__id">1958</span> Rosenblatt's perceptron learns left from right. <span class="lesson__id">1969</span> Minsky and Papert's <cite>Perceptrons</cite>. <a href="../../timeline.html#FND.02">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons.</p>
+        </section>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://courses.cs.umbc.edu/471/papers/turing.pdf">A. M. Turing, Computing Machinery and Intelligence (1950), section 7</a> ·
+            <a href="https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon">Cornell Chronicle, Professor's perceptron paved the way for AI – 60 years too soon (2019)</a> ·
+            <a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html">The Dartmouth proposal (1955)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.01-where-it-started.html" rel="prev">← FND.01 Where it started</a>
+            <a href="FND.03-the-road-to-language-models.html" rel="next">FND.03 The road to language models →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

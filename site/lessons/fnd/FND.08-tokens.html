@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tokens — Study Desk</title>
+    <meta
+      name="description"
+      content="The model does not see letters or words. It sees subword pieces, and they are not the same size."
+    />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.08" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.08-tokens.html" aria-current="page">FND.08</a></li>
+        </ol>
+      </nav>
+      <article>
+        <p class="lesson-meta">AI foundations · Lesson FND.08 · 6 min</p>
+        <h1>Tokens</h1>
+        <p class="subtitle">
+          After this you can count the real unit of cost and context: not words,
+          not characters, tokens.
+        </p>
+        <p class="lesson-meta">Before this: nothing. This is a starting point.</p>
+        <hr />
+
+        <p class="lede">
+          Everything the model does is counted in tokens. Your bill, your context
+          limit, your streaming speed. If you are counting words, you are measuring
+          the wrong thing.
+        </p>
+
+        <h2>A token is a piece of a word</h2>
+        <p>
+          Before the model sees text, a <strong>tokenizer</strong> cuts it into
+          pieces from a fixed vocabulary. Common words are one token. Rare words,
+          names, code and numbers break into several. A leading space is often part
+          of the token, which is why the same word can cost different amounts in
+          different places.
+        </p>
+        <p>
+          The vocabulary is learned from text, typically with an algorithm called
+          byte-pair encoding: start from characters, repeatedly merge the most
+          frequent pair into a new unit. The result is a compromise between letters
+          (too many tokens) and whole words (too many unknown words).
+        </p>
+
+        <h2>Not words, not characters</h2>
+        <p>
+          For ordinary English, a rough rule of thumb is about four characters per
+          token. That rule is a convenience for estimating, not a law. It breaks on
+          other languages, on code, on numbers and on formatting.
+        </p>
+        <p>
+          Numbers are the classic surprise: a long number can become several
+          tokens, and which ones depends on the tokenizer, not on the digits. This
+          is one reason arithmetic is a weak spot — the model is not looking at
+          digits, it is looking at chunks.
+        </p>
+
+        <aside class="note">
+          <p>
+            <strong>Analogy.</strong> Tokens are to words what syllables are to
+            speech: useful building blocks, not the same thing. “Unbelievable” is
+            one word on the page and several beats in the mouth.
+          </p>
+          <p>
+            Where the analogy breaks: syllables follow sound, tokens follow
+            frequency in a training corpus. They are a compression scheme, not a
+            pronunciation guide.
+          </p>
+        </aside>
+
+        <h2>Why you should care</h2>
+        <ul>
+          <li>
+            <strong>Price.</strong> Providers charge per token, input and output
+            separately. Two prompts of equal word count can cost different amounts.
+          </li>
+          <li>
+            <strong>Limits.</strong> The context window is measured in tokens. A
+            document that “fits in 100 pages” might not fit.
+          </li>
+          <li>
+            <strong>Speed.</strong> Output is generated token by token, so token
+            count is the honest measure of how long an answer takes.
+          </li>
+          <li>
+            <strong>Truncation.</strong> Long inputs get cut at a token boundary,
+            which can slice a word in half and quietly change the meaning.
+          </li>
+        </ul>
+
+        <h2>A worked example</h2>
+        <p>
+          Take the sentence <em>“The quick brown fox jumps over the lazy dog.”</em>
+          Many tokenizers give one token to each common word and the trailing space,
+          with the period attached to “dog”. Now take
+          <em>“antidisestablishmentarianism”</em>. One word, but it will break into
+          several pieces — and a model that has rarely seen it does not get a
+          single clean symbol for the idea.
+        </p>
+        <p>
+          This is the practical lesson: when something behaves oddly, look at the
+          tokens before blaming the reasoning. A name, an ID, or a number can arrive
+          mangled at the model's door.
+        </p>
+
+        <div class="try">
+          <h2>Try it</h2>
+          <p>
+            Open the
+            <a href="https://platform.openai.com/tokenizer">tokenizer</a>. Paste a
+            normal sentence, then a version with a name, an emoji and a long number.
+            Count the pieces. Then paste a paragraph in a language you speak that is
+            not English and compare the count against the character count. The
+            difference is the tax.
+          </p>
+        </div>
+
+        <p class="takeaway">
+          <strong>Remember this:</strong> the model reads tokens, not words. Price,
+          context and speed are all measured in them.
+        </p>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. What is a token?</legend>
+            <label><input type="radio" name="q-FND.08-1" value="a" /> A piece of text from a fixed vocabulary, often smaller than a word</label>
+            <label><input type="radio" name="q-FND.08-1" value="b" /> A whole word, always</label>
+            <label><input type="radio" name="q-FND.08-1" value="c" /> One letter</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> tokenizers learn frequent subword pieces. Common words are one piece; rare ones break apart.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Why can two prompts with the same word count cost different amounts?</legend>
+            <label><input type="radio" name="q-FND.08-2" value="a" /> Providers round prices randomly</label>
+            <label><input type="radio" name="q-FND.08-2" value="b" /> Words are free but punctuation is charged twice</label>
+            <label><input type="radio" name="q-FND.08-2" value="c" /> Price is per token, and different text splits into different numbers of tokens</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> billing counts tokens. A name or a number may be several tokens where a common word is one.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. What breaks when a number arrives as several tokens?</legend>
+            <label><input type="radio" name="q-FND.08-3" value="a" /> The model refuses to answer</label>
+            <label><input type="radio" name="q-FND.08-3" value="b" /> The model sees chunks, not digits, so arithmetic gets less reliable</label>
+            <label><input type="radio" name="q-FND.08-3" value="c" /> The context window doubles</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the unit it manipulates is the token. Split digits lose their place value unless the model learned a workaround.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <p class="lesson-meta">
+          Sources:
+          <a href="https://github.com/openai/tiktoken">tiktoken</a>,
+          <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">What are tokens</a>,
+          <a href="https://platform.openai.com/tokenizer">Tokenizer</a>
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="FND.07-why-it-hallucinates.html">← FND.07 Why it hallucinates</a></span>
+          <span><a href="FND.09-embeddings.html">FND.09 Embeddings →</a></span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

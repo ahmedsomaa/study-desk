@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timeline — Study Desk</title>
+    <meta name="description" content="Where AI started and where it is now: one stop per lesson, for the FND and AIE paths." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="curriculum/index.html">Paths</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article class="timeline">
+        <p class="lesson-meta">FND + AIE · one entry per lesson</p>
+        <h1>Where it started, where we are now</h1>
+        <p class="subtitle">Every stop comes from a lesson, and every lesson names its source.</p>
+        <hr />
+
+        <section aria-labelledby="era-question">
+          <h2 id="era-question">The question, 1950–1956</h2>
+          <ol class="spine">
+            <li id="FND.01" data-lesson="FND.01">
+              <span class="lesson__id">1950</span> Turing replaces “Can machines think?” with the imitation game.
+              <a href="lessons/fnd/FND.01-where-it-started.html">FND.01</a>
+            </li>
+            <li data-lesson="FND.01">
+              <span class="lesson__id">1955</span> The Dartmouth proposal names the field, for a summer study in 1956.
+              <a href="lessons/fnd/FND.01-where-it-started.html">FND.01</a>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="era-learning">
+          <h2 id="era-learning">Learning from examples, 1950–1969</h2>
+          <ol class="spine">
+            <li id="FND.02" data-lesson="FND.02">
+              <span class="lesson__id">1950</span> Turing proposes a child machine you teach instead of program.
+              <a href="lessons/fnd/FND.02-from-rules-to-learning.html">FND.02</a>
+            </li>
+            <li data-lesson="FND.02">
+              <span class="lesson__id">1958</span> Rosenblatt's perceptron learns to tell left-marked cards from right-marked ones.
+              <a href="lessons/fnd/FND.02-from-rules-to-learning.html">FND.02</a>
+            </li>
+            <li data-lesson="FND.02">
+              <span class="lesson__id">1969</span> Minsky and Papert's <cite>Perceptrons</cite>; enthusiasm fades.
+              <a href="lessons/fnd/FND.02-from-rules-to-learning.html">FND.02</a>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="era-language">
+          <h2 id="era-language">Language models, 2003–2020</h2>
+          <ol class="spine">
+            <li id="FND.03" data-lesson="FND.03">
+              <span class="lesson__id">2003</span> A neural language model gives every word learned numbers.
+              <a href="lessons/fnd/FND.03-the-road-to-language-models.html">FND.03</a>
+            </li>
+            <li data-lesson="FND.03">
+              <span class="lesson__id">2013</span> Word vectors from 1.6 billion words in under a day.
+              <a href="lessons/fnd/FND.03-the-road-to-language-models.html">FND.03</a>
+            </li>
+            <li data-lesson="FND.03">
+              <span class="lesson__id">2017</span> The Transformer: attention only, no recurrence.
+              <a href="lessons/fnd/FND.03-the-road-to-language-models.html">FND.03</a>
+            </li>
+            <li data-lesson="FND.03">
+              <span class="lesson__id">2020</span> GPT-3, 175 billion parameters, learns tasks from examples in the prompt.
+              <a href="lessons/fnd/FND.03-the-road-to-language-models.html">FND.03</a>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="era-now">
+          <h2 id="era-now">Now: what the model does</h2>
+          <p>From <a href="lessons/fnd/FND.04-next-token-not-thinking.html">FND.04</a> on, the path stops telling history and explains the machine you use. New stops are added here as AIE lessons are written, each with its source.</p>
+        </section>
+
+        <p class="lesson-meta">A filled dot means you ticked that lesson in this browser.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script>
+      /* Fill the dot of every stop whose lesson is ticked on its path page. */
+      (function () {
+        var done = {};
+        try {
+          done = JSON.parse(localStorage.getItem("aistudy:progress:fnd-ai-foundations.html") || "{}") || {};
+        } catch (e) {}
+        document.querySelectorAll(".spine li[data-lesson]").forEach(function (li) {
+          if (done[li.dataset.lesson]) li.classList.add("is-done");
+        });
+      })();
+    </script>
+  </body>
+</html>

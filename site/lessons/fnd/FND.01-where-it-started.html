@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Where it started — Study Desk</title>
+    <meta name="description" content="Where the question and the name came from: Turing's imitation game (1950) and the Dartmouth proposal (1955)." />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.01" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.01-where-it-started.html" aria-current="page">FND.01</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.01 · about 5 min · 3 checks</p>
+          <h1>Where it started</h1>
+          <p class="subtitle">After this you can explain why Turing swapped “Can machines think?” for a game, and where the name “artificial intelligence” comes from.</p>
+          <p class="lesson-meta">Before this: nothing. This is where the path starts.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>“Can machines think?” is a question nobody can settle by arguing about words.</dd>
+            <dt>What</dt><dd>Turing replaced it with a test you can run: the imitation game.</dd>
+            <dt>How</dt><dd>Five years later, a proposal for a summer study gave the field its name and its bet.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>imitation game</dfn></dt><dd>Turing's test: can an interrogator, asking typed questions, tell the machine from a person?</dd>
+            <dt><dfn>interrogator</dfn></dt><dd>The player who asks the questions and has to decide who is who.</dd>
+            <dt><dfn>artificial intelligence</dfn></dt><dd>The name used in the 1955 Dartmouth proposal for “making a machine behave in ways that would be called intelligent”.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a question you can't settle</h2>
+          <p>In 1950 Alan Turing opened a paper with one line: “I propose to consider the question, ‘Can machines think?’”</p>
+          <p>Then he showed why that question goes nowhere. To answer it you first have to define “machine” and “think”. If you define them by how people usually use the words, the answer depends on what people happen to believe.</p>
+          <form class="check" data-check="FND.01-1" data-accept="poll|gallup|survey|vote|opinion poll" data-hint="Not yet. If the meaning comes from how most people use a word, how would you find out what most people say?">
+            <fieldset>
+              <legend>Your turn. If “think” means whatever most people use it to mean, what kind of study would answer “Can machines think?”</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A poll. Turing says the answer would have to be “sought in a statistical survey such as a Gallup poll. But this is absurd.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: replace the question with a game</h2>
+          <p>Turing did not try to define thinking. He swapped the question for one you can actually test.</p>
+          <p>The game has three players: a man (A), a woman (B), and an interrogator (C) in a separate room. C asks typed questions and has to say which one is the man and which is the woman. A tries to fool C; B tries to help.</p>
+          <p>Then Turing asks: “What will happen when a machine takes the part of A in this game?” Does the interrogator get it wrong as often as with a human? In his words: “These questions replace our original, ‘Can machines think?’”</p>
+          <figure>
+            <svg viewBox="0 0 600 170" role="img" aria-label="Three boxes. The interrogator C sits in one room and sends typed questions through a teleprinter to two players, X and Y, in another room. One of them is the machine.">
+              <rect x="20" y="50" width="150" height="70" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+              <text x="95" y="82" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">interrogator C</text>
+              <text x="95" y="102" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">asks typed questions</text>
+              <line x1="170" y1="85" x2="330" y2="85" stroke="#15171C" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="250" y="75" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">teleprinter</text>
+              <rect x="330" y="20" width="250" height="130" rx="4" fill="#F2F3EF" stroke="#8A8F99" stroke-width="1" />
+              <text x="455" y="40" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">the other room</text>
+              <rect x="350" y="55" width="100" height="70" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+              <text x="400" y="95" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">X</text>
+              <rect x="460" y="55" width="100" height="70" rx="4" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="510" y="88" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">Y</text>
+              <text x="510" y="106" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#2A55E5">the machine?</text>
+            </svg>
+            <figcaption>The imitation game. Answers are typed, so a voice can't give anyone away.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A driving test doesn't define “a good driver”. It watches you drive and decides. Turing does the same with thinking: watch the behaviour and leave the definition alone.</p>
+            <p>Where the analogy breaks: a driving test checks a skill everyone agrees on. The imitation game only checks whether a person is fooled, and the paper itself doesn't claim more than that.</p>
+          </aside>
+          <form class="check" data-check="FND.01-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why is the game easier to argue about than “Can machines think?”</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>You can run the game and count how often the interrogator is wrong. Nobody needs to agree on what “think” means first. Turing calls the new question one “expressed in relatively unambiguous words”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: from a question to a field</h2>
+          <p>Turing made a prediction about the game. In about fifty years, he wrote, computers would “play the imitation game so well that an average interrogator will not have more than 70 per cent chance of making the right identification after five minutes of questioning.”</p>
+          <p>Five years after the paper, on 31 August 1955, four researchers (J. McCarthy, M. L. Minsky, N. Rochester and C. E. Shannon) proposed a summer study. The title was <em>A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence</em>. That is where the name comes from.</p>
+          <p>The proposal asked for “a 2 month, 10 man study of artificial intelligence” in the summer of 1956, at Dartmouth College in Hanover, New Hampshire. It rested on one bet:</p>
+          <blockquote>
+            <p>“every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.”</p>
+          </blockquote>
+          <p>Hold on to that bet. FND.02 is about what happened when people tried to describe intelligence precisely, and what they did when they couldn't.</p>
+          <form class="check" data-check="FND.01-3" data-accept="no|not|doesn t|does not" data-hint="Not yet. Which question does the game answer: the original one, or the one Turing put in its place?">
+            <fieldset>
+              <legend>Your turn. A chatbot fools most judges in five-minute chats. By Turing's own framing, has it answered “Can machines think?” (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. It answers the replacement question, the game. Turing called the original question “too meaningless to deserve discussion”.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Passing the game tells you a person was fooled. It doesn't tell you how the machine did it, or whether the answers were true. FND.04 shows how a modern model can sound sure and still be wrong.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write down five questions you would ask as the interrogator to tell a chatbot from a person in five minutes. Next to each one, write what answer would give the machine away. Then ask a chatbot your questions and see which ones still work.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Turing turned “Can machines think?” into a game you can run, and the 1955 Dartmouth proposal gave the field its name and its bet that intelligence can be precisely described.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">1950</span> Turing, “Computing Machinery and Intelligence”, in <cite>Mind</cite>. <span class="lesson__id">1955</span> The Dartmouth proposal names the field; the study runs in the summer of 1956. <a href="../../timeline.html#FND.01">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://courses.cs.umbc.edu/471/papers/turing.pdf">A. M. Turing, Computing Machinery and Intelligence (1950)</a> ·
+            <a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html">McCarthy, Minsky, Rochester, Shannon, A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence (1955)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="../../curriculum/fnd-ai-foundations.html">← FND path</a>
+            <a href="FND.02-from-rules-to-learning.html" rel="next">FND.02 From rules to learning →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

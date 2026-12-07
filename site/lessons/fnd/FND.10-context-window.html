@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The context window — Study Desk</title>
+    <meta
+      name="description"
+      content="The desk the model can see, the budget input and output share, and why a long chat drifts."
+    />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.10" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.10-context-window.html" aria-current="page">FND.10</a></li>
+        </ol>
+      </nav>
+      <article>
+        <p class="lesson-meta">AI foundations · Lesson FND.10 · 6 min</p>
+        <h1>The context window</h1>
+        <p class="subtitle">
+          After this you can say what the model actually sees on each request, and
+          why "it forgot" usually means "nobody resent it".
+        </p>
+        <p class="lesson-meta">
+          Before this: <a href="FND.08-tokens.html">FND.08 Tokens</a> and
+          <a href="FND.06-training-vs-inference.html">FND.06 Training vs inference</a>
+        </p>
+        <hr />
+
+        <p class="lede">
+          A model has no memory of your last message. Everything it knows about
+          this conversation was pasted in front of it a moment ago, and there is a
+          hard limit to how much fits.
+        </p>
+
+        <h2>The desk</h2>
+        <p>
+          The <strong>context window</strong> is the model's desk. On every request
+          the desk is cleared and rebuilt: the system prompt, the earlier turns,
+          any documents you retrieved, and your new question. The model works from
+          what is on the desk, writes an answer, and the desk is wiped.
+        </p>
+        <p>
+          That is the whole mechanism behind "why did it forget what I told it
+          yesterday?" It never held it. The conversation is not part of the weights;
+          using the model does not train it
+          (<a href="FND.06-training-vs-inference.html">FND.06</a>). If your app did
+          not resend the old turns, the model has never seen them.
+        </p>
+
+        <h2>One budget, two uses</h2>
+        <p>
+          The window is measured in tokens, not words
+          (<a href="FND.08-tokens.html">FND.08</a>). In most APIs the same number
+          covers input and output together. So a prompt that fills 95% of the
+          window leaves almost no room for a long answer, and a long answer can be
+          cut off at the limit rather than finished.
+        </p>
+        <p>
+          This is the practical arithmetic of every feature you build. "Summarise
+          this PDF" is really "how many tokens is this PDF, and how many are left
+          for the summary?"
+        </p>
+
+        <figure>
+          <svg
+            viewBox="0 0 760 200"
+            role="img"
+            aria-label="A horizontal bar split into system prompt, earlier turns, retrieved documents, the new question and free space for the answer. The retrieved documents segment is marked with an orange cross to show it being dropped or ignored."
+          >
+            <text x="10" y="20" font-family="Monaco, Menlo, Consolas, monospace" font-size="11" fill="#8A8F99">ONE REQUEST = ONE DESK</text>
+
+            <rect x="10" y="34" width="743" height="52" rx="3" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <line x1="130" y1="34" x2="130" y2="86" stroke="#8A8F99" />
+            <line x1="300" y1="34" x2="300" y2="86" stroke="#8A8F99" />
+            <line x1="520" y1="34" x2="520" y2="86" stroke="#8A8F99" />
+            <line x1="628" y1="34" x2="628" y2="86" stroke="#8A8F99" />
+
+            <text x="70" y="64" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">system</text>
+            <text x="215" y="58" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">earlier turns</text>
+            <text x="215" y="74" text-anchor="middle" font-family="Monaco, Menlo, Consolas, monospace" font-size="9" fill="#8A8F99">resent every time</text>
+
+            <rect x="303" y="37" width="214" height="46" fill="#F2F3EF" />
+            <text x="410" y="58" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">retrieved docs</text>
+            <text x="410" y="74" text-anchor="middle" font-family="Monaco, Menlo, Consolas, monospace" font-size="9" fill="#8A8F99">first to be cut</text>
+            <line x1="310" y1="42" x2="510" y2="78" stroke="#F27A30" stroke-width="2" />
+            <line x1="510" y1="42" x2="310" y2="78" stroke="#F27A30" stroke-width="2" />
+
+            <rect x="523" y="37" width="102" height="46" fill="#fff" stroke="#2A55E5" stroke-width="2" />
+            <text x="574" y="64" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#15171C">question</text>
+
+            <text x="686" y="64" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">room to answer</text>
+
+            <text x="10" y="108" font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#8A8F99">TOKENS</text>
+            <line x1="60" y1="104" x2="753" y2="104" stroke="#D5D8D0" />
+            <text x="10" y="132" font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#8A8F99">0</text>
+            <text x="740" y="132" font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#8A8F99">max</text>
+
+            <text x="300" y="168" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">If it does not fit, something is dropped — and the model never knows what.</text>
+          </svg>
+          <figcaption>
+            Blue is what you just asked. Grey is what the app resent. Orange is the
+            part that gets cut first when the budget runs out.
+          </figcaption>
+        </figure>
+
+        <h2>Fitting is not the same as using</h2>
+        <p>
+          A big window is not a free pass. Three costs come with it.
+        </p>
+        <ul>
+          <li>
+            <strong>Money.</strong> You pay per input token, so resending a long
+            history every turn gets expensive fast.
+          </li>
+          <li>
+            <strong>Time.</strong> The prompt is processed before the first token
+            appears, and a long prompt takes longer to process.
+          </li>
+          <li>
+            <strong>Attention quality.</strong> Accuracy changes with
+            <em>where</em> the relevant passage sits. Liu et al. found that models
+            did better when the needed information was at the start or the end of
+            the input, and worse when it was buried in the middle
+            (<a href="https://arxiv.org/abs/2307.03172">Lost in the Middle, 2023</a>).
+          </li>
+        </ul>
+        <p>
+          So "it fits in the window" is not the same as "the model will find it".
+          A hundred pages pasted in is not a hundred pages understood.
+        </p>
+
+        <aside class="warning">
+          <p>
+            <strong>Common mistake.</strong> Treating the context window as a
+            database. It is a scratch pad, rebuilt per request. Storage belongs in
+            your app; the window is just what you choose to paste this time.
+          </p>
+        </aside>
+
+        <h2>What people do about it</h2>
+        <p>
+          Put the instructions where they will be read: the system prompt at the
+          top, the question at the bottom. Summarise old turns instead of resending
+          all of them. Retrieve the three passages that matter rather than the
+          forty that mention the word. And say what was dropped, so the model does
+          not confidently answer from a page it never saw.
+        </p>
+
+        <div class="try">
+          <h2>Try it</h2>
+          <p>
+            Paste about ten thousand words of text, put one odd, checkable fact in
+            the middle — a made-up name and number will do — and ask for it. Then
+            put the same fact on the first line and ask again. Note the difference.
+            Then ask a question whose answer is in the part you would have dropped.
+          </p>
+        </div>
+
+        <p class="takeaway">
+          <strong>Remember this:</strong> the window is a desk, rebuilt on every
+          request. What you did not resend, the model does not know; what you did
+          resend may still be ignored in the middle.
+        </p>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. Where does the model keep the earlier turns of a conversation?</legend>
+            <label><input type="radio" name="q-FND.10-1" value="a" /> In its weights, updated as you chat</label>
+            <label><input type="radio" name="q-FND.10-1" value="b" /> On the provider's disk, forever</label>
+            <label><input type="radio" name="q-FND.10-1" value="c" /> Nowhere — they are resent in each request, or they are gone</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> inference does not change the weights. The history lives in the request your app builds.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. What does the window limit cover?</legend>
+            <label><input type="radio" name="q-FND.10-2" value="a" /> Input and output together, in most APIs</label>
+            <label><input type="radio" name="q-FND.10-2" value="b" /> Only the output</label>
+            <label><input type="radio" name="q-FND.10-2" value="c" /> Only the system prompt</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a long prompt and a long answer compete for the same budget. Fill one and the other gets cut.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. A document fits in the window. What is still a risk?</legend>
+            <label><input type="radio" name="q-FND.10-3" value="a" /> None, fitting is the only limit</label>
+            <label><input type="radio" name="q-FND.10-3" value="b" /> The model uses the start and end better than the middle, so a buried fact may be missed</label>
+            <label><input type="radio" name="q-FND.10-3" value="c" /> The document gets compressed automatically without loss</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> position matters. Long-context studies show accuracy dipping when the answer sits in the middle of the input.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <p class="lesson-meta">
+          Sources:
+          <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a>
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="FND.09-embeddings.html">← FND.09 Embeddings</a></span>
+          <span><a href="FND.11-sampling.html">FND.11 Sampling →</a></span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Making it hold under load — Study Desk</title>
+    <meta name="description" content="The System design path: what to learn, in order." />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../curriculum/index.html">Paths</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">System design · 24 lessons</p>
+        <h1>Making it hold under load</h1>
+        <p class="subtitle">Traffic planning, plus a plan for the flood.</p>
+        <hr />
+        <div class="progress" data-progress>
+          <div class="progress__label"><span data-progress-text>0 of 24 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+        </div>
+        <div class="cols">
+          <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a developer who can build the feature and now has to answer "what happens when a hundred thousand people use it at once".</p></section>
+          <section class="cell" aria-labelledby="what-road"><h2 id="what-road">What it assumes</h2><p>you can build a Nest API with Postgres, and you know what a request costs on the client from <a href="prf-frontend-performance.html">PRF</a>.</p></section>
+          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>Needs HTTP, one running app and a Postgres you have queried by hand. No AI prerequisite — this path runs alongside <a href="fnd-ai-foundations.html">FND</a>.</p></section>
+        </div>
+        <p class="path-note"><strong>The analogy for the path:</strong> a system is a city. Requests are traffic, the database is the warehouse district, caches are corner shops, queues are loading bays, and the network is the road. You can widen a road, add a shop nearer the people, or move the warehouse — but every choice changes what happens on a bad day. System design is traffic planning plus a plan for the flood.</p>
+        <p>The part most courses skip: the city has a budget and a night shift. You will estimate cost and load, and you will break your own design on purpose.</p>
+        <p class="path-note"><strong>How to use this index:</strong> each line is one lesson, and the tags are the concepts inside it. Sources are in <code class="tag">RESOURCES.md</code>, attached when the lesson is written.</p>
+        <p>24 lessons. Parts 1–5 are the vocabulary; part 6 is the practice.</p>
+
+        <p class="continue" data-continue hidden></p>
+
+        <h2>Part 1 — Numbers first</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="SYS.01" data-id="SYS.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.01</span><span class="lesson__title">Load, throughput, latency</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">requests per second</code> <code class="tag">work per second</code> <code class="tag">time per request</code></p>
+            <p class="lesson__desc">Load is how much arrives. Throughput is how much leaves. Latency is how long one item waits. Three different problems.</p>
+          </li>
+          <li class="lesson" id="SYS.02" data-id="SYS.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.02</span><span class="lesson__title">Percentiles</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.01">SYS.01</a></p>
+            <p class="lesson__tags"><code class="tag">p50 vs p95</code> <code class="tag">averages lie</code> <code class="tag">tail latency</code></p>
+            <p class="lesson__desc">An average is a story about nobody. The user who waits three seconds is in the tail, and the tail is the product.</p>
+          </li>
+          <li class="lesson" id="SYS.03" data-id="SYS.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.03</span><span class="lesson__title">Back-of-envelope estimates</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.01">SYS.01</a></p>
+            <p class="lesson__tags"><code class="tag">assumptions</code> <code class="tag">orders of magnitude</code> <code class="tag">write the arithmetic</code></p>
+            <p class="lesson__desc">A good estimate is not accurate. It is honest about its assumptions and fast enough to change the design.</p>
+          </li>
+        </ul>
+
+        <h2>Part 2 — Shape</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="SYS.04" data-id="SYS.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.04</span><span class="lesson__title">The request lifecycle</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.01">SYS.01</a></p>
+            <p class="lesson__tags"><code class="tag">DNS, TLS, CDN</code> <code class="tag">load balancer, app, database</code> <code class="tag">where state lives</code></p>
+            <p class="lesson__desc">Follow one request all the way. The hop you cannot explain is the hop that will page you.</p>
+          </li>
+          <li class="lesson" id="SYS.05" data-id="SYS.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.05</span><span class="lesson__title">Stateless vs stateful</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.04">SYS.04</a></p>
+            <p class="lesson__tags"><code class="tag">where state lives</code> <code class="tag">session vs database</code> <code class="tag">scale by adding copies</code></p>
+            <p class="lesson__desc">A stateless service is a cashier who remembers nothing between customers. That is a feature.</p>
+          </li>
+          <li class="lesson" id="SYS.06" data-id="SYS.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.06</span><span class="lesson__title">Scaling up vs out</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.01">SYS.01</a></p>
+            <p class="lesson__tags"><code class="tag">bigger machine</code> <code class="tag">more machines</code> <code class="tag">what stops scaling out</code></p>
+            <p class="lesson__desc">Scaling up is buying a bigger truck. Scaling out is buying more trucks. Only one needs a dispatcher.</p>
+          </li>
+          <li class="lesson" id="SYS.07" data-id="SYS.07">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.07</span><span class="lesson__title">Load balancing and health</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.06">SYS.06</a></p>
+            <p class="lesson__tags"><code class="tag">round robin</code> <code class="tag">health checks</code> <code class="tag">graceful shutdown</code></p>
+            <p class="lesson__desc">A load balancer is a dispatcher who must stop sending work to a driver who has left the depot.</p>
+          </li>
+        </ul>
+
+        <h2>Part 3 — Speed</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="SYS.08" data-id="SYS.08">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.08</span><span class="lesson__title">Caching layers</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.04">SYS.04</a></p>
+            <p class="lesson__tags"><code class="tag">client, CDN, app, database</code> <code class="tag">hit rate</code> <code class="tag">what to cache</code></p>
+            <p class="lesson__desc">A cache is a copy kept closer to the reader. Every layer trades freshness for speed.</p>
+          </li>
+          <li class="lesson" id="SYS.09" data-id="SYS.09">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.09</span><span class="lesson__title">Invalidation and staleness</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.08">SYS.08</a></p>
+            <p class="lesson__tags"><code class="tag">TTL</code> <code class="tag">purge on write</code> <code class="tag">stale is a lie</code></p>
+            <p class="lesson__desc">The hard part of caching is not storing the answer. It is knowing when the answer stopped being true.</p>
+          </li>
+          <li class="lesson" id="SYS.10" data-id="SYS.10">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.10</span><span class="lesson__title">CDN</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.08">SYS.08</a></p>
+            <p class="lesson__tags"><code class="tag">edge nodes</code> <code class="tag">cache keys</code> <code class="tag">purge</code></p>
+            <p class="lesson__desc">A CDN is a warehouse in every city. The tricky part is which parcel goes in which warehouse.</p>
+          </li>
+        </ul>
+
+        <h2>Part 4 — Data</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="SYS.11" data-id="SYS.11">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.11</span><span class="lesson__title">SQL first</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">relational model</code> <code class="tag">transactions</code> <code class="tag">when NoSQL earns its place</code></p>
+            <p class="lesson__desc">Start with Postgres. Leave it when you can name the constraint it cannot meet, not when it feels slow.</p>
+          </li>
+          <li class="lesson" id="SYS.12" data-id="SYS.12">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.12</span><span class="lesson__title">Indexes and query plans</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.11">SYS.11</a></p>
+            <p class="lesson__tags"><code class="tag">B-tree</code> <code class="tag">EXPLAIN ANALYZE</code> <code class="tag">the right index</code></p>
+            <p class="lesson__desc">An index is a book's back matter. Without it you read every page; with the wrong one you read the wrong pages faster.</p>
+          </li>
+          <li class="lesson" id="SYS.13" data-id="SYS.13">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.13</span><span class="lesson__title">Replication</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.11">SYS.11</a></p>
+            <p class="lesson__tags"><code class="tag">primary and replicas</code> <code class="tag">replication lag</code> <code class="tag">read-your-writes</code></p>
+            <p class="lesson__desc">A replica is a second copy that is always a little behind. Decide which reads can tolerate being behind.</p>
+          </li>
+          <li class="lesson" id="SYS.14" data-id="SYS.14">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.14</span><span class="lesson__title">Partitioning and sharding</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.11">SYS.11</a></p>
+            <p class="lesson__tags"><code class="tag">split by key</code> <code class="tag">hot shards</code> <code class="tag">cross-shard queries</code></p>
+            <p class="lesson__desc">Sharding is moving to a second warehouse. Do it when the first one is full, not because it sounds advanced.</p>
+          </li>
+          <li class="lesson" id="SYS.15" data-id="SYS.15">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.15</span><span class="lesson__title">Consistency and transactions</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.11">SYS.11</a></p>
+            <p class="lesson__tags"><code class="tag">strong vs eventual</code> <code class="tag">ACID</code> <code class="tag">what the user notices</code></p>
+            <p class="lesson__desc">Consistency is a promise about what a reader sees after a write. Choose the promise the product can keep.</p>
+          </li>
+          <li class="lesson" id="SYS.16" data-id="SYS.16">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.16</span><span class="lesson__title">Outbox and idempotency</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.15">SYS.15</a></p>
+            <p class="lesson__tags"><code class="tag">commit then publish</code> <code class="tag">duplicate delivery</code> <code class="tag">safe to retry</code></p>
+            <p class="lesson__desc">A message and a database write are two systems. The outbox is how you stop them disagreeing.</p>
+          </li>
+        </ul>
+
+        <h2>Part 5 — Async and failure</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="SYS.17" data-id="SYS.17">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.17</span><span class="lesson__title">Queues and workers</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.15">SYS.15</a></p>
+            <p class="lesson__tags"><code class="tag">decouple</code> <code class="tag">retry and backoff</code> <code class="tag">dead letters</code></p>
+            <p class="lesson__desc">A queue is a loading bay. It smooths the rush, and it hides the rush until the bay is full.</p>
+          </li>
+          <li class="lesson" id="SYS.18" data-id="SYS.18">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.18</span><span class="lesson__title">Timeouts, retries, circuit breakers</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.17">SYS.17</a></p>
+            <p class="lesson__tags"><code class="tag">deadline</code> <code class="tag">jitter</code> <code class="tag">stop calling a dead service</code></p>
+            <p class="lesson__desc">A retry without a limit is a denial-of-service attack you wrote yourself.</p>
+          </li>
+          <li class="lesson" id="SYS.19" data-id="SYS.19">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.19</span><span class="lesson__title">Rate limiting and backpressure</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.18">SYS.18</a></p>
+            <p class="lesson__tags"><code class="tag">per-user limits</code> <code class="tag">queue vs reject</code> <code class="tag">protect the database</code></p>
+            <p class="lesson__desc">Rate limiting is a bouncer. Backpressure is the bouncer telling the kitchen to slow down.</p>
+          </li>
+        </ul>
+
+        <h2>Part 6 — Running it</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="SYS.20" data-id="SYS.20">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.20</span><span class="lesson__title">Observability and SLOs</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.01">SYS.01</a></p>
+            <p class="lesson__tags"><code class="tag">logs, metrics, traces</code> <code class="tag">error budget</code> <code class="tag">alert on symptoms</code></p>
+            <p class="lesson__desc">Monitoring tells you a number. Observability lets you ask a question you did not plan for.</p>
+          </li>
+          <li class="lesson" id="SYS.21" data-id="SYS.21">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.21</span><span class="lesson__title">Security and tenancy</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">authn vs authz</code> <code class="tag">tenant isolation</code> <code class="tag">secrets and rotation</code></p>
+            <p class="lesson__desc">Authentication is who you are. Authorisation is what you may touch. Tenancy is whose data it is.</p>
+          </li>
+          <li class="lesson" id="SYS.22" data-id="SYS.22">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.22</span><span class="lesson__title">Deploy and roll back</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">containers</code> <code class="tag">blue/green and canary</code> <code class="tag">rollback while live</code></p>
+            <p class="lesson__desc">Shipping should be boring. Undoing a ship should be more boring.</p>
+          </li>
+          <li class="lesson" id="SYS.23" data-id="SYS.23">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.23</span><span class="lesson__title">Three designs on paper</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.03">SYS.03</a></p>
+            <p class="lesson__tags"><code class="tag">feed</code> <code class="tag">booking</code> <code class="tag">AI chat</code></p>
+            <p class="lesson__desc">One page each: requirements, estimates, data model, API, flow, bottleneck, failure modes, cost.</p>
+          </li>
+          <li class="lesson" id="SYS.24" data-id="SYS.24">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">SYS.24</span><span class="lesson__title">Break it on purpose</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#SYS.23">SYS.23</a></p>
+            <p class="lesson__tags"><code class="tag">database down</code> <code class="tag">duplicate messages</code> <code class="tag">hot key</code></p>
+            <p class="lesson__desc">You do not know a design until you have watched it fail and seen what the user got.</p>
+          </li>
+        </ul>
+
+        <h2>What this path is not</h2>
+        <p>Not a diagram competition. Not a list of technologies to name-drop. Not "use Kafka" as an answer. Every box needs a reason, a number and a failure mode.</p>
+
+        <h2>Where to go next</h2>
+        <p>Back to <a href="../../docs/GOALS.md">GOALS.md</a>. Pick the goal with the most unticked boxes and give it a real project.</p>
+
+        <p class="lesson-meta">
+          Sources and courses live in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.
+          The cross-session record is <a href="../../docs/PROGRESS.md">PROGRESS.md</a>.
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="index.html">← All paths</a></span>
+          <span>System design</span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="progress.js"></script>
+  </body>
+</html>

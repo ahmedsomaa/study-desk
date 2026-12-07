@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animation with Motion — Study Desk</title>
+    <meta name="description" content="The animation and motion road: what to learn, in order." />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../curriculum/index.html">Paths</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">Animation with Motion · 12 lessons</p>
+        <h1>Animation with Motion</h1>
+        <p class="subtitle">Motion that explains, never motion that decorates.</p>
+        <hr />
+        <div class="progress" data-progress>
+          <div class="progress__label"><span data-progress-text>0 of 12 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+        </div>
+        <div class="cols">
+          <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a frontend developer whose animations are either missing or a little embarrassing.</p></section>
+          <section class="cell" aria-labelledby="what-road"><h2 id="what-road">What it assumes</h2><p>CSS, and one React component you can change.</p></section>
+          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>MOT.01. Needs CSS. <a href="dse-design-engineering.html#DSE.11">DSE.11 States</a> helps: most motion is a change of state.</p></section>
+        </div>
+        <p class="path-note"><strong>The analogy for the road:</strong> motion is punctuation. Used well, it tells you where a sentence pauses and where it ends. Used badly, it is a page full of exclamation marks. It breaks where the analogy ends: punctuation is read, motion takes time, and time is the user's.</p>
+        <p class="path-note"><strong>How to use this index:</strong> each line is one lesson, and the tags are the concepts inside it. The parts follow the shape of Emil Kowalski's animations.dev course (theory, CSS, Motion, good vs great) and web.dev's CSS animations module. Sources are in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.</p>
+        <p class="continue" data-continue hidden></p>
+
+        <h2>Part 1 — Theory</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="MOT.01" data-id="MOT.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.01</span><span class="lesson__title">Motion with purpose</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">state change</code> <code class="tag">entrance and exit</code> <code class="tag">reduced motion</code></p>
+            <p class="lesson__desc">Motion explains a change. If it explains nothing, it is decoration with a frame budget.</p>
+          </li>
+          <li class="lesson" id="MOT.02" data-id="MOT.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.02</span><span class="lesson__title">Easing and duration</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">easing curves</code> <code class="tag">duration</code> <code class="tag">what feels fast</code></p>
+            <p class="lesson__desc">The same movement can feel snappy or sluggish. The curve and the time decide which.</p>
+          </li>
+          <li class="lesson" id="MOT.03" data-id="MOT.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.03</span><span class="lesson__title">When not to animate</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">prefers-reduced-motion</code> <code class="tag">frequency</code> <code class="tag">keyboard use</code></p>
+            <p class="lesson__desc">An animation people see a hundred times a day should be fast, or gone.</p>
+          </li>
+        </ul>
+
+        <h2>Part 2 — CSS animations</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="MOT.04" data-id="MOT.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.04</span><span class="lesson__title">Transitions</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">transition</code> <code class="tag">state to state</code> <code class="tag">what to animate</code></p>
+            <p class="lesson__desc">The smallest animation: from one state to the next.</p>
+          </li>
+          <li class="lesson" id="MOT.05" data-id="MOT.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.05</span><span class="lesson__title">Keyframes</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">@keyframes</code> <code class="tag">animation properties</code> <code class="tag">duration and delay</code></p>
+            <p class="lesson__desc">“You can use CSS to set an animation sequence with keyframes.” (web.dev)</p>
+          </li>
+          <li class="lesson" id="MOT.06" data-id="MOT.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.06</span><span class="lesson__title">Timing, direction and fill</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">timing function</code> <code class="tag">iteration and direction</code> <code class="tag">fill-mode and play-state</code></p>
+            <p class="lesson__desc">The properties that decide what happens before, during and after.</p>
+          </li>
+        </ul>
+
+        <h2>Part 3 — Motion, the library</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="MOT.07" data-id="MOT.07">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.07</span><span class="lesson__title">The motion component</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">motion component</code> <code class="tag">AnimatePresence</code> <code class="tag">React</code></p>
+            <p class="lesson__desc">Motion animates “React components with the motion component”, and plain HTML and SVG “in any framework, or none”. It is the library animations.dev teaches as “Framer Motion (now Motion)”.</p>
+          </li>
+          <li class="lesson" id="MOT.08" data-id="MOT.08">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.08</span><span class="lesson__title">Layout animation</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">layout animation</code> <code class="tag">shared elements</code> <code class="tag">no jumps</code></p>
+            <p class="lesson__desc">Elements that move between places instead of blinking. From Motion's React docs, “Layout animation”.</p>
+          </li>
+          <li class="lesson" id="MOT.09" data-id="MOT.09">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.09</span><span class="lesson__title">Scroll animations</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">scroll-linked</code> <code class="tag">scroll-triggered</code> <code class="tag">reduced motion</code></p>
+            <p class="lesson__desc">Motion tied to the scroll position, from Motion's React docs. Use it sparingly.</p>
+          </li>
+        </ul>
+
+        <h2>Part 4 — Good vs great</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="MOT.10" data-id="MOT.10">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.10</span><span class="lesson__title">Good vs great</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">detail</code> <code class="tag">timing</code> <code class="tag">taste</code></p>
+            <p class="lesson__desc">What separates an animation that works from one that feels right. The title of animations.dev's fourth module.</p>
+          </li>
+          <li class="lesson" id="MOT.11" data-id="MOT.11">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.11</span><span class="lesson__title">Build: a drawer</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#MOT.09">MOT.09</a></p>
+            <p class="lesson__tags"><code class="tag">enter and exit</code> <code class="tag">drag to close</code> <code class="tag">reduced motion</code></p>
+            <p class="lesson__desc">One drawer, built until it feels right on desktop and phone.</p>
+          </li>
+          <li class="lesson" id="MOT.12" data-id="MOT.12">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">MOT.12</span><span class="lesson__title">Build: a navigation menu</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#MOT.09">MOT.09</a></p>
+            <p class="lesson__tags"><code class="tag">open and close</code> <code class="tag">stagger</code> <code class="tag">keyboard</code></p>
+            <p class="lesson__desc">A menu that animates and still works from the keyboard.</p>
+          </li>
+        </ul>
+
+        <h2>What this road is not</h2>
+        <p>Not motion for its own sake. If an animation doesn't explain a change, cut it.</p>
+
+        <h2>Where to go next</h2>
+        <p><a href="prf-frontend-performance.html">PRF — Making it fast</a>. Motion has a cost; measure it.</p>
+
+        <p class="lesson-meta">
+          Sources and courses live in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.
+          The cross-session record is <a href="../../docs/PROGRESS.md">PROGRESS.md</a>.
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="index.html">← All paths</a></span>
+          <span>Animation with Motion</span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="progress.js"></script>
+  </body>
+</html>

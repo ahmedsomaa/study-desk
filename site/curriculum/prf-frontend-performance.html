@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Making it fast — Study Desk</title>
+    <meta name="description" content="The Frontend performance path: what to learn, in order." />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../curriculum/index.html">Paths</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">Frontend performance · 20 lessons</p>
+        <h1>Making it fast</h1>
+        <p class="subtitle">Your laptop lies. Measure, then fix.</p>
+        <hr />
+        <div class="progress" data-progress>
+          <div class="progress__label"><span data-progress-text>0 of 20 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+        </div>
+        <div class="cols">
+          <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a React developer whose page "works fine on my machine" and is slow on a mid-range phone on a train.</p></section>
+          <section class="cell" aria-labelledby="what-road"><h2 id="what-road">What it assumes</h2><p>HTML, CSS, JavaScript, the DOM, and a basic idea of what a network request is.</p></section>
+          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>Needs HTML, CSS, JavaScript and one page you can load. No AI prerequisite — this path runs alongside <a href="fnd-ai-foundations.html">FND</a>.</p></section>
+        </div>
+        <p class="path-note"><strong>The analogy for the path:</strong> performance is plumbing. Water comes from the mains (network), through pipes (the browser's pipeline), to taps (pixels). A blockage anywhere slows everything downstream, and guessing which pipe is blocked is how you waste a week. Measure pressure at each joint, then fix the joint that is actually blocked.</p>
+        <p>The uncomfortable part: your laptop is a wide pipe and a fast pump. It hides almost every problem. Measure throttled, or on real users, or you are testing a different house.</p>
+        <p class="path-note"><strong>How to use this index:</strong> each line is one lesson, and the tags are the concepts inside it. Sources are in <code class="tag">RESOURCES.md</code>, attached when the lesson is written.</p>
+        <p>20 lessons. Every one ends with a number.</p>
+
+        <p class="continue" data-continue hidden></p>
+
+        <h2>Part 1 — How a page is built</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="PRF.01" data-id="PRF.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.01</span><span class="lesson__title">The critical rendering path</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">bytes to pixels</code> <code class="tag">blocking steps</code> <code class="tag">order matters</code></p>
+            <p class="lesson__desc">A page is not drawn when it arrives. It is drawn when the browser has enough to draw it.</p>
+          </li>
+          <li class="lesson" id="PRF.02" data-id="PRF.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.02</span><span class="lesson__title">Layout, paint, composite</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.01">PRF.01</a></p>
+            <p class="lesson__tags"><code class="tag">reflow vs repaint</code> <code class="tag">layers</code> <code class="tag">what is cheap to change</code></p>
+            <p class="lesson__desc">Changing a colour is cheap. Changing a width can re-lay-out the page. Changing <code class="tag">transform</code> can skip both.</p>
+          </li>
+          <li class="lesson" id="PRF.03" data-id="PRF.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.03</span><span class="lesson__title">Render-blocking resources</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.01">PRF.01</a></p>
+            <p class="lesson__tags"><code class="tag">CSS blocks paint</code> <code class="tag">JS blocks parsing</code> <code class="tag">defer, async, inline critical</code></p>
+            <p class="lesson__desc">The fastest resource is the one the browser does not have to wait for.</p>
+          </li>
+        </ul>
+
+        <h2>Part 2 — Measuring</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="PRF.04" data-id="PRF.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.04</span><span class="lesson__title">Lab vs field</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">Lighthouse</code> <code class="tag">real user monitoring</code> <code class="tag">why the numbers disagree</code></p>
+            <p class="lesson__desc">Lighthouse is a test drive on a closed track. Field data is the commute. Both true, different questions.</p>
+          </li>
+          <li class="lesson" id="PRF.05" data-id="PRF.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.05</span><span class="lesson__title">LCP</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.02">PRF.02</a></p>
+            <p class="lesson__tags"><code class="tag">the largest element</code> <code class="tag">four phases</code> <code class="tag">fix in order</code></p>
+            <p class="lesson__desc">Largest Contentful Paint is a race: server, network, render, paint. Find the leg that is losing.</p>
+          </li>
+          <li class="lesson" id="PRF.06" data-id="PRF.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.06</span><span class="lesson__title">INP</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.02">PRF.02</a></p>
+            <p class="lesson__tags"><code class="tag">input delay</code> <code class="tag">processing time</code> <code class="tag">presentation delay</code></p>
+            <p class="lesson__desc">Interaction to Next Paint is not one number. It is three waits added together, and they have different fixes.</p>
+          </li>
+          <li class="lesson" id="PRF.07" data-id="PRF.07">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.07</span><span class="lesson__title">CLS</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.02">PRF.02</a></p>
+            <p class="lesson__tags"><code class="tag">unexpected shift</code> <code class="tag">images and fonts</code> <code class="tag">reserve the space</code></p>
+            <p class="lesson__desc">Layout shift is the page changing its mind after you started reading. Reserve space and it stops.</p>
+          </li>
+          <li class="lesson" id="PRF.08" data-id="PRF.08">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.08</span><span class="lesson__title">Reading a trace</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.04">PRF.04</a></p>
+            <p class="lesson__tags"><code class="tag">main thread</code> <code class="tag">long tasks</code> <code class="tag">flame chart</code></p>
+            <p class="lesson__desc">A trace is a recording, not a score. Read it top to bottom and look for the long bar.</p>
+          </li>
+        </ul>
+
+        <h2>Part 3 — The network</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="PRF.09" data-id="PRF.09">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.09</span><span class="lesson__title">Resource hints</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">preconnect</code> <code class="tag">preload</code> <code class="tag">priority hints</code></p>
+            <p class="lesson__desc">Hints are you telling the browser what you know about the page before it can know it.</p>
+          </li>
+          <li class="lesson" id="PRF.10" data-id="PRF.10">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.10</span><span class="lesson__title">HTTP caching</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">max-age</code> <code class="tag">revalidation</code> <code class="tag">immutable assets</code></p>
+            <p class="lesson__desc">A cache header is a contract about freshness. Most slow sites have no contract, so the browser guesses.</p>
+          </li>
+          <li class="lesson" id="PRF.11" data-id="PRF.11">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.11</span><span class="lesson__title">CDN and compression</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.10">PRF.10</a></p>
+            <p class="lesson__tags"><code class="tag">edge</code> <code class="tag">brotli</code> <code class="tag">cache keys</code></p>
+            <p class="lesson__desc">A CDN moves the warehouse closer to the buyer. Compression makes the parcel smaller. Do both.</p>
+          </li>
+          <li class="lesson" id="PRF.12" data-id="PRF.12">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.12</span><span class="lesson__title">Images</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">modern formats</code> <code class="tag">srcset and sizes</code> <code class="tag">dimensions and lazy loading</code></p>
+            <p class="lesson__desc">The biggest byte on most pages is a photo the user did not need at that size.</p>
+          </li>
+          <li class="lesson" id="PRF.13" data-id="PRF.13">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.13</span><span class="lesson__title">Fonts</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">subset</code> <code class="tag">font-display</code> <code class="tag">swap without jumping</code></p>
+            <p class="lesson__desc">A web font is a blocking download with a visual hole behind it. Decide what shows during the hole.</p>
+          </li>
+        </ul>
+
+        <h2>Part 4 — JavaScript and CSS</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="PRF.14" data-id="PRF.14">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.14</span><span class="lesson__title">The cost of JavaScript</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.08">PRF.08</a></p>
+            <p class="lesson__tags"><code class="tag">download, parse, compile, execute</code> <code class="tag">bundle size</code> <code class="tag">third parties</code></p>
+            <p class="lesson__desc">JavaScript is not one cost. It is four, and the last one runs on the same thread as the tap.</p>
+          </li>
+          <li class="lesson" id="PRF.15" data-id="PRF.15">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.15</span><span class="lesson__title">Code splitting</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.14">PRF.14</a></p>
+            <p class="lesson__tags"><code class="tag">route vs component</code> <code class="tag">prefetch</code> <code class="tag">waterfalls</code></p>
+            <p class="lesson__desc">Splitting moves work later. It only helps if the later work is not needed for the first screen.</p>
+          </li>
+          <li class="lesson" id="PRF.16" data-id="PRF.16">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.16</span><span class="lesson__title">Hydration</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.14">PRF.14</a></p>
+            <p class="lesson__tags"><code class="tag">server HTML</code> <code class="tag">hydration cost</code> <code class="tag">islands</code></p>
+            <p class="lesson__desc">Hydration is the page waking up and re-reading what it already showed you. It can cost more than the render.</p>
+          </li>
+          <li class="lesson" id="PRF.17" data-id="PRF.17">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.17</span><span class="lesson__title">Long tasks and yielding</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.08">PRF.08</a></p>
+            <p class="lesson__tags"><code class="tag">50ms blocks</code> <code class="tag">yield to the browser</code> <code class="tag">workers</code></p>
+            <p class="lesson__desc">A long task is a queue with one teller. Break the work, or move it to another room.</p>
+          </li>
+          <li class="lesson" id="PRF.18" data-id="PRF.18">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.18</span><span class="lesson__title">CSS cost</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.02">PRF.02</a></p>
+            <p class="lesson__tags"><code class="tag">selector work</code> <code class="tag">containment</code> <code class="tag">content-visibility</code></p>
+            <p class="lesson__desc">CSS is cheap until the page changes. Then it is a bill for every element it must re-check.</p>
+          </li>
+          <li class="lesson" id="PRF.19" data-id="PRF.19">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.19</span><span class="lesson__title">Lists and rendering</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.02">PRF.02</a></p>
+            <p class="lesson__tags"><code class="tag">virtualisation</code> <code class="tag">keys</code> <code class="tag">layout thrash</code></p>
+            <p class="lesson__desc">A thousand rows is a thousand chances to do work nobody sees. Render the window, not the list.</p>
+          </li>
+        </ul>
+
+        <h2>Part 5 — Keeping it fast</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="PRF.20" data-id="PRF.20">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">PRF.20</span><span class="lesson__title">Budgets in CI</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#PRF.04">PRF.04</a></p>
+            <p class="lesson__tags"><code class="tag">size budget</code> <code class="tag">vital budget</code> <code class="tag">fail the build</code></p>
+            <p class="lesson__desc">Performance rots between releases. A budget is the fence that stops it.</p>
+          </li>
+        </ul>
+
+        <h2>What this path is not</h2>
+        <p>Not a list of tricks. Not "make Lighthouse green". Not a framework war. A number you cannot reproduce is not a result.</p>
+
+        <h2>Where to go next</h2>
+        <p><a href="uxd-ux-design.html">UXD — UX, from scratch to hero</a>. Fast is the floor. Next is making it worth looking at.</p>
+
+        <p class="lesson-meta">
+          Sources and courses live in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.
+          The cross-session record is <a href="../../docs/PROGRESS.md">PROGRESS.md</a>.
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="index.html">← All paths</a></span>
+          <span>Frontend performance</span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="progress.js"></script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+/* Wireframe-only additions on top of ../site/style.css. Same tokens, no new colours. */
+
+/* Tabs */
+.tabs { display: flex; gap: 0.2em; border-bottom: 1px solid var(--hairline); margin: 1.2em 0 0; flex-wrap: wrap; }
+.tabs--sub { border-bottom: 1px dashed var(--nav-rule); margin-top: 0.8em; }
+.tab {
+  font: inherit; font-size: 0.9em; color: var(--link); background: none; cursor: pointer;
+  border: 1px solid transparent; border-bottom: none; border-radius: 3px 3px 0 0;
+  padding: 0.35em 0.9em; margin-bottom: -1px;
+}
+.tabs--sub .tab { font-family: var(--font-mono); font-size: 0.8em; }
+.tab:hover { color: var(--link-hover); }
+.tab[aria-selected="true"] { color: var(--ink); background: #fff; border-color: var(--hairline); }
+.tabs--sub .tab[aria-selected="true"] { border-color: var(--nav-rule); }
+.tab:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+[role="tabpanel"]:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.bet { font-style: italic; color: var(--muted); margin: 0.8em 0; }
+
+/* The page being drawn, inside a plain browser frame */
+.frame { border: 1px solid var(--hairline); border-radius: 4px; margin: 0.6em 0 2em; }
+.frame__bar { font-family: var(--font-mono); font-size: 0.75em; color: var(--muted); border-bottom: 1px solid var(--hairline); padding: 0.4em 0.8em; background: var(--table-head); }
+.frame__page { padding: 1em 1.5em 1.5em; }
+.frame__page--narrow { max-width: 36em; margin: auto; }
+.frame .title { font-family: var(--font-text); font-size: 2em; text-align: center; margin: 0.3em 0; color: var(--ink); }
+
+/* Placeholder text */
+.sk { display: block; height: 0.55em; background: var(--code-bg); border-radius: 2px; margin: 0.55em 0; }
+.sk--s { width: 35%; } .sk--m { width: 65%; } .sk--l { width: 92%; }
+.label { font-family: var(--font-mono); font-size: 0.75em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 1.4em 0 0.3em; }
+
+/* Small layout helpers */
+.row { display: flex; gap: 0.8em; align-items: baseline; }
+.row > .grow { flex: 1; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: 0.8em; }
+.cell { border: 1px solid var(--hairline); border-radius: 3px; padding: 0.6em 0.8em; }
+.cell--here { border-color: var(--link); }
+.mono { font-family: var(--font-mono); font-size: 0.85em; }
+.muted { color: var(--muted); }
+
+/* Journey spine for path B and timeline A */
+.spine { list-style: none; margin: 0; padding: 0 0 0 1.4em; border-left: 1px solid var(--hairline); margin-left: 0.4em; }
+.spine li { position: relative; padding: 0.35em 0; }
+.spine li::before {
+  content: ""; position: absolute; left: -1.85em; top: 0.75em;
+  width: 0.7em; height: 0.7em; border-radius: 50%; border: 1px solid var(--ink); background: #fff;
+}
+.spine li.is-done::before { background: var(--ink); }
+.spine li.is-here::before { background: var(--link); border-color: var(--link); }
+
+/* Top pick marker on a tab */
+.pick { font-family: var(--font-mono); font-size: 0.95em; color: var(--link); border: 1px solid var(--link); border-radius: 999px; padding: 0 0.5em; margin-left: 0.4em; }
+
+/* Lesson C: inline checks (Execute Program method). Green/red from the DESIGN.md image palette, always with a sign. */
+.check { border: 1px solid var(--hairline); border-radius: 3px; padding: 0.8em 1em; margin: 1.2em 0; }
+.check__ask { margin: 0 0 0.5em; }
+.check__row { display: flex; gap: 0.6em; flex-wrap: wrap; }
+.check__row input { font: inherit; font-family: var(--font-mono); padding: 0.2em 0.5em; border: 1px solid var(--hairline); border-radius: 3px; min-width: 10em; }
+.check__row button { font: inherit; font-size: 0.9em; color: #fff; background: var(--link); border: 0; border-radius: 3px; padding: 0.25em 0.9em; }
+.check__msg { margin: 0.6em 0 0; font-size: 0.95em; }
+.check--wrong { border-color: #B83F45; }
+.check--wrong .check__msg { color: #B83F45; }
+.check--right { border-color: #3A9A4A; }
+.check--right .check__msg { color: #3A9A4A; }
+.check--locked { border-style: dashed; color: var(--muted); }
+.locked { opacity: 0.45; }
+figure svg { max-width: 100%; height: auto; }
+.frame table th { width: 5em; }
+
+/* Polish-direction switcher (variants.html) */
+.controls { flex-wrap: wrap; gap: 1.2em; margin: 0.8em 0; }
+.seg { border: 1px solid var(--hairline); border-radius: 3px; padding: 0.3em 0.7em; font-size: 0.9em; display: flex; gap: 0.9em; align-items: center; }
+.seg legend { font-size: 0.85em; color: #4a4f5a; padding: 0 0.3em; }
+.seg input { accent-color: var(--link); }
+#view { display: block; height: 1500px; border: 0; margin: 0 auto; max-width: 100%; }

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Next token, not thinking — Study Desk</title>
+    <meta
+      name="description"
+      content="What a language model actually does in one step, and why sounding sure is not the same as being right."
+    />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.04" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.04-next-token-not-thinking.html" aria-current="page">FND.04</a></li>
+        </ol>
+      </nav>
+      <article>
+        <p class="lesson-meta">AI foundations · Lesson FND.04 · 6 min</p>
+        <h1>Next token, not thinking</h1>
+        <p class="subtitle">
+          After this you can explain what a language model does in one step, and
+          why sounding sure is not the same as being right.
+        </p>
+        <p class="lesson-meta">
+          Before this: nothing required. <a href="FND.03-the-road-to-language-models.html">FND.03 The road to language models</a> tells how we got here; you can skip it.
+        </p>
+        <hr />
+
+        <p class="lede">
+          Ask a model a question and it answers in a full sentence. It looks like
+          it thought about it. It didn't. It did the same small thing thousands of
+          times, very fast.
+        </p>
+
+        <h2>One token at a time</h2>
+        <p>
+          A language model has one job: given the tokens so far, score what token
+          is likely to come next. It does that once. Then the chosen token is
+          added to the input, and the whole thing runs again.
+        </p>
+        <p>
+          That is the entire loop. A paragraph is not produced in one go. It is
+          produced one piece at a time, each piece conditioned on every piece
+          before it.
+        </p>
+
+        <figure>
+          <svg
+            viewBox="0 0 760 180"
+            role="img"
+            aria-label="The prompt tokens go into the model, which produces a score for every token in its vocabulary, then one token is picked and appended, and the loop runs again."
+          >
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#15171C" />
+              </marker>
+            </defs>
+
+            <rect x="10" y="45" width="150" height="70" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="85" y="78" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">prompt tokens</text>
+            <text x="85" y="98" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">text as numbers</text>
+
+            <line x1="160" y1="80" x2="191" y2="80" stroke="#15171C" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <rect x="195" y="45" width="130" height="70" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="260" y="78" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">the model</text>
+            <text x="260" y="98" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">learned weights</text>
+
+            <line x1="325" y1="80" x2="356" y2="80" stroke="#15171C" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <rect x="360" y="45" width="190" height="70" rx="4" fill="#fff" stroke="#F27A30" stroke-width="1.5" />
+            <text x="455" y="78" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">a score per token</text>
+            <text x="455" y="98" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">the whole vocabulary</text>
+
+            <line x1="550" y1="80" x2="581" y2="80" stroke="#15171C" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <rect x="585" y="45" width="160" height="70" rx="4" fill="#F5F7FF" stroke="#2A55E5" stroke-width="1.5" />
+            <text x="665" y="78" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">pick one</text>
+            <text x="665" y="98" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">sampling</text>
+
+            <path
+              d="M 665 115 L 665 150 L 85 150 L 85 119"
+              fill="none"
+              stroke="#2A55E5"
+              stroke-width="1.5"
+              stroke-dasharray="5 4"
+              marker-end="url(#arrow)"
+            />
+            <text x="375" y="168" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">
+              append the token and run again
+            </text>
+          </svg>
+          <figcaption>One step of generation, repeated until a stop token.</figcaption>
+        </figure>
+
+        <p>In pseudocode, the whole model is this:</p>
+
+        <pre><code>tokens = tokenize("The capital of France is")
+
+for step in range(20):
+    scores = model(tokens)      # one score per token in the vocabulary
+    next_token = pick(scores)   # sampling, not a database lookup
+    tokens.append(next_token)
+    if next_token == END:
+        break
+
+print(detokenize(tokens))</code></pre>
+
+        <p>
+          <code>pick</code> is the only interesting part, and it is the subject of
+          lesson FND.11. Everything else here is bookkeeping.
+        </p>
+
+        <h2>It continues, it does not answer</h2>
+        <p>
+          The model does not receive a question and produce an answer. It receives
+          a piece of text and produces the most likely continuation. When the text
+          looks like a chat, the continuation looks like a reply. That is a trick
+          of format, not a separate mode.
+        </p>
+        <p>
+          This is why the prompt matters so much. You are not programming a
+          function. You are setting up a piece of text that the model will
+          continue.
+        </p>
+
+        <aside class="note">
+          <p>
+            <strong>Analogy.</strong> Think of the best autocomplete in the world.
+            It has read so much that it can finish almost any sentence you start,
+            in the right tone and the right shape. It is not checking facts while
+            it types; it is choosing the next word.
+          </p>
+          <p>
+            Where the analogy breaks: autocomplete suggests a word, the model
+            suggests a token, which may be half a word. And it does not stop at
+            one suggestion — it keeps going until it decides to stop.
+          </p>
+        </aside>
+
+        <h2>Confidence is style, not evidence</h2>
+        <p>
+          The model was trained on text written by people who sounded sure. So it
+          sounds sure. That tone is a property of the writing it learned from, not
+          a signal that it checked anything.
+        </p>
+        <p>
+          A wrong answer and a right answer are produced by the same mechanism, at
+          the same speed, in the same voice. Nothing inside the sentence tells you
+          which one you got.
+        </p>
+
+        <aside class="warning">
+          <p>
+            <strong>Common mistake.</strong> Reading a fluent answer as a verified
+            one. Fluency is the model doing its job. Verification is a separate
+            step, and it is your job — or a tool's.
+          </p>
+        </aside>
+
+        <div class="try">
+          <h2>Try it</h2>
+          <p>
+            Ask a model: <em>“The first person to walk on the moon was”</em>. Then
+            ask: <em>“The first person to walk on the moon was a professional chef
+            named”</em>. Watch how smoothly it continues the second one.
+          </p>
+          <p>
+            Write down one thing it did <em>not</em> do. “Check” is the answer you
+            are looking for.
+          </p>
+        </div>
+
+        <p class="takeaway">
+          <strong>Remember this:</strong> a model is a next-token machine.
+          Everything it appears to know is a pattern in tokens, and everything it
+          gets wrong comes from the same place.
+        </p>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. In one step, what does the model produce?</legend>
+            <label><input type="radio" name="q-FND.04-1" value="a" /> The next full sentence</label>
+            <label><input type="radio" name="q-FND.04-1" value="b" /> A score for every token in its vocabulary</label>
+            <label><input type="radio" name="q-FND.04-1" value="c" /> A row from a database</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the model scores the whole vocabulary, then sampling picks one token. The sentence is the loop, not the step.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Why can a wrong answer sound as confident as a right one?</legend>
+            <label><input type="radio" name="q-FND.04-2" value="a" /> It checks its sources before answering</label>
+            <label><input type="radio" name="q-FND.04-2" value="b" /> It raises the temperature when it is unsure</label>
+            <label><input type="radio" name="q-FND.04-2" value="c" /> Fluency comes from the training text, not from verification</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> confident prose is what the model learned to imitate. Confidence is a property of the writing, not evidence about the fact.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. If it continues text rather than “answering”, what follows?</legend>
+            <label><input type="radio" name="q-FND.04-3" value="a" /> The prompt sets up the text to continue, so format and examples matter</label>
+            <label><input type="radio" name="q-FND.04-3" value="b" /> The prompt barely matters, the model knows the task</label>
+            <label><input type="radio" name="q-FND.04-3" value="c" /> It stores facts between requests</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> you are not calling a function with a question. You are writing the beginning of a document the model will continue.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <p class="lesson-meta">
+          Sources:
+          <a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a>
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="FND.03-the-road-to-language-models.html">← FND.03 The road to language models</a></span>
+          <span><a href="FND.05-model-vs-program.html">FND.05 Model vs program →</a></span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

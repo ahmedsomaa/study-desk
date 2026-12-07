@@ -1,0 +1,123 @@
+/* Polish directions from the impeccable critique, previewed on real pages.
+   The page's <html> class comes from the URL hash: #v1, #v2, #v1-v3, add -tuffy.
+   No class = the current site. Fonts stay: Gentium Book Plus + Monaco. */
+
+/* Shared preview markup the current site does not have yet: hidden by default. */
+.continue,
+.lesson__status { display: none; }
+
+/* ---------- V1 · Clean copy: the current look, fixed ---------- */
+html:is(.v1, .v2) {
+  --muted: #6b6b6b; /* 5.33:1 on white, was #999 at 2.85:1 */
+  --nav-rule: #ddd;
+}
+html.v1 body { line-height: 1.55; }
+html:is(.v1, .v2) ::selection { background: #dfe5f0; }
+html:is(.v1, .v2) :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* measure: lesson prose ~65-70 characters; index pages keep 60em */
+html:is(.v1, .v2) body[data-lesson] article { max-width: 34em; margin-inline: auto; }
+
+/* heading steps: title first, then sections, then quiet subsections */
+html.v1 article h1 { font-size: 2.2em; line-height: 1.15; }
+html:is(.v1, .v2) h2 { font-size: 1.35em; font-weight: 700; line-height: 1.25; margin: 2em 0 0.5em; }
+html:is(.v1, .v2) h3 { font-size: 1.1em; font-style: italic; font-weight: 400; }
+
+/* links in prose: colour plus a quiet underline, not colour alone */
+html:is(.v1, .v2) article :is(p, li, dd) a {
+  text-decoration: underline 1px #b8c2d6;
+  text-underline-offset: 0.15em;
+}
+html:is(.v1, .v2) article :is(p, li, dd) a:hover { text-decoration-color: currentColor; }
+
+/* one region style: hairlines above and below, no grey boxes */
+html.v1 :is(.try, .quiz, .done) {
+  background: none;
+  border: 0;
+  border-block: 1px solid var(--hairline);
+  border-radius: 0;
+  padding-inline: 0;
+}
+html.v1 .done.is-done { background: none; border-color: var(--link); }
+html:is(.v1, .v2) .takeaway { border-color: var(--hairline); border-style: solid; }
+
+/* quiz feedback readable: right in link blue, wrong in dark amber */
+html:is(.v1, .v2) .quiz__q.is-right { border-left-width: 1px; border-left-color: var(--link); }
+html:is(.v1, .v2) .quiz__q.is-wrong { border-left-width: 1px; border-left-color: #8a5a0f; }
+html:is(.v1, .v2) .quiz__mark { color: var(--link); }
+html:is(.v1, .v2) .quiz__q.is-wrong .quiz__mark { color: #8a5a0f; }
+
+/* numbers line up */
+html:is(.v1, .v2) :is(table, .progress__label, .lesson__id) { font-variant-numeric: tabular-nums; }
+
+/* path page: done stays readable; written titles are links */
+html:is(.v1, .v2) .lesson__check:checked ~ .lesson__title,
+html:is(.v1, .v2) .lesson__check:checked + .lesson__id { color: var(--ink); }
+html:is(.v1, .v2) .lesson:not(.is-written) .lesson__title { color: var(--muted); }
+html.v1 .lesson__status { display: inline; margin-left: auto; font-size: 0.8em; color: var(--muted); }
+html.v1 .lesson.is-written .lesson__status { display: none; }
+
+@media (max-width: 768px) {
+  html:is(.v1, .v2) .wrapper { padding-inline: 1.25rem; }
+  html:is(.v1, .v2) body { font-size: 1.0625em; }
+}
+
+/* ---------- V2 · Textbook: a printed course book ---------- */
+html.v2 body { line-height: 1.6; font-size: 1.25em; }
+html.v2 article h1 { font-size: 2.6em; line-height: 1.1; }
+html.v2 .subtitle { color: #595959; font-size: 1.15em; }
+html.v2 p { font-variant-numeric: oldstyle-nums; }
+
+/* run-in labels in small caps instead of boxes */
+html.v2 :is(.note, .warning) { background: none; border-left-width: 1px; padding: 0 0 0 1em; }
+html.v2 .note { border-left-color: var(--link); }
+html.v2 .warning { border-left-color: #8a5a0f; }
+html.v2 :is(.note, .warning, .takeaway) strong:first-child,
+html.v2 :is(.try, .quiz) h2 {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  font-size: 1.05em;
+}
+html.v2 :is(.try, .quiz, .done) { background: none; border: 0; border-top: 1px solid var(--hairline); border-radius: 0; padding: 1em 0 0; }
+
+/* path page as a contents page: title, dotted leader, status */
+html.v2 .lesson { border-bottom: 0; padding: 0.35em 0; }
+html.v2 .lesson__tags, html.v2 .lesson__desc { display: none; }
+html.v2 .lesson__status { display: flex; flex: 1; align-items: baseline; font-family: var(--font-mono); font-size: 0.75em; color: var(--muted); }
+html.v2 .lesson__status::before { content: ""; flex: 1; border-bottom: 1px dotted var(--hairline); margin: 0 0.6em; }
+html.v2 h2 { font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
+
+/* ---------- V3 · Study desk: V1 on lessons, a ledger on index pages ---------- */
+html.v3 .continue {
+  display: block;
+  border-block: 1px solid var(--hairline);
+  padding: 0.7em 0;
+  margin: 1.5em 0;
+  font-size: 1.05em;
+}
+html.v3 .continue a { font-weight: 700; }
+html.v3 .continue small { color: var(--muted); margin-left: 0.5em; }
+html.v3 .lesson { padding: 0.55em 0.5em; border-bottom: 1px dashed var(--nav-rule); }
+html.v3 .lesson.is-next { background: #f5f7ff; } /* ink 11.8:1, link 6.1:1 on this tint */
+html.v3 .lesson__desc { display: none; }
+html.v3 code.tag {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 0.85em;
+  color: var(--muted);
+}
+html.v3 .progress__track { height: 6px; border: 0; border-radius: 3px; background: #e4e6e0; }
+html.v3 .path-note { font-size: 0.95em; }
+
+/* ---------- Tuffy bold for headings (the open question) ---------- */
+html.tuffy :is(article h1, h2, .site-title) {
+  font-family: "Tuffy", var(--font-text);
+  font-weight: 700;
+}
+html.tuffy.v2 h2 { font-variant-caps: normal; letter-spacing: 0; }
+html.v3 .continue code.id { background: none; color: inherit; padding: 0; font-size: 0.85em; }
+html:is(.v1, .v2) .lesson__title { text-decoration-thickness: 1px; }

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The road to language models — Study Desk</title>
+    <meta name="description" content="From counting short word sequences to word vectors, the Transformer and GPT-3: the four papers between 2003 and 2020 that lead to the models you use." />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.03" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.03-the-road-to-language-models.html" aria-current="page">FND.03</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.03 · about 6 min · 3 checks</p>
+          <h1>The road to language models</h1>
+          <p class="subtitle">After this you can name the four steps from counting word sequences to GPT-3, and say what problem each one solved.</p>
+          <p class="lesson-meta">Before this: <a href="FND.02-from-rules-to-learning.html">FND.02 From rules to learning</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A model that only counts word sequences it has seen is stuck on every new sentence.</dd>
+            <dt>What</dt><dd>Give each word a learned position, so similar words help each other (2003).</dd>
+            <dt>How</dt><dd>Cheaper word vectors (2013), the Transformer (2017), then one very large model that learns a task from a few examples in the prompt (2020).</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>language model</dfn></dt><dd>A model of how likely a sequence of words is. Bengio's paper puts the goal as learning “the joint probability function of sequences of words in a language”.</dd>
+            <dt><dfn>n-gram</dfn></dt><dd>A short run of n words. Older models counted these in training text.</dd>
+            <dt><dfn>word vector</dfn></dt><dd>A list of numbers learned for each word, so that similar words get nearby numbers. FND.09 goes deeper.</dd>
+            <dt><a href="FND.02-from-rules-to-learning.html">perceptron</a></dt><dd>from FND.02</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.03-0" data-accept="adjust|adjusts|tweak|tweaks|change|changes|update|updates|correct|corrects" data-hint="Not yet. Think of the left-and-right cards.">
+            <fieldset>
+              <legend>Your turn. From memory: what did the perceptron do when it got an answer wrong?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It adjusted itself: it changed its numbers a little. A right answer changed nothing.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: every sentence is new</h2>
+          <p>This lesson jumps from 1969 to 2003. The years between are not in this lesson's sources, so it leaves them out rather than guess.</p>
+          <p>By 2003 the strong approach to language was the n-gram: count short runs of words in a lot of text, then glue those short runs together. Bengio and colleagues list two problems. It ignores words more than one or two back, and it ignores how similar words are.</p>
+          <form class="check" data-check="FND.03-1" data-accept="no|unlikely|rarely|not" data-hint="Not yet. Think about how many different sentences people write.">
+            <fieldset>
+              <legend>Your turn. Predict: will a sentence the model is tested on usually appear, word for word, in its training text? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The paper calls this the curse of dimensionality: a test sentence “is likely to be different from all the word sequences seen during training.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: similar words share what they learn</h2>
+          <p>Bengio's 2003 paper gives every word a learned list of numbers, and learns them together with the probability of word sequences. Words used alike end up with nearby numbers.</p>
+          <p>The paper's own example: having seen “The cat is walking in the bedroom” should make “A dog was running in a room” almost as likely, “simply because ‘dog’ and ‘cat’ (resp. ‘the’ and ‘a’, ‘room’ and ‘bedroom’, etc...) have similar semantic and grammatical roles.”</p>
+          <figure>
+            <svg viewBox="0 0 600 150" role="img" aria-label="Two sentences, word by word. The cat is walking in the bedroom, above A dog was running in a room. Lines link each pair of similar words: the and a, cat and dog, is and was, walking and running, bedroom and room.">
+              <g font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C" text-anchor="middle">
+                <text x="50" y="40">The</text><text x="130" y="40">cat</text><text x="210" y="40">is</text><text x="300" y="40">walking</text><text x="390" y="40">in</text><text x="450" y="40">the</text><text x="530" y="40">bedroom</text>
+                <text x="50" y="120">A</text><text x="130" y="120">dog</text><text x="210" y="120">was</text><text x="300" y="120">running</text><text x="390" y="120">in</text><text x="450" y="120">a</text><text x="530" y="120">room</text>
+              </g>
+              <g stroke="#2A55E5" stroke-width="1.5">
+                <line x1="50" y1="50" x2="50" y2="102" /><line x1="130" y1="50" x2="130" y2="102" /><line x1="210" y1="50" x2="210" y2="102" /><line x1="300" y1="50" x2="300" y2="102" /><line x1="450" y1="50" x2="450" y2="102" /><line x1="530" y1="50" x2="530" y2="102" />
+              </g>
+              <line x1="390" y1="50" x2="390" y2="102" stroke="#8A8F99" stroke-width="1" stroke-dasharray="3 3" />
+              <text x="20" y="80" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">seen</text>
+              <text x="20" y="145" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">new</text>
+            </svg>
+            <figcaption>Each new word sits near a word the model has seen, so the new sentence borrows its likelihood.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A seating chart where people who act alike sit near each other. Learn something about one seat and you have a good guess about the seats next to it.</p>
+            <p>Where the analogy breaks: a seating chart is flat. The model learns many numbers per word, and nobody chooses the seats. Training places them.</p>
+          </aside>
+          <form class="check" data-check="FND.03-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does giving words nearby numbers help with sentences the model never saw?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A new sentence built from words close to ones in a seen sentence gets a high probability too. One training sentence teaches the model about many neighbouring sentences it never saw.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four papers, four steps</h2>
+          <ol>
+            <li><strong>2003, words get numbers.</strong> Bengio, Ducharme, Vincent and Jauvin, “A Neural Probabilistic Language Model”. It learns word positions and sequence probabilities together, and it already notes that training models “with millions of parameters” in reasonable time is hard.</li>
+            <li><strong>2013, word vectors get cheap.</strong> Mikolov, Chen, Corrado and Dean propose two architectures for word vectors “from very large data sets”. Their claim: “less than a day to learn high quality word vectors from a 1.6 billion words data set.”</li>
+            <li><strong>2017, the Transformer.</strong> Vaswani and colleagues, “Attention Is All You Need”: a network “based solely on attention mechanisms, dispensing with recurrence and convolutions entirely”. It is “more parallelizable and requiring significantly less time to train.”</li>
+            <li><strong>2020, scale and few-shot.</strong> Brown and colleagues, “Language Models are Few-Shot Learners”: GPT-3, “an autoregressive language model with 175 billion parameters”. It does new tasks from a few examples in the prompt, “without any gradient updates or fine-tuning.”</li>
+          </ol>
+          <p>Each step is still the FND.02 idea, learning from examples instead of rules, at a larger scale. The question the model answers hasn't changed since 2003: given these words, how likely is the next one? FND.04 starts there.</p>
+          <form class="check" data-check="FND.03-3" data-accept="high|higher|likely|almost as likely" data-hint="Not yet. Compare the words pair by pair: are they used alike?">
+            <fieldset>
+              <legend>Your turn. A 2003-style model has seen “I drank hot tea this morning”. Will it give “I drank warm coffee this evening” a high or low probability?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>High. “hot” and “warm”, “tea” and “coffee”, “morning” and “evening” are used alike, so their numbers sit close together.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Four papers are a road, not the whole map. Plenty of other work happened, including the years this lesson skips. And “likely” is not “true”: a sentence can be very likely and still wrong. That is FND.07.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Draw the road from memory: four dates, one line each on what changed. Then write a fifth line for FND.04: what a model does in one step. Check yours against this page.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> words got numbers (2003), the numbers got cheap (2013), attention replaced recurrence (2017), and scale made learning from the prompt work (2020).</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">2003</span> neural language model · <span class="lesson__id">2013</span> word vectors · <span class="lesson__id">2017</span> Transformer · <span class="lesson__id">2020</span> GPT-3. <a href="../../timeline.html#FND.03">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons.</p>
+        </section>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf">Bengio et al., A Neural Probabilistic Language Model, JMLR 3 (2003)</a> ·
+            <a href="https://arxiv.org/abs/1301.3781">Mikolov et al., Efficient Estimation of Word Representations in Vector Space (2013)</a> ·
+            <a href="https://arxiv.org/abs/1706.03762">Vaswani et al., Attention Is All You Need (2017)</a> ·
+            <a href="https://arxiv.org/abs/2005.14165">Brown et al., Language Models are Few-Shot Learners (2020)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.02-from-rules-to-learning.html" rel="prev">← FND.02 From rules to learning</a>
+            <a href="FND.04-next-token-not-thinking.html" rel="next">FND.04 Next token, not thinking →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

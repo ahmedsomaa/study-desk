@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Why it hallucinates — Study Desk</title>
+    <meta
+      name="description"
+      content="Fluency and accuracy are different muscles. Why a next-token model fills gaps, and when to give it a source instead."
+    />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.07" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.07-why-it-hallucinates.html" aria-current="page">FND.07</a></li>
+        </ol>
+      </nav>
+      <article>
+        <p class="lesson-meta">AI foundations · Lesson FND.07 · 7 min</p>
+        <h1>Why it hallucinates</h1>
+        <p class="subtitle">
+          After this you can explain why a model invents an answer, and when to
+          hand it a source instead of trusting its memory.
+        </p>
+        <p class="lesson-meta">
+          Before this: <a href="FND.04-next-token-not-thinking.html">FND.04 Next token, not thinking</a>
+        </p>
+        <hr />
+
+        <p class="lede">
+          Ask for a citation that does not exist and you get one, with a year, a
+          journal and a plausible author. Nothing broke. The model did exactly what
+          it was trained to do.
+        </p>
+
+        <h2>Plausible is the target, truth is a side effect</h2>
+        <p>
+          Training rewards text that looks like the text it was trained on. When
+          the model has seen a thousand citations, it has learned the shape of a
+          citation: author, year, title, journal, page numbers. Ask for one more
+          and it can produce that shape even when the fact behind it is missing.
+        </p>
+        <p>
+          A hallucination, in the research literature, is generated text that is
+          nonsensical or not faithful to a source. The second kind is the
+          dangerous one, because it is grammatical, specific, and wrong.
+        </p>
+        <p>
+          There is no internal field that says “verified”. The model has scores for
+          tokens, not beliefs about the world.
+        </p>
+
+        <h2>Three things push it toward invention</h2>
+        <ul>
+          <li>
+            <strong>Gaps in the data.</strong> If a fact is rare or absent, the
+            nearest pattern is a guess dressed in the right format.
+          </li>
+          <li>
+            <strong>Wrong text in the data.</strong> The model learns confident
+            mistakes along with correct ones. It has no way to mark which is which.
+          </li>
+          <li>
+            <strong>Post-training for helpfulness.</strong> Instruction tuning and
+            preference tuning reward answers people rate highly. “I don't know” is
+            often rated lower than a fluent attempt, so the behaviour is trained
+            away.
+          </li>
+        </ul>
+
+        <aside class="note">
+          <p>
+            <strong>Analogy.</strong> A witness who cannot say “I don't know”. Ask
+            what time the shop closed and they will give you a time, in a steady
+            voice, because a story with a hole in it feels unfinished. The details
+            are improvised, not remembered.
+          </p>
+          <p>
+            Where the analogy breaks: a witness is trying to be believed. The model
+            has no goal and no intent. It is completing a pattern, and the pattern
+            has no slot for silence.
+          </p>
+        </aside>
+
+        <h2>Grounding changes the question</h2>
+        <p>
+          Retrieval-augmented generation is the standard fix: search your documents
+          first, put the best passages in the prompt, and ask the model to answer
+          from them. Now the task is closer to reading comprehension than recall.
+        </p>
+        <p>
+          It helps, and it is not a guarantee. The model can still ignore the
+          passage, blend it with something it remembers, or quote the wrong line.
+          That is why the useful version asks for the quote and shows it: a
+          citation the reader can click is checkable, a citation the model wrote
+          from memory is not.
+        </p>
+
+        <aside class="warning">
+          <p>
+            <strong>Common mistake.</strong> Treating retrieval as a truth machine.
+            Retrieval decides what the model can see. It does not decide what the
+            model says. Check the quote against the passage.
+          </p>
+        </aside>
+
+        <div class="try">
+          <h2>Try it</h2>
+          <p>
+            Ask for three peer-reviewed papers on a narrow, slightly odd topic, with
+            DOIs. Then try to open one. Then ask the same question again with a
+            document pasted above it and the instruction “answer only from this
+            document, and quote the sentence”. Compare the two answers.
+          </p>
+        </div>
+
+        <p class="takeaway">
+          <strong>Remember this:</strong> a model predicts likely text. Plausible
+          and true are different targets, and only a source — plus a check — closes
+          the gap.
+        </p>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What is the model optimizing when it writes a citation?</legend>
+            <label><input type="radio" name="q-FND.07-1" value="a" /> The probability the citation is real</label>
+            <label><input type="radio" name="q-FND.07-1" value="b" /> The likelihood of the next tokens, given the pattern of citations it saw</label>
+            <label><input type="radio" name="q-FND.07-1" value="c" /> The number of sources it can find</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> shape is learned; truth is not checked. A citation is a format before it is a fact.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Which is a reason post-training can make hallucination worse?</legend>
+            <label><input type="radio" name="q-FND.07-2" value="a" /> It removes the tokenizer</label>
+            <label><input type="radio" name="q-FND.07-2" value="b" /> It trains on less text than pretraining</label>
+            <label><input type="radio" name="q-FND.07-2" value="c" /> Raters often prefer a confident answer to “I don't know”</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> preference tuning follows what people rate. If a guess beats a refusal, the guess is reinforced.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. What does retrieval actually change?</legend>
+            <label><input type="radio" name="q-FND.07-3" value="a" /> What the model can see in the prompt</label>
+            <label><input type="radio" name="q-FND.07-3" value="b" /> The weights, so it stops guessing</label>
+            <label><input type="radio" name="q-FND.07-3" value="c" /> The model's ability to verify facts by itself</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> retrieval adds source text to the context. The model still has to use it, so ask for the quote and check it.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <p class="lesson-meta">
+          Sources:
+          <a href="https://arxiv.org/abs/2202.03629">Survey of Hallucination in Natural Language Generation</a>,
+          <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation</a>,
+          <a href="https://arxiv.org/abs/2203.02155">InstructGPT</a>
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="FND.06-training-vs-inference.html">← FND.06 Training vs inference</a></span>
+          <span><a href="FND.08-tokens.html">FND.08 Tokens →</a></span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

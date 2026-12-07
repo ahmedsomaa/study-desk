@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Backend concepts, from noob to expert — Study Desk</title>
+    <meta name="description" content="The Backend concepts road: what to learn, in order." />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../curriculum/index.html">Paths</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">Backend concepts · 10 lessons</p>
+        <h1>Backend concepts, from noob to expert</h1>
+        <p class="subtitle">What every backend does, whatever it is written in.</p>
+        <hr />
+        <div class="progress" data-progress>
+          <div class="progress__label"><span data-progress-text>0 of 10 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+        </div>
+        <div class="cols">
+          <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a developer who has called APIs from a browser and wants to know what happens on the other side.</p></section>
+          <section class="cell" aria-labelledby="what-road"><h2 id="what-road">What it assumes</h2><p>you have used fetch, and you can read a little TypeScript.</p></section>
+          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>BKE.01. Needs nothing. The framework road is <a href="njs-node-bun-nest.html">NJS</a>; this one stays the same whatever you run.</p></section>
+        </div>
+        <p class="path-note"><strong>The analogy for the road:</strong> a backend is a restaurant kitchen behind a counter. Orders (requests) come in on tickets, each cook has one job, and the pass checks every plate before it leaves. It breaks where the analogy ends: a kitchen sees each customer once; a server sees the same client thousands of times and must not trust it once.</p>
+        <p class="path-note"><strong>How to use this index:</strong> each line is one lesson, and the tags are the concepts inside it. Part 1 follows MDN's HTTP overview. Sources are in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.</p>
+        <p class="continue" data-continue hidden></p>
+
+        <h2>Part 1 — HTTP from scratch</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="BKE.01" data-id="BKE.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.01</span><span class="lesson__title">What HTTP is</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">client, server, proxies</code> <code class="tag">request and response</code> <code class="tag">simple and extensible</code></p>
+            <p class="lesson__desc">The protocol under every API you have called.</p>
+          </li>
+          <li class="lesson" id="BKE.02" data-id="BKE.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.02</span><span class="lesson__title">HTTP messages</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">requests</code> <code class="tag">responses</code> <code class="tag">methods and status codes</code></p>
+            <p class="lesson__desc">What is actually on the wire.</p>
+          </li>
+          <li class="lesson" id="BKE.03" data-id="BKE.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.03</span><span class="lesson__title">Stateless, but not sessionless</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">statelessness</code> <code class="tag">cookies</code> <code class="tag">sessions</code></p>
+            <p class="lesson__desc">Every request stands alone, and yet you stay logged in.</p>
+          </li>
+          <li class="lesson" id="BKE.04" data-id="BKE.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.04</span><span class="lesson__title">Connections</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">TCP</code> <code class="tag">keep-alive</code> <code class="tag">HTTP/2 and later</code></p>
+            <p class="lesson__desc">Why opening a connection costs more than using one.</p>
+          </li>
+          <li class="lesson" id="BKE.05" data-id="BKE.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.05</span><span class="lesson__title">APIs over HTTP</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#BKE.02">BKE.02</a></p>
+            <p class="lesson__tags"><code class="tag">requests from code</code> <code class="tag">JSON over HTTP</code> <code class="tag">what an API promises</code></p>
+            <p class="lesson__desc">MDN's overview ends on “APIs based on HTTP”: the same requests, sent by code instead of a browser.</p>
+          </li>
+        </ul>
+
+        <h2>Part 2 — Security</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="BKE.06" data-id="BKE.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.06</span><span class="lesson__title">Authentication</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">who are you</code> <code class="tag">sessions or tokens</code> <code class="tag">passwords</code></p>
+            <p class="lesson__desc">Prove who is calling.</p>
+          </li>
+          <li class="lesson" id="BKE.07" data-id="BKE.07">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.07</span><span class="lesson__title">Authorization</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">what may you do</code> <code class="tag">roles</code> <code class="tag">ownership checks</code></p>
+            <p class="lesson__desc">Authenticated is not allowed.</p>
+          </li>
+          <li class="lesson" id="BKE.08" data-id="BKE.08">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.08</span><span class="lesson__title">Hashing and encryption</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">hashing passwords</code> <code class="tag">encryption at rest</code> <code class="tag">which is which</code></p>
+            <p class="lesson__desc">Two tools that people mix up, with different jobs.</p>
+          </li>
+          <li class="lesson" id="BKE.09" data-id="BKE.09">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.09</span><span class="lesson__title">CORS, CSRF, headers and rate limits</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">CORS</code> <code class="tag">CSRF</code> <code class="tag">security headers</code> <code class="tag">rate limiting</code></p>
+            <p class="lesson__desc">The browser-facing defences, one at a time.</p>
+          </li>
+        </ul>
+
+        <h2>Part 3 — Build</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="BKE.10" data-id="BKE.10">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">BKE.10</span><span class="lesson__title">Build: an HTTP server with no framework</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#BKE.05">BKE.05</a></p>
+            <p class="lesson__tags"><code class="tag">one route by hand</code> <code class="tag">status codes</code> <code class="tag">headers</code> <code class="tag">then a framework</code></p>
+            <p class="lesson__desc">Answer requests with a bare HTTP server before any framework, so you know what the framework does for you.</p>
+          </li>
+        </ul>
+
+        <h2>What this road is not</h2>
+        <p>Not a framework course. Frameworks change; these concepts don't.</p>
+
+        <h2>Where to go next</h2>
+        <p><a href="njs-node-bun-nest.html">NJS — Node.js, Bun and Nest.js</a>, then <a href="dbs-databases.html">DBS</a> and <a href="sys-system-design.html">SYS</a>.</p>
+
+        <p class="lesson-meta">
+          Sources and courses live in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.
+          The cross-session record is <a href="../../docs/PROGRESS.md">PROGRESS.md</a>.
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="index.html">← All paths</a></span>
+          <span>Backend concepts</span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="progress.js"></script>
+  </body>
+</html>

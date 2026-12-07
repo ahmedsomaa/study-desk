@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polish directions — study-desk</title>
+    <link rel="stylesheet" href="../site/style.css" />
+    <link rel="stylesheet" href="wf.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="index.html">study-desk</a></p>
+      <p class="site-subtitle">Polish directions, on the real pages</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="index.html">Wireframes</a></li>
+          <li><a href="variants.html" aria-current="page">Polish directions</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">From the impeccable critique · fonts unchanged</p>
+        <h1>Pick a direction</h1>
+        <p class="subtitle">Same content, same fonts. Only the styling changes.</p>
+
+        <div class="tabs" role="tablist" aria-label="Direction">
+          <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-v="">Current</button>
+          <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-v="v1">V1 · Clean copy</button>
+          <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-v="v2">V2 · Textbook</button>
+          <button class="tab" role="tab" aria-selected="true" data-v="v1-v3">V3 · Study desk <span class="pick">top pick</span></button>
+        </div>
+
+        <div role="tabpanel" id="panel" tabindex="0">
+          <p class="bet" id="about"></p>
+          <div class="row controls">
+            <fieldset class="seg">
+              <legend>Page</legend>
+              <label><input type="radio" name="page" value="lesson.html" checked /> Lesson FND.08</label>
+              <label><input type="radio" name="page" value="fnd-ai-foundations.html" /> Path page FND</label>
+            </fieldset>
+            <fieldset class="seg">
+              <legend>Width</legend>
+              <label><input type="radio" name="width" value="100%" checked /> Desktop</label>
+              <label><input type="radio" name="width" value="390px" /> Phone 390px</label>
+            </fieldset>
+            <label class="seg"><input type="checkbox" id="tuffy" /> Tuffy bold headings</label>
+          </div>
+          <p class="muted" id="url"></p>
+          <div class="frame">
+            <iframe id="view" title="Preview of the selected direction" src="variants/lesson.html#v1-v3"></iframe>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <script>
+      var about = {
+        "": "The site as it is today.",
+        v1: "V1 · Clean copy. The current look, fixed: 34em lesson column, readable grey #6b6b6b, underlined links, heading steps, one hairline region style, readable quiz colours, linked titles. Low risk; still reads as a blog.",
+        v2: "V2 · Textbook. A printed course book: bigger text, small-caps run-in labels, 1px rules instead of boxes, old-style numbers in prose, the path page as a contents list with dotted leaders. Small caps may be synthesised by the browser if the web font lacks them.",
+        "v1-v3": "V3 · Study desk (top pick). V1 on lesson pages; the path page becomes a quiet ledger: a Continue line, linked titles, a faint tint on the next lesson, tags as plain italic, a flat progress bar."
+      };
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+      var view = document.getElementById("view");
+      var current = "v1-v3";
+
+      function render() {
+        var page = document.querySelector('input[name="page"]:checked').value;
+        var width = document.querySelector('input[name="width"]:checked').value;
+        var hash = [current, document.getElementById("tuffy").checked ? "tuffy" : ""].filter(Boolean).join("-");
+        var src = "variants/" + page + (hash ? "#" + hash : "");
+        view.src = src;
+        view.style.width = width;
+        document.getElementById("about").textContent = about[current];
+        document.getElementById("url").textContent = "Showing .wf/" + src;
+      }
+      function select(tab) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+        });
+        current = tab.dataset.v;
+        render();
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () { select(tab); });
+        tab.addEventListener("keydown", function (e) {
+          var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (j === undefined) return;
+          e.preventDefault();
+          var next = tabs[(j + tabs.length) % tabs.length];
+          select(next);
+          next.focus();
+        });
+      });
+      document.querySelectorAll("input").forEach(function (el) { el.addEventListener("change", render); });
+      render();
+    </script>
+  </body>
+</html>

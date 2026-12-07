@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design engineering principles — Study Desk</title>
+    <meta name="description" content="The Design engineering road: what to learn, in order." />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../curriculum/index.html">Paths</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">Design engineering · 13 lessons</p>
+        <h1>Design engineering principles</h1>
+        <p class="subtitle">Layout, type, colour and states, well enough to design without a designer.</p>
+        <hr />
+        <div class="progress" data-progress>
+          <div class="progress__label"><span data-progress-text>0 of 13 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+        </div>
+        <div class="cols">
+          <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a frontend developer who can build any layout given a design, and freezes when there is no design.</p></section>
+          <section class="cell" aria-labelledby="what-road"><h2 id="what-road">What it assumes</h2><p>strong CSS, a React component or two, and no fear of a design tool. You do not need to draw well.</p></section>
+          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>DSE.01. Needs CSS and one React component.</p></section>
+        </div>
+        <p class="path-note"><strong>The analogy for the road:</strong> a page is a sentence. Layout is word order, typography is the typeface, colour is tone of voice, spacing is the pause between clauses. Nobody notices good grammar; everybody notices a sentence that trips them. It breaks where the analogy ends: a sentence is read once, an interface is used again and again.</p>
+        <p class="path-note"><strong>How to use this index:</strong> each line is one lesson, and the tags are the concepts inside it. The house style is <a href="../../docs/DESIGN.md">DESIGN.md</a>; every lesson that produces a page follows it. Sources are in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.</p>
+        <p class="continue" data-continue hidden></p>
+
+        <h2>Part 1 — Decide before you draw</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DSE.01" data-id="DSE.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.01</span><span class="lesson__title">Content before layout</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">the one action</code> <code class="tag">three things to understand</code> <code class="tag">nothing else</code></p>
+            <p class="lesson__desc">A page that says five things says nothing. Decide the one sentence before the first div.</p>
+          </li>
+          <li class="lesson" id="DSE.02" data-id="DSE.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.02</span><span class="lesson__title">Visual hierarchy</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">size, weight, colour, space</code> <code class="tag">one entry point</code> <code class="tag">scan order</code></p>
+            <p class="lesson__desc">Hierarchy is not decoration. It is the order in which the eye is allowed to read.</p>
+          </li>
+        </ul>
+
+        <h2>Part 2 — Compose</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DSE.03" data-id="DSE.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.03</span><span class="lesson__title">Layout and grid</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">macro and micro</code> <code class="tag">columns and gutters</code> <code class="tag">source order</code></p>
+            <p class="lesson__desc">A grid is a promise about alignment. Break it on purpose, never by accident.</p>
+          </li>
+          <li class="lesson" id="DSE.04" data-id="DSE.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.04</span><span class="lesson__title">Responsive behaviour</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSE.03">DSE.03</a></p>
+            <p class="lesson__tags"><code class="tag">content decides breakpoints</code> <code class="tag">fluid type and space</code> <code class="tag">no horizontal scroll</code></p>
+            <p class="lesson__desc">Responsive is not three designs. It is one design that knows how to bend.</p>
+          </li>
+          <li class="lesson" id="DSE.05" data-id="DSE.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.05</span><span class="lesson__title">Spacing and rhythm</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">one scale</code> <code class="tag">grouping by proximity</code> <code class="tag">space instead of borders</code></p>
+            <p class="lesson__desc">Spacing is the cheapest design tool you own. It groups, separates and calms without adding a single pixel of ink.</p>
+          </li>
+          <li class="lesson" id="DSE.06" data-id="DSE.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.06</span><span class="lesson__title">The type scale</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSE.02">DSE.02</a></p>
+            <p class="lesson__tags"><code class="tag">three or four sizes</code> <code class="tag">contrast between steps</code> <code class="tag">one accent weight</code></p>
+            <p class="lesson__desc">If every heading is a different size, none of them is a heading.</p>
+          </li>
+          <li class="lesson" id="DSE.07" data-id="DSE.07">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.07</span><span class="lesson__title">Measure and leading</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSE.06">DSE.06</a></p>
+            <p class="lesson__tags"><code class="tag">45–75 characters</code> <code class="tag">line height per size</code> <code class="tag">ragged right</code></p>
+            <p class="lesson__desc">A line of text is a breath. Too long and the reader runs out of air.</p>
+          </li>
+          <li class="lesson" id="DSE.08" data-id="DSE.08">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.08</span><span class="lesson__title">Colour roles</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">text, muted, surface, border, accent</code> <code class="tag">semantic colours</code> <code class="tag">one accent</code></p>
+            <p class="lesson__desc">Name colours by their job, not their hue. "Blue" cannot tell you when to use it.</p>
+          </li>
+          <li class="lesson" id="DSE.09" data-id="DSE.09">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.09</span><span class="lesson__title">Contrast</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSE.08">DSE.08</a></p>
+            <p class="lesson__tags"><code class="tag">ratios</code> <code class="tag">text vs non-text</code> <code class="tag">never colour alone</code></p>
+            <p class="lesson__desc">Contrast is not a score to pass. It is whether the thing can be read at all.</p>
+          </li>
+          <li class="lesson" id="DSE.10" data-id="DSE.10">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.10</span><span class="lesson__title">Icons</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">one set</code> <code class="tag">one stroke</code> <code class="tag">label when ambiguous</code></p>
+            <p class="lesson__desc">An icon is a word with no letters. If the word is unclear, write the word.</p>
+          </li>
+          <li class="lesson" id="DSE.11" data-id="DSE.11">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.11</span><span class="lesson__title">States</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">hover, focus, active</code> <code class="tag">disabled, loading, error</code> <code class="tag">empty</code></p>
+            <p class="lesson__desc">A component with only a normal state is a door with a handle painted on.</p>
+          </li>
+        </ul>
+
+        <h2>Part 3 — Ship it</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DSE.12" data-id="DSE.12">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.12</span><span class="lesson__title">The accessibility pass</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">keyboard</code> <code class="tag">screen reader</code> <code class="tag">zoom and motion</code></p>
+            <p class="lesson__desc">Accessibility is a build step, not a review comment.</p>
+          </li>
+          <li class="lesson" id="DSE.13" data-id="DSE.13">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DSE.13</span><span class="lesson__title">The polish pass</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DSE.12">DSE.12</a></p>
+            <p class="lesson__tags"><code class="tag">optical alignment</code> <code class="tag">the last 10%</code> <code class="tag">one page, done</code></p>
+            <p class="lesson__desc">Polish is not more decoration. It is removing the small wrong things nobody can name.</p>
+          </li>
+        </ul>
+
+        <h2>What this road is not</h2>
+        <p>Not a course in drawing. Not a trend tour. Taste is mostly a set of small rules applied without exception.</p>
+
+        <h2>Where to go next</h2>
+        <p><a href="dsy-design-systems.html">DSY — Design systems</a>. You can make one page good. Next is making many pages agree.</p>
+
+        <p class="lesson-meta">
+          Sources and courses live in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.
+          The cross-session record is <a href="../../docs/PROGRESS.md">PROGRESS.md</a>.
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="index.html">← All paths</a></span>
+          <span>Design engineering</span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="progress.js"></script>
+  </body>
+</html>

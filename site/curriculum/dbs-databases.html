@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Databases, from scratch to internals — Study Desk</title>
+    <meta name="description" content="The databases road: what to learn, in order." />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../curriculum/index.html">Paths</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">Databases · 15 lessons</p>
+        <h1>Databases, from scratch to internals</h1>
+        <p class="subtitle">From your first query to how PostgreSQL stores and plans it.</p>
+        <hr />
+        <div class="progress" data-progress>
+          <div class="progress__label"><span data-progress-text>0 of 15 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+        </div>
+        <div class="cols">
+          <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a developer who writes queries every day and has never looked at what the database does with them.</p></section>
+          <section class="cell" aria-labelledby="what-road"><h2 id="what-road">What it assumes</h2><p>you can write a SELECT with a WHERE clause.</p></section>
+          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>DBS.01. Needs nothing. Part 2 on follows the Internals part of the PostgreSQL docs.</p></section>
+        </div>
+        <p class="path-note"><strong>The analogy for the road:</strong> a database is a library. Tables are shelves, indexes are the card catalogue, the planner is the librarian deciding whether to walk the shelves or check the catalogue first, and the write-ahead log is the returns ledger that survives a fire. It breaks where the analogy ends: a library has one reader at a desk at a time; a database has thousands changing the shelves at once.</p>
+        <p class="path-note"><strong>How to use this index:</strong> each line is one lesson, and the tags are the concepts inside it. Parts 2–5 follow chapters of PostgreSQL's “Part VII. Internals”. SYS covers databases at system scale; this road goes inside one. Sources are in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.</p>
+        <p class="continue" data-continue hidden></p>
+
+        <h2>Part 1 — SQL first</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DBS.01" data-id="DBS.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.01</span><span class="lesson__title">Tables, rows and keys</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">schema</code> <code class="tag">primary keys</code> <code class="tag">foreign keys</code></p>
+            <p class="lesson__desc">The shape of the data, and the rules that keep it true.</p>
+          </li>
+          <li class="lesson" id="DBS.02" data-id="DBS.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.02</span><span class="lesson__title">Joins</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">inner and outer</code> <code class="tag">join on keys</code> <code class="tag">what a join costs</code></p>
+            <p class="lesson__desc">Asking one question across many tables.</p>
+          </li>
+          <li class="lesson" id="DBS.03" data-id="DBS.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.03</span><span class="lesson__title">Transactions</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">BEGIN and COMMIT</code> <code class="tag">all or nothing</code> <code class="tag">isolation levels</code></p>
+            <p class="lesson__desc">Several changes that succeed or fail together.</p>
+          </li>
+          <li class="lesson" id="DBS.04" data-id="DBS.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.04</span><span class="lesson__title">Reading a query plan</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">EXPLAIN</code> <code class="tag">EXPLAIN ANALYZE</code> <code class="tag">seq scan vs index scan</code></p>
+            <p class="lesson__desc">The database tells you what it will do. Learn to read it.</p>
+          </li>
+        </ul>
+
+        <h2>Part 2 — How PostgreSQL is built</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DBS.05" data-id="DBS.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.05</span><span class="lesson__title">Overview of the internals</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">the path of a query</code> <code class="tag">parser, planner, executor</code></p>
+            <p class="lesson__desc">From the text of a query to rows, stage by stage.</p>
+          </li>
+          <li class="lesson" id="DBS.06" data-id="DBS.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.06</span><span class="lesson__title">System catalogs</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">pg_catalog</code> <code class="tag">metadata as tables</code> <code class="tag">system views</code></p>
+            <p class="lesson__desc">The database describes itself in tables you can query.</p>
+          </li>
+          <li class="lesson" id="DBS.07" data-id="DBS.07">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.07</span><span class="lesson__title">The frontend/backend protocol</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">messages</code> <code class="tag">simple and extended query</code> <code class="tag">one process per connection</code></p>
+            <p class="lesson__desc">What your driver and the server actually say to each other.</p>
+          </li>
+        </ul>
+
+        <h2>Part 3 — Storage</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DBS.08" data-id="DBS.08">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.08</span><span class="lesson__title">Physical storage</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">files on disk</code> <code class="tag">pages</code> <code class="tag">large values</code></p>
+            <p class="lesson__desc">Where a row really lives.</p>
+          </li>
+          <li class="lesson" id="DBS.09" data-id="DBS.09">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.09</span><span class="lesson__title">Built-in index methods</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DBS.04">DBS.04</a></p>
+            <p class="lesson__tags"><code class="tag">B-tree</code> <code class="tag">hash</code> <code class="tag">GiST, GIN and BRIN</code></p>
+            <p class="lesson__desc">Several kinds of index, each for a different question.</p>
+          </li>
+          <li class="lesson" id="DBS.10" data-id="DBS.10">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.10</span><span class="lesson__title">Vector indexes: HNSW and IVFFlat</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DBS.09">DBS.09</a>, <a href="aie-ai-engineering.html#AIE.12">AIE.12</a></p>
+            <p class="lesson__tags"><code class="tag">exact vs approximate</code> <code class="tag">HNSW graph</code> <code class="tag">IVFFlat lists</code> <code class="tag">recall vs speed</code></p>
+            <p class="lesson__desc">“By default, pgvector performs exact nearest neighbor search”; an index adds “approximate nearest neighbor search, which trades some recall for speed”.</p>
+          </li>
+          <li class="lesson" id="DBS.11" data-id="DBS.11">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.11</span><span class="lesson__title">Write-ahead logging</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">WAL</code> <code class="tag">crash recovery</code> <code class="tag">durability</code></p>
+            <p class="lesson__desc">Write the intent first, so a crash can't lose a commit.</p>
+          </li>
+        </ul>
+
+        <h2>Part 4 — Concurrency</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DBS.12" data-id="DBS.12">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.12</span><span class="lesson__title">Transaction processing</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DBS.03">DBS.03</a></p>
+            <p class="lesson__tags"><code class="tag">transaction ids</code> <code class="tag">snapshots</code> <code class="tag">many writers</code></p>
+            <p class="lesson__desc">How many transactions run at once without seeing each other's half-done work.</p>
+          </li>
+        </ul>
+
+        <h2>Part 5 — The planner</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DBS.13" data-id="DBS.13">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.13</span><span class="lesson__title">How the planner uses statistics</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DBS.04">DBS.04</a></p>
+            <p class="lesson__tags"><code class="tag">row estimates</code> <code class="tag">selectivity</code> <code class="tag">bad estimates, bad plans</code></p>
+            <p class="lesson__desc">The planner guesses from statistics. When the guess is wrong, the plan is wrong.</p>
+          </li>
+          <li class="lesson" id="DBS.14" data-id="DBS.14">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.14</span><span class="lesson__title">The genetic query optimizer</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__tags"><code class="tag">many joins</code> <code class="tag">search</code> <code class="tag">when it kicks in</code></p>
+            <p class="lesson__desc">What PostgreSQL does when there are too many join orders to try them all.</p>
+          </li>
+        </ul>
+
+        <h2>Part 6 — Build</h2>
+        <ul class="lesson-list">
+          <li class="lesson" id="DBS.15" data-id="DBS.15">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">DBS.15</span><span class="lesson__title">Build: trace one query end to end</span><span class="lesson__status">not written</span></label>
+            <p class="lesson__needs">after <a href="#DBS.13">DBS.13</a></p>
+            <p class="lesson__tags"><code class="tag">EXPLAIN ANALYZE</code> <code class="tag">catalogs</code> <code class="tag">index choice</code> <code class="tag">WAL</code></p>
+            <p class="lesson__desc">Take one slow query from the Study Desk API, follow it through every stage of this road, and make it fast. Show the before and after.</p>
+          </li>
+        </ul>
+
+        <h2>What this road is not</h2>
+        <p>Not a vendor comparison. One database, understood from the inside.</p>
+
+        <h2>Where to go next</h2>
+        <p><a href="sys-system-design.html">SYS — System design</a>. One database understood; next, many machines.</p>
+
+        <p class="lesson-meta">
+          Sources and courses live in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.
+          The cross-session record is <a href="../../docs/PROGRESS.md">PROGRESS.md</a>.
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="index.html">← All paths</a></span>
+          <span>Databases</span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="progress.js"></script>
+  </body>
+</html>

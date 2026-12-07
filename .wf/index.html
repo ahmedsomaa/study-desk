@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wireframes — study-desk</title>
+    <link rel="stylesheet" href="../site/style.css" />
+    <link rel="stylesheet" href="wf.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="../site/curriculum/index.html">study-desk</a></p>
+      <p class="site-subtitle">Wireframes, not linked from the site</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../site/curriculum/index.html">Curriculum</a></li>
+          <li><a href="../site/lessons/index.html">Lessons</a></li>
+          <li><a href="variants.html">Polish directions</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <p class="lesson-meta">5 page types · 2–3 variations each</p>
+        <h1>Pick one per page</h1>
+        <p class="subtitle">Choose a page type, then switch between variations. My pick for each opens first.</p>
+        <hr />
+        <aside class="note">
+          <p>
+            Each variation is drawn with the site's own stylesheet, so fonts, colours and
+            callouts are the real ones. Grey bars stand in for text. Years and events on the
+            timeline are placeholders until the history lessons are written from sources.
+          </p>
+        </aside>
+
+        <div class="tabs" role="tablist" aria-label="Page type">
+          <button class="tab" role="tab" id="t-home" aria-controls="p-home" aria-selected="true">Landing (new)</button>
+          <button class="tab" role="tab" id="t-index" aria-controls="p-index" aria-selected="false" tabindex="-1">Curriculum index</button>
+          <button class="tab" role="tab" id="t-path" aria-controls="p-path" aria-selected="false" tabindex="-1">Path page</button>
+          <button class="tab" role="tab" id="t-lesson" aria-controls="p-lesson" aria-selected="false" tabindex="-1">Lesson page</button>
+          <button class="tab" role="tab" id="t-time" aria-controls="p-time" aria-selected="false" tabindex="-1">Timeline</button>
+        </div>
+
+        <!-- ============ Landing ============ -->
+        <section role="tabpanel" id="p-home" aria-labelledby="t-home" tabindex="0">
+          <p class="bet">There is no <code>site/index.html</code> today: the site starts at the curriculum. Proposed layout:</p>
+          <pre><code>site/
+  index.html        landing: the desk (new)
+  timeline.html     the AI timeline, FND + AIE (new)
+  style.css
+  curriculum/       index.html = the full plan, one page per path
+  lessons/          index.html = every written lesson, app.js, fnd/ …</code></pre>
+          <p class="bet">Every page gets the same nav: Home · Curriculum · Lessons · Timeline, and the site title "study-desk" links home.</p>
+          <div class="tabs tabs--sub" role="tablist" aria-label="Landing variation">
+            <button class="tab" role="tab" id="t-home-a" aria-controls="p-home-a" aria-selected="true">A · Today's desk <span class="pick">top pick</span></button>
+            <button class="tab" role="tab" id="t-home-b" aria-controls="p-home-b" aria-selected="false" tabindex="-1">B · Front page</button>
+          </div>
+
+          <div role="tabpanel" id="p-home-a" aria-labelledby="t-home-a" tabindex="0">
+            <p class="bet">Bet: you come back every day, so the page answers "what do I do now?" Reviews due first, because the method depends on them; then the next lesson; then where you stand.</p>
+            <p class="bet">Why I pick it: this is a study desk you return to daily, not a site you visit once. The next-day review only works if it's the first thing you see.</p>
+            <div class="frame">
+              <div class="frame__bar">site/index.html</div>
+              <div class="frame__page">
+                <p class="title">study-desk</p>
+                <p class="subtitle">Learn it, answer it, review it tomorrow.</p>
+                <div class="cols">
+                  <div class="cell cell--here"><p class="label">Reviews due today</p><p><strong>6 checks</strong> from FND.05, FND.06</p><p><a href="#">Start review →</a></p></div>
+                  <div class="cell"><p class="label">Next lesson</p><p><span class="mono">FND.07</span> Why it hallucinates</p><p><a href="#">Continue →</a></p></div>
+                </div>
+                <p class="label">Six paths</p>
+                <div class="progress"><div class="progress__label"><a href="#">FND — How AI actually works</a><span class="progress__hint">3 of 21</span></div><span class="progress__track"><span class="progress__fill" style="width: 14%"></span></span></div>
+                <div class="progress"><div class="progress__label"><a href="#">AIE — Building AI products</a><span class="progress__hint">0 of 23</span></div><span class="progress__track"><span class="progress__fill"></span></span></div>
+                <div class="cols">
+                  <div class="cell"><a href="#">PRF</a> <span class="muted">0 of 20</span></div>
+                  <div class="cell"><a href="#">DSE</a> <span class="muted">0 of 20</span></div>
+                  <div class="cell"><a href="#">SYS</a> <span class="muted">0 of 24</span></div>
+                  <div class="cell"><a href="#">BIZ</a> <span class="muted">0 of 33</span></div>
+                </div>
+                <p class="label">The AI journey</p>
+                <div class="progress"><div class="progress__label"><span>YYYY</span><a href="#">open the timeline</a><span>today</span></div><span class="progress__track"><span class="progress__fill" style="width: 35%"></span></span></div>
+                <p class="lesson-meta">Ticks and reviews live in this browser · the record is docs/PROGRESS.md</p>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="p-home-b" aria-labelledby="t-home-b" tabindex="0" hidden>
+            <p class="bet">Bet: the landing page explains the course first: what it is, how a lesson works, then the paths and the newest lessons. Better for a first visit, slower for daily use.</p>
+            <div class="frame">
+              <div class="frame__bar">site/index.html</div>
+              <div class="frame__page">
+                <p class="title">study-desk</p>
+                <p class="subtitle">Six paths, one lesson at a time, every claim with a source.</p>
+                <h2>How a lesson works</h2>
+                <ol><li>Read a short part.</li><li>Answer a check from memory.</li><li>Review it tomorrow.</li></ol>
+                <h2>The paths</h2>
+                <table>
+                  <tr><th>Path</th><th>Lessons</th><th>Done</th></tr>
+                  <tr><td><a href="#">FND — How AI actually works</a></td><td>21</td><td>3</td></tr>
+                  <tr><td><a href="#">AIE — Building AI products</a></td><td>23</td><td>0</td></tr>
+                  <tr><td class="muted">PRF, DSE, SYS, BIZ …</td><td></td><td></td></tr>
+                </table>
+                <h2>Newest lessons</h2>
+                <ul><li><span class="mono">FND.11</span> <a href="#">Sampling</a></li><li><span class="mono">FND.10</span> <a href="#">The context window</a></li></ul>
+                <aside class="note"><p><strong>Continue:</strong> <a href="#">FND.07 Why it hallucinates →</a></p></aside>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Curriculum index ============ -->
+        <section role="tabpanel" id="p-index" aria-labelledby="t-index" tabindex="0" hidden>
+          <div class="tabs tabs--sub" role="tablist" aria-label="Curriculum index variation">
+            <button class="tab" role="tab" id="t-index-a" aria-controls="p-index-a" aria-selected="false" tabindex="-1">A · Table first</button>
+            <button class="tab" role="tab" id="t-index-b" aria-controls="p-index-b" aria-selected="true">B · Continue, then paths <span class="pick">your pick</span></button>
+          </div>
+
+          <div role="tabpanel" id="p-index-a" aria-labelledby="t-index-a" tabindex="0" hidden>
+            <p class="bet">Bet: you open this page to check progress. The table is the page.</p>
+            <div class="frame">
+              <div class="frame__bar">site/curriculum/index.html</div>
+              <div class="frame__page">
+                <p class="lesson-meta">Curriculum · 6 paths · 141 lessons</p>
+                <p class="title">The curriculum</p>
+                <p class="subtitle">What to learn, in order.</p>
+                <table class="progress-table">
+                  <tr><th>Path</th><th>Lessons</th><th>Written</th><th>Done</th></tr>
+                  <tr><td><a href="#">FND — How AI actually works</a></td><td>21</td><td>8</td><td>3 of 21</td></tr>
+                  <tr><td><a href="#">AIE — Building AI products</a></td><td>23</td><td>0</td><td>0 of 23</td></tr>
+                  <tr><td><a href="#">PRF — Making it fast</a></td><td>20</td><td>0</td><td>0 of 20</td></tr>
+                  <tr><td><a href="#">DSE — Making it good</a></td><td>20</td><td>0</td><td>0 of 20</td></tr>
+                  <tr><td><a href="#">SYS — Making it hold under load</a></td><td>24</td><td>0</td><td>0 of 24</td></tr>
+                  <tr><td><a href="#">BIZ — Building a company</a></td><td>33</td><td>0</td><td>0 of 33</td></tr>
+                </table>
+                <aside class="note"><p><strong>The AI timeline.</strong> Where it started and where we are now. <a href="#">Open it →</a></p></aside>
+                <p class="label">How the paths connect</p>
+                <span class="sk sk--l"></span><span class="sk sk--m"></span>
+                <p class="label">A default order</p>
+                <span class="sk sk--l"></span><span class="sk sk--l"></span><span class="sk sk--s"></span>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="p-index-b" aria-labelledby="t-index-b" tabindex="0">
+            <p class="bet">Bet: you open this page to keep going. One "next lesson" block, then the six paths as short rows with a bar each.</p>
+            <div class="frame">
+              <div class="frame__bar">site/curriculum/index.html</div>
+              <div class="frame__page">
+                <p class="lesson-meta">Curriculum · 6 paths · 141 lessons</p>
+                <p class="title">The curriculum</p>
+                <div class="try">
+                  <p class="label">Continue</p>
+                  <p class="row"><span class="mono">FND.07</span><a class="grow" href="#">Why it hallucinates</a></p>
+                  <p class="muted">Last done: FND.06 Training vs inference</p>
+                </div>
+                <p class="label">Six paths</p>
+                <div class="progress">
+                  <div class="progress__label"><a href="#">FND — How AI actually works</a><span class="progress__hint">3 of 21 · starts with the history</span></div>
+                  <span class="progress__track"><span class="progress__fill" style="width: 14%"></span></span>
+                </div>
+                <div class="progress">
+                  <div class="progress__label"><a href="#">AIE — Building AI products</a><span class="progress__hint">0 of 23 · needs FND.08–FND.11</span></div>
+                  <span class="progress__track"><span class="progress__fill"></span></span>
+                </div>
+                <div class="cols">
+                  <div class="cell"><a href="#">PRF</a> <span class="muted">Making it fast · 0 of 20</span></div>
+                  <div class="cell"><a href="#">DSE</a> <span class="muted">Making it good · 0 of 20</span></div>
+                  <div class="cell"><a href="#">SYS</a> <span class="muted">Hold under load · 0 of 24</span></div>
+                  <div class="cell"><a href="#">BIZ</a> <span class="muted">Building a company · 0 of 33</span></div>
+                </div>
+                <p class="label">The AI journey so far</p>
+                <div class="progress">
+                  <div class="progress__label"><span>YYYY</span><span class="progress__hint">how far your ticked lessons reach</span><span>today</span></div>
+                  <span class="progress__track"><span class="progress__fill" style="width: 35%"></span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Path page ============ -->
+        <section role="tabpanel" id="p-path" aria-labelledby="t-path" tabindex="0" hidden>
+          <div class="tabs tabs--sub" role="tablist" aria-label="Path page variation">
+            <button class="tab" role="tab" id="t-path-a" aria-controls="p-path-a" aria-selected="false" tabindex="-1">A · Parts and checklist</button>
+            <button class="tab" role="tab" id="t-path-b" aria-controls="p-path-b" aria-selected="true">B · Journey line <span class="pick">top pick</span></button>
+          </div>
+
+          <div role="tabpanel" id="p-path-a" aria-labelledby="t-path-a" tabindex="0" hidden>
+            <p class="bet">Bet: the page you have now, tightened. Four short intro lines, then each part as a checklist. Fast to scan.</p>
+            <div class="frame">
+              <div class="frame__bar">site/curriculum/fnd-ai-foundations.html</div>
+              <div class="frame__page">
+                <p class="lesson-meta">AI foundations · 21 lessons</p>
+                <p class="title">How AI actually works</p>
+                <p class="subtitle">From prompt to answer, one idea at a time.</p>
+                <div class="progress">
+                  <div class="progress__label"><span>3 of 21 done</span><span class="progress__hint">ticks are saved in this browser</span></div>
+                  <span class="progress__track"><span class="progress__fill" style="width: 14%"></span></span>
+                </div>
+                <p class="path-note"><strong>Who it is for:</strong> <span class="sk sk--m"></span></p>
+                <p class="path-note"><strong>The analogy:</strong> <span class="sk sk--l"></span></p>
+                <aside class="note"><p><strong>Where this path starts:</strong> FND.01, or skip the history and start at FND.04.</p></aside>
+                <p class="label">Part 0 — How we got here</p>
+                <ul class="lesson-list">
+                  <li class="lesson"><label class="lesson__head"><input type="checkbox" class="lesson__check" disabled /><span class="lesson__id">FND.01</span><span class="lesson__title">Where it started</span></label></li>
+                  <li class="lesson"><label class="lesson__head"><input type="checkbox" class="lesson__check" disabled /><span class="lesson__id">FND.02</span><span class="lesson__title">From rules to learning</span></label></li>
+                  <li class="lesson"><label class="lesson__head"><input type="checkbox" class="lesson__check" disabled /><span class="lesson__id">FND.03</span><span class="lesson__title">The road to language models</span></label></li>
+                </ul>
+                <p class="label">Part 1 — What a model is</p>
+                <ul class="lesson-list">
+                  <li class="lesson"><label class="lesson__head"><input type="checkbox" class="lesson__check" checked disabled /><span class="lesson__id">FND.04</span><span class="lesson__title">Next token, not thinking</span></label><p class="lesson__tags"><code class="tag">next-token prediction</code> <code class="tag">confidence vs correctness</code></p></li>
+                  <li class="lesson"><label class="lesson__head"><input type="checkbox" class="lesson__check" checked disabled /><span class="lesson__id">FND.05</span><span class="lesson__title">Model vs program</span></label><p class="lesson__needs">after <a href="#">FND.04</a></p></li>
+                  <li class="lesson"><label class="lesson__head"><input type="checkbox" class="lesson__check" disabled /><span class="lesson__id">FND.07</span><span class="lesson__title">Why it hallucinates</span></label></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="p-path-b" aria-labelledby="t-path-b" tabindex="0">
+            <p class="bet">Bet: the path reads as a journey. One line from the history to today, each lesson a stop. Done stops are filled, "you are here" is in the link colour.</p>
+            <div class="frame">
+              <div class="frame__bar">site/curriculum/fnd-ai-foundations.html</div>
+              <div class="frame__page">
+                <p class="lesson-meta">AI foundations · 21 lessons · 3 done</p>
+                <p class="title">How AI actually works</p>
+                <div class="cols">
+                  <div class="cell"><p class="label">Why this path</p><span class="sk sk--l"></span><span class="sk sk--m"></span></div>
+                  <div class="cell"><p class="label">What you get</p><span class="sk sk--l"></span><span class="sk sk--s"></span></div>
+                  <div class="cell"><p class="label">How it runs</p><span class="sk sk--l"></span><span class="sk sk--m"></span></div>
+                </div>
+                <p class="label">Part 0 — How we got here</p>
+                <ul class="spine">
+                  <li><span class="mono">FND.01</span> <a href="#">Where it started</a> <span class="muted">· opens the timeline</span></li>
+                  <li><span class="mono">FND.02</span> <a href="#">From rules to learning</a></li>
+                  <li><span class="mono">FND.03</span> <a href="#">The road to language models</a></li>
+                </ul>
+                <p class="label">Part 1 — What a model is</p>
+                <ul class="spine">
+                  <li class="is-done"><span class="mono">FND.04</span> <a href="#">Next token, not thinking</a></li>
+                  <li class="is-done"><span class="mono">FND.05</span> <a href="#">Model vs program</a></li>
+                  <li class="is-done"><span class="mono">FND.06</span> <a href="#">Training vs inference</a></li>
+                  <li class="is-here"><span class="mono">FND.07</span> <a href="#">Why it hallucinates</a> <span class="muted">· you are here</span></li>
+                  <li><span class="mono">FND.08</span> <a href="#">Tokens</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Lesson page ============ -->
+        <section role="tabpanel" id="p-lesson" aria-labelledby="t-lesson" tabindex="0" hidden>
+          <div class="tabs tabs--sub" role="tablist" aria-label="Lesson page variation">
+            <button class="tab" role="tab" id="t-lesson-a" aria-controls="p-lesson-a" aria-selected="false" tabindex="-1">A · Why / What / How as labels</button>
+            <button class="tab" role="tab" id="t-lesson-b" aria-controls="p-lesson-b" aria-selected="false" tabindex="-1">B · Map first, then read</button>
+            <button class="tab" role="tab" id="t-lesson-c" aria-controls="p-lesson-c" aria-selected="true">C · Explain, then you do it <span class="pick">top pick</span></button>
+          </div>
+
+          <div role="tabpanel" id="p-lesson-a" aria-labelledby="t-lesson-a" tabindex="0" hidden>
+            <p class="bet">Bet: the structure stays visible. Each section is labelled, so you always know if you are reading the reason, the idea or the mechanism.</p>
+            <div class="frame">
+              <div class="frame__bar">site/lessons/fnd/FND.07-why-it-hallucinates.html</div>
+              <div class="frame__page frame__page--narrow">
+                <p class="lesson-meta">AI foundations · Lesson FND.07 · 6 min</p>
+                <p class="title">Why it hallucinates</p>
+                <p class="subtitle">You can explain why a fluent answer can be false.</p>
+                <p class="lesson-meta">Before this: <a href="#">FND.04</a>, <a href="#">FND.06</a></p>
+                <p class="label">Why</p>
+                <h2>The answer sounded sure and was wrong</h2>
+                <span class="sk sk--l"></span><span class="sk sk--l"></span><span class="sk sk--m"></span>
+                <p class="label">What</p>
+                <h2>A plausible continuation is not a checked fact</h2>
+                <span class="sk sk--l"></span><span class="sk sk--m"></span>
+                <aside class="note"><p><strong>Analogy.</strong> <span class="sk sk--l"></span> Where it breaks: <span class="sk sk--s"></span></p></aside>
+                <p class="label">How</p>
+                <h2>What happens, token by token</h2>
+                <span class="sk sk--l"></span><span class="sk sk--m"></span>
+                <figure><span class="sk sk--l"></span><span class="sk sk--m"></span><span class="sk sk--l"></span><figcaption>Example: a worked case, code or figure</figcaption></figure>
+                <aside class="warning"><p><strong>Where it stops being true.</strong> <span class="sk sk--m"></span></p></aside>
+                <div class="try"><p class="label">On the timeline</p><p class="row"><span class="mono">YYYY</span><span class="grow">Where this idea came from (sourced)</span><a href="#">timeline →</a></p></div>
+                <div class="try"><strong>Try it</strong><span class="sk sk--m"></span></div>
+                <p class="takeaway"><strong>Remember this:</strong> one sentence.</p>
+                <div class="quiz"><strong>Check yourself</strong><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p><span class="sk sk--m"></span><span class="sk sk--m"></span><span class="sk sk--m"></span></div>
+                <div class="done"><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" disabled /> <span>I can explain this lesson out loud, without the page.</span></label></div>
+                <p class="lesson-footer">← FND.06 Training vs inference · FND.08 Tokens →</p>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="p-lesson-b" aria-labelledby="t-lesson-b" tabindex="0" hidden>
+            <p class="bet">Bet: you see the whole lesson in ten seconds before you read it. A three-line map on top, plain headings below, the timeline in the meta line.</p>
+            <div class="frame">
+              <div class="frame__bar">site/lessons/fnd/FND.07-why-it-hallucinates.html</div>
+              <div class="frame__page frame__page--narrow">
+                <p class="lesson-meta">AI foundations · Lesson FND.07 · 6 min · timeline: YYYY</p>
+                <p class="title">Why it hallucinates</p>
+                <p class="subtitle">You can explain why a fluent answer can be false.</p>
+                <table>
+                  <tr><th>Why</th><td>Fluent answers can be false.</td></tr>
+                  <tr><th>What</th><td>A plausible continuation is not a checked fact.</td></tr>
+                  <tr><th>How</th><td>Next-token prediction never checks the world.</td></tr>
+                </table>
+                <p class="lesson-meta">Before this: <a href="#">FND.04</a>, <a href="#">FND.06</a></p>
+                <h2>The answer sounded sure and was wrong</h2>
+                <span class="sk sk--l"></span><span class="sk sk--l"></span><span class="sk sk--m"></span>
+                <h2>A plausible continuation is not a checked fact</h2>
+                <span class="sk sk--l"></span><span class="sk sk--m"></span>
+                <aside class="note"><p><strong>Analogy.</strong> <span class="sk sk--l"></span> Where it breaks: <span class="sk sk--s"></span></p></aside>
+                <h2>What happens, token by token</h2>
+                <span class="sk sk--l"></span><span class="sk sk--m"></span>
+                <figure><span class="sk sk--l"></span><span class="sk sk--m"></span><figcaption>Example</figcaption></figure>
+                <div class="try"><strong>Try it</strong><span class="sk sk--m"></span></div>
+                <p class="takeaway"><strong>Remember this:</strong> one sentence.</p>
+                <div class="quiz"><strong>Check yourself</strong><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p><span class="sk sk--m"></span><span class="sk sk--m"></span></div>
+                <p class="lesson-footer">← FND.06 · <a href="#">On the timeline</a> · FND.08 →</p>
+              </div>
+            </div>
+          </div>
+          <div role="tabpanel" id="p-lesson-c" aria-labelledby="t-lesson-c" tabindex="0">
+            <p class="bet">Bet: you learn by answering, not by reading (the Execute Program method). A short explanation, then a check you type the answer to, then the next part opens. The lesson comes back as a short review tomorrow. Keeps B's three-line map on top.</p>
+            <p class="bet">Why I pick it: the other two are ways to read a lesson. This one makes you produce the answer, and the next-day review is what makes it stick.</p>
+            <div class="frame">
+              <div class="frame__bar">site/lessons/fnd/FND.08-tokens.html</div>
+              <div class="frame__page frame__page--narrow">
+                <p class="lesson-meta"><a href="#">Curriculum</a> › <a href="#">FND</a> › FND.08 <span class="muted">(breadcrumb)</span></p>
+                <p class="lesson-meta">AI foundations · Lesson FND.08 · about 5 min · warm-up + 3 checks</p>
+                <p class="title">Tokens</p>
+                <p class="subtitle">You can explain why a model counts tokens, not words.</p>
+                <table>
+                  <tr><th>Why</th><td><span class="sk sk--m"></span></td></tr>
+                  <tr><th>What</th><td><span class="sk sk--l"></span></td></tr>
+                  <tr><th>How</th><td><span class="sk sk--m"></span></td></tr>
+                </table>
+                <p class="lesson-meta">Before this: <a href="#">FND.04</a></p>
+                <p class="label">Key terms</p>
+                <p><strong>token</strong> <span class="sk sk--m"></span> <strong>tokenizer</strong> <span class="sk sk--m"></span> <strong>next-token prediction</strong> → <a href="#">FND.04</a></p>
+                <div class="check check--right">
+                  <p class="check__ask"><strong>Warm-up, from FND.04.</strong> Recall question from an earlier lesson, answered from memory.</p>
+                  <div class="check__row"><input type="text" value="typed answer" aria-label="Warm-up answer" disabled /><button type="button" disabled>Check</button></div>
+                  <p class="check__msg">+ Right. Why, in one line.</p>
+                </div>
+
+                <h2>Why: the bill counts something you can't see</h2>
+                <span class="sk sk--l"></span><span class="sk sk--l"></span><span class="sk sk--s"></span>
+                <div class="check check--right">
+                  <p class="check__ask"><strong>Your turn.</strong> Question that asks for a number or a word.</p>
+                  <div class="check__row"><input type="text" value="typed answer" aria-label="Answer to check 1" disabled /><button type="button" disabled>Check</button></div>
+                  <p class="check__msg">+ Right. One line on why, then the next part opens.</p>
+                </div>
+
+                <h2>What: a token is a piece the model reads</h2>
+                <span class="sk sk--l"></span><span class="sk sk--m"></span>
+                <aside class="note"><p><strong>Analogy.</strong> <span class="sk sk--l"></span> Where it breaks: <span class="sk sk--s"></span></p></aside>
+                <figure>
+                  <svg viewBox="0 0 480 90" role="img" aria-label="Wireframe figure: a sentence split into six token boxes, the third box highlighted in blue">
+                    <rect x="1" y="1" width="478" height="88" rx="4" fill="#fff" stroke="#D5D8D0" />
+                    <g font-family="Monaco, Menlo, Consolas, monospace" font-size="13" fill="#4A4F5A">
+                      <rect x="20" y="28" width="62" height="34" rx="4" fill="#F2F3EF" stroke="#15171C" /><text x="51" y="50" text-anchor="middle">t1</text>
+                      <rect x="92" y="28" width="62" height="34" rx="4" fill="#F2F3EF" stroke="#15171C" /><text x="123" y="50" text-anchor="middle">t2</text>
+                      <rect x="164" y="28" width="62" height="34" rx="4" fill="#fff" stroke="#2A55E5" stroke-width="2" /><text x="195" y="50" text-anchor="middle" fill="#2A55E5">t3</text>
+                      <rect x="236" y="28" width="62" height="34" rx="4" fill="#F2F3EF" stroke="#15171C" /><text x="267" y="50" text-anchor="middle">t4</text>
+                      <rect x="308" y="28" width="62" height="34" rx="4" fill="#F2F3EF" stroke="#15171C" /><text x="339" y="50" text-anchor="middle">t5</text>
+                      <rect x="380" y="28" width="62" height="34" rx="4" fill="#F2F3EF" stroke="#15171C" /><text x="411" y="50" text-anchor="middle">t6</text>
+                    </g>
+                  </svg>
+                  <figcaption>Wireframe figure: greyscale, one blue accent on the token the text is about.</figcaption>
+                </figure>
+                <div class="check check--wrong">
+                  <p class="check__ask"><strong>Your turn.</strong> Predict what happens to a new case.</p>
+                  <div class="check__row"><input type="text" value="wrong answer" aria-label="Answer to check 2" disabled /><button type="button" disabled>Check</button></div>
+                  <p class="check__msg">− Not quite. Why that answer is wrong, in one line. Try again.</p>
+                </div>
+
+                <div class="locked">
+                  <h2>How: from text to token ids</h2>
+                  <span class="sk sk--l"></span><span class="sk sk--m"></span>
+                  <figure>
+                    <svg viewBox="0 0 480 120" role="img" aria-label="Diff figure: a prompt before and after shortening, removed part marked minus in red, kept part marked plus in green">
+                      <rect x="1" y="1" width="478" height="118" rx="4" fill="#fff" stroke="#D5D8D0" />
+                      <g font-family="Monaco, Menlo, Consolas, monospace" font-size="13">
+                        <text x="20" y="34" fill="#8A8F99">before</text>
+                        <rect x="80" y="18" width="150" height="24" rx="4" fill="#F2F3EF" stroke="#15171C" />
+                        <rect x="236" y="18" width="200" height="24" rx="4" fill="#fff" stroke="#B83F45" stroke-width="1.5" stroke-dasharray="4 3" /><text x="336" y="35" text-anchor="middle" fill="#B83F45">− removed</text>
+                        <text x="20" y="86" fill="#8A8F99">after</text>
+                        <rect x="80" y="70" width="150" height="24" rx="4" fill="#F2F3EF" stroke="#15171C" />
+                        <rect x="236" y="70" width="90" height="24" rx="4" fill="#fff" stroke="#3A9A4A" stroke-width="1.5" /><text x="281" y="87" text-anchor="middle" fill="#3A9A4A">+ kept</text>
+                      </g>
+                    </svg>
+                    <figcaption>Diff figure: red with a minus for what goes, green with a plus for what stays.</figcaption>
+                  </figure>
+                  <div class="check check--locked"><p class="check__msg">Check 3: apply it to a new case. Opens after check 2.</p></div>
+                  <aside class="warning"><p><strong>Where it stops being true.</strong> <span class="sk sk--m"></span></p></aside>
+                  <div class="try"><strong>Try it</strong> · make your own example, draw it from memory, or explain it out loud.<span class="sk sk--m"></span></div>
+                  <p class="takeaway"><strong>Remember this:</strong> one sentence.</p>
+                </div>
+
+                <div class="try"><p class="label">Review tomorrow</p><p>These three checks come back tomorrow, mixed with checks from older lessons. Answer them to keep the lesson done.</p></div>
+                <div class="try"><p class="label">On the timeline</p><p class="row"><span class="mono">YYYY</span><span class="grow">Where this idea came from (sourced)</span><a href="#">timeline →</a></p></div>
+                <div class="done"><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" disabled /> <span>I can explain this lesson out loud, without the page.</span></label></div>
+                <p class="lesson-footer">← FND.07 Why it hallucinates · FND.09 Embeddings →</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Timeline ============ -->
+        <section role="tabpanel" id="p-time" aria-labelledby="t-time" tabindex="0" hidden>
+          <div class="tabs tabs--sub" role="tablist" aria-label="Timeline variation">
+            <button class="tab" role="tab" id="t-time-a" aria-controls="p-time-a" aria-selected="true">A · Vertical journey <span class="pick">top pick</span></button>
+            <button class="tab" role="tab" id="t-time-b" aria-controls="p-time-b" aria-selected="false" tabindex="-1">B · Eras table</button>
+          </div>
+
+          <div role="tabpanel" id="p-time-a" aria-labelledby="t-time-a" tabindex="0">
+            <p class="bet">Bet: a story you scroll from top to bottom. Eras as headings, one stop per event, each linked to the lesson that teaches it. The lessons you haven't read stay visible, so you see the whole road.</p>
+            <div class="frame">
+              <div class="frame__bar">site/timeline.html</div>
+              <div class="frame__page frame__page--narrow">
+                <p class="lesson-meta">FND + AIE · one entry per lesson</p>
+                <p class="title">Where it started, where we are now</p>
+                <p class="label">Era 1 · placeholder</p>
+                <ul class="spine">
+                  <li class="is-done"><span class="mono">YYYY</span> Event, from a source <a href="#">FND.01</a><br /><span class="muted">One line on why it matters.</span></li>
+                  <li class="is-done"><span class="mono">YYYY</span> Event, from a source <a href="#">FND.02</a></li>
+                </ul>
+                <p class="label">Era 2 · placeholder</p>
+                <ul class="spine">
+                  <li class="is-done"><span class="mono">YYYY</span> Event, from a source <a href="#">FND.03</a></li>
+                  <li class="is-here"><span class="mono">YYYY</span> Event, from a source <a href="#">FND.04</a> <span class="muted">· you are here</span></li>
+                </ul>
+                <p class="label">Now</p>
+                <ul class="spine">
+                  <li><span class="mono muted">YYYY</span> <span class="muted">Event, from a source · AIE.01 · not read yet</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="p-time-b" aria-labelledby="t-time-b" tabindex="0" hidden>
+            <p class="bet">Bet: a reference you scan. A row of eras across the top, then one table per era. You can show FND, AIE or both.</p>
+            <div class="frame">
+              <div class="frame__bar">site/timeline.html</div>
+              <div class="frame__page">
+                <p class="lesson-meta">FND + AIE · one entry per lesson</p>
+                <p class="title">Where it started, where we are now</p>
+                <p class="lesson-meta">Show: <a href="#">both</a> · <a href="#">FND</a> · <a href="#">AIE</a></p>
+                <div class="cols">
+                  <div class="cell">Era 1</div><div class="cell">Era 2</div><div class="cell cell--here">Era 3 · you are here</div><div class="cell muted">Now</div>
+                </div>
+                <h2>Era 1 · placeholder</h2>
+                <table>
+                  <tr><th>Year</th><th>Event</th><th>Lesson</th><th>Why it matters</th></tr>
+                  <tr><td class="mono">YYYY</td><td>Event, from a source</td><td><a href="#">FND.01</a></td><td><span class="sk sk--m"></span></td></tr>
+                  <tr><td class="mono">YYYY</td><td>Event, from a source</td><td><a href="#">FND.02</a></td><td><span class="sk sk--m"></span></td></tr>
+                </table>
+                <h2>Era 2 · placeholder</h2>
+                <table>
+                  <tr><th>Year</th><th>Event</th><th>Lesson</th><th>Why it matters</th></tr>
+                  <tr><td class="mono">YYYY</td><td>Event, from a source</td><td><a href="#">FND.03</a></td><td><span class="sk sk--m"></span></td></tr>
+                  <tr><td class="mono">YYYY</td><td>Event, from a source</td><td><a href="#">AIE.01</a></td><td><span class="sk sk--m"></span></td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <script>
+      /* Tabs, WAI-ARIA pattern: click or arrow keys switch, Home/End jump. Works from file://. */
+      document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+        var tabs = Array.prototype.filter.call(list.children, function (el) {
+          return el.getAttribute("role") === "tab";
+        });
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute("aria-selected", String(on));
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener("click", function () { select(tab); });
+          tab.addEventListener("keydown", function (e) {
+            var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+            if (j === undefined) return;
+            e.preventDefault();
+            var next = tabs[(j + tabs.length) % tabs.length];
+            select(next);
+            next.focus();
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

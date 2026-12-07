@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Dependencies and builds, for the small builds that will live here
+node_modules/
+dist/
+.venv/
+__pycache__/
+
+# Secrets
+.env
+.env.*
+
+# Local tool state and logs
+.impeccable/
+logs/
+*.log

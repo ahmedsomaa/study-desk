@@ -1,0 +1,1068 @@
+@import url(https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap);
+
+:root {
+  --font-text: "Gentium Book Plus", Helvetica, serif;
+  --font-mono: Monaco, Menlo, Consolas, "Courier New", monospace;
+  --font-heading: var(--font-text);
+  --ink: #333;
+  --muted: #6b6b6b;
+  --link: #455d8d;
+  --link-hover: #32466d;
+  --hairline: #ccc;
+  --nav-rule: #ddd;
+  --code-ink: #3824cc;
+  --code-bg: #eee;
+  --note-bg: #f5f8fc;
+  --note-edge: #358ccb;
+  --warn-bg: #fbf6ec;
+  --warn-edge: #b07415;
+  --wrong: #8a5a0f; /* 5.92:1 on white */
+  --next-bg: #f5f7ff;
+  --table-head: #f5f5f5;
+  --selection: #dfe5f0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--ink);
+  background: #fff;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.2em;
+  line-height: 1.5;
+}
+
+.wrapper {
+  max-width: 60em;
+  margin: auto;
+  padding: 0.5em;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+/* prose links: colour plus a quiet underline, never colour alone */
+article :is(p, li, dd) a {
+  text-decoration: underline 1px #b8c2d6;
+  text-underline-offset: 0.15em;
+}
+
+article :is(p, li, dd) a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* lesson prose: about 65-70 characters a line; index pages keep 60em */
+body[data-lesson] article {
+  max-width: 34em;
+  margin-inline: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  line-height: inherit;
+}
+
+table,
+.progress__label,
+.lesson__id {
+  font-variant-numeric: tabular-nums;
+}
+
+.site-header {
+  max-width: 60em;
+  margin: auto;
+  padding: 1.5em 0.5em 0;
+  text-align: center;
+}
+
+.site-title {
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 1.6em;
+  margin: 0;
+}
+
+.site-title a {
+  color: var(--ink);
+}
+
+.site-subtitle {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0.25em 0 1em;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.6em 0;
+  border-top: 1px dashed var(--nav-rule);
+  border-bottom: 1px dashed var(--nav-rule);
+}
+
+.site-nav li {
+  display: inline;
+  margin: 0 0.6em;
+}
+
+.site-nav a:hover {
+  color: #961010;
+}
+
+article h1 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2.2em;
+  line-height: 1.15;
+  text-align: center;
+  margin: 0.4em 0 0.3em;
+  text-wrap: balance;
+}
+
+.lesson-meta,
+.lesson-footer,
+figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--muted);
+  text-align: center;
+}
+
+.lesson-meta {
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  font-size: 1.15em;
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 1.2em;
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: 1.1em;
+}
+
+h2,
+h3,
+h4 {
+  margin-block-start: 1.6em;
+  margin-block-end: 0.5em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-block-start: 2em;
+}
+
+h3 {
+  font-size: 1.1em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+h2 + h3 {
+  margin-block-start: 0.5em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+ul,
+ol {
+  padding-inline-start: 1em;
+  margin: 0 0 1em;
+}
+
+li {
+  margin-bottom: 0.35em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 1.5em 0;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+p code,
+li code,
+td code {
+  font-size: 0.9em;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 0.2em 0.4em;
+  border-radius: 2px;
+}
+
+pre {
+  background: #f7f7f7;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  line-height: 1.45;
+  font-size: 0.85em;
+}
+
+pre code {
+  font-size: 1em;
+  background: none;
+  color: var(--ink);
+  padding: 0;
+}
+
+blockquote {
+  margin: 1.2em 0;
+  padding-left: 1em;
+  border-left: 1px solid var(--hairline);
+  color: #4a4f5a;
+  font-style: italic;
+}
+
+.note,
+.warning {
+  margin: 1.4em 0;
+  padding: 0.9em 1em;
+  border-radius: 2px;
+}
+
+.note {
+  background: var(--note-bg);
+  border-left: 10px solid var(--note-edge);
+}
+
+.warning {
+  background: var(--warn-bg);
+  border-left: 10px solid var(--warn-edge);
+}
+
+.note p:last-child,
+.warning p:last-child {
+  margin-bottom: 0;
+}
+
+.try {
+  margin: 2em 0 1.5em;
+  padding: 1em 0;
+  border-block: 1px solid var(--hairline);
+}
+
+.try h2 {
+  margin-top: 0;
+  font-size: 1.15em;
+}
+
+.takeaway {
+  font-size: 1.1em;
+  border-block: 1px solid var(--hairline);
+  padding: 0.9em 0;
+  margin: 2em 0;
+}
+
+figure {
+  margin: 1.6em 0;
+  padding: 0.6em;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  text-align: center;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.5em;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+}
+
+th,
+td {
+  border: 1px solid var(--hairline);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--table-head);
+}
+
+.lesson-footer {
+  margin: 2.5em 0 3em;
+  padding-top: 1em;
+  border-top: 1px dashed var(--nav-rule);
+  display: flex;
+  gap: 1em;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.site-footer {
+  max-width: 60em;
+  margin: auto;
+  padding: 0 0.5em 2em;
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 1em;
+  }
+
+  .wrapper {
+    padding-inline: 1.25rem;
+  }
+
+  article h1 {
+    font-size: 1.7em;
+  }
+
+  .lesson-footer {
+    flex-direction: column;
+    gap: 0.4em;
+  }
+}
+
+@media print {
+  .site-nav,
+  .lesson-footer {
+    display: none;
+  }
+
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+
+/* Progress and curriculum */
+
+.progress {
+  margin: 1.4em 0 1.8em;
+}
+
+.progress__label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--ink);
+  margin-bottom: 0.45em;
+}
+
+.progress__hint {
+  color: var(--muted);
+}
+
+.progress__track {
+  display: block;
+  height: 6px;
+  background: #e4e6e0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--link);
+  transition: width 220ms ease;
+}
+
+/* Path page B: the road is one line, each lesson a stop on it */
+.lesson-list {
+  list-style: none;
+  padding: 0 0 0 1.4em;
+  margin: 0 0 1.5em 0.4em;
+  border-left: 1px solid var(--hairline);
+}
+
+.lesson {
+  position: relative;
+  padding: 0.45em 0.5em;
+}
+
+.lesson::before {
+  content: "";
+  position: absolute;
+  left: -1.4em;
+  top: 0.95em;
+  width: 9px;
+  height: 9px;
+  margin-left: -5px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.lesson:has(.lesson__check:checked)::before {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.lesson.is-next::before {
+  background: var(--link);
+  border-color: var(--link);
+}
+
+.lesson__here {
+  font-size: 0.8em;
+  color: var(--link);
+  white-space: nowrap;
+}
+
+.lesson__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  cursor: pointer;
+}
+
+.lesson__check {
+  accent-color: var(--link);
+  width: 1em;
+  height: 1em;
+  flex: none;
+  transform: translateY(2px);
+}
+
+.lesson__id {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--muted);
+  flex: none;
+}
+
+.lesson__title {
+  font-size: 1.05em;
+}
+
+/* not written yet: muted, and said in words, not colour alone */
+.lesson:not(.is-written) .lesson__title {
+  color: var(--muted);
+}
+
+.lesson__status {
+  margin-left: auto;
+  font-size: 0.8em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.lesson.is-next {
+  background: var(--next-bg); /* ink 11.8:1, link 6.1:1 on this tint */
+}
+
+.continue {
+  border-block: 1px solid var(--hairline);
+  padding: 0.7em 0;
+  margin: 1.5em 0;
+  font-size: 1.05em;
+}
+
+.continue a {
+  font-weight: 700;
+}
+
+.continue small {
+  color: var(--muted);
+  margin-left: 0.5em;
+}
+
+.lesson__tags,
+.lesson__desc {
+  margin: 0.4em 0 0 1.6em;
+  font-size: 0.95em;
+}
+
+.lesson__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 0.55em;
+}
+
+.lesson__desc {
+  color: #4a4f5a;
+}
+
+code.tag {
+  background: none;
+  padding: 0;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 0.85em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.path-note {
+  font-size: 0.95em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress__fill {
+    transition: none;
+  }
+}
+
+.lesson__needs {
+  margin: 0.3em 0 0 1.6em;
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  color: var(--muted);
+}
+
+.lesson__needs a {
+  color: var(--muted);
+  text-decoration: underline dotted;
+}
+
+.lesson__needs a:hover {
+  color: var(--link);
+}
+
+table.prereq th,
+table.prereq td {
+  font-size: 0.95em;
+}
+
+.progress-table td:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Quiz and done control, on lesson pages */
+
+.quiz {
+  margin: 2.2em 0 1.6em;
+  padding: 1.1em 0;
+  border-block: 1px solid var(--hairline);
+}
+
+.quiz h2 {
+  margin-top: 0;
+  font-size: 1.15em;
+}
+
+.quiz__intro {
+  font-size: 0.95em;
+  color: #4a4f5a;
+}
+
+.quiz__q {
+  border: 0;
+  border-bottom: 1px dashed var(--nav-rule);
+  margin: 0;
+  padding: 0.85em 0;
+  min-width: 0;
+}
+
+.quiz__q:last-of-type {
+  border-bottom: 0;
+}
+
+.quiz__prompt {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 0.45em;
+}
+
+.quiz__q label {
+  display: block;
+  padding: 0.25em 0.4em;
+  margin: 0.15em 0 0.15em 0.2em;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.quiz__q label:hover {
+  background: #f2f3ef;
+}
+
+.quiz__q input {
+  accent-color: var(--link);
+  margin-right: 0.55em;
+}
+
+.quiz__q.is-right {
+  border-left: 1px solid var(--link);
+  padding-left: 0.8em;
+}
+
+.quiz__q.is-wrong {
+  border-left: 1px solid var(--wrong);
+  padding-left: 0.8em;
+}
+
+.quiz__mark {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  color: var(--link);
+  margin-top: 0.2em;
+}
+
+.quiz__q.is-wrong .quiz__mark {
+  color: var(--wrong);
+}
+
+.quiz__why {
+  font-size: 0.95em;
+  color: #4a4f5a;
+  margin: 0.6em 0 0.2em;
+}
+
+.quiz__check,
+.check button,
+.gate button {
+  font-family: var(--font-text);
+  font-size: 1em;
+  padding: 0.4em 1.1em;
+  margin-top: 1em;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--link);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.quiz__check:hover,
+.check button:hover,
+.gate button:hover {
+  background: var(--link);
+  color: #fff;
+}
+
+.quiz__score {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: #4a4f5a;
+  margin: 0.8em 0 0;
+}
+
+.done {
+  margin: 2em 0;
+  padding: 1em 0;
+  border-block: 1px solid var(--hairline);
+}
+
+.done.is-done {
+  border-color: var(--link);
+}
+
+.done__title {
+  font-family: var(--font-text);
+  font-size: 1.05em;
+  margin: 0 0 0.5em;
+}
+
+.done__label {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  cursor: pointer;
+}
+
+.done__check {
+  accent-color: var(--link);
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  transform: translateY(2px);
+}
+
+.done__state {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  color: var(--muted);
+  margin: 0.6em 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz__q label:hover {
+    background: none;
+  }
+}
+
+/* Lesson C: map, breadcrumb, typed checks, gate */
+
+.crumbs ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.8em 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 0.4em;
+}
+
+dl.map,
+dl.terms {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35em 1em;
+  margin: 0 0 1em;
+}
+
+dl.map dt,
+dl.terms dt {
+  font-weight: 700;
+}
+
+dl.map dd,
+dl.terms dd {
+  margin: 0;
+}
+
+.check {
+  margin: 1.5em 0;
+  padding: 0.9em 0 0.9em 1em;
+  border-left: 1px solid var(--hairline);
+}
+
+.check fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.check legend {
+  padding: 0;
+  margin-bottom: 0.5em;
+  font-weight: 700;
+}
+
+.check label {
+  display: block;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.check input {
+  display: block;
+  width: 100%;
+  max-width: 28em;
+  margin: 0.25em 0 0;
+  padding: 0.35em 0.5em;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+}
+
+.check button {
+  margin-top: 0.6em;
+}
+
+.check output {
+  display: block;
+  margin-top: 0.5em;
+}
+
+.check.is-right {
+  border-left-color: var(--link);
+}
+
+.check.is-wrong {
+  border-left-color: var(--wrong);
+}
+
+.check.is-wrong output {
+  color: var(--wrong);
+}
+
+.check details {
+  margin-top: 0.5em;
+  font-size: 0.95em;
+}
+
+.check summary {
+  cursor: pointer;
+  color: var(--link);
+}
+
+.gate {
+  text-align: left;
+}
+
+.gate button {
+  margin-left: 0.5em;
+  font-size: 1em;
+}
+
+/* Timeline: one vertical line, one dot per stop */
+
+.spine {
+  list-style: none;
+  margin: 0 0 1em;
+  padding: 0 0 0 1.4em;
+  border-left: 1px solid var(--hairline);
+}
+
+.spine li {
+  position: relative;
+  margin: 0 0 0.9em;
+}
+
+.spine li::before {
+  content: "";
+  position: absolute;
+  left: -1.4em;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  margin-left: -5px;
+  border: 1px solid var(--link);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.spine li.is-done::before {
+  background: var(--link);
+}
+
+.spine .lesson__id {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  margin-right: 0.4em;
+}
+
+.timeline {
+  max-width: 40em;
+  margin-inline: auto;
+}
+
+body[data-lesson] .crumbs {
+  max-width: 34em;
+  margin-inline: auto;
+}
+
+h2 small {
+  font-size: 0.6em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.4em;
+}
+
+/* Track header rows in the road tables */
+tr.track th {
+  background: #fff;
+  text-align: left;
+  font-size: 1.05em;
+  padding-top: 1em;
+}
+
+tr.track small {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.4em;
+}
+
+/* Landing A and paths index B: cells and road rows */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14em, 1fr));
+  gap: 1em;
+  margin: 1.2em 0 1.6em;
+}
+
+.cell {
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 0.8em 1em;
+}
+
+.cell--here {
+  border-color: var(--link);
+}
+
+.cell h2,
+.cell h3 {
+  margin: 0 0 0.4em;
+  font-size: 1em;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.cell p {
+  margin: 0 0 0.4em;
+}
+
+.cell p:last-child {
+  margin-bottom: 0;
+}
+
+.track-head {
+  margin-top: 1.6em;
+}
+
+.track-head small {
+  font-size: 0.8em;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 0.4em;
+}
+
+.journey .progress__label {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+}
+
+/* Landing A: one card per road */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+  gap: 1em;
+  margin: 0.6em 0 1.4em;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 0.9em 1em;
+}
+
+.card:has(a:hover) {
+  border-color: var(--link);
+}
+
+.card h4 {
+  margin: 0;
+  font-size: 1.05em;
+  line-height: 1.3;
+}
+
+.card h4 .lesson__id {
+  margin-right: 0.3em;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.card .card__meta {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  color: var(--ink);
+}
+
+/* Landing: one bar for the whole plan, above the road cards */
+.overall {
+  margin: 1.5em 0 2em;
+}
+
+.overall .progress__label {
+  font-size: 1em;
+}
+
+.overall .progress__track {
+  height: 12px;
+}
+
+.pace__lead {
+  font-weight: 700;
+}
+
+[data-next] .progress {
+  margin-top: 0.8em;
+}
+
+.card--aside {
+  background: var(--next-bg);
+}
+
+.site-footer a {
+  color: inherit;
+}

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Model vs program — Study Desk</title>
+    <meta
+      name="description"
+      content="Why a model is not a rule list: weights as data, behaviour from training, and what you cannot read off the numbers."
+    />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.05" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.05-model-vs-program.html" aria-current="page">FND.05</a></li>
+        </ol>
+      </nav>
+      <article>
+        <p class="lesson-meta">AI foundations · Lesson FND.05 · 6 min</p>
+        <h1>Model vs program</h1>
+        <p class="subtitle">
+          After this you can say why a model has no rule list, and where its
+          behaviour actually lives.
+        </p>
+        <p class="lesson-meta">
+          Before this: <a href="FND.04-next-token-not-thinking.html">FND.04 Next token, not thinking</a>
+        </p>
+        <hr />
+
+        <p class="lede">
+          A program does what you told it to do. A model does what it learned to
+          do. Those sound similar until something goes wrong and you go looking
+          for the line of code to fix.
+        </p>
+
+        <h2>A program is rules, a model is numbers</h2>
+        <p>
+          A program is a list of instructions a person wrote. If the total is over
+          a hundred, charge shipping. The rule is visible in the file, and you can
+          change it by editing that line.
+        </p>
+        <p>
+          A model has the same skeleton every time — layers, connections, a fixed
+          shape — and then a very large pile of numbers called
+          <strong>parameters</strong> or <strong>weights</strong>. Nothing in that
+          pile says “if total &gt; 100”. The behaviour is spread across millions or
+          billions of numbers, each one nudged during training.
+        </p>
+        <p>
+          Same input, same architecture, different numbers, different behaviour.
+          The model is closer to a data file than to a script.
+        </p>
+
+        <h2>Behaviour comes from training, not from instructions</h2>
+        <p>
+          Nobody writes the rule “finish a sentence about the moon in a calm
+          voice”. The model sees an enormous amount of text and adjusts its
+          numbers so that the next token it predicts matches what actually came
+          next in that text. Do that a few trillion times and the numbers end up
+          encoding something that behaves like grammar, tone and facts.
+        </p>
+        <p>
+          The architecture decides what the model <em>can</em> learn. The training
+          decides what it <em>did</em> learn. Two models with the same shape and
+          different data are different products.
+        </p>
+
+        <h2>There is no rule list to read</h2>
+        <p>
+          This is the part that bites. In a program, one rule maps to one line. In
+          a model, one behaviour is smeared across many weights, and one weight
+          helps with many behaviours. Turn a number up and three unrelated things
+          change.
+        </p>
+        <p>
+          So “find the rule and remove it” usually has no answer. You change
+          behaviour by changing the data, the instructions at the prompt, or by
+          training again — not by editing a line.
+        </p>
+
+        <aside class="note">
+          <p>
+            <strong>Analogy.</strong> A program is a recipe card: step one, step
+            two, salt to taste. A model is a cook who has worked in ten thousand
+            kitchens and never wrote anything down. Ask for soup and you get
+            excellent soup, but there is no card to read, and asking “which line
+            made it salty?” gets you a shrug.
+          </p>
+          <p>
+            Where the analogy breaks: the cook keeps learning on the job. The
+            model's learning stops when training stops, and the weights stay
+            frozen until someone trains again.
+          </p>
+        </aside>
+
+        <aside class="warning">
+          <p>
+            <strong>Common mistake.</strong> Saying the model “learned your rule”.
+            It learned to reproduce your examples. Give it an input that sits just
+            outside them and you find out which one it actually learned.
+          </p>
+        </aside>
+
+        <h2>One small example</h2>
+        <p>
+          A rule-based spam filter has words in a list and a score. Add a word,
+          change the behaviour. A learned filter has numbers that were fit to
+          thousands of labelled emails. It catches phrasings nobody listed, and it
+          also fails on phrasings nobody listed. You cannot point at the weight
+          that decided “this one is spam” — you can only point at the whole pile
+          and say “these, together, scored it high”.
+        </p>
+
+        <div class="try">
+          <h2>Try it</h2>
+          <p>
+            Ask a model to state a rule it follows, for example: “What makes a
+            sentence a question?” Then write a sentence that breaks that stated
+            rule but is clearly still a question, and see whether the model
+            handles it. The gap between the rule it can say and the behaviour it
+            has is the whole lesson.
+          </p>
+        </div>
+
+        <p class="takeaway">
+          <strong>Remember this:</strong> a program stores instructions; a model
+          stores numbers fitted to examples. You debug a model by changing what it
+          sees, not by finding the line.
+        </p>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Where does a model keep what it learned?</legend>
+            <label><input type="radio" name="q-FND.05-1" value="a" /> In a list of if-statements</label>
+            <label><input type="radio" name="q-FND.05-1" value="b" /> In a large set of numbers, the weights</label>
+            <label><input type="radio" name="q-FND.05-1" value="c" /> In the prompt you typed</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the weights are the learned part. The architecture is the fixed shape they live in.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Why is there usually no single weight to blame for one behaviour?</legend>
+            <label><input type="radio" name="q-FND.05-2" value="a" /> Because the model is encrypted</label>
+            <label><input type="radio" name="q-FND.05-2" value="b" /> Because the behaviour only exists in the prompt</label>
+            <label><input type="radio" name="q-FND.05-2" value="c" /> Because behaviour is spread across many weights that each help with many things</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> one weight participates in many behaviours, and one behaviour uses many weights. That is why editing numbers is not like editing a line of code.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. What actually changes the behaviour of a trained model?</legend>
+            <label><input type="radio" name="q-FND.05-3" value="a" /> The input it sees, plus training again if you need a real change</label>
+            <label><input type="radio" name="q-FND.05-3" value="b" /> Renaming the model file</label>
+            <label><input type="radio" name="q-FND.05-3" value="c" /> Running it twice</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> at inference time you can only change what it sees. To change the weights, you train.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <p class="lesson-meta">
+          Sources:
+          <a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a>,
+          <a href="https://github.com/karpathy/nanoGPT">nanoGPT</a>
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="FND.04-next-token-not-thinking.html">← FND.04 Next token, not thinking</a></span>
+          <span><a href="FND.06-training-vs-inference.html">FND.06 Training vs inference →</a></span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

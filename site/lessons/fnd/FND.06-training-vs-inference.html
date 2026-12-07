@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training vs inference — Study Desk</title>
+    <meta
+      name="description"
+      content="Two jobs for the same network: learning once by updating weights, and answering forever without touching them."
+    />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body data-lesson="FND.06" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.06-training-vs-inference.html" aria-current="page">FND.06</a></li>
+        </ol>
+      </nav>
+      <article>
+        <p class="lesson-meta">AI foundations · Lesson FND.06 · 6 min</p>
+        <h1>Training vs inference</h1>
+        <p class="subtitle">
+          After this you can tell which of the two is happening, and why one costs
+          a factory and the other costs a counter.
+        </p>
+        <p class="lesson-meta">
+          Before this: <a href="FND.04-next-token-not-thinking.html">FND.04 Next token, not thinking</a>
+        </p>
+        <hr />
+
+        <p class="lede">
+          The same network does two completely different jobs. One job changes the
+          numbers. The other reads them. Mixing the two up is the source of a lot
+          of confused sentences about AI.
+        </p>
+
+        <h2>One direction, or two</h2>
+        <p>
+          A <strong>forward pass</strong> takes tokens in, runs them through the
+          layers, and produces scores for the next token. That is all a trained
+          model ever does when you use it.
+        </p>
+        <p>
+          <strong>Training</strong> does the forward pass, then compares the
+          answer to the right answer, then runs a <strong>backward pass</strong>
+          that works out how much each weight contributed to the mistake, then
+          nudges every weight a little. Thousands of times, over a lot of text.
+        </p>
+        <p>
+          <strong>Inference</strong> is only the forward pass. No comparison, no
+          backward pass, no nudging. The weights sit still.
+        </p>
+
+        <aside class="note">
+          <p>
+            <strong>Analogy.</strong> Training is writing the book. Inference is
+            reading it. Reading does not edit the pages, no matter how many people
+            read it.
+          </p>
+          <p>
+            Where the analogy breaks: a book is the same object for everyone. A
+            model's output changes with the input and with the sampling settings,
+            even though the weights did not move.
+          </p>
+        </aside>
+
+        <h2>The two halves of one answer</h2>
+        <p>
+          Inference has a shape you can feel. First the whole prompt goes through
+          the network in one pass — that is the <strong>prefill</strong>. Then the
+          model picks a token, appends it, and runs again for the next one. That
+          second part, the <strong>decode</strong>, happens one token at a time.
+        </p>
+        <p>
+          This is why the first token takes noticeably longer than the rest, and
+          why a long answer keeps streaming instead of appearing at once. It is
+          also why the cost of an answer grows with the number of tokens written,
+          not just the number you sent.
+        </p>
+
+        <figure>
+          <svg
+            viewBox="0 0 760 190"
+            role="img"
+            aria-label="Training runs a forward pass, compares with the target, runs a backward pass and updates weights. Inference runs only the forward pass, once for the prompt, then once per generated token."
+          >
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#15171C" />
+              </marker>
+            </defs>
+
+            <text x="10" y="22" font-family="Monaco, Menlo, Consolas, monospace" font-size="12" fill="#4A4F5A">TRAINING</text>
+            <rect x="10" y="34" width="120" height="46" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="70" y="62" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">forward</text>
+            <line x1="130" y1="57" x2="161" y2="57" stroke="#15171C" stroke-width="1.5" marker-end="url(#a2)" />
+            <rect x="165" y="34" width="120" height="46" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="225" y="62" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">compare</text>
+            <line x1="285" y1="57" x2="316" y2="57" stroke="#15171C" stroke-width="1.5" marker-end="url(#a2)" />
+            <rect x="320" y="34" width="120" height="46" rx="4" fill="#fff" stroke="#F27A30" stroke-width="1.5" />
+            <text x="380" y="62" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">backward</text>
+            <line x1="440" y1="57" x2="471" y2="57" stroke="#15171C" stroke-width="1.5" marker-end="url(#a2)" />
+            <rect x="475" y="34" width="150" height="46" rx="4" fill="#F5F7FF" stroke="#2A55E5" stroke-width="1.5" />
+            <text x="550" y="62" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">update weights</text>
+
+            <text x="10" y="122" font-family="Monaco, Menlo, Consolas, monospace" font-size="12" fill="#4A4F5A">INFERENCE</text>
+            <rect x="10" y="134" width="120" height="46" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="70" y="162" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">forward</text>
+            <line x1="130" y1="157" x2="161" y2="157" stroke="#15171C" stroke-width="1.5" marker-end="url(#a2)" />
+            <rect x="165" y="134" width="150" height="46" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="240" y="156" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">pick a token</text>
+            <text x="240" y="172" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="11" fill="#4A4F5A">then again</text>
+            <line x1="315" y1="157" x2="346" y2="157" stroke="#15171C" stroke-width="1.5" marker-end="url(#a2)" />
+            <rect x="350" y="134" width="130" height="46" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+            <text x="415" y="162" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">repeat</text>
+            <text x="500" y="162" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">weights never move</text>
+          </svg>
+          <figcaption>One loop changes the weights. The other only reads them.</figcaption>
+        </figure>
+
+        <h2>What this means in practice</h2>
+        <p>
+          Training is a one-off capital cost: hardware for weeks, a big electricity
+          bill, a new set of weights at the end. Inference is a per-use cost: one
+          forward pass per request, plus one per generated token.
+        </p>
+        <p>
+          It also explains a support question you will hear: “why did the model
+          forget our conversation overnight?” It didn't forget. Nothing was
+          written. The conversation was never part of the weights, and it is not
+          kept anywhere unless your app keeps it.
+        </p>
+
+        <aside class="warning">
+          <p>
+            <strong>Common mistake.</strong> Thinking a long chat teaches the model.
+            It does not, until someone fine-tunes or trains again. Until then the
+            model sees only what you resend in this request.
+          </p>
+        </aside>
+
+        <div class="try">
+          <h2>Try it</h2>
+          <p>
+            Ask for a 20-word answer, time it, then ask for a 300-word answer and
+            time that. The gap is mostly decode steps: one forward pass per extra
+            token. Then ask the short question again — the second answer is not
+            faster because it “learned” the first one. Nothing changed.
+          </p>
+        </div>
+
+        <p class="takeaway">
+          <strong>Remember this:</strong> training changes the weights and happens
+          once; inference reads them and happens per token. Use does not teach.
+        </p>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What extra step does training have that inference does not?</legend>
+            <label><input type="radio" name="q-FND.06-1" value="a" /> A prompt</label>
+            <label><input type="radio" name="q-FND.06-1" value="b" /> A backward pass that updates the weights</label>
+            <label><input type="radio" name="q-FND.06-1" value="c" /> A network connection</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> inference is the forward pass only. Training adds comparison with a target, a backward pass, and a weight update.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Why does the first token arrive before the rest?</legend>
+            <label><input type="radio" name="q-FND.06-2" value="a" /> The model warms up</label>
+            <label><input type="radio" name="q-FND.06-2" value="b" /> The first token is cheaper to compute</label>
+            <label><input type="radio" name="q-FND.06-2" value="c" /> The prompt is processed in one pass, then tokens are generated one at a time</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> prefill handles the whole prompt together. Decode then runs a pass per generated token, which is why the text streams.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. You have a long chat and the model seems to forget the start. What happened?</legend>
+            <label><input type="radio" name="q-FND.06-3" value="a" /> Nothing was learned; older text is no longer resent or no longer fits</label>
+            <label><input type="radio" name="q-FND.06-3" value="b" /> The model unlearned it while answering</label>
+            <label><input type="radio" name="q-FND.06-3" value="c" /> The weights were updated mid-chat</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the conversation lives in the request, not in the weights. Drop it from the request and the model has never seen it.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <p class="lesson-meta">
+          Sources:
+          <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy, Let's build GPT</a>,
+          <a href="https://github.com/karpathy/nanoGPT">nanoGPT</a>
+        </p>
+
+        <footer class="lesson-footer">
+          <span><a href="FND.05-model-vs-program.html">← FND.05 Model vs program</a></span>
+          <span><a href="FND.07-why-it-hallucinates.html">FND.07 Why it hallucinates →</a></span>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

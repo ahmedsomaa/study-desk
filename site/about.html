@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Study Desk</title>
+    <meta name="description" content="What Study Desk is, why it exists, and how to use it well." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="site-title"><a href="index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="curriculum/index.html">Paths</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <article>
+        <h1>About Study Desk</h1>
+        <p class="subtitle">What it is, why it exists, and how to get the most from it.</p>
+        <hr />
+
+        <h2>What it is</h2>
+        <p>Study Desk is a personal course, written one lesson at a time. It covers four paths: AI, Backend &amp; Systems, Frontend &amp; Design, and Business. Each path has roads, each road is an ordered list of lessons, and each lesson teaches one to three ideas in about five minutes.</p>
+        <p>It is a study repo, not a product. The pages are plain HTML, CSS and JavaScript. There is no build step, no account and no server: everything you tick stays in your own browser.</p>
+
+        <h2>Why it exists</h2>
+        <p>It was made to learn AI, agentic workflow, AI-powered apps, frontend performance, design engineering, system design and building a company, and to learn them in a way that can be checked. Reading a course is easy to mistake for knowing it. Here, a lesson only counts when you can explain it out loud without the page.</p>
+        <p>Every claim in a lesson comes from a source you can open, named at the bottom of the page and listed in <a href="../docs/RESOURCES.md">RESOURCES.md</a>. If no source covers a claim, the lesson does not make it.</p>
+
+        <h2>How it is organised</h2>
+        <dl class="map">
+          <dt>Path</dt><dd>One of four areas, such as AI. <a href="curriculum/index.html">Paths</a> lists them all.</dd>
+          <dt>Road</dt><dd>An ordered list of lessons inside a path, with a three-letter prefix, such as FND for AI Foundations.</dd>
+          <dt>Lesson</dt><dd>One page with an id such as <code>FND.04</code>. A lesson that needs another one says <em>after FND.03</em>; nothing else is a prerequisite.</dd>
+          <dt>Timeline</dt><dd>Part of the AI path. Each AI history lesson adds a stop, from 1950 to today. Open it from the AI cards on the home page.</dd>
+        </dl>
+
+        <h2>How a lesson works</h2>
+        <p>Every lesson runs Why, What, How. It starts with a problem, then the plain idea and an analogy, then the mechanism with a worked example, then where the idea stops being true. The method is modelled on Execute Program: explain a little, make you answer, then go on. The research behind each step is in <a href="../docs/RESOURCES.md">RESOURCES.md</a>, under “How the lessons teach”.</p>
+        <p>Inside a lesson you type answers to three checks. The next part opens once you answer. A wrong answer gets a hint and a second try; after that the answer opens. Answered checks come back for review on a later day, mixed with checks from other lessons, on the <a href="curriculum/index.html#review">Paths page</a>.</p>
+
+        <h2>How to use it well</h2>
+        <ol>
+          <li>Start on the home page. <strong>Continue learning</strong> shows the next lesson you have not ticked.</li>
+          <li>Do the reviews that are due before a new lesson. They are on the Paths page.</li>
+          <li>Answer each check before you open its answer. Typing your own answer first is the point of the check.</li>
+          <li>Do the <em>Try it</em> part. It takes about ten minutes and is where the idea becomes yours.</li>
+          <li>Tick a lesson done only when you can explain it out loud without the page. Written is not done.</li>
+          <li>Take one lesson per sitting. Paths run in parallel, so you can switch roads whenever you like.</li>
+        </ol>
+
+        <h2>Your pace</h2>
+        <p>When you tick a lesson, the site stores the date. The home page counts the lessons you ticked in the last 7 and the last 28 days, turns the 28-day count into a weekly average, and divides the lessons left by that average to estimate a finish date.</p>
+        <p>It is an estimate from your own recent weeks, not a target. Ticks made before dates were stored have no date, so they count towards progress but not towards pace.</p>
+
+        <h2>Where your progress lives</h2>
+        <p>Ticks, answers, review dates and quiz scores are saved in this browser's <code>localStorage</code>. Nothing is sent anywhere. Opening the site from disk and from <code>localhost</code> gives two separate stores, and clearing site data clears your ticks. The record that survives a new browser is <a href="../docs/PROGRESS.md">PROGRESS.md</a> in the repo.</p>
+
+        <h2>Run it</h2>
+        <p>Open <code>site/index.html</code> straight from disk, or serve the repo root and open <code>http://localhost:3000/site/</code>:</p>
+        <pre><code class="language-sh">bunx serve .</code></pre>
+        <p>Serve the root, not <code>site/</code>: the pages link to files in <code>docs/</code>.</p>
+
+        <h2>License</h2>
+        <p>The code and text are released under the <a href="../LICENSE">MIT License</a>.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../LICENSE">MIT License</a></p>
+    </footer>
+  </body>
+</html>

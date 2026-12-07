@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tool calling — Study Desk</title>
+    <meta name="description" content="Tool calling lets the model return a structured request to call a function. Your code executes it, sends the result back, and the model answers." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.05" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li>
+          <li><a href="AIE.05-tool-calling.html" aria-current="page">AIE.05</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.05 · about 5 min · 3 checks</p>
+          <h1>Tool calling</h1>
+          <p class="subtitle">After this you can trace one tool call end to end: the schema you send, the <code>tool_use</code> block you get back, and the <code>tool_result</code> you return.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.03-structured-output.html">AIE.03 Structured output</a> · see also <a href="../agt/AGT.02-tools-what-a-model-can-call.html">AGT.02 Tools</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A model can write “check order 1042”, but it cannot touch your database.</dd>
+            <dt>What</dt><dd>Tool calling is a structured request: the model fills a tool form, your code runs it.</dd>
+            <dt>How</dt><dd>You send tool schemas, read <code>tool_use</code> blocks, run the function, and return <code>tool_result</code> blocks.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>tool schema</dfn></dt><dd>The JSON Schema that describes a tool's name, what it does, and the input it accepts.</dd>
+            <dt><dfn>tool_use block</dfn></dt><dd>A block in the model's reply that asks to run a tool, with an id, name and input object.</dd>
+            <dt><dfn>tool_result block</dfn></dt><dd>The block your code sends back, tied to a <code>tool_use_id</code>, carrying the tool's output.</dd>
+            <dt><a href="../agt/AGT.02-tools-what-a-model-can-call.html">tool use</a></dt><dd>from AGT.02</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.05-0" data-accept="schema|json schema|shape" data-hint="Not yet. AIE.03: what do you send so the reply has a fixed shape?">
+            <fieldset>
+              <legend>From AIE.03: what do you send with the request to make the model's reply follow a fixed shape?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A JSON schema (in <code>output_config.format</code>). Tool calling uses the same idea for inputs: you describe the shape, and the model fills it in.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: words are not actions</h2>
+          <p>Your shop bot gets “Where is order 1042?” The model can answer in perfect English, but it cannot open your orders table. If you ask it to “just answer”, it will guess.</p>
+          <p>You need a safe handoff: the model decides <em>which</em> lookup to do and with <em>which</em> input, and your code does the lookup. The model stays on the text side; your server stays on the real side.</p>
+          <form class="check" data-check="AIE.05-1" data-accept="code|your code|server|app|application|my code|our code" data-hint="Not yet. The model only returns text blocks. Who can run a database query?">
+            <fieldset>
+              <legend>Your turn. The model returns a request to call <code>get_order</code> with <code>{ "id": "1042" }</code>. Who runs the database query?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Your code does. The Claude docs: the model returns “a structured call that your application runs (client tools) or that Anthropic runs (server tools)”. A model writes requests; it does not run your database.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a form the model fills</h2>
+          <p>The docs define it directly: “Tool use (also called function calling) lets Claude call functions that you define or that Anthropic provides.” Claude decides when to call a tool “based on the user's request and the tool's description.”</p>
+          <p>Think of each tool as a paper form. You publish the form: its name, what it is for, and which fields it needs. The model reads the form and fills it when the user's request matches. It does not grab your keyboard.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A parts counter at a garage. The mechanic (model) writes a slip: “part 1042, quantity 1”. The clerk (your code) checks the slip, fetches the part, and hands back the result.</p>
+            <p>Where the analogy breaks: a clerk can refuse a bad slip. A model can also produce a bad or unsafe slip, so your code must check inputs before it acts (AIE.06 and AIE.11 go there).</p>
+          </aside>
+          <form class="check" data-check="AIE.05-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why is a tool call more like a filled form than like the model “having access” to your system?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The model only produces a structured request (name and input). It has no direct access. Your code receives that request, decides whether to allow it, runs it, and sends back the result.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: schema, tool_use, tool_result</h2>
+          <p>One round trip has four moves. This example uses a client tool (your code runs it).</p>
+<pre><code class="language-ts">// tool-call.ts — run with: bun run tool-call.ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+
+const tools: Anthropic.Tool[] = [
+  {
+    name: "get_order",
+    description: "Look up one order by its id.",
+    input_schema: {
+      type: "object",
+      properties: { id: { type: "string", description: "Order id, like 1042" } },
+      required: ["id"],
+    },
+  },
+];
+
+const first = await client.messages.create({
+  model: "claude-opus-5-5",
+  max_tokens: 512,
+  tools,
+  messages: [{ role: "user", content: "Where is order 1042?" }],
+});
+
+// 1) model asks to use the tool
+const call = first.content.find((b) => b.type === "tool_use");
+if (!call || call.type !== "tool_use") throw new Error("no tool call");
+
+// 2) your code runs it
+const result = call.input.id === "1042" ? "Left warehouse Monday." : "Not found.";
+
+// 3) send the result back, tied by tool_use_id
+const second = await client.messages.create({
+  model: "claude-opus-5-5",
+  max_tokens: 512,
+  tools,
+  messages: [
+    { role: "user", content: "Where is order 1042?" },
+    { role: "assistant", content: first.content },
+    { role: "user", content: [{ type: "tool_result", tool_use_id: call.id, content: result }] },
+  ],
+});
+
+const text = second.content.find((b) => b.type === "text");
+console.log(text?.type === "text" ? text.text : "");</code></pre>
+          <ol>
+            <li><strong>Send the schema.</strong> <code>name</code>, <code>description</code>, <code>input_schema</code>. The description matters; it is how the model decides.</li>
+            <li><strong>Read the request.</strong> When the model wants a tool, the reply has <code>stop_reason: "tool_use"</code> and a <code>tool_use</code> block with <code>id</code>, <code>name</code>, <code>input</code>.</li>
+            <li><strong>Run it yourself.</strong> Your code checks the input and executes the real work.</li>
+            <li><strong>Return a tool_result.</strong> Send the result back with the matching <code>tool_use_id</code>, then let the model write the final answer.</li>
+          </ol>
+          <form class="check" data-check="AIE.05-3" data-accept="tool_use_id|id|match|matching id|same id" data-hint="Not yet. The model may ask for more than one tool. What links a result to the right request?">
+            <fieldset>
+              <legend>Your turn. The model returns two <code>tool_use</code> blocks. What must each <code>tool_result</code> include so Claude can match them up?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The matching <code>tool_use_id</code>. Each tool result points back to the tool_use block it answers, so the model knows which result belongs to which call.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A tool call is not permission. The model can pick the wrong tool, pass bad input, or ask for something harmful. Client tools run in your app, so your code must validate inputs and decide what is allowed. Also, “tool calling” is not “the model did it”: you still own execution, errors, and retries (next lesson).</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>On paper, design one tool for a notes app: name, one-sentence description, and an <code>input_schema</code> with one required field. Then write a fake <code>tool_use</code> block and the <code>tool_result</code> you would return. Check that the ids match.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> tool calling is a request form — the model fills it, your code checks it and runs it.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What makes the model choose a tool?</legend>
+            <label><input type="radio" name="q-AIE.05-1" value="a" /> The tool runs itself when imported</label>
+            <label><input type="radio" name="q-AIE.05-1" value="b" /> The user's request and the tool's description/schema</label>
+            <label><input type="radio" name="q-AIE.05-1" value="c" /> A random pick among all tools</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say Claude decides when to call a tool based on the user's request and the tool's description. Good names and descriptions matter.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. When a client tool is called, where does the code run?</legend>
+            <label><input type="radio" name="q-AIE.05-2" value="a" /> In your application</label>
+            <label><input type="radio" name="q-AIE.05-2" value="b" /> Inside the model weights</label>
+            <label><input type="radio" name="q-AIE.05-2" value="c" /> Always on Anthropic's servers</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> client tools run in your application. Server tools run on Anthropic's infrastructure. The difference is where code executes.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. What ties a <code>tool_result</code> to the request it answers?</legend>
+            <label><input type="radio" name="q-AIE.05-3" value="a" /> The model guesses by order only</label>
+            <label><input type="radio" name="q-AIE.05-3" value="b" /> The tool's file name</label>
+            <label><input type="radio" name="q-AIE.05-3" value="c" /> The <code>tool_use_id</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> every tool result includes the <code>tool_use_id</code> of the tool_use block it answers, so results match requests.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Claude docs, Tool use overview</a> ·
+            <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use">Claude docs, How to implement tool use</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AIE.04-streaming.html" rel="prev">← AIE.04</a>
+            <a href="AIE.06-tool-failure.html" rel="next">AIE.06 Tool failure →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

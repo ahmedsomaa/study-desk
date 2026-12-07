@@ -1066,3 +1066,41 @@ tr.track small {
 .site-footer a {
   color: inherit;
 }
+
+/* Lesson page spacing: breadcrumb centred with the header, gate as its own block, sources as a readable list */
+.crumbs {
+  margin-bottom: 1.75em;
+}
+
+.crumbs ol {
+  justify-content: center;
+}
+
+article > header .lesson-meta + h1 {
+  margin-top: 0.4em;
+}
+
+.gate {
+  margin: 1.5em 0 2.5em;
+  text-align: left;
+}
+
+.gate button {
+  display: block;
+  margin: 0.8em 0 0;
+  font-size: 1.25em; /* the note is 0.8em; this brings the button back to body size, like Check */
+}
+
+article > footer > .lesson-meta {
+  margin: 2.5em 0 0;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-text);
+  font-size: 0.9em;
+  line-height: 1.6;
+  text-align: left;
+}
+
+article > footer > .lesson-footer {
+  margin-top: 1.5em;
+}

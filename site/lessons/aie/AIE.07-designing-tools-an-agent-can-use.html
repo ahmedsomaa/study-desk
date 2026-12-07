@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Designing tools an agent can use — Study Desk</title>
+    <meta name="description" content="Good agent tools are few, well named, and return useful context. Design for the model's next decision, not for your API's shape." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.07" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li>
+          <li><a href="AIE.07-designing-tools-an-agent-can-use.html" aria-current="page">AIE.07</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.07 · about 5 min · 3 checks</p>
+          <h1>Designing tools an agent can use</h1>
+          <p class="subtitle">After this you can pick better tool boundaries: fewer tools, clear names, and results that help the model choose the next step.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.05-tool-calling.html">AIE.05 Tool calling</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A tool can be valid and still hard for an agent to use well.</dd>
+            <dt>What</dt><dd>Good tools are designed around agent tasks: clear purpose, clear names, useful results.</dd>
+            <dt>How</dt><dd>Prefer fewer task-shaped tools, namespace names, return meaningful context, and test with real prompts.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>tool boundary</dfn></dt><dd>What one tool is responsible for, and what it is not.</dd>
+            <dt><dfn>namespacing</dfn></dt><dd>Putting a service or resource prefix in a tool name so similar tools do not blur together.</dd>
+            <dt><dfn>meaningful context</dfn></dt><dd>Result data the model can reason with, not just internal ids and noise.</dd>
+            <dt><a href="AIE.05-tool-calling.html">tool schema</a></dt><dd>from AIE.05</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.07-0" data-accept="description|schema|name" data-hint="Not yet. AIE.05: the model decides based on the request and what tool info?">
+            <fieldset>
+              <legend>From AIE.05: besides the user's request, what helps the model decide which tool to call?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The tool's description and schema (and its name). The model chooses from what you publish about the tool.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: more tools can mean worse choices</h2>
+          <p>You expose every API endpoint as a tool: <code>list_users</code>, <code>list_events</code>, <code>create_event</code>, <code>list_contacts</code>, <code>get_contact</code>, <code>search_contacts</code>... The model now has many near matches. It picks badly, calls twice, or misses the right one.</p>
+          <p>Anthropic's "Writing effective tools for agents" says it plainly: "More tools don't always lead to better outcomes." The job is not to mirror your backend. The job is to give the agent good moves.</p>
+          <form class="check" data-check="AIE.07-1" data-accept="no|not always|worse|confus" data-hint="Not yet. More choices can make picking harder.">
+            <fieldset>
+              <legend>Your turn. If you add more tools, does that always make the agent better? (answer and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. More tools can create overlap and confusion. The agent may pick the wrong one or take extra steps. Better tools beat more tools.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: design for the next decision</h2>
+          <p>A tool is part of the model's interface to the world. So design it from the agent's task, not from your database tables.</p>
+          <p>Anthropic gives concrete examples: instead of <code>list_contacts</code>, offer <code>search_contacts</code> or <code>message_contact</code>. Instead of three low-level scheduling tools, offer one <code>schedule_event</code> tool that finds availability and schedules the event.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A kitchen for a cook, not a hardware store. Give the tools that match the job, in reach, with clear labels.</p>
+            <p>Where the analogy breaks: a cook can look around the room. A model only sees the tool names, descriptions, schemas, and results you give it.</p>
+          </aside>
+          <form class="check" data-check="AIE.07-2">
+            <fieldset>
+              <legend>Your turn. Why is <code>search_contacts</code> often better than <code>list_contacts</code> for an agent?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It matches the task ("find Sam") and returns a smaller, useful result. <code>list_contacts</code> dumps too much data and forces extra steps.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four practical rules</h2>
+          <ol>
+            <li><strong>Pick fewer, better tools.</strong> One task-shaped tool can replace several low-level calls.</li>
+            <li><strong>Namespace names.</strong> Use names like <code>asana_projects_search</code> or <code>jira_search</code> so similar tools do not collide.</li>
+            <li><strong>Return meaningful context.</strong> Prefer names and clear statuses over opaque ids alone. Anthropic suggests avoiding low-level clutter like raw internal ids when a human-meaningful field works better.</li>
+            <li><strong>Make errors and limits useful.</strong> Return actionable errors. Support pagination/filtering/truncation so results fit context.</li>
+          </ol>
+<pre><code class="language-ts">// better: task-shaped, namespaced, clear input
+{
+  name: "calendar_schedule_event",
+  description: "Find an open slot and schedule a meeting with a person.",
+  input_schema: {
+    type: "object",
+    properties: {
+      person_email: { type: "string", description: "Person to meet" },
+      duration_minutes: { type: "number" },
+      topic: { type: "string" }
+    },
+    required: ["person_email", "duration_minutes", "topic"]
+  }
+}</code></pre>
+          <p>Then test with real prompts. Anthropic recommends evaluations where each prompt has a verifiable outcome.</p>
+          <form class="check" data-check="AIE.07-3" data-accept="name|namespac|prefix" data-hint="Not yet. Two services both have search. How do you tell them apart?">
+            <fieldset>
+              <legend>Your turn. You have search tools for Jira and Asana. What naming trick keeps them clear?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Namespace them, like <code>jira_search</code> and <code>asana_search</code> (or by resource). The prefix tells the model which system it is touching.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A neat tool set still needs evaluation. A "task-shaped" tool can hide needed control, and a vague description can still mislead. Anthropic's guidance is to prototype, run real tasks, and measure outcomes.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Take a messy API with 6 endpoints. Group them into 2 or 3 agent tools. For each, write: name, one-line description, and the one result field the model most needs.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> design tools for the agent's decision, not for your API's shape.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What is Anthropic's warning about tool count?</legend>
+            <label><input type="radio" name="q-AIE.07-1" value="a" /> Always expose every endpoint</label>
+            <label><input type="radio" name="q-AIE.07-1" value="b" /> More tools don't always lead to better outcomes</label>
+            <label><input type="radio" name="q-AIE.07-1" value="c" /> Tools should never be namespaced</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> too many overlapping tools make selection harder. Pick fewer, clearer tools.</p>
+          </fieldset>
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. Which is more task-shaped for "book a meeting"?</legend>
+            <label><input type="radio" name="q-AIE.07-2" value="a" /> <code>schedule_event</code></label>
+            <label><input type="radio" name="q-AIE.07-2" value="b" /> <code>list_users</code>, <code>list_events</code>, <code>create_event</code> as the only options</label>
+            <label><input type="radio" name="q-AIE.07-2" value="c" /> <code>database_query</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> one tool that matches the user task reduces steps and confusion.</p>
+          </fieldset>
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. Why return meaningful context instead of only opaque ids?</legend>
+            <label><input type="radio" name="q-AIE.07-3" value="a" /> IDs are illegal in JSON</label>
+            <label><input type="radio" name="q-AIE.07-3" value="b" /> The model cannot read numbers</label>
+            <label><input type="radio" name="q-AIE.07-3" value="c" /> The model needs context to pick the next step</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> results are feedback. Clear names/statuses help the model reason; opaque ids often force another lookup.</p>
+          </fieldset>
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Anthropic, Writing effective tools for agents</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AIE.06-tool-failure.html" rel="prev">← AIE.06</a>
+            <a href="AIE.08-mcp.html" rel="next">AIE.08 MCP →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

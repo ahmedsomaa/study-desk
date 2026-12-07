@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex: AGENTS.md and its config file — Study Desk</title>
+    <meta name="description" content="Codex reads AGENTS.md for what to do and config.toml for what it may do: discovery order, approval_policy and sandbox_mode." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.22" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.22-codex-agents-md-and-its-config.html" aria-current="page">AGT.22</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.22 · about 6 min · 3 checks</p>
+          <h1>Codex: AGENTS.md and its config file</h1>
+          <p class="subtitle">After this you can say which AGENTS.md files Codex loads in a folder, and which settings in its config file decide what Codex is allowed to do.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.21-codex-what-it-is-and-where.html">AGT.21 Codex: what it is and where it runs</a> and <a href="../../curriculum/agt-agentic-workflow.html#AGT.37">AGT.37 AGENTS.md and CLAUDE.md</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A rules file asks; it doesn't stop anything. Codex keeps the asking and the stopping in two files.</dd>
+            <dt>What</dt><dd><code>AGENTS.md</code> says what to do; <code>config.toml</code> says what Codex may do.</dd>
+            <dt>How</dt><dd>Walk the folders for AGENTS.md, then set <code>approval_policy</code> and <code>sandbox_mode</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.19-opencode-reads-your-claude-md.html">AGENTS.md</a></dt><dd>from AGT.19: a markdown rules file several agents read.</dd>
+            <dt><dfn>config.toml</dfn></dt><dd>Codex's settings file. “Codex stores user-level configuration at <code>~/.codex/config.toml</code>.”</dd>
+            <dt><dfn>approval policy</dfn></dt><dd>“Controls when Codex pauses for approval before executing commands.”</dd>
+            <dt><dfn>sandbox mode</dfn></dt><dd>“Sandbox policy for filesystem and network access during command execution.”</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.22-0" data-accept="cli|codex cli|ide|extension|terminal" data-hint="Not yet. Two surfaces run on your machine. Which one lives in your terminal?">
+            <fieldset>
+              <legend>From AGT.21: which Codex surface works in your terminal, with your files and installed tools?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The Codex CLI. The IDE extension also runs on your machine, inside your editor.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: rules ask, settings stop</h2>
+          <p>This repo already has an <code>AGENTS.md</code>. The Codex docs open with: “Codex reads <code>AGENTS.md</code> files before doing any work.” So your rules reach Codex with no extra work.</p>
+          <p>But <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">AGT.04</a> showed that a rule the model reads is a request. “Never touch files outside this repo” in <code>AGENTS.md</code> is a sentence the model may follow. A setting that blocks the write is something else.</p>
+          <form class="check" data-check="AGT.22-1" data-accept="no|not|doesn t|does not" data-hint="Not yet. Codex checks AGENTS.override.md, AGENTS.md, then the fallback names you list. Is CLAUDE.md on that list by default?">
+            <fieldset>
+              <legend>Your turn. A folder has only a <code>CLAUDE.md</code>. You haven't changed any Codex setting. Does Codex read it? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. In each folder Codex checks <code>AGENTS.override.md</code>, then <code>AGENTS.md</code>, then the fallback names in <code>project_doc_fallback_filenames</code>. Other names are ignored. That differs from opencode in AGT.19.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: two files, two jobs</h2>
+          <p><code>AGENTS.md</code> is what Codex should do. <code>config.toml</code> is what Codex is allowed to do: which model, when to ask you first, and what the sandbox lets commands touch.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A job brief and a door badge. The brief says “work on the payments page”. The badge decides which doors open. A worker can ignore the brief; they can't walk through a door the badge doesn't open.</p>
+            <p>Where the analogy breaks: the badge only covers commands Codex runs. The sandbox is a policy for “command execution”. It doesn't make the model's choices better.</p>
+          </aside>
+          <p>Codex finds <code>AGENTS.md</code> files in two places:</p>
+          <ul>
+            <li><strong>Global:</strong> in <code>~/.codex</code>. “Codex reads <code>AGENTS.override.md</code> if it exists. Otherwise, Codex reads <code>AGENTS.md</code>.”</li>
+            <li><strong>Project:</strong> “Starting at the project root (typically the Git root), Codex walks down to your current working directory.” It takes at most one file per folder.</li>
+          </ul>
+          <p>The files are joined from the root down. “Files closer to your current directory override earlier guidance because they appear later in the combined prompt.” Codex stops adding files once the total reaches <code>project_doc_max_bytes</code>, 32 KiB by default.</p>
+          <form class="check" data-check="AGT.22-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does the <code>AGENTS.md</code> in <code>services/payments/</code> beat the one at the root when you work in that folder?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Codex joins the files from the root down to your folder, so the nearer file comes last in the prompt, and later guidance overrides earlier guidance.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: set the badge</h2>
+          <p>The user file is <code>~/.codex/config.toml</code>. A project can add its own <code>.codex/config.toml</code>, but “Codex loads project <code>.codex/</code> layers only when you trust the project.” CLI flags beat project files, which beat your user file.</p>
+          <p>Three keys do most of the work. The values below are from the Config Reference:</p>
+          <pre><code class="language-toml"># ~/.codex/config.toml
+approval_policy = "on-request"   # or "never" for non-interactive runs
+sandbox_mode = "workspace-write" # or "read-only", "danger-full-access"
+
+# My own choice, not a docs default: let Codex read CLAUDE.md too
+project_doc_fallback_filenames = ["CLAUDE.md"]</code></pre>
+          <p>The last line uses a documented setting with my own value. Check that it worked, from the repo root, with the command the docs give:</p>
+          <pre><code class="language-bash">codex --ask-for-approval never "Summarize the current instructions."</code></pre>
+          <form class="check" data-check="AGT.22-3" data-accept="read only|read-only|readonly" data-hint="Not yet. Look at the three sandbox_mode values. Which one never writes?">
+            <fieldset>
+              <legend>Your turn. You want Codex to look at a repo and run commands, but never change a file. Which <code>sandbox_mode</code> value?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>read-only</code>. As their names say, <code>workspace-write</code> lets commands write in the workspace and <code>danger-full-access</code> gives full access.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Setting names and values change. The Config Reference already marks two: “<code>untrusted</code> is unsupported, and <code>on-failure</code> is deprecated.” This lesson names no model on purpose; check the <a href="https://learn.chatgpt.com/codex/config-file/config-reference">Config Reference</a> before you copy a line. And the 32 KiB cap is silent: a long root file can push a nearer file out of the prompt.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Open this repo in the Codex CLI with <code>sandbox_mode = "read-only"</code>. Run the summarize command above and compare what Codex says with <code>AGENTS.md</code>. Then ask it to create a file and write down what happens.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Codex reads <code>AGENTS.md</code> from the root down to your folder for what to do, and <code>config.toml</code> for what it may do; only the config is enforced.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. One folder has both <code>AGENTS.override.md</code> and <code>AGENTS.md</code>. What does Codex load from it?</legend>
+            <label><input type="radio" name="q-AGT.22-1" value="a" /> Both</label>
+            <label><input type="radio" name="q-AGT.22-1" value="b" /> Only <code>AGENTS.override.md</code></label>
+            <label><input type="radio" name="q-AGT.22-1" value="c" /> Only <code>AGENTS.md</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Codex checks the override first and “includes at most one file per directory.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. A repo has <code>.codex/config.toml</code>. When does Codex load it?</legend>
+            <label><input type="radio" name="q-AGT.22-2" value="a" /> Only when you trust the project</label>
+            <label><input type="radio" name="q-AGT.22-2" value="b" /> Always</label>
+            <label><input type="radio" name="q-AGT.22-2" value="c" /> Never; only the user file counts</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “For security, Codex loads project <code>.codex/</code> layers only when you trust the project.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. Which file enforces what Codex may do?</legend>
+            <label><input type="radio" name="q-AGT.22-3" value="a" /> <code>AGENTS.md</code></label>
+            <label><input type="radio" name="q-AGT.22-3" value="b" /> <code>CLAUDE.md</code></label>
+            <label><input type="radio" name="q-AGT.22-3" value="c" /> <code>config.toml</code>, through <code>approval_policy</code> and <code>sandbox_mode</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>AGENTS.md</code> is instructions the model reads. The config sets the approval and sandbox policy Codex applies to commands.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://learn.chatgpt.com/codex/agent-configuration/agents-md">Codex docs, AGENTS.md</a> ·
+            <a href="https://learn.chatgpt.com/codex/config-file/config-basic">Config Basics</a> ·
+            <a href="https://learn.chatgpt.com/codex/config-file/config-reference">Config Reference</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.21-codex-what-it-is-and-where.html" rel="prev">← AGT.21</a>
+            <a href="AGT.23-build-one-task-three-agents.html" rel="next">AGT.23 Build: one task, three agents →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When to stop the agent — Study Desk</title>
+    <meta name="description" content="Know the signs of a loop, drift, or a task you would finish faster by hand, and the controls to stop, rewind or start over." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.11" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.11-when-to-stop-the-agent.html" aria-current="page">AGT.11</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.11 · about 5 min · 3 checks</p>
+          <h1>When to stop the agent</h1>
+          <p class="subtitle">After this you can spot three signs that an agent run should stop, loops, drift, and a task faster by hand, and pick the right control for each: Esc, /rewind or /clear.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.10-the-pr-step.html">AGT.10 The PR step</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Agents cost per message and their errors compound, so a bad run gets worse the longer it goes.</dd>
+            <dt>What</dt><dd>Stopping is a step of the loop, with three signs to watch for.</dd>
+            <dt>How</dt><dd><kbd>Esc</kbd> to stop, <code>/rewind</code> to roll back, <code>/clear</code> to start over, or close it and do it by hand.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>drift</dfn></dt><dd>The agent heading somewhere you didn't intend, one reasonable step at a time.</dd>
+            <dt><dfn>stopping condition</dfn></dt><dd>A limit that ends a run whatever the model thinks, such as a maximum number of iterations.</dd>
+            <dt><dfn>checkpoint</dfn></dt><dd>A restore point for the files Claude edits; every prompt you send creates one.</dd>
+            <dt><a href="../fnd/FND.10-context-window.html">context window</a></dt><dd>from FND.10: what the model can see; it is rebuilt on every request.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.11-0" data-accept="person|human|me|you|a person|myself" data-hint="Not yet. Who signs off on what you can&#x27;t take back?">
+            <fieldset>
+              <legend>Your turn. From memory: who should take the merge step of an unattended run?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A person. The docs end the unattended checklist with “a person approving the merge”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a bad run gets worse</h2>
+          <p>Anthropic's “Building effective agents” names the cost of letting a model drive: “The autonomous nature of agents means higher costs, and the potential for compounding errors.” Each wrong step becomes the input to the next one.</p>
+          <p>The Claude Code docs give the picture for an unwatched run: you “find out the next morning that it spent the whole night building on the wrong assumption.”</p>
+          <form class="check" data-check="AGT.11-1">
+            <fieldset>
+              <legend>Your turn. You have corrected the same mistake twice and it is still wrong. Predict what a third correction in the same conversation does.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Probably not much. The docs: a third correction “mostly adds to a conversation that already contains two failed attempts for Claude to keep re-reading.” The fix is <code>/clear</code> and one better prompt.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: stopping is part of the loop</h2>
+          <p>Anthropic's article says it is “common to include stopping conditions (such as a maximum number of iterations)”, and that agents can “pause for human feedback at checkpoints or when encountering blockers.” Stopping is designed in, not a failure.</p>
+          <p>Three signs say stop:</p>
+          <ul>
+            <li><strong>A loop.</strong> The same fix fails again, or you have corrected the same thing twice.</li>
+            <li><strong>Drift.</strong> The agent is working on something you did not ask for. The docs' advice: “Watch the first minute, press <kbd>Esc</kbd> the moment Claude drifts”.</li>
+            <li><strong>Faster by hand.</strong> You already know the exact edit. Anthropic recommends “finding the simplest solution possible”, which “might mean not building agentic systems at all.” Spotting this one is your own judgment; no doc gives a threshold.</li>
+          </ul>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A satnav that keeps saying “recalculating” on the same roundabout. At some point you pull over and read the map.</p>
+            <p>Where the analogy breaks: the satnav does not move the road. The agent changes your files while it circles, so stopping is half the job; you may also need to undo.</p>
+          </aside>
+          <form class="check" data-check="AGT.11-2">
+            <fieldset>
+              <legend>Your turn. In your own words: what is the difference between a loop and drift?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>In a loop the agent repeats the same failing move toward the right goal. In drift each step looks reasonable but the goal itself has moved away from what you asked. A loop needs a new prompt; drift needs an early <kbd>Esc</kbd> and a redirect.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four controls</h2>
+          <ol>
+            <li><kbd>Esc</kbd> “stops Claude mid-action and keeps everything up to that point, so you can redirect without losing work.” Use it for drift.</li>
+            <li><code>/rewind</code>, or <kbd>Esc</kbd> twice on an empty prompt, opens the rewind menu. Pick an earlier prompt and choose “Restore code and conversation”, “Restore conversation” or “Restore code”. Use it when the last few steps went wrong.</li>
+            <li><code>/clear</code> starts over. After two failed corrections, the docs say <code>/clear</code> “plus one new prompt that folds in what you learned works better almost every time.” Use it for a loop.</li>
+            <li>For runs nobody watches, set the stopping condition up front: <code>--max-turns</code>, <code>--max-budget-usd</code> or a spend limit.</li>
+          </ol>
+          <p>A worked case. You ask for a date-format fix. In the first minute the agent starts rewriting the date library wrapper: drift, so <kbd>Esc</kbd>, and “only change formatDate”. It then fails the same test twice: a loop, so <code>/clear</code> with a prompt that names the failing case. If the fix is one line you can already see, close the session and type it. Sessions and rewind in depth are AGT.14.</p>
+          <form class="check" data-check="AGT.11-3" data-accept="no|not|nope|isn t|is not" data-hint="Not yet. Which edits do checkpoints track?">
+            <fieldset>
+              <legend>Your turn. The agent changed a config file only with a shell <code>sed</code> command, never with its file tools. You run <code>/rewind</code> and restore code. Is the config file restored? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The checkpointing docs: “A file that only Bash commands changed isn't tracked and stays as it is.” Use git to revert it.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Checkpoints are not version control. Files changed only by shell commands are not tracked, edits made by most subagents are not restored, and restoring code “can discard changes you or another session made” to a file Claude edited. Commit before a risky run. And a run that simply stops short is not a reason to quit: the docs say to type <code>continue</code>.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>For your next three agent tasks, keep one rule: after two failed corrections, <code>/clear</code> and write one better prompt. Write down for each task whether you stopped, which sign you saw, which control you used, and whether doing it by hand would have been faster.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> <kbd>Esc</kbd> for drift, <code>/clear</code> after two failed corrections, <code>/rewind</code> to undo, and your own hands when you already know the edit.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Claude starts refactoring a file you did not mention, one minute in. What does the docs' advice say to do?</legend>
+            <label><input type="radio" name="q-AGT.11-1" value="a" /> Let it finish, then rewind</label>
+            <label><input type="radio" name="q-AGT.11-1" value="b" /> Press Esc and redirect</label>
+            <label><input type="radio" name="q-AGT.11-1" value="c" /> Run /clear immediately</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “press Esc the moment Claude drifts”. Esc keeps the work so far, so you can redirect.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. Why is a third correction in the same conversation usually worse than /clear plus a new prompt?</legend>
+            <label><input type="radio" name="q-AGT.11-2" value="a" /> The conversation keeps two failed attempts that Claude re-reads</label>
+            <label><input type="radio" name="q-AGT.11-2" value="b" /> Claude Code blocks a third correction</label>
+            <label><input type="radio" name="q-AGT.11-2" value="c" /> /clear makes the model larger</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs: it “mostly adds to a conversation that already contains two failed attempts for Claude to keep re-reading.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. Which of these does /rewind reliably undo?</legend>
+            <label><input type="radio" name="q-AGT.11-3" value="a" /> A file changed only by a shell command</label>
+            <label><input type="radio" name="q-AGT.11-3" value="b" /> A database migration the agent ran</label>
+            <label><input type="radio" name="q-AGT.11-3" value="c" /> Edits Claude made with its own file tools in your conversation</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Checkpoints track Claude's file-editing tools. Shell-only changes and outside effects are not tracked.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a> ·
+            <a href="https://code.claude.com/docs/en/checkpointing.md">Claude Code docs, Checkpointing</a> ·
+            <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents (2024)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.10-the-pr-step.html" rel="prev">← AGT.10 The PR step</a>
+            <a href="AGT.12-the-context-window-and-what-fills.html" rel="next">AGT.12 The context window and what fills it →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

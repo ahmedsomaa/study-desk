@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The context window and what fills it — Study Desk</title>
+    <meta name="description" content="What Claude Code loads into context before and while you work, what compaction keeps, and why prompt caching makes a stable prefix cheap." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.12" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.12-the-context-window-and-what-fills.html" aria-current="page">AGT.12</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.12 · about 5 min · 3 checks</p>
+          <h1>The context window and what fills it</h1>
+          <p class="subtitle">After this you can list what fills Claude Code's context before and while you work, say what survives <code>/compact</code>, and explain why some actions make the next turn slow and costly.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.03-claude-code-what-it-is-and.html">AGT.03 Claude Code: what it is and its parts</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Every turn re-sends the whole session, so a long session gets slow and costly.</dd>
+            <dt>What</dt><dd>Context fills in layers; prompt caching reuses the part that did not change.</dd>
+            <dt>How</dt><dd>Watch it with <code>/context</code>, shrink it with <code>/compact</code> or <code>/clear</code>, and avoid the actions that break the cache mid-task.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="../fnd/FND.10-context-window.html">context window</a></dt><dd>from FND.10: the desk the model can see; rebuilt on every request.</dd>
+            <dt><dfn>compaction</dfn></dt><dd>Replacing the conversation history with a summary, by hand with <code>/compact</code> or automatically when the window gets full.</dd>
+            <dt><dfn>prompt caching</dfn></dt><dd>The API reusing the start of a request, the prefix, that it processed recently, instead of processing it again.</dd>
+            <dt><dfn>cache TTL</dfn></dt><dd>Time to live: how long an idle cache survives before it expires.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.12-0" data-accept="no|resent|re sent|sent again|rebuilt|every request|each request" data-hint="Not yet. Think back to FND.10: what happens to the desk on each request?">
+            <fieldset>
+              <legend>Your turn. From memory: does the model remember your last message between two requests? (yes or no, and what happens instead)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The caching docs: “The model doesn't remember anything between requests, so Claude Code re-sends the full context”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: every turn carries the whole session</h2>
+          <p>Each message you send makes a new API request. That request holds the system prompt, your project context, “every prior message and tool result, and your new message.” The longer the session, the bigger every request.</p>
+          <p>The docs walk through one example session. By the time the user runs <code>/compact</code>, 22,225 tokens are in use. The docs call these counts illustrative; yours depend on your CLAUDE.md, MCP servers and file sizes.</p>
+          <p>Two things go wrong as it grows. Old talk “crowds out the files you need next and costs tokens on every message.” And some actions throw away the work already done on the start of the request.</p>
+          <form class="check" data-check="AGT.12-1" data-accept="slow|slower|uncached|no cache|cache miss|expensive|costly|reprocess|recompute|whole history" data-hint="Not yet. Each model keeps its own cache. What does the new model have cached for this conversation?">
+            <fieldset>
+              <legend>Your turn. Halfway through a task you run <code>/model</code> and switch models. Predict what the next turn is like.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Slower and more expensive. “Each model has its own cache,” so the next request “reads the entire conversation history with no cache hits, even though the content is identical.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: layers, and a cached prefix</h2>
+          <p>Context fills in three layers, ordered so the parts that rarely change come first:</p>
+          <ul>
+            <li><strong>System prompt:</strong> core instructions and tool definitions. Changes when the set of tools changes.</li>
+            <li><strong>Project context:</strong> <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">CLAUDE.md</a>, auto memory, unscoped rules. Changes at session start, or after <code>/clear</code> or <code>/compact</code>.</li>
+            <li><strong>Conversation:</strong> your messages, Claude's replies, tool results. Changes every turn.</li>
+          </ul>
+          <p>Prompt caching matches the start of each request against what the API recently processed. “The match is exact, so a change anywhere in the prefix recomputes everything after it.” A new message lands at the end, so the layers above it stay cached.</p>
+          <figure>
+            <svg viewBox="0 0 600 150" role="img" aria-label="Three turns as growing bars. In each turn the earlier part of the request is read from the cache and only the newest part, shown in blue, is processed.">
+              <text x="10" y="34" font-family="Gentium Book Plus, serif" font-size="13" fill="#4A4F5A">turn 1</text>
+              <rect x="70" y="20" width="200" height="22" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="10" y="74" font-family="Gentium Book Plus, serif" font-size="13" fill="#4A4F5A">turn 2</text>
+              <rect x="70" y="60" width="200" height="22" fill="#F2F3EF" stroke="#8A8F99" />
+              <rect x="270" y="60" width="110" height="22" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="10" y="114" font-family="Gentium Book Plus, serif" font-size="13" fill="#4A4F5A">turn 3</text>
+              <rect x="70" y="100" width="310" height="22" fill="#F2F3EF" stroke="#8A8F99" />
+              <rect x="380" y="100" width="110" height="22" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="225" y="145" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">grey: read from cache</text>
+              <text x="440" y="145" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#2A55E5">blue: new, processed</text>
+            </svg>
+            <figcaption>Each request repeats the last one and adds the newest exchange at the end. Only the new part is processed in full.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A cashier who remembers the running total of your basket. Add an item at the end and only that item gets scanned.</p>
+            <p>Where the analogy breaks: change any earlier item and the cashier rescans everything after it, and walks away if you stand idle too long. The cache expires after a period of inactivity: five minutes, or one hour on some plans and settings.</p>
+          </aside>
+          <form class="check" data-check="AGT.12-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does a change to the tool list cost more than a long new message?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Tool definitions sit in the system prompt, at the very start. The cache matches the prefix exactly, so a change there makes everything after it recompute. A new message only adds to the end, so the rest stays cached.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: what loads, what survives, what to do</h2>
+          <p><strong>Before you type,</strong> CLAUDE.md, auto memory, MCP tool names and skill descriptions load. <strong>As Claude works,</strong> each file read adds to context, path-scoped rules load next to matching files, and hook output lands too. A <a href="AGT.03-claude-code-what-it-is-and.html">subagent</a> reads in its own window and sends back “only the summary and a small metadata trailer”.</p>
+          <p><strong>On compaction,</strong> the conversation becomes a summary. The project-root CLAUDE.md and auto memory are re-injected from disk. Claude Code “re-reads up to five, most recently modified first” of the files Claude read or edited. Path-scoped rules and nested CLAUDE.md files are summarized away until a matching file is touched again.</p>
+          <p>A worked case, from the docs' example. Before <code>/compact</code>: 22,225 tokens. After: 17,095, made of the startup rows, a 1,725-token summary, four files re-read and one skill body. Your controls:</p>
+          <ul>
+            <li><code>/context</code> shows a live breakdown of what is using context.</li>
+            <li><code>/compact focus on the auth bug fix</code> keeps what you choose in the summary.</li>
+            <li><code>/clear</code> between unrelated tasks.</li>
+            <li>Send big research to a subagent so the file contents stay out of your window.</li>
+          </ul>
+          <form class="check" data-check="AGT.12-3" data-accept="5|five" data-hint="Not yet. There is a fixed cap on how many files come back after compaction.">
+            <fieldset>
+              <legend>Your turn. Claude read and edited eight files in a session, then it compacts. How many of them does Claude Code re-read right after?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Up to five, the most recently modified first. A file over 5,000 tokens comes back as a path reference only, shown as <code>Referenced file</code>.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Compaction itself breaks the conversation cache, because the new short history shares no prefix with the old one. While the cache is warm the summary request is cheap; after a long break it reprocesses the whole history uncached, “why <code>/compact</code> costs the most when you resume an old session.” To abandon a path, <code>/rewind</code> instead: it goes back to a prefix that is already cached.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Start a session and run <code>/context</code> before your first prompt. Ask Claude to read three files and run it again. Then run <code>/compact</code> with a focus and run it a third time. Write the three numbers down and name the biggest category each time.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> every turn re-sends the whole session; caching makes the unchanged start cheap, so pick your model up front and compact at a natural break, not mid-task.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. Which of these keeps the prompt cache intact?</legend>
+            <label><input type="radio" name="q-AGT.12-1" value="a" /> Switching models with /model</label>
+            <label><input type="radio" name="q-AGT.12-1" value="b" /> Running /compact</label>
+            <label><input type="radio" name="q-AGT.12-1" value="c" /> Sending a new message</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> A new message is appended at the end, so the prefix still matches. A model switch and compaction both change what the request starts with.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. A rule file has <code>paths:</code> frontmatter. What happens to it on compaction?</legend>
+            <label><input type="radio" name="q-AGT.12-2" value="a" /> It is summarized away and reloads when a matching file is touched</label>
+            <label><input type="radio" name="q-AGT.12-2" value="b" /> It is re-injected from disk at once</label>
+            <label><input type="radio" name="q-AGT.12-2" value="c" /> It is deleted from disk</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Path-scoped rules load into message history, so compaction summarizes them. Claude Code reloads them on demand.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Why does a subagent help your main context?</legend>
+            <label><input type="radio" name="q-AGT.12-3" value="a" /> It deletes old messages</label>
+            <label><input type="radio" name="q-AGT.12-3" value="b" /> Its file reads stay in its own window; only a summary comes back</label>
+            <label><input type="radio" name="q-AGT.12-3" value="c" /> It makes the model's window larger</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The subagent works in “its own separate context window”, and only the summary and a small trailer return.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/context-window.md">Claude Code docs, Explore the context window</a> ·
+            <a href="https://code.claude.com/docs/en/prompt-caching.md">Claude Code docs, How Claude Code uses prompt caching</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.11-when-to-stop-the-agent.html" rel="prev">← AGT.11 When to stop the agent</a>
+            <a href="AGT.13-permission-modes-and-plan-mode.html" rel="next">AGT.13 Permission modes and plan mode →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

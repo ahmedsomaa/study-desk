@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One real task a month — Study Desk</title>
+    <meta name="description" content="A monthly routine: take one real task through the whole loop and fill in a task log, so your setup changes from what happened, not from what you remember." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.44" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.44-one-real-task-a-month.html" aria-current="page">AGT.44</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.44 · about 5 min · 3 checks</p>
+          <h1>One real task a month</h1>
+          <p class="subtitle">After this you can run one real task through the whole loop, fill in a task log as you go, and turn what the log shows into one change to your setup.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.06-one-loop-written-down.html">AGT.06 One loop, written down</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>What you remember about a run is not what happened, and your setup should change from what happened.</dd>
+            <dt>What</dt><dd>Once a month, one real task goes through every step of the loop, with a log filled in during the run.</dd>
+            <dt>How</dt><dd>Copy the template, fill one line per step, then make one change from what the log shows.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>task log</dfn></dt><dd>A short note, written during the run, of what each step of the loop left behind and what you had to correct.</dd>
+            <dt><dfn>real task</dfn></dt><dd>Work you would do anyway, in a repo you care about. Not a demo picked because it will go well.</dd>
+            <dt><a href="AGT.06-one-loop-written-down.html">task loop</a></dt><dd>from AGT.06: explore, plan, implement, verify, review, PR.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.44-0" data-accept="verify|verification|the verify step" data-hint="Not yet. Which step asks for proof that the change works?">
+            <fieldset>
+              <legend>Your turn. From memory: in the AGT.06 loop, which step comes right after implement?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Verify. Explore, plan, implement, verify, review, PR. Verify is where a command runs and you read what it printed.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: memory edits the run</h2>
+          <p>After a session you remember the result, not the three times you had to correct the agent. So the same correction comes back next month.</p>
+          <p>The Claude Code docs say what to do with those corrections. Your <code>CLAUDE.md</code> should hold “Anything you've had to correct twice already”. You can only follow that advice if you counted.</p>
+          <p>The docs also say to “watch the first few runs of anything new before trusting it unattended.” A log is how watching turns into something you can read later.</p>
+          <form class="check" data-check="AGT.44-1">
+            <fieldset>
+              <legend>Your turn. You finish a run and write the log the next day, from memory. Predict which part of the log comes out most wrong.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The corrections: how many there were and what each one was about. The result is easy to remember; the small steering is what fades, and it is the part that tells you what to put in <code>CLAUDE.md</code>.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: one task, the whole loop, written down</h2>
+          <p>Once a month, pick one real task and take it through every step of your loop. No skipped plan, no skipped review. Fill in a task log while you work.</p>
+          <p>“Once a month” is my own choice, not a sourced number. It is often enough to notice drift in your setup and rare enough to do properly. Pick your own rhythm, then keep it.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A pilot's logbook. Each flight gets a line, written at the time, not reconstructed at the end of the year.</p>
+            <p>Where the analogy breaks: a logbook mostly proves hours. Your log exists to change something. An entry that leads to no change to your setup was only half done.</p>
+          </aside>
+          <form class="check" data-check="AGT.44-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why must the task be real work, not a demo you pick because it will go well?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A demo hides the gaps you are looking for: missing context, a missing check, a rule the agent breaks. Only a task with real mess in it shows where your setup fails.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the template</h2>
+          <p>Copy this into a note before you start. Fill each line when that step ends, not after.</p>
+          <pre><code class="language-text">Task log — YYYY-MM
+Task:          one line, in my own words
+Done means:    the test, command or screenshot that proves it
+Session:       name, so I can find it again
+1. Explore     what it read; what it got wrong about the repo
+2. Plan        approved as is / edited (what I changed)
+3. Implement   files touched; anything outside the plan
+4. Verify      command run + result
+5. Review      findings I fixed / findings I skipped
+6. PR          link; what I rewrote in the description
+Corrections:   each one, one line; mark any I made twice
+Cost:          time, and tokens or spend if I measured it
+Change:        the one thing I add to CLAUDE.md, a skill or a hook</code></pre>
+          <p>Three commands from the docs make the log easier. A real task often spans more than one sitting: <code>claude --continue</code> “resumes the most recent session in the current directory”, and <code>/rename oauth-migration</code> names a session so <code>claude --resume oauth-migration</code> picks it up later. If Claude opened the PR, <code>claude --from-pr 1234</code> finds the sessions linked to it. For the cost line, see <a href="AGT.36-measure-cost-per-task.html">AGT.36 Measure cost per task</a>.</p>
+          <p>A worked entry. Task: fix a date that shows a day early for users west of UTC. Done means: a new test with a fixed timezone passes. Corrections: “use bun test, not npm test”, twice. Change: one line in <code>CLAUDE.md</code> with the test command. The docs agree: if your repo has a check, “the single most useful line in your CLAUDE.md is the command that runs it.”</p>
+          <form class="check" data-check="AGT.44-3" data-accept="hook|a hook|stop hook|pretooluse|posttooluse" data-hint="Not yet. A CLAUDE.md line is a guideline. What does Claude Code run every time?">
+            <fieldset>
+              <legend>Your turn. Three monthly logs in a row show the agent edited the migrations folder, which must never happen, even though <code>CLAUDE.md</code> says not to. Where does that rule go now?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A hook (or a deny rule). The docs: “If something has to happen every time, make it a hook, a deny rule, or a managed setting. CLAUDE.md is for guidelines”. Their own example is a <code>PreToolUse</code> hook that blocks edits under <code>migrations/</code>.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> One task a month is a sample of one. A log tells you what happened in that run, not what usually happens, so don't rebuild your setup from a single bad day. Wait until a correction repeats. And a log records what went wrong, not why; digging into one failure is <a href="AGT.45-one-failure-a-month.html">AGT.45</a>.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick this month's task now: one real ticket or bug you would do anyway. Copy the template, fill the first three lines before you start the agent, and the rest as each step ends. When you finish, make the one change on the last line, and put next month's date in your calendar.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> One real task a month, every step of the loop, a log written during the run, and one change to your setup at the end.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. When should you fill in each line of the task log?</legend>
+            <label><input type="radio" name="q-AGT.44-1" value="a" /> At the end of the month</label>
+            <label><input type="radio" name="q-AGT.44-1" value="b" /> When that step of the loop ends</label>
+            <label><input type="radio" name="q-AGT.44-1" value="c" /> Only if the run fails</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Memory keeps the result and drops the corrections. Writing during the run keeps both.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. By the docs, which correction belongs in CLAUDE.md?</legend>
+            <label><input type="radio" name="q-AGT.44-2" value="a" /> Every correction you ever made</label>
+            <label><input type="radio" name="q-AGT.44-2" value="b" /> A description of your file layout</label>
+            <label><input type="radio" name="q-AGT.44-2" value="c" /> One you have had to make twice already</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs list “Anything you've had to correct twice already”, and say Claude reads the repo itself, so layout does not belong there.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. A task spans three evenings. How do you pick the same session up by name?</legend>
+            <label><input type="radio" name="q-AGT.44-3" value="a" /> /rename it, then claude --resume with that name</label>
+            <label><input type="radio" name="q-AGT.44-3" value="b" /> Start a new session and paste the old chat</label>
+            <label><input type="radio" name="q-AGT.44-3" value="c" /> You can't; sessions are lost on exit</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Claude Code saves every conversation locally; <code>/rename</code> names it and <code>claude --resume &lt;name&gt;</code> picks it up.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a> ·
+            <a href="https://code.claude.com/docs/en/common-workflows.md">Claude Code docs, Common workflows</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.43-when-not-to-use-an-agent.html" rel="prev">← AGT.43 When not to use an agent</a>
+            <a href="AGT.45-one-failure-a-month.html" rel="next">AGT.45 One failure a month →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

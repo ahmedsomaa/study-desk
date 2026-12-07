@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>opencode: what it is — Study Desk</title>
+    <meta name="description" content="opencode is an open source coding agent that runs in a terminal, desktop app or web app, with models from many providers. Its built-in agents: build, plan, general and explore." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.18" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.18-opencode-what-it-is.html" aria-current="page">AGT.18</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.18 · about 5 min · 3 checks</p>
+          <h1>opencode: what it is</h1>
+          <p class="subtitle">After this you can say what opencode is, how it differs from Claude Code, and when to use its build agent or its plan agent.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.17-make-it-yours-output-styles-status.html">AGT.17 Make it yours: output styles, status line, keys</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Claude Code runs Claude models. Sometimes you want the same kind of agent with a different model.</dd>
+            <dt>What</dt><dd>opencode is an open source coding agent that works with models from many providers.</dd>
+            <dt>How</dt><dd>Install it, connect a provider, pick a model, then switch between its build and plan agents.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>opencode</dfn></dt><dd>An open source coding agent, in a terminal, a desktop app or a web app.</dd>
+            <dt><dfn>provider</dfn></dt><dd>The company or server that runs the model the agent talks to.</dd>
+            <dt><dfn>primary agent</dfn></dt><dd>In opencode, the agent that “runs as the main agent for a session”.</dd>
+            <dt><a href="AGT.15-custom-subagents.html">subagent</a></dt><dd>from AGT.03 and AGT.15; in opencode it runs “only in a child session”.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.18-0" data-accept="plan|plan mode" data-hint="Not yet. Which Claude Code mode lets the agent read and propose, but not edit?">
+            <fieldset>
+              <legend>From AGT.13: which Claude Code mode explores and proposes a plan before any file is edited?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Plan mode. Hold on to it: opencode has a whole agent built around the same idea.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: one agent, one family of models</h2>
+          <p>Claude Code is the agent you use every day. It talks to Claude models, and your Pro plan pays for them.</p>
+          <p>Now say you want to try a free model on a small task, or a model running on your own laptop. Claude Code is not built for that. You need an agent whose loop does not belong to one model company.</p>
+          <p>The opencode docs say it in one line: “OpenCode is an open source coding agent.” The providers page adds that it “includes a provider and model catalog from models.dev.”</p>
+          <form class="check" data-check="AGT.18-1" data-accept="provider|a provider|model|a model|credentials|key|api key|login|sign in|connect" data-hint="Not yet. The agent has a loop and tools. What is it missing that Claude Code ships with built in?">
+            <fieldset>
+              <legend>Your turn. An agent is not tied to any one model company. Before it can do any work, what do you have to give it?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A provider and a model: you connect an account or a key, then pick a model. In opencode that is <code>/connect</code>, then <code>/models</code>.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: the same loop, a model you choose</h2>
+          <p>opencode runs the same agent loop you met in <a href="AGT.01-agent-agentic-and-the-agent-loop.html">AGT.01</a>: the model reads, calls tools, looks at the result and goes again. The docs say it is “available as a terminal-based interface, desktop app, or web app.”</p>
+          <p>What changes is who supplies the model. You connect a provider, and opencode lists the models that provider offers. AGT.20 shows the free and cheap ones.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Claude Code is a car sold with its own engine. opencode is the same kind of car with an empty engine bay: you choose the engine.</p>
+            <p>Where the analogy breaks: a new engine only changes speed. A new model changes how the car drives. It can read the same rules and still make different choices, so the same task can end with a different diff.</p>
+          </aside>
+          <p>opencode ships with four built-in agents. Two are primary, two are subagents:</p>
+          <table>
+            <caption>opencode's built-in agents, quoted from the Agents page</caption>
+            <thead>
+              <tr><th scope="col">Agent</th><th scope="col">Kind</th><th scope="col">What the docs say</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>build</code></th><td>primary</td><td>“Default coding agent.”</td></tr>
+              <tr><th scope="row"><code>plan</code></th><td>primary</td><td>“Explores and plans without editing normal project files.”</td></tr>
+              <tr><th scope="row"><code>general</code></th><td>subagent</td><td>“Handles research and multi-step work with broad tool access, but cannot launch more subagents.”</td></tr>
+              <tr><th scope="row"><code>explore</code></th><td>subagent</td><td>“Searches and reads code or web sources without editing files.”</td></tr>
+            </tbody>
+          </table>
+          <form class="check" data-check="AGT.18-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why start a new task in <code>plan</code> and only then switch to <code>build</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The plan agent reads and proposes without editing project files, so you can check the plan before anything changes. Build is the agent that edits, so it runs after you agree. It is the same habit as AGT.07, plan before edits.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: install, connect, switch</h2>
+          <p>The docs give several install methods. One of them:</p>
+          <pre><code class="language-bash">curl -fsSL https://opencode.ai/v2/install | bash</code></pre>
+          <p>Then, inside a project folder:</p>
+          <ol>
+            <li>Run <code>opencode</code>. The CLI page: “Run the CLI in a project to open the full-screen terminal interface.”</li>
+            <li>Run <code>/connect</code>, choose a provider, and enter its credentials.</li>
+            <li>Run <code>/models</code> and pick a model.</li>
+            <li>Press <kbd>Shift+Tab</kbd> to cycle agents, or run <code>/agents</code>. Start in <code>plan</code>, ask for a plan, read it, then cycle to <code>build</code>.</li>
+            <li>If a step goes wrong, <code>/undo</code> will “revert the latest user message and the work that followed it.” <code>/redo</code> brings it back.</li>
+          </ol>
+          <p>You can also write your own agent. A markdown file in <code>.opencode/agents/&lt;name&gt;.md</code> works for one project; <code>~/.config/opencode/agents/&lt;name&gt;.md</code> works for all of them. A new custom agent is primary by default.</p>
+          <form class="check" data-check="AGT.18-3" data-accept="plan|the plan agent" data-hint="Not yet. You want to be the main agent in the session, and you want no edits. Which primary agent never edits normal project files?">
+            <fieldset>
+              <legend>Your turn. You open a repo you have never seen and want a written plan for a bug fix, with no files changed. Which built-in primary agent do you use?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>plan</code>. It explores and plans without editing normal project files. <code>explore</code> also doesn't edit, but it is a subagent, not the agent you talk to.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> “Without editing” is not a sandbox. The Agents page says the plan agent “may write OpenCode plan files when asked, and shell commands remain permission-controlled.” Build goes further: “Tools and access outside the workspace are allowed by default.” Read what each agent may do before you hand it a real repo, and check the docs again, because defaults change between versions.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Install opencode and open it in a throwaway folder with two or three files. Connect any provider you already have. Ask the plan agent what it would change to add a README. Read the plan, cycle to build, let it write the file, then run <code>/undo</code> and watch the file go away.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> opencode is an open source coding agent where you choose the provider and the model; its plan agent proposes, its build agent edits.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Which opencode agent is the “default coding agent”?</legend>
+            <label><input type="radio" name="q-AGT.18-1" value="a" /> plan</label>
+            <label><input type="radio" name="q-AGT.18-1" value="b" /> build</label>
+            <label><input type="radio" name="q-AGT.18-1" value="c" /> explore</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> build is the default coding agent. Plan proposes without editing project files; explore is a read-only subagent.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. What is the main thing opencode gives you that Claude Code doesn't?</legend>
+            <label><input type="radio" name="q-AGT.18-2" value="a" /> An agent loop with tools</label>
+            <label><input type="radio" name="q-AGT.18-2" value="b" /> A terminal interface</label>
+            <label><input type="radio" name="q-AGT.18-2" value="c" /> A choice of provider and model</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> both are agents with tools in a terminal. opencode lets you connect a provider and pick a model from its catalog.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. How do you move between the build and plan agents in the terminal interface?</legend>
+            <label><input type="radio" name="q-AGT.18-3" value="a" /> Shift+Tab, or <code>/agents</code></label>
+            <label><input type="radio" name="q-AGT.18-3" value="b" /> <code>/connect</code></label>
+            <label><input type="radio" name="q-AGT.18-3" value="c" /> Restart opencode with a flag</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the TUI page says “Press Shift+Tab to cycle agents”, or you choose one with <code>/agents</code>. <code>/connect</code> adds a provider.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://opencode.ai/docs">opencode docs, Intro</a> ·
+            <a href="https://opencode.ai/docs/agents">Agents</a> ·
+            <a href="https://opencode.ai/docs/providers">Providers</a> ·
+            <a href="https://opencode.ai/docs/tui">TUI</a> ·
+            <a href="https://opencode.ai/docs/cli">CLI</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.17-make-it-yours-output-styles-status.html" rel="prev">← AGT.17</a>
+            <a href="AGT.19-opencode-reads-your-claude-md.html" rel="next">AGT.19 opencode reads your CLAUDE.md →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

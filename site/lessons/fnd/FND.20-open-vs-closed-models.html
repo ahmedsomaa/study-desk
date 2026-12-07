@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open vs closed models — Study Desk</title>
+    <meta name="description" content="Open weights let you run a model. They do not let you rebuild it, audit its data, or ignore its licence." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.20" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.20-open-vs-closed-models.html" aria-current="page">FND.20</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.20 · about 5 min · 3 checks</p>
+          <h1>Open vs closed models</h1>
+          <p class="subtitle">After this you can say what you get with open weights, what you still don't get, and how to read a model's terms before you build on it.</p>
+          <p class="lesson-meta">Before this: <a href="FND.06-training-vs-inference.html">FND.06 Training vs inference</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Where the weights live decides where your data goes and who can switch the model off.</dd>
+            <dt>What</dt><dd>Open weights let you run the model; “open source” in the OSI sense also needs the code and the data information.</dd>
+            <dt>How</dt><dd>Four questions on a model page: weights, gate, licence, data.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>open weights</dfn></dt><dd>The trained <a href="FND.05-model-vs-program.html">weights</a> are published, so you can download and run the model yourself.</dd>
+            <dt><dfn>closed model</dfn></dt><dd>The weights are not released; you use the model only through the access its provider offers, such as an API.</dd>
+            <dt><dfn>Open Source AI</dfn></dt><dd>The Open Source Initiative's definition (version 1.0): you may use, study, modify and share the system, with the parts needed to do so.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.20-0" data-accept="weights|the weights|numbers" data-hint="Not yet. FND.05 said there is no rule list. What is there instead?">
+            <fieldset>
+              <legend>From <a href="FND.05-model-vs-program.html">FND.05</a>: where does a model's behaviour live?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>In its weights, the learned numbers. That is why “who has the weights” is the whole question of this lesson.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: who holds the weights</h2>
+          <p>A clinic wants a model to summarise patient notes. Their rule: the notes never leave their own servers.</p>
+          <p>With a closed model, the weights stay with the provider. You send your input to them and get the output back. Claude is an example: Anthropic's docs list claude.ai, the Console and API requests as the ways to use it.</p>
+          <p>With open weights, you download the files and run <a href="FND.06-training-vs-inference.html">inference</a> on your own machine. On Hugging Face it is one command, for example <code>hf download HuggingFaceH4/zephyr-7b-beta</code>.</p>
+          <form class="check" data-check="FND.20-1" data-accept="open|open weights|open weight|download|downloaded|own servers|self host|self hosted" data-hint="Not yet. Which kind can run on the clinic's own machines?">
+            <fieldset>
+              <legend>Your turn. Which kind of model fits the clinic's rule, and why?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>An open-weights model, run on their own servers. With a closed model the notes must travel to the provider, because that is where the weights are.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: open weights are not open source</h2>
+          <p>The Open Source Initiative's Open Source AI Definition 1.0 asks for four freedoms: to use, study, modify and share the system. To exercise them you need “the preferred form to make modifications”, which has three parts:</p>
+          <ul>
+            <li><strong>Data information:</strong> enough detail about the training data “so that a skilled person can build a substantially equivalent system”.</li>
+            <li><strong>Code:</strong> “The complete source code used to train and run the system.”</li>
+            <li><strong>Parameters:</strong> the weights and settings.</li>
+          </ul>
+          <p>The definition is direct about weights: “Open Source models” and “Open Source weights” “must include the data information and code used to derive those parameters.”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Open weights are like a compiled program. You can run it, but without the source code you can't rebuild it or see why it does what it does.</p>
+            <p>Where the analogy breaks: weights are the very thing training changes (FND.06), so you can keep training them on your own data. You can do far more with weights than with a binary.</p>
+          </aside>
+          <form class="check" data-check="FND.20-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why can't you audit a model's training data from its weights alone?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The weights are the result of training, not a record of it. Which data went in, and how it was filtered, is only known if the makers publish the data information and the code.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four questions on a model page</h2>
+          <ol>
+            <li><strong>Weights:</strong> can you download them at all?</li>
+            <li><strong>Gate:</strong> is it a gated model? On Hugging Face, you then “submit an access request” and share your username and email with the authors.</li>
+            <li><strong>Licence and terms:</strong> what use is allowed? Hugging Face's own example of a gate form includes a checkbox, “I agree to use this model for non-commercial use ONLY”.</li>
+            <li><strong>Data and code:</strong> is the training data described, and is the training code published?</li>
+          </ol>
+          <p>Worked case: a model's weights download after you click “Agree”, the gate says non-commercial only, and no training data is listed. Answer: open weights, yes. Usable in your paid product, no. Open Source AI by the OSI definition, no.</p>
+          <form class="check" data-check="FND.20-3" data-accept="no|not|doesn t|does not" data-hint="Not yet. Read the data information rule again. Is “web data” a complete description with its provenance?">
+            <fieldset>
+              <legend>Your turn. A model publishes its weights and its full training code under OSI-approved terms, but says only “trained on web data”. Does it meet the OSI definition? (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The definition asks for a complete description of all training data, “disclosing the provenance of the data”, how it was obtained and selected, and how it was processed. Two words are not that.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Downloaded is not guaranteed. Hugging Face warns that for gated models the authors “can decide at any time to block your access”. And the OSI definition itself is young: it says it does not require a specific legal mechanism for keeping weights free, and expects this “will become clearer over time”. Read the licence of the exact model you use.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Open the Hugging Face page of any model you have heard of. Answer the four questions in writing: weights, gate, licence, data. Then say whether you could ship it in a paid product.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> open weights let you run a model where you choose; they do not show you its data, and they do not free you from its licence.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. What do open weights let you do that a closed model does not?</legend>
+            <label><input type="radio" name="q-FND.20-1" value="a" /> Run the model on hardware you choose</label>
+            <label><input type="radio" name="q-FND.20-1" value="b" /> See the full training data</label>
+            <label><input type="radio" name="q-FND.20-1" value="c" /> Use it for any purpose, whatever the licence says</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> you hold the weights, so inference can run anywhere. Data and licence are separate questions.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Under the OSI definition, what must “Open Source weights” come with?</legend>
+            <label><input type="radio" name="q-FND.20-2" value="a" /> Nothing; weights are enough</label>
+            <label><input type="radio" name="q-FND.20-2" value="b" /> A paid support contract</label>
+            <label><input type="radio" name="q-FND.20-2" value="c" /> The data information and the code used to derive them</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the definition says so in those words.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. You downloaded a gated model last month. What can still change?</legend>
+            <label><input type="radio" name="q-FND.20-3" value="a" /> Nothing; access is permanent once granted</label>
+            <label><input type="radio" name="q-FND.20-3" value="b" /> The authors can block your access to the repository</label>
+            <label><input type="radio" name="q-FND.20-3" value="c" /> The weights on your disk update themselves</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Hugging Face says authors have complete control over gated access.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://opensource.org/ai/open-source-ai-definition">Open Source Initiative, The Open Source AI Definition 1.0</a> ·
+            <a href="https://huggingface.co/docs/hub/models-downloading">Hugging Face, Downloading models</a> ·
+            <a href="https://huggingface.co/docs/hub/models-gated">Hugging Face, Gated models</a> ·
+            <a href="https://platform.claude.com/docs/en/build-with-claude/vision">Anthropic, Vision (ways to use Claude)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.19-multimodal-models.html" rel="prev">← FND.19 Multimodal models</a>
+            <a href="FND.21-reading-a-benchmark.html" rel="next">FND.21 Reading a benchmark →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

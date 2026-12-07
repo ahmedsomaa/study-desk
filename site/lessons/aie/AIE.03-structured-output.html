@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Structured output — Study Desk</title>
+    <meta name="description" content="Asking for JSON is a wish. Send a schema, validate what comes back, and retry only the cases worth retrying." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.03" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li>
+          <li><a href="AIE.03-structured-output.html" aria-current="page">AIE.03</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.03 · about 5 min · 3 checks</p>
+          <h1>Structured output</h1>
+          <p class="subtitle">After this you can explain why “reply in JSON” is not enough, what a schema guarantees, and which failures you still validate and retry.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.01-the-model-api.html">AIE.01 The model API</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Code that reads a model's reply breaks on one stray sentence or one missing field.</dd>
+            <dt>What</dt><dd>Structured outputs send a JSON schema with the request, and the reply is constrained to match it.</dd>
+            <dt>How</dt><dd>Define the schema, parse the reply, check <code>stop_reason</code>, validate the rules the schema can't hold, and retry the right failures.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>JSON schema</dfn></dt><dd>A description of the shape a JSON value must have: its fields, their types, which are required.</dd>
+            <dt><dfn>structured outputs</dfn></dt><dd>The API feature that constrains the reply to your schema, set in <code>output_config.format</code>.</dd>
+            <dt><dfn>validation</dfn></dt><dd>Your code checking that a value is not just well-shaped but allowed.</dd>
+            <dt><a href="../fnd/FND.11-sampling.html">sampling</a></dt><dd>from FND.11</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.03-0" data-accept="check|validate|check it|check the reply|verify" data-hint="Not yet. AIE.02 ended with this: a system prompt asks, but does not guarantee. So what must your code do?">
+            <fieldset>
+              <legend>From AIE.02: your prompt says “reply with the label only”. What must your code still do with the reply?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Check it. A system prompt instruction “doesn’t guarantee how the response starts, so check the response’s text in your code.” This lesson makes that check much easier.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: one stray sentence breaks the parser</h2>
+          <p>Your app asks the model to read a support email and return JSON with a name, an email and a yes or no for “wants a demo”. Your code runs <code>JSON.parse</code> on the reply and saves the fields.</p>
+          <p>It works in testing. Then one reply starts with “Here is the JSON:”. Another leaves out the email. Another writes the yes or no as the string <code>"yes"</code>. The Claude docs list exactly these: “Parsing errors from invalid JSON syntax”, “Missing required fields”, “Inconsistent data types”.</p>
+          <form class="check" data-check="AIE.03-1" data-accept="error|throws|throw|syntaxerror|syntax error|fails|crash|exception" data-hint="Not yet. JSON.parse expects JSON from the first character. What does it do with plain English in front?">
+            <fieldset>
+              <legend>Your turn. The reply is <code>Here is the JSON: {"name": "John"}</code>. What does <code>JSON.parse</code> do with it?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It throws a <code>SyntaxError</code>. The text before the brace is not JSON, so nothing gets saved, and your request handler fails unless you caught it.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: send the shape, not a wish</h2>
+          <p>Structured outputs “constrain Claude’s responses to follow a specific schema”. You put a JSON schema in <code>output_config.format</code> with <code>type: "json_schema"</code>, and the reply comes back as JSON that matches it.</p>
+          <p>This is not a stronger prompt. The docs say it works “through constrained decoding”, using “constrained sampling with compiled grammar artifacts”. In <a href="../fnd/FND.11-sampling.html">FND.11</a> terms, the schema limits which tokens may come next, so a stray “Here is” never gets a chance to appear.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A paper form with boxes instead of a blank sheet. A blank sheet gets a letter. A form with a box for “email” and a tick box for “demo: yes / no” gets those two things.</p>
+            <p>Where the analogy breaks: the boxes fix the shape, not the truth. Someone can still write a wrong email in the email box. A schema guarantees a string, not the right string.</p>
+          </aside>
+          <form class="check" data-check="AIE.03-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does a schema in <code>output_config.format</code> beat “reply only in JSON” in the prompt?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The prompt only asks; the model can still drift. The schema is applied while the reply is generated, so tokens that would break the shape are not allowed. The docs promise “Always valid: No JSON parsing errors”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: schema, parse, validate, retry</h2>
+          <p>The TypeScript SDK has a helper for Zod schemas. The docs' example uses <code>zodOutputFormat()</code> with <code>client.messages.parse()</code>, which “validates the response and returns the parsed result in <code>parsed_output</code>”.</p>
+<pre><code class="language-bash">bun add @anthropic-ai/sdk zod</code></pre>
+<pre><code class="language-ts">// triage.ts — run with: bun run triage.ts
+import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { z } from "zod";
+
+const Ticket = z.object({
+  category: z.enum(["billing", "shipping", "other"]),
+  priority: z.number().int().min(1).max(5), // the API can't enforce min/max; Zod checks it
+  summary: z.string(),
+});
+
+const client = new Anthropic();
+
+async function triage(text: string) {
+  for (const maxTokens of [1024, 4096]) {
+    const res = await client.messages
+      .parse({
+        model: "claude-opus-5-5",
+        max_tokens: maxTokens,
+        messages: [{ role: "user", content: `Triage this ticket:\n&lt;ticket&gt;${text}&lt;/ticket&gt;` }],
+        output_config: { format: zodOutputFormat(Ticket) },
+      })
+      .catch(() =&gt; null); // shortcut: any error counts as invalid; log it in real code
+    if (res?.stop_reason === "refusal") return null; // don't retry a refusal
+    if (res?.parsed_output) return res.parsed_output;
+    // cut off at max_tokens, or invalid: try once more with more room
+  }
+  return null; // still invalid: show a fallback, don't guess
+}
+
+console.log(await triage("I was charged twice for order 1042."));</code></pre>
+          <p>Step by step:</p>
+          <ol>
+            <li><strong>Schema.</strong> The Zod object is the contract. <code>category</code> can only be one of three words.</li>
+            <li><strong>Parse.</strong> The helper turns the schema into <code>output_config.format</code> and reads the reply into <code>parsed_output</code>.</li>
+            <li><strong>Validate.</strong> The API does not support numeric constraints such as <code>minimum</code> and <code>maximum</code> in the schema. The Zod helper still checks them on the reply. Any rule the schema can't say, such as “this order belongs to this customer”, your code checks after.</li>
+            <li><strong>Retry, but only the right failures.</strong> A reply that hit <code>stop_reason: "max_tokens"</code> “might be incomplete and not match your schema”; the docs say to retry with a higher <code>max_tokens</code>. A <code>refusal</code> is a decision, not a glitch, so sending the same request again is the wrong fix.</li>
+          </ol>
+          <form class="check" data-check="AIE.03-3" data-accept="no|not|doesn t|does not" data-hint="Not yet. What does a schema guarantee: the shape of the value, or that the value is correct?">
+            <fieldset>
+              <legend>Your turn. A schema requires <code>refund_amount: number</code>. The model returns <code>refund_amount: 900</code> for a 90-dollar order. Did structured outputs stop it? (yes or no, and what does)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. 900 is a number, so the shape is valid. Your code must compare it with the order total. The schema guarantees the form was filled in, not that the answer is allowed.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The docs name the cases where the reply might not match: a refusal (“the refusal message takes precedence over schema constraints”), a reply cut off at <code>max_tokens</code>, and <code>enum</code> values whose capitalisation can differ, so “Compare enum values case-insensitively”. Some schema features are not supported at all, such as recursive schemas and <code>oneOf</code>, and using one returns a 400 error. Check the docs' list before you design a large schema.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick a form you fill in often, such as an expense claim. Write its Zod schema. Then write two lists: what the schema guarantees, and what your code must still check (totals add up, dates are not in the future). If you have a key, run <code>triage.ts</code> on three messy tickets and log <code>stop_reason</code> each time.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a schema makes the reply well-shaped; your code still decides if it is allowed, and retries only the failures a retry can fix.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. Where does the schema go in a Messages API request?</legend>
+            <label><input type="radio" name="q-AIE.03-1" value="a" /> In the system prompt, as text</label>
+            <label><input type="radio" name="q-AIE.03-1" value="b" /> In the <code>model</code> field</label>
+            <label><input type="radio" name="q-AIE.03-1" value="c" /> In <code>output_config.format</code>, with <code>type: "json_schema"</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the request “carries the schema in <code>output_config.format</code> with <code>type: "json_schema"</code>”. Schema text in a prompt is only a request.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. A reply comes back with <code>stop_reason: "max_tokens"</code>. What do the docs suggest?</legend>
+            <label><input type="radio" name="q-AIE.03-2" value="a" /> Retry with a higher <code>max_tokens</code></label>
+            <label><input type="radio" name="q-AIE.03-2" value="b" /> Trust it; the schema guarantees it</label>
+            <label><input type="radio" name="q-AIE.03-2" value="c" /> Remove the schema and try again</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a cut-off reply “might be incomplete and not match your schema. Retry with a higher <code>max_tokens</code> value.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Which check is still your code's job?</legend>
+            <label><input type="radio" name="q-AIE.03-3" value="a" /> That the reply is valid JSON</label>
+            <label><input type="radio" name="q-AIE.03-3" value="b" /> That a refund amount is not larger than the order</label>
+            <label><input type="radio" name="q-AIE.03-3" value="c" /> That required fields are present</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> valid JSON and required fields are what the schema guarantees. A business rule about values is yours.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">Claude docs, Structured outputs</a> ·
+            <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Claude docs, Using the Messages API</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AIE.02-the-prompt-as-an-interface.html" rel="prev">← AIE.02</a>
+            <a href="AIE.04-streaming.html" rel="next">AIE.04 Streaming →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Debugging an agent — Study Desk</title>
+    <meta name="description" content="When an agent goes wrong, sort the failure into one of four bins before you retry: wrong context, a loop, an invented API, or a claim you never checked." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.42" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.42-debugging-an-agent.html" aria-current="page">AGT.42</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.42 · about 6 min · 3 checks</p>
+          <h1>Debugging an agent</h1>
+          <p class="subtitle">After this you can name which of four things went wrong in a failed session, and fix that one instead of retrying the whole thing.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.11-when-to-stop-the-agent.html">AGT.11 When to stop the agent</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A retry on a wrong diagnosis spends money and time and teaches you nothing.</dd>
+            <dt>What</dt><dd>An agent failure is one of four things: missing context, a loop, an invented API, or a claim it never checked.</dd>
+            <dt>How</dt><dd>Name the bin first, run the one command that tests that bin, then change one thing.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>triage</dfn></dt><dd>Sorting a failure into its likely cause before you change anything, the way a hospital sorts patients by what is urgent.</dd>
+            <dt><dfn>evidence</dfn></dt><dd>The command an agent ran and its output. Not its one-line summary of them.</dd>
+            <dt><dfn>reproduction</dfn></dt><dd>A test or command that fails the same way every time, so you can tell whether a change fixed it.</dd>
+            <dt><a href="AGT.12-the-context-window-and-what-fills.html">context window</a></dt><dd>from AGT.12</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.42-0" data-accept="deny" data-hint="Not yet. AGT.41: rules are evaluated in order, and the first match wins.">
+            <fieldset>
+              <legend>From AGT.41: which list is checked first, deny, ask or allow?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Deny. The first match in the order deny, ask, allow decides the outcome.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the retry that fixes nothing</h2>
+          <p>You ask for a fix. The agent edits a test file so the test passes, says “all tests pass”, and you check: the test now asserts nothing. You correct it. It patches the same test again. Ten minutes and two prompts later, you are back where you started and the session is longer.</p>
+          <p>The best-practices page has a list for this. “When a session doesn't go the way you expected, it's almost always one of these”: Claude is missing information it can't get from the repo, it had no way to check its own work, it did something that must never happen, or it spent more than the task was worth.</p>
+          <p>That list is a set of bins, not a set of bugs. Before you retype the prompt, decide which bin you are in.</p>
+          <form class="check" data-check="AGT.42-1" data-accept="context|information|missing|wrong context" data-hint="Not yet. Think of the four bins: missing context, a loop, an invented API, an unverified claim.">
+            <fieldset>
+              <legend>Your turn. You ask for a deploy script change. The agent edits the staging script; your team uses a different one. Nobody wrote that down anywhere. Which bin?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Wrong context. The fact it needed was never in the repo. A retry cannot find it; a line in AGENTS.md can.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: four bins, one test each</h2>
+          <p>Every wrong answer from a coding agent falls into one of four places. It read the wrong things, it repeated itself, it made up a name, or it stopped without a check.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A mechanic does not swap parts at random. No spark? Check the spark. Fuel? Check the fuel. Air? Check the air. Each test is cheap and removes one option.</p>
+            <p>Where the analogy breaks: a car fault usually has one cause. An agent session can have two at once, for example wrong context that then produces a loop. Test the cheapest bin first, then retest after each change.</p>
+          </aside>
+          <p>The four bins, in the order to test them:</p>
+          <dl class="terms">
+            <dt>Wrong context</dt><dd>The file, rule or tool it needed did not load, or loaded from somewhere else.</dd>
+            <dt>Loop</dt><dd>It is repeating the same action because the last correction went into a conversation that already holds two failed attempts.</dd>
+            <dt>Invented API</dt><dd>It wrote a function or flag that does not exist, because a plausible name is what a model produces by default. This is <a href="../fnd/FND.07-why-it-hallucinates.html">hallucination</a> wearing a code hat.</dd>
+            <dt>Silent failure</dt><dd>It had nothing to run that returns pass or fail, so “looks done” was all it had.</dd>
+          </dl>
+          <form class="check" data-check="AGT.42-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why test the context bin before the others?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It is the cheapest test: one command, no new prompt. And if the right file never loaded, every other symptom is downstream of that, so any other fix is wasted.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the triage, on one broken test</h2>
+          <p>Worked case: the auth test fails, the agent says it fixed it, the test still fails.</p>
+          <p><strong>1. Wrong context.</strong> Run <code>/context all</code>. It breaks the window down by category: system prompt, MCP tools, subagents, memory files, skills, messages. Confirm your `CLAUDE.md` and the skill you expected are in there. If the file is missing, check where it lives: the docs say a subdirectory `CLAUDE.md` loads on demand, not at session start. If the file did load but a line is ignored, the docs point at the writing, not the loading: adherence drops when a line is vague, when two files conflict, or when the file is long.</p>
+          <p><strong>2. Loop.</strong> Count the identical edits. Two failed corrections with no new information is the signal. The docs: “after two failed corrections run <code>/clear</code> and write a better prompt instead of a third.” A third correction “mostly adds to a conversation that already contains two failed attempts for Claude to keep re-reading.” If the failure is `Autocompact is thrashing`, the fix is narrower: read the big file in a line range, run <code>/compact keep only the plan and the diff</code>, or move the work to a subagent.</p>
+          <p><strong>3. Invented API.</strong> The diff calls <code>signIn</code> with a second argument your library never had. Do not retry. Point at the truth: the type file, the installed source, or a file that already does it right. The docs suggest leading with the pattern: “follow the pattern in <code>HotDogWidget.php</code>”. With a typed language, a typecheck or a code intelligence plugin settles it, since the plugin “lets Claude jump straight to a definition instead of reading through many files to find it.”</p>
+          <p><strong>4. Silent failure.</strong> Ask for evidence: “the command it ran and its output”. The docs: “‘All tests pass’ on its own tells you very little.” Then give the loop a check it can run next time, which is the whole of <a href="AGT.08-the-verify-step-you-cant-skip.html">AGT.08</a>.</p>
+          <form class="check" data-check="AGT.42-3" data-accept="definition|type|typedef|source|installed|node_modules|grep|typescript|type file" data-hint="Not yet. The name may not exist. Where does the real name live?">
+            <fieldset>
+              <legend>Your turn. The agent imports <code>useDebounce</code> from a package you use every day, and the build fails: that export does not exist. What do you look at first?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The package's own types or source: grep <code>node_modules</code> for the export, or open its definition. The real name or the right package decides the fix; a retry just produces another plausible name.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The four bins cover the model's mistakes, not the harness's. A hook that never fires, an MCP server that fails to start or a setting overridden by another file looks like a model failure and is not. For those, the docs have a separate page: <code>/doctor</code>, <code>/hooks</code>, <code>/mcp</code>, and <code>claude --safe-mode</code>, where the problem disappearing narrows the cause to your configuration. And sometimes the bug is your spec, not the agent: it built exactly what you asked for.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Take your last failed session. Write the four bins on paper and tick the one that fits. Then write the one command that would have proved it: <code>/context all</code>, a <code>grep</code> of the dependency, a request for the diff, or the failing test. Add the line to AGENTS.md that prevents the same failure next time, and read it back out loud.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Sort the failure before you retry it: check what loaded, count the repeats, verify the names against real code, and ask for the command and its output.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. Which command shows whether your <code>CLAUDE.md</code> and your skills actually loaded?</legend>
+            <label><input type="radio" name="q-AGT.42-1" value="a" /> <code>/clear</code></label>
+            <label><input type="radio" name="q-AGT.42-1" value="b" /> <code>/compact</code></label>
+            <label><input type="radio" name="q-AGT.42-1" value="c" /> <code>/context all</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>/context</code> breaks the window down by category, and <code>all</code> expands the per-item list. <code>/memory</code> adds the file locations for the memory files.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. You have corrected the same mistake twice and it is still wrong. What does the docs' guidance say to do?</legend>
+            <label><input type="radio" name="q-AGT.42-2" value="a" /> Stop, run <code>/clear</code>, and write one better prompt</label>
+            <label><input type="radio" name="q-AGT.42-2" value="b" /> Correct it a third time, more firmly</label>
+            <label><input type="radio" name="q-AGT.42-2" value="c" /> Switch to a bigger model and resend the same prompt</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a third correction adds to a conversation that already holds two failed attempts. A clean context and a prompt that folds in what you learned works better almost every time.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. The agent says “all tests pass” and shows no output. Which bin, and which next move?</legend>
+            <label><input type="radio" name="q-AGT.42-3" value="a" /> Invented API; read the diff for made-up names</label>
+            <label><input type="radio" name="q-AGT.42-3" value="b" /> Silent failure; ask for the command and its output</label>
+            <label><input type="radio" name="q-AGT.42-3" value="c" /> Wrong context; run <code>/context all</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a summary is not evidence. Ask for the command it ran and the output, or run the check yourself. The same move gives the agent something to verify against next time.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices</a> ·
+            <a href="https://code.claude.com/docs/en/debug-your-config.md">Claude Code docs, Debug your configuration</a> ·
+            <a href="https://code.claude.com/docs/en/troubleshooting.md">Claude Code docs, Troubleshooting</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.41-permissions-and-sandboxing.html" rel="prev">← AGT.41</a>
+            <a href="AGT.43-when-not-to-use-an-agent.html" rel="next">AGT.43 When not to use an agent →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

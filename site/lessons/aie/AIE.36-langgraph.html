@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LangGraph — Study Desk</title>
+    <meta name="description" content="LangGraph draws the agent loop as a graph of state, nodes and edges, and saves the state at each step with a checkpointer, so a run can pause for days or survive a crash and resume." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.36" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.36-langgraph.html" aria-current="page">AIE.36</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.36 · about 5 min · 3 checks</p><h1>LangGraph</h1><p class="subtitle">After this you can redraw the agent loop as a LangGraph graph, explain how a checkpointer lets a run pause and resume, and say when you need that.</p><p class="lesson-meta">Before this: <a href="AIE.35-langchain-agents.html">AIE.35 LangChain agents</a>. The loop being redrawn is <a href="AIE.27-the-agent-loop.html">AIE.27</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>An agent's state lives in memory, so a long wait or a crash throws the whole run away.</dd><dt>What</dt><dd>LangGraph is a runtime where you define the workflow as a graph of state, nodes and edges, and save the state as it goes.</dd><dt>How</dt><dd>Draw the loop as two nodes and a conditional edge, compile with a checkpointer, and resume by thread id.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>state</dfn></dt><dd>The shared data every node reads and updates, such as the message list.</dd><dt><dfn>node / edge</dfn></dt><dd>A node is one step (a function). An edge says which node runs next; a conditional edge picks the next node from the state.</dd><dt><dfn>checkpointer</dfn></dt><dd>Saves a thread's graph state as checkpoints, so a run can continue, resume after a pause, or recover from a failure.</dd><dt><dfn>thread</dfn></dt><dd>One conversation or run, named by a <code>thread_id</code>.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.36-0" data-accept="middleware|harness" data-hint="Not yet. AIE.35: how do you add a rule to createAgent?"><fieldset><legend>From AIE.35: in a LangChain agent, how do you add a rule such as “ask a human before writing a file”?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>With middleware, here <code>humanInTheLoopMiddleware</code>. LangGraph is the layer under it, where the pause and the saved state actually live.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the approval that took two days</h2>
+          <p>An expense agent reads a receipt, picks a category, and waits for a manager to approve before paying. The manager answers on Thursday. On Wednesday night the server restarted.</p>
+          <p>In the AIE.27 loop, the agent's whole memory of the task is a message array in the running process. A restart deletes it. The run cannot pick up where it stopped; it must start again, and the manager's approval has nothing to attach to.</p>
+          <form class="check" data-check="AIE.36-1" data-accept="lost|gone|start over|again|restart|nothing|forget|deleted|from scratch" data-hint="Not yet. Where did the loop keep its state?"><fieldset><legend>Predict. The manager clicks “approve” on Thursday. What can the plain AIE.27 loop do with it?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Nothing useful. The run's state was in memory and the restart erased it, so there is no paused run to resume. You need the state saved outside the process.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: a graph with saved state</h2>
+          <p>The docs: “LangGraph is a low-level orchestration framework and runtime for long-running, stateful agents. You define workflows as graphs of shared state, nodes, and edges, and can mix deterministic steps with LLM-driven steps in the same graph.” It “does not prescribe prompts or agent architecture.”</p>
+          <p>Persistence is the part that fixes the Thursday problem. A checkpointer saves a thread's state as checkpoints, for “conversation continuity, human-in-the-loop workflows, time travel, and fault tolerance.” Stores are the other half: long-term data shared across threads, such as user preferences.</p>
+          <aside class="note"><p><strong>Analogy.</strong> Save points in a long video game. Each time you reach one, the game writes your progress to disk. Turn the console off, come back next week, and you continue from the last save.</p><p>Where the analogy breaks: the docs' quick-start saver, <code>MemorySaver</code>, keeps checkpoints in RAM, so a restart loses them, like a save that never reached the disk. Production needs a persistent saver such as <code>PostgresSaver</code>.</p></aside>
+          <form class="check" data-check="AIE.36-2" data-accept="ram|memory|restart|lost|not persist|disk|postgres" data-hint="Not yet. Where does MemorySaver keep checkpoints?"><fieldset><legend>Your turn. You add <code>MemorySaver</code> to the expense agent. Does it survive Wednesday night's restart? Why?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>No. <code>MemorySaver</code> stores checkpoints in RAM, and the docs say a restart loses them all. Use a persistent checkpointer such as <code>PostgresSaver</code>.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: draw the loop, then save it</h2>
+          <p>The quickstart's calculator agent is AIE.27's loop as a graph: a model node, a tool node, and a conditional edge that goes back to the model while there are tool calls.</p>
+          <figure>
+            <svg viewBox="0 0 600 130" role="img" aria-label="A graph: START points to llmCall. llmCall has a conditional edge, shouldContinue, to toolNode or to END. toolNode points back to llmCall.">
+              <g font-family="Monaco, Menlo, Consolas, monospace" font-size="12" fill="#15171C">
+                <rect x="10" y="45" width="80" height="36" rx="18" fill="#F2F3EF" stroke="#8A8F99" /><text x="50" y="68" text-anchor="middle">START</text>
+                <rect x="150" y="45" width="120" height="36" rx="3" fill="#fff" stroke="#15171C" /><text x="210" y="68" text-anchor="middle">llmCall</text>
+                <rect x="360" y="5" width="120" height="36" rx="3" fill="#fff" stroke="#15171C" /><text x="420" y="28" text-anchor="middle">toolNode</text>
+                <rect x="360" y="88" width="80" height="36" rx="18" fill="#F2F3EF" stroke="#8A8F99" /><text x="400" y="111" text-anchor="middle">END</text>
+              </g>
+              <g stroke="#4A4F5A" fill="none" stroke-width="1.2"><path d="M90 63 H146" /><path d="M270 55 L356 28" stroke="#2A55E5" /><path d="M270 72 L356 104" stroke="#2A55E5" /><path d="M480 23 H540 V63 H274" stroke-dasharray="4 3" /></g>
+              <text x="285" y="92" font-family="Gentium Book Plus, serif" font-size="12" fill="#2A55E5">shouldContinue</text>
+            </svg>
+            <figcaption>The blue edges are the conditional edge: tool calls go to <code>toolNode</code>, anything else goes to <code>END</code>. The dashed edge is the way back.</figcaption>
+          </figure>
+<pre><code class="language-ts">const agent = new StateGraph(MessagesState)
+  .addNode("llmCall", llmCall)
+  .addNode("toolNode", toolNode)
+  .addEdge(START, "llmCall")
+  .addConditionalEdges("llmCall", shouldContinue, ["toolNode", END])
+  .addEdge("toolNode", "llmCall")
+  .compile({ checkpointer }); // the docs' quickstart compiles without one; persistence adds it
+
+await agent.invoke(
+  { messages: [{ role: "user", content: "Add 3 and 4." }] },
+  { configurable: { thread_id: "expense-812" } }, // same id later = same saved run
+);</code></pre>
+          <ol>
+            <li><strong>State.</strong> The quickstart's state holds <code>messages</code> and an <code>llmCalls</code> counter that adds up across steps.</li>
+            <li><strong>Edges carry the control flow.</strong> You can put fixed steps (validate the receipt) and model steps (pick a category) in the same graph.</li>
+            <li><strong>The checkpointer and the thread id carry the memory.</strong> Invoke again with the same <code>thread_id</code> and the run continues from its saved state.</li>
+          </ol>
+          <p>When to use it, per the docs: “Use LangGraph when you need explicit control over state and control flow.” Otherwise, a higher-level loop such as <code>createAgent</code> is enough.</p>
+          <form class="check" data-check="AIE.36-3" data-accept="createagent|langchain|agent|no|not|plain|simple|loop|sdk" data-hint="Not yet. Does this task need saved state or fixed control flow?"><fieldset><legend>Apply it. A chatbot answers one question per request from your docs, with no waiting and no fixed steps. LangGraph, or something simpler?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Something simpler, such as <code>createAgent</code> or the AI SDK. There is no long wait, no crash to resume from and no fixed control flow, so a graph and checkpoints add work for nothing.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> A graph does not add AIE.27's stop by itself. The quickstart's edge loops while the model asks for tools; this lesson did not check LangGraph's built-in step limit, so check the docs, or route to <code>END</code> yourself when <code>llmCalls</code> passes a limit (my suggestion, not the docs'). Saved state also costs: the docs warn that checkpoints accumulate over long conversations and raise latency and storage costs, so prune them.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Draw the expense agent as a graph on paper: which nodes are fixed code, which call the model, and where it waits for the manager. Mark where a checkpoint must exist so Wednesday's restart loses nothing.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> LangGraph is the loop drawn as a graph, with its state saved at each step, so a run can stop and come back.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">1. In the quickstart graph, what sends the run back to the model?</legend><label><input type="radio" name="q-AIE.36-1" value="a" /> The checkpointer</label><label><input type="radio" name="q-AIE.36-1" value="b" /> The thread id</label><label><input type="radio" name="q-AIE.36-1" value="c" /> The edge from <code>toolNode</code> to <code>llmCall</code></label><p class="quiz__why" hidden><strong>Why:</strong> after tools run, the edge returns to the model node, like AIE.27's loop.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. A checkpointer is for...</legend><label><input type="radio" name="q-AIE.36-2" value="a" /> Saving a thread's state so it can resume after a pause or failure</label><label><input type="radio" name="q-AIE.36-2" value="b" /> Making the model faster</label><label><input type="radio" name="q-AIE.36-2" value="c" /> Sharing user preferences across all threads</label><p class="quiz__why" hidden><strong>Why:</strong> checkpointers are thread-scoped; stores hold cross-thread data.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. The docs say to use LangGraph when you need...</legend><label><input type="radio" name="q-AIE.36-3" value="a" /> The simplest possible agent</label><label><input type="radio" name="q-AIE.36-3" value="b" /> Explicit control over state and control flow</label><label><input type="radio" name="q-AIE.36-3" value="c" /> A chat UI</label><p class="quiz__why" hidden><strong>Why:</strong> otherwise, a higher-level agent loop is the suggested start.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: LangGraph JavaScript docs: <a href="https://docs.langchain.com/oss/javascript/langgraph/overview">Overview</a>, <a href="https://docs.langchain.com/oss/javascript/langgraph/quickstart">Quickstart</a>, <a href="https://docs.langchain.com/oss/javascript/langgraph/persistence">Persistence</a> (fetched 7 December 2026)</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.35-langchain-agents.html" rel="prev">← AIE.35 LangChain agents</a><a href="AIE.37-langsmith.html" rel="next">AIE.37 LangSmith →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

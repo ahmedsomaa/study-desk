@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A2A: agents talking to agents — Study Desk</title>
+    <meta name="description" content="A2A is a protocol for agent-to-agent communication. MCP connects an agent to tools and data; A2A connects an agent to other agents." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.10" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.10-a2a-agents-talking-to-agents.html" aria-current="page">AIE.10</a></li></ol></nav>
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.10 · about 5 min · 3 checks</p>
+          <h1>A2A: agents talking to agents</h1>
+          <p class="subtitle">After this you can explain what A2A is for, how it differs from MCP, and what “opaque agents” means.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.08-mcp.html">AIE.08 MCP</a></p>
+        </header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>One agent cannot do every job; teams of agents need a way to hand work off.</dd><dt>What</dt><dd>A2A is an open protocol for communication between agentic applications.</dd><dt>How</dt><dd>Agents publish an Agent Card, then exchange tasks/messages over the protocol without exposing their insides.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>A2A (Agent2Agent)</dfn></dt><dd>An open protocol for communication and interoperability between agentic applications.</dd><dt><dfn>Agent Card</dfn></dt><dd>A machine-readable description of what an agent can do and how to reach it.</dd><dt><dfn>opaque agent</dfn></dt><dd>An agent you can talk to without seeing its internal memory, tools, or private logic.</dd><dt><a href="AIE.08-mcp.html">MCP</a></dt><dd>from AIE.08</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.10-0" data-accept="tools|data|external systems|systems" data-hint="Not yet. MCP connects an agent to what?"><fieldset><legend>From AIE.08: MCP connects an AI app to what kind of thing?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>External systems: tools, data sources, and workflows. MCP is the tool/data side.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: one agent needs another</h2>
+          <p>Your travel agent can plan trips but cannot access your company's payroll system. A payroll agent can. You do not want to merge them into one giant agent with every permission.</p>
+          <p>You want the travel agent to ask the payroll agent for a narrow thing, get a result, and move on. That needs a shared language between agents.</p>
+          <form class="check" data-check="AIE.10-1" data-accept="separat|permission|scope|speciali|boundary" data-hint="Not yet. Why not one giant agent with every tool?"><fieldset><legend>Your turn. Why keep two agents separate instead of giving one agent every tool?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Separation keeps scope and permissions smaller. Each agent can specialize and expose only what others need, instead of one agent holding every credential and tool.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: A2A vs MCP</h2>
+          <p>The A2A site says: "A2A is an open protocol enabling communication and interoperability between opaque agentic applications." It also gives the key contrast: "MCP connects an agent to tools, APIs, and data. A2A connects it to other agents."</p>
+          <p><strong>Opaque</strong> means you can work with the other agent without seeing its memory, internal tools, or proprietary logic. You see what it offers, not how it thinks.</p>
+          <aside class="note"><p><strong>Analogy.</strong> Hiring a contractor. You give the job and accept the result; you do not get their private notebook.</p><p>Where the analogy breaks: agents need machine-readable contracts (cards, tasks, messages), not handshakes and trust alone.</p></aside>
+          <form class="check" data-check="AIE.10-2"><fieldset><legend>Your turn. In your own words: when would you pick A2A, and when would you pick MCP?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Use MCP to connect an agent to tools/data. Use A2A to connect an agent to another agent. They solve different layers and can be used together.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: card, task, message</h2>
+          <p>A2A's key concepts start with discovery. An agent can publish an <strong>Agent Card</strong> describing what it can do. Another agent reads it, then sends work as tasks/messages.</p>
+<pre><code class="language-json">{
+  "name": "Payroll Agent",
+  "description": "Answers payroll questions for approved employees.",
+  "url": "https://example.com/a2a",
+  "skills": [{ "id": "payroll.lookup", "name": "Lookup payslip" }]
+}</code></pre>
+          <p>This is a small sketch, not a full A2A card. The real spec has required fields and transport details; check the current spec before building. The point: the card is the public front door. The agent's internals stay private.</p>
+          <form class="check" data-check="AIE.10-3" data-accept="card|agent card|what it can do|capabilities" data-hint="Not yet. How does one agent learn what another offers?"><fieldset><legend>Your turn. What does an Agent Card tell another agent?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>What the agent can do and how to reach it (its capabilities/skills and endpoint). It is the discovery surface.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> A protocol does not make agents trustworthy. Opaque also means you cannot inspect the other agent's reasoning or hidden tools. You still need auth, least privilege, logging, and clear task boundaries. A2A also evolves; check the current spec version before implementing.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick two agents for a product (for example: support agent and billing agent). Write one thing the first may ask the second, and one thing it must not see.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> MCP connects agents to tools; A2A connects agents to agents, through public contracts, not exposed internals.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. A2A is mainly for...</legend><label><input type="radio" name="q-AIE.10-1" value="a" /> Connecting a model to a local database</label><label><input type="radio" name="q-AIE.10-1" value="b" /> Communication between agentic applications</label><label><input type="radio" name="q-AIE.10-1" value="c" /> Making prompts shorter</label><p class="quiz__why" hidden><strong>Why:</strong> A2A's definition is agent-to-agent communication/interoperability.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. What does "opaque" mean here?</legend><label><input type="radio" name="q-AIE.10-2" value="a" /> You can use the agent without seeing its internals</label><label><input type="radio" name="q-AIE.10-2" value="b" /> The agent has no API</label><label><input type="radio" name="q-AIE.10-2" value="c" /> The agent cannot be tested</label><p class="quiz__why" hidden><strong>Why:</strong> opaque means internal memory/tools/logic are not exposed; interaction happens through the protocol.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. MCP and A2A are...</legend><label><input type="radio" name="q-AIE.10-3" value="a" /> The same protocol with two names</label><label><input type="radio" name="q-AIE.10-3" value="b" /> Competitors where only one can exist</label><label><input type="radio" name="q-AIE.10-3" value="c" /> Different layers that can work together</label><p class="quiz__why" hidden><strong>Why:</strong> MCP is for tools/data; A2A is for agent-to-agent collaboration.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://a2a-protocol.org/latest/">A2A Protocol</a> · <a href="https://a2a-protocol.org/latest/topics/a2a-and-mcp/">A2A and MCP</a> · <a href="https://a2a-protocol.org/latest/topics/key-concepts/">A2A key concepts</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.09-webmcp-tools-a-web-page-offers.html" rel="prev">← AIE.09</a><a href="AIE.11-permissions-and-approvals.html" rel="next">AIE.11 Permissions and approvals →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

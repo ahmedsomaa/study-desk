@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The agentic workflow — Study Desk</title>
     <meta name="description" content="The agentic workflow path: what to learn, in order." />
-    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../style.css" /><link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
@@ -21,18 +21,18 @@
 
     <main class="wrapper">
       <article>
-        <p class="lesson-meta">Agentic workflow · 34 lessons</p>
+        <p class="lesson-meta">Agentic workflow · 45 lessons</p>
         <h1>The agentic workflow</h1>
         <p class="subtitle">A master agent, subagents and a loop you trust, cheap enough to run every day.</p>
         <hr />
         <div class="progress" data-progress>
-          <div class="progress__label"><span data-progress-text>0 of 34 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
-          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="34" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+          <div class="progress__label"><span data-progress-text>0 of 45 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
         </div>
         <div class="cols">
           <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a developer who already uses Claude Code or opencode every day and wants a workflow that is reliable, parallel and cheap.</p></section>
           <section class="cell" aria-labelledby="what-road"><h2 id="what-road">What it assumes</h2><p>you have used a coding agent on a real repo, and you can read a diff.</p></section>
-          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>AGT.06, the words. If you already use Claude Code every day, Part 0 is still the map the rest of the road uses. The vocabulary comes from <a href="fnd-ai-foundations.html">FND</a> (FND.08 tokens to FND.11 sampling) and <a href="aie-ai-engineering.html#AIE.24">AIE.24 Context engineering</a>; this path links them instead of re-teaching them.</p></section>
+          <section class="cell cell--here" aria-labelledby="how-road"><h2 id="how-road">Where it starts</h2><p>AGT.06, the words. If you already use Claude Code every day, Part 0 is still the map the rest of the road uses. The vocabulary comes from <a href="fnd-ai-foundations.html">FND</a> (FND.08 tokens to FND.11 sampling) and <a href="aie-ai-engineering.html#AIE.29">AIE.29 Context engineering</a>; this path links them instead of re-teaching them.</p></section>
         </div>
         <p class="path-note"><strong>The analogy for the path:</strong> you are a tech lead with a team that types fast, forgets everything overnight and never says “I'm not sure”. The workflow is how you run that team: clear tickets, separate desks, a board showing who is stuck, and a review before anything ships. It breaks where the analogy ends: the team costs money per message, not per hour.</p>
         <p class="path-note"><strong>How to use this index:</strong> each line is one lesson, and the tags are the concepts inside it. The plan behind it is Goal 1 in <a href="../../docs/GOALS.md">GOALS.md</a>. Sources are in <a href="../../docs/RESOURCES.md">RESOURCES.md</a>.</p>
@@ -40,31 +40,31 @@
 
         <h2>Part 0 — Agents and their tools</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AGT.01" data-id="AGT.01">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.01</span><span class="lesson__title">Agent, agentic, and the agent loop</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.01" data-id="AGT.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.01</span><a class="lesson__title" href="../lessons/agt/AGT.01-agent-agentic-and-the-agent-loop.html">Agent, agentic, and the agent loop</a></label>
             <p class="lesson__tags"><code class="tag">workflow vs agent</code> <code class="tag">agentic systems</code> <code class="tag">tools in a loop</code></p>
             <p class="lesson__desc">Anthropic's definitions: workflows are “orchestrated through predefined code paths”; agents “dynamically direct their own processes and tool usage”, “LLMs using tools based on environmental feedback in a loop”. How an agent differs from a chatbot and from a workflow.</p>
           </li>
-          <li class="lesson" id="AGT.02" data-id="AGT.02">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.02</span><span class="lesson__title">Tools: what a model can call, and how</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.02" data-id="AGT.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.02</span><a class="lesson__title" href="../lessons/agt/AGT.02-tools-what-a-model-can-call.html">Tools: what a model can call, and how</a></label>
             <p class="lesson__needs">after <a href="#AGT.01">AGT.01</a></p>
             <p class="lesson__tags"><code class="tag">function calling</code> <code class="tag">client and server tools</code> <code class="tag">tool_result</code></p>
             <p class="lesson__desc">“Tool use (also called function calling) lets Claude call functions that you define or that Anthropic provides.” Who runs the tool, and how the result comes back.</p>
           </li>
-          <li class="lesson" id="AGT.03" data-id="AGT.03">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.03</span><span class="lesson__title">Claude Code: what it is and its parts</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.03" data-id="AGT.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.03</span><a class="lesson__title" href="../lessons/agt/AGT.03-claude-code-what-it-is-and.html">Claude Code: what it is and its parts</a></label>
             <p class="lesson__needs">after <a href="#AGT.02">AGT.02</a></p>
             <p class="lesson__tags"><code class="tag">gather, act, verify</code> <code class="tag">five kinds of built-in tools</code> <code class="tag">context window</code> <code class="tag">subagents</code></p>
             <p class="lesson__desc">“An agentic assistant that runs in your terminal.” Its loop, its tools, what fills its context, and why subagents get their own.</p>
           </li>
-          <li class="lesson" id="AGT.04" data-id="AGT.04">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.04</span><span class="lesson__title">Rules, skills, tools, MCP, hooks: side by side</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.04" data-id="AGT.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.04</span><a class="lesson__title" href="../lessons/agt/AGT.04-rules-skills-tools-mcp-hooks-side.html">Rules, skills, tools, MCP, hooks: side by side</a></label>
             <p class="lesson__needs">after <a href="#AGT.03">AGT.03</a></p>
             <p class="lesson__tags"><code class="tag">CLAUDE.md</code> <code class="tag">skills</code> <code class="tag">MCP</code> <code class="tag">hooks</code> <code class="tag">subagents</code></p>
             <p class="lesson__desc">The parts people mix up most, in one table: what each one is for, when it loads, and when to pick which. From the Claude Code docs, “Extend Claude Code”.</p>
           </li>
-          <li class="lesson" id="AGT.05" data-id="AGT.05">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.05</span><span class="lesson__title">Plugins and mods for Claude Code</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.05" data-id="AGT.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.05</span><a class="lesson__title" href="../lessons/agt/AGT.05-plugins-and-mods-for-claude-code.html">Plugins and mods for Claude Code</a></label>
             <p class="lesson__needs">after <a href="#AGT.04">AGT.04</a></p>
             <p class="lesson__tags"><code class="tag">plugin.json</code> <code class="tag">skills, agents, hooks, MCP in one bundle</code> <code class="tag">mods</code></p>
             <p class="lesson__desc">“A plugin bundles skills, hooks, subagents, and MCP servers into a single installable unit.” Install one, read it, then make your own.</p>
@@ -73,170 +73,239 @@
 
         <h2>Part 1 — One loop</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AGT.06" data-id="AGT.06">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.06</span><span class="lesson__title">One loop, written down</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.06" data-id="AGT.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.06</span><a class="lesson__title" href="../lessons/agt/AGT.06-one-loop-written-down.html">One loop, written down</a></label>
             <p class="lesson__tags"><code class="tag">explore</code> <code class="tag">plan</code> <code class="tag">implement</code> <code class="tag">verify</code> <code class="tag">review</code> <code class="tag">PR</code></p>
             <p class="lesson__desc">Every task goes round the same loop. Write yours down, then follow it for real.</p>
           </li>
-          <li class="lesson" id="AGT.07" data-id="AGT.07">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.07</span><span class="lesson__title">Plan before edits</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.07" data-id="AGT.07">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.07</span><a class="lesson__title" href="../lessons/agt/AGT.07-plan-before-edits.html">Plan before edits</a></label>
             <p class="lesson__tags"><code class="tag">plan mode</code> <code class="tag">a short written plan</code> <code class="tag">approval</code></p>
             <p class="lesson__desc">Anything bigger than a typo gets a plan you read before the agent touches a file.</p>
           </li>
-          <li class="lesson" id="AGT.08" data-id="AGT.08">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.08</span><span class="lesson__title">The verify step you can&#x27;t skip</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.08" data-id="AGT.08">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.08</span><a class="lesson__title" href="../lessons/agt/AGT.08-the-verify-step-you-cant-skip.html">The verify step you can&#x27;t skip</a></label>
             <p class="lesson__tags"><code class="tag">tests</code> <code class="tag">types</code> <code class="tag">lint</code> <code class="tag">build</code> <code class="tag">screenshots</code></p>
             <p class="lesson__desc">An agent that says “done” without running the checks has written a draft.</p>
           </li>
-          <li class="lesson" id="AGT.09" data-id="AGT.09">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.09</span><span class="lesson__title">Agent reviews agent</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.09" data-id="AGT.09">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.09</span><a class="lesson__title" href="../lessons/agt/AGT.09-agent-reviews-agent.html">Agent reviews agent</a></label>
             <p class="lesson__tags"><code class="tag">second reviewer</code> <code class="tag">checklist</code> <code class="tag">human reviews both</code></p>
             <p class="lesson__desc">A second agent reads the diff with a checklist. You read both.</p>
           </li>
-          <li class="lesson" id="AGT.10" data-id="AGT.10">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.10</span><span class="lesson__title">The PR step</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.10" data-id="AGT.10">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.10</span><a class="lesson__title" href="../lessons/agt/AGT.10-the-pr-step.html">The PR step</a></label>
             <p class="lesson__tags"><code class="tag">agent drafts</code> <code class="tag">you own the wording</code> <code class="tag">you merge</code></p>
             <p class="lesson__desc">The agent writes the first draft of the PR. The final words and the merge are yours.</p>
           </li>
-          <li class="lesson" id="AGT.11" data-id="AGT.11">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.11</span><span class="lesson__title">When to stop the agent</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.11" data-id="AGT.11">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.11</span><a class="lesson__title" href="../lessons/agt/AGT.11-when-to-stop-the-agent.html">When to stop the agent</a></label>
             <p class="lesson__tags"><code class="tag">loops</code> <code class="tag">drift</code> <code class="tag">do it yourself</code></p>
             <p class="lesson__desc">Know the signs that you would be faster doing it by hand.</p>
           </li>
         </ul>
 
-        <h2>Part 2 — Many agents at once</h2>
+        <h2>Part 2 — Claude Code in depth</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AGT.12" data-id="AGT.12">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.12</span><span class="lesson__title">Master and subagents</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="aie-ai-engineering.html#AIE.23">AIE.23</a></p>
+          <li class="lesson is-written" id="AGT.12" data-id="AGT.12">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.12</span><a class="lesson__title" href="../lessons/agt/AGT.12-the-context-window-and-what-fills.html">The context window and what fills it</a></label>
+            <p class="lesson__needs">after <a href="#AGT.03">AGT.03</a></p>
+            <p class="lesson__tags"><code class="tag">context window</code> <code class="tag">compaction</code> <code class="tag">prompt caching</code></p>
+            <p class="lesson__desc">What Claude Code keeps in context, why a long session gets slow and costly, and how caching helps. From the docs: “Explore the context window” and “How Claude Code uses prompt caching”.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.13" data-id="AGT.13">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.13</span><a class="lesson__title" href="../lessons/agt/AGT.13-permission-modes-and-plan-mode.html">Permission modes and plan mode</a></label>
+            <p class="lesson__needs">after <a href="#AGT.03">AGT.03</a></p>
+            <p class="lesson__tags"><code class="tag">permission modes</code> <code class="tag">plan first</code> <code class="tag">auto mode</code></p>
+            <p class="lesson__desc">How much the agent may do without asking, and when to make it plan before it edits. From “Choose a permission mode”.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.14" data-id="AGT.14">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.14</span><a class="lesson__title" href="../lessons/agt/AGT.14-sessions-checkpoints-and-rewind.html">Sessions, checkpoints and rewind</a></label>
+            <p class="lesson__tags"><code class="tag">resume a session</code> <code class="tag">checkpoints</code> <code class="tag">undo an edit</code></p>
+            <p class="lesson__desc">Pick up yesterday's work, and roll back a change the agent made. From “Manage sessions” and “Checkpointing”.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.15" data-id="AGT.15">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.15</span><a class="lesson__title" href="../lessons/agt/AGT.15-custom-subagents.html">Custom subagents</a></label>
+            <p class="lesson__needs">after <a href="#AGT.12">AGT.12</a></p>
+            <p class="lesson__tags"><code class="tag">agent definitions</code> <code class="tag">own context</code> <code class="tag">own tools</code></p>
+            <p class="lesson__desc">Write a subagent with its own prompt, tools and model, so a side task does not fill the main context. From “Create custom subagents”.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.16" data-id="AGT.16">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.16</span><a class="lesson__title" href="../lessons/agt/AGT.16-run-it-without-you-headless-and.html">Run it without you: headless and GitHub Actions</a></label>
+            <p class="lesson__tags"><code class="tag">claude -p</code> <code class="tag">CI</code> <code class="tag">GitHub Actions</code></p>
+            <p class="lesson__desc">Run Claude Code from a script or a pull request. From “Run Claude Code programmatically” and “Claude Code GitHub Actions”.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.17" data-id="AGT.17">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.17</span><a class="lesson__title" href="../lessons/agt/AGT.17-make-it-yours-output-styles-status.html">Make it yours: output styles, status line, keys</a></label>
+            <p class="lesson__tags"><code class="tag">output styles</code> <code class="tag">status line</code> <code class="tag">keybindings</code></p>
+            <p class="lesson__desc">Change how it answers and what the terminal shows. From “Output styles”, “Customize your status line” and “Customize keyboard shortcuts”.</p>
+          </li>
+        </ul>
+
+        <h2>Part 3 — Other agents: opencode and Codex</h2>
+        <ul class="lesson-list">
+          <li class="lesson is-written" id="AGT.18" data-id="AGT.18">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.18</span><a class="lesson__title" href="../lessons/agt/AGT.18-opencode-what-it-is.html">opencode: what it is</a></label>
+            <p class="lesson__tags"><code class="tag">open source agent</code> <code class="tag">terminal, desktop, web</code> <code class="tag">build and plan agents</code></p>
+            <p class="lesson__desc">“OpenCode is an open source coding agent”, in a terminal, desktop app or web app. Its built-in agents: build, the “default coding agent”, and plan, which “explores and plans without editing normal project files”.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.19" data-id="AGT.19">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.19</span><a class="lesson__title" href="../lessons/agt/AGT.19-opencode-reads-your-claude-md.html">opencode reads your CLAUDE.md</a></label>
+            <p class="lesson__needs">after <a href="#AGT.18">AGT.18</a>, <a href="#AGT.37">AGT.37</a></p>
+            <p class="lesson__tags"><code class="tag">AGENTS.md</code> <code class="tag">CLAUDE.md fallback</code> <code class="tag">one rule file for both</code></p>
+            <p class="lesson__desc">“In any directory without an AGENTS.md, OpenCode reads CLAUDE.md instead.” One set of rules for both agents.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.20" data-id="AGT.20">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.20</span><a class="lesson__title" href="../lessons/agt/AGT.20-opencode-with-free-and-cheap-models.html">opencode with free and cheap models</a></label>
+            <p class="lesson__tags"><code class="tag">same rules file</code> <code class="tag">other providers</code> <code class="tag">what changes</code></p>
+            <p class="lesson__desc">The same AGENTS.md, a different agent and model, and the same checks at the end.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.21" data-id="AGT.21">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.21</span><a class="lesson__title" href="../lessons/agt/AGT.21-codex-what-it-is-and-where.html">Codex: what it is and where it runs</a></label>
+            <p class="lesson__tags"><code class="tag">CLI</code> <code class="tag">IDE extension</code> <code class="tag">cloud and app</code></p>
+            <p class="lesson__desc">OpenAI's agent, in the Codex CLI, the IDE extension, Codex Cloud and the ChatGPT apps. The Free plan includes it, to “explore Codex capabilities on quick coding tasks”. Check the plan page before you rely on a limit.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.22" data-id="AGT.22">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.22</span><a class="lesson__title" href="../lessons/agt/AGT.22-codex-agents-md-and-its-config.html">Codex: AGENTS.md and its config file</a></label>
+            <p class="lesson__needs">after <a href="#AGT.21">AGT.21</a>, <a href="#AGT.37">AGT.37</a></p>
+            <p class="lesson__tags"><code class="tag">AGENTS.md</code> <code class="tag">config file</code> <code class="tag">permissions</code></p>
+            <p class="lesson__desc">The same AGENTS.md this repo already has, plus Codex's own config and permissions.</p>
+          </li>
+          <li class="lesson is-written" id="AGT.23" data-id="AGT.23">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.23</span><a class="lesson__title" href="../lessons/agt/AGT.23-build-one-task-three-agents.html">Build: one task, three agents</a></label>
+            <p class="lesson__needs">after <a href="#AGT.19">AGT.19</a>, <a href="#AGT.22">AGT.22</a></p>
+            <p class="lesson__tags"><code class="tag">same task</code> <code class="tag">compare output</code> <code class="tag">compare cost</code></p>
+            <p class="lesson__desc">Give Claude Code, opencode and Codex the same small task. Compare the diff, the time and what each cost you.</p>
+          </li>
+        </ul>
+
+        <h2>Part 4 — Many agents at once</h2>
+        <ul class="lesson-list">
+          <li class="lesson is-written" id="AGT.24" data-id="AGT.24">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.24</span><a class="lesson__title" href="../lessons/agt/AGT.24-master-and-subagents.html">Master and subagents</a></label>
+            <p class="lesson__needs">after <a href="aie-ai-engineering.html#AIE.28">AIE.28</a></p>
             <p class="lesson__tags"><code class="tag">non-overlapping scopes</code> <code class="tag">one owner per file</code> <code class="tag">diff and verdict back</code></p>
             <p class="lesson__desc">Split work so no two agents edit the same file, and each returns a diff and a verdict.</p>
           </li>
-          <li class="lesson" id="AGT.13" data-id="AGT.13">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.13</span><span class="lesson__title">Own branch, own worktree</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.25" data-id="AGT.25">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.25</span><a class="lesson__title" href="../lessons/agt/AGT.25-own-branch-own-worktree.html">Own branch, own worktree</a></label>
             <p class="lesson__tags"><code class="tag">git worktree</code> <code class="tag">one branch per agent</code> <code class="tag">merge back</code></p>
             <p class="lesson__desc">Parallel agents need parallel copies of the repo.</p>
           </li>
-          <li class="lesson" id="AGT.14" data-id="AGT.14">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.14</span><span class="lesson__title">herdr: what it is and why</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.26" data-id="AGT.26">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.26</span><a class="lesson__title" href="../lessons/agt/AGT.26-herdr-what-it-is-and-why.html">herdr: what it is and why</a></label>
             <p class="lesson__tags"><code class="tag">agents in panes</code> <code class="tag">working, blocked, idle</code> <code class="tag">detach without stopping</code></p>
             <p class="lesson__desc">herdr calls itself “the runtime your coding agents live on”. The problem: many agents in many terminals, and no way to see which one is stuck. You have the desktop app on <code class="tag">herdr-core</code>; the docs mostly describe the terminal app. This lesson says which is which.</p>
           </li>
-          <li class="lesson" id="AGT.15" data-id="AGT.15">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.15</span><span class="lesson__title">herdr: spaces, tabs and panes</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.27" data-id="AGT.27">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.27</span><a class="lesson__title" href="../lessons/agt/AGT.27-herdr-spaces-tabs-and-panes.html">herdr: spaces, tabs and panes</a></label>
             <p class="lesson__tags"><code class="tag">a space per repo</code> <code class="tag">a tab per task</code> <code class="tag">the sidebar</code> <code class="tag">agent states</code></p>
             <p class="lesson__desc">“Use a space for each repo and a tab for each task.” Read the sidebar: idle, working, blocked, done.</p>
           </li>
-          <li class="lesson" id="AGT.16" data-id="AGT.16">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.16</span><span class="lesson__title">herdr: detach, reattach, restore</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.28" data-id="AGT.28">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.28</span><a class="lesson__title" href="../lessons/agt/AGT.28-herdr-detach-reattach-restore.html">herdr: detach, reattach, restore</a></label>
             <p class="lesson__tags"><code class="tag">prefix+q</code> <code class="tag">the background server</code> <code class="tag">what survives a restart</code></p>
             <p class="lesson__desc">Close the window and the agents keep working. After a restart the layout comes back, but “the original processes do not survive”.</p>
           </li>
-          <li class="lesson" id="AGT.17" data-id="AGT.17">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.17</span><span class="lesson__title">herdr: agents that drive herdr</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AGT.12">AGT.12</a></p>
+          <li class="lesson is-written" id="AGT.29" data-id="AGT.29">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.29</span><a class="lesson__title" href="../lessons/agt/AGT.29-herdr-agents-that-drive-herdr.html">herdr: agents that drive herdr</a></label>
+            <p class="lesson__needs">after <a href="#AGT.24">AGT.24</a></p>
             <p class="lesson__tags"><code class="tag">CLI wrappers</code> <code class="tag">socket API</code> <code class="tag">agent wait</code></p>
-            <p class="lesson__desc">Agents can open panes, read output and wait on each other, for example <code class="tag">herdr agent wait w1:p1 --until done</code>. A master agent that waits on a subagent without polling.</p>
+            <p class="lesson__desc">Agents can open panes, read output and wait on each other, for example <code class="tag">herdr agent wait reviewer --until done --until blocked</code>. A master agent that waits on a subagent without polling, and never waits forever.</p>
           </li>
-          <li class="lesson" id="AGT.18" data-id="AGT.18">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.18</span><span class="lesson__title">herdr: config, keys and themes</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.30" data-id="AGT.30">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.30</span><a class="lesson__title" href="../lessons/agt/AGT.30-herdr-config-keys-and-themes.html">herdr: config, keys and themes</a></label>
             <p class="lesson__tags"><code class="tag">config.toml</code> <code class="tag">prefix ctrl+b</code> <code class="tag">custom commands</code> <code class="tag">themes</code></p>
             <p class="lesson__desc">Make it yours: <code class="tag">~/.config/herdr/config.toml</code>, your own keys and popups, a theme that follows light and dark.</p>
           </li>
-          <li class="lesson" id="AGT.19" data-id="AGT.19">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.19</span><span class="lesson__title">herdr: write a plugin</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.31" data-id="AGT.31">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.31</span><a class="lesson__title" href="../lessons/agt/AGT.31-herdr-write-a-plugin.html">herdr: write a plugin</a></label>
             <p class="lesson__tags"><code class="tag">herdr-plugin.toml</code> <code class="tag">actions and panes</code> <code class="tag">trust</code></p>
             <p class="lesson__desc">A plugin is any command your machine can run, plus a manifest. Herdr “does not review or sandbox plugin code”, so read what you install.</p>
           </li>
         </ul>
 
-        <h2>Part 3 — Cost and models</h2>
+        <h2>Part 5 — Cost and models</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AGT.20" data-id="AGT.20">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.20</span><span class="lesson__title">Model tiers</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.32" data-id="AGT.32">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.32</span><a class="lesson__title" href="../lessons/agt/AGT.32-model-tiers.html">Model tiers</a></label>
             <p class="lesson__tags"><code class="tag">strong model for planning</code> <code class="tag">cheap model for mechanics</code> <code class="tag">free where it is enough</code></p>
             <p class="lesson__desc">Route each step to the cheapest model that does it well, and say why.</p>
           </li>
-          <li class="lesson" id="AGT.21" data-id="AGT.21">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.21</span><span class="lesson__title">Plan the message budget</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.33" data-id="AGT.33">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.33</span><a class="lesson__title" href="../lessons/agt/AGT.33-plan-the-message-budget.html">Plan the message budget</a></label>
             <p class="lesson__tags"><code class="tag">plan limits</code> <code class="tag">messages per task</code> <code class="tag">when to stop</code></p>
             <p class="lesson__desc">Budget messages the way you budget hours. Check your plan's limits in the docs.</p>
           </li>
-          <li class="lesson" id="AGT.22" data-id="AGT.22">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.22</span><span class="lesson__title">opencode with cheap providers</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__tags"><code class="tag">same rules file</code> <code class="tag">other providers</code> <code class="tag">what changes</code></p>
-            <p class="lesson__desc">The same AGENTS.md, a different agent and model, and the same checks at the end.</p>
-          </li>
-          <li class="lesson" id="AGT.23" data-id="AGT.23">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.23</span><span class="lesson__title">The second-opinion pass</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.34" data-id="AGT.34">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.34</span><a class="lesson__title" href="../lessons/agt/AGT.34-the-second-opinion-pass.html">The second-opinion pass</a></label>
             <p class="lesson__tags"><code class="tag">free reviewer</code> <code class="tag">cross-review</code> <code class="tag">disagreements</code></p>
             <p class="lesson__desc">A cheap agent reviews the strong agent's diff, and the reverse. Disagreements are where the bugs are.</p>
           </li>
-          <li class="lesson" id="AGT.24" data-id="AGT.24">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.24</span><span class="lesson__title">Cheap context</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="aie-ai-engineering.html#AIE.24">AIE.24</a></p>
+          <li class="lesson is-written" id="AGT.35" data-id="AGT.35">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.35</span><a class="lesson__title" href="../lessons/agt/AGT.35-cheap-context.html">Cheap context</a></label>
+            <p class="lesson__needs">after <a href="aie-ai-engineering.html#AIE.29">AIE.29</a></p>
             <p class="lesson__tags"><code class="tag">targeted reads</code> <code class="tag">grep before reading</code> <code class="tag">no repo dumps</code></p>
             <p class="lesson__desc">Most cost is context. Read the part you need.</p>
           </li>
-          <li class="lesson" id="AGT.25" data-id="AGT.25">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.25</span><span class="lesson__title">Measure cost per task</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.36" data-id="AGT.36">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.36</span><a class="lesson__title" href="../lessons/agt/AGT.36-measure-cost-per-task.html">Measure cost per task</a></label>
             <p class="lesson__tags"><code class="tag">time</code> <code class="tag">messages</code> <code class="tag">where it goes</code></p>
             <p class="lesson__desc">One table: task type, model, messages, minutes. Then decide with numbers.</p>
           </li>
         </ul>
 
-        <h2>Part 4 — Rules, skills and tools</h2>
+        <h2>Part 6 — Rules, skills and tools</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AGT.26" data-id="AGT.26">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.26</span><span class="lesson__title">AGENTS.md and CLAUDE.md</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.37" data-id="AGT.37">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.37</span><a class="lesson__title" href="../lessons/agt/AGT.37-agents-md-and-claude-md.html">AGENTS.md and CLAUDE.md</a></label>
             <p class="lesson__tags"><code class="tag">stack facts</code> <code class="tag">commands</code> <code class="tag">do-nots</code> <code class="tag">house style</code></p>
             <p class="lesson__desc">The rules file is the brief every agent reads first. Keep it short and true.</p>
           </li>
-          <li class="lesson" id="AGT.27" data-id="AGT.27">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.27</span><span class="lesson__title">Skills for work you repeat</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.38" data-id="AGT.38">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.38</span><a class="lesson__title" href="../lessons/agt/AGT.38-skills-for-work-you-repeat.html">Skills for work you repeat</a></label>
             <p class="lesson__tags"><code class="tag">scaffolding</code> <code class="tag">tests</code> <code class="tag">PR writing</code> <code class="tag">review</code></p>
             <p class="lesson__desc">Write a skill once instead of re-explaining the same job every session.</p>
           </li>
-          <li class="lesson" id="AGT.28" data-id="AGT.28">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.28</span><span class="lesson__title">Hooks and slash commands that block</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.39" data-id="AGT.39">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.39</span><a class="lesson__title" href="../lessons/agt/AGT.39-hooks-and-slash-commands-that-block.html">Hooks and slash commands that block</a></label>
             <p class="lesson__tags"><code class="tag">hooks</code> <code class="tag">slash commands</code> <code class="tag">fail closed</code></p>
             <p class="lesson__desc">A hook that stops a bad step beats a rule that hopes the agent remembers.</p>
           </li>
-          <li class="lesson" id="AGT.29" data-id="AGT.29">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.29</span><span class="lesson__title">MCP servers you actually use</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="aie-ai-engineering.html#AIE.07">AIE.07</a></p>
+          <li class="lesson is-written" id="AGT.40" data-id="AGT.40">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.40</span><a class="lesson__title" href="../lessons/agt/AGT.40-mcp-servers-you-actually-use.html">MCP servers you actually use</a></label>
+            <p class="lesson__needs">after <a href="aie-ai-engineering.html#AIE.08">AIE.08</a></p>
             <p class="lesson__tags"><code class="tag">connect your tools</code> <code class="tag">one server per job</code> <code class="tag">what not to connect</code></p>
             <p class="lesson__desc">Connect agents to the tools you use, and nothing else.</p>
           </li>
-          <li class="lesson" id="AGT.30" data-id="AGT.30">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.30</span><span class="lesson__title">Permissions and sandboxing</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="aie-ai-engineering.html#AIE.09">AIE.09</a></p>
+          <li class="lesson is-written" id="AGT.41" data-id="AGT.41">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.41</span><a class="lesson__title" href="../lessons/agt/AGT.41-permissions-and-sandboxing.html">Permissions and sandboxing</a></label>
+            <p class="lesson__needs">after <a href="aie-ai-engineering.html#AIE.11">AIE.11</a></p>
             <p class="lesson__tags"><code class="tag">allow lists</code> <code class="tag">never-touch files</code> <code class="tag">secrets</code></p>
             <p class="lesson__desc">Write down what an agent may touch, and what it may never touch.</p>
           </li>
-          <li class="lesson" id="AGT.31" data-id="AGT.31">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.31</span><span class="lesson__title">Debugging an agent</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.42" data-id="AGT.42">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.42</span><a class="lesson__title" href="../lessons/agt/AGT.42-debugging-an-agent.html">Debugging an agent</a></label>
             <p class="lesson__tags"><code class="tag">wrong context</code> <code class="tag">loops</code> <code class="tag">invented APIs</code> <code class="tag">silent failures</code></p>
             <p class="lesson__desc">When an agent goes wrong, find out which of four things went wrong before you retry.</p>
           </li>
         </ul>
 
-        <h2>Part 5 — Judgement</h2>
+        <h2>Part 7 — Judgement</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AGT.32" data-id="AGT.32">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.32</span><span class="lesson__title">When not to use an agent</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.43" data-id="AGT.43">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.43</span><a class="lesson__title" href="../lessons/agt/AGT.43-when-not-to-use-an-agent.html">When not to use an agent</a></label>
             <p class="lesson__tags"><code class="tag">unclear problem</code> <code class="tag">high risk</code> <code class="tag">tiny task</code> <code class="tag">no way to verify</code></p>
             <p class="lesson__desc">Some tasks are faster, cheaper or safer by hand.</p>
           </li>
-          <li class="lesson" id="AGT.33" data-id="AGT.33">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.33</span><span class="lesson__title">One real task a month</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.44" data-id="AGT.44">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.44</span><a class="lesson__title" href="../lessons/agt/AGT.44-one-real-task-a-month.html">One real task a month</a></label>
             <p class="lesson__needs">after <a href="#AGT.06">AGT.06</a></p>
             <p class="lesson__tags"><code class="tag">end to end</code> <code class="tag">the whole loop</code> <code class="tag">notes</code></p>
             <p class="lesson__desc">Take one real task through the whole loop every month, and write down what happened.</p>
           </li>
-          <li class="lesson" id="AGT.34" data-id="AGT.34">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.34</span><span class="lesson__title">One failure a month</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AGT.45" data-id="AGT.45">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AGT.45</span><a class="lesson__title" href="../lessons/agt/AGT.45-one-failure-a-month.html">One failure a month</a></label>
             <p class="lesson__tags"><code class="tag">what broke</code> <code class="tag">what fixed it</code> <code class="tag">new rule</code></p>
             <p class="lesson__desc">Write up one failure a month. Each one should leave a rule, a hook or a skill behind.</p>
           </li>

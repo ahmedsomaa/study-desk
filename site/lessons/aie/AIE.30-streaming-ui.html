@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Streaming UI — Study Desk</title>
+    <meta name="description" content="A streamed reply has four states: submitted, streaming, ready, error. Show each one, reserve space so nothing jumps, and give the reader stop and regenerate." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.30" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.30-streaming-ui.html" aria-current="page">AIE.30</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.30 · about 5 min · 3 checks</p><h1>Streaming UI</h1><p class="subtitle">After this you can design a streamed reply that shows each state, never moves what the reader is looking at, and can be stopped or redone.</p><p class="lesson-meta">Before this: <a href="AIE.04-streaming.html">AIE.04 Streaming</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Text that arrives in pieces can push buttons and lines around while the reader is using them.</dd><dt>What</dt><dd>A streamed reply moves through four states. Each needs its own UI, and the layout must not jump between them.</dd><dt>How</dt><dd>Map each state to the screen, reserve space before the first token, and wire stop and regenerate.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>layout shift</dfn></dt><dd>A visible element changes position on the page without the reader asking it to move.</dd><dt><dfn>CLS</dfn></dt><dd>Cumulative Layout Shift: web.dev's measure of unexpected layout shifts on a page. Good is 0.1 or less.</dd><dt><dfn>regenerate</dfn></dt><dd>Ask for the last reply again and replace the current one.</dd><dt><a href="AIE.04-streaming.html">TTFT</a></dt><dd>from AIE.04: time to first token.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.30-0" data-accept="first token|ttft|time to first|first chunk|start" data-hint="Not yet. AIE.04: which wait does streaming shorten?"><fieldset><legend>From AIE.04: streaming does not make the whole reply faster. Which wait does it shorten for the reader?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The wait until something appears: time to first token. The total time is about the same; the reader just starts reading sooner.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the button that runs away</h2>
+          <p>You ask a chat app a question. Below the reply sits a “Copy” button. The reply streams in, line by line, and every new line pushes the button down. You aim for it, a line lands, and you click “Delete chat” instead.</p>
+          <p>web.dev describes this exact harm: unexpected shifts make readers “lose their place while reading if the text moves suddenly” or “click the wrong link or button.” A streamed reply grows for seconds after the click, so anything placed below it keeps moving the whole time.</p>
+          <form class="check" data-check="AIE.30-1" data-accept="move|down|shift|jump|push|wrong|chase" data-hint="Not yet. What happens to things below text that keeps growing?"><fieldset><legend>Predict. A “Sources” panel sits under the streaming answer. What does it do while the answer streams?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It moves down with every new line. Anyone reading or clicking it is chasing a moving target.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: four states, one stable frame</h2>
+          <p>The AI SDK's chat hook names four states for a reply, and they apply to any streamed UI. <strong>Submitted</strong>: sent, waiting for the first chunk. <strong>Streaming</strong>: chunks arriving. <strong>Ready</strong>: done, a new message can be sent. <strong>Error</strong>: the request failed.</p>
+          <p>Each state needs something on screen: a loading sign while submitted, a Stop button while submitted or streaming, the send button disabled until ready, and a way to retry on error. Around all four, the frame stays still. web.dev's advice for slow requests: “create some space right away and show a loading indicator.”</p>
+          <aside class="note"><p><strong>Analogy.</strong> A stage play. The set is built before the curtain rises; actors enter and speak, but the walls do not move mid-scene.</p><p>Where the analogy breaks: a script has a known length. A model reply does not, so you cannot reserve its exact height. You reserve a stable place for it, and you put growth where it moves nothing the reader is using.</p></aside>
+          <form class="check" data-check="AIE.30-2" data-accept="length|how long|unknown|don't know|do not know|size|height|varies" data-hint="Not yet. What is unknown about a reply before it ends?"><fieldset><legend>Your turn. Why can you reserve the exact space for an image but not for a streamed reply?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>An image has known width and height (or aspect ratio) before it loads. A reply's length is unknown until it ends, so you design where it grows instead of how big it is.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: map, reserve, control</h2>
+<pre><code class="language-tsx">type Status = "submitted" | "streaming" | "ready" | "error";
+
+&lt;div className="reply"&gt;
+  &lt;div className="reply__bar"&gt; {/* controls above the text: they never move */}
+    {(status === "submitted" || status === "streaming") &amp;&amp; &lt;button onClick={stop}&gt;Stop&lt;/button&gt;}
+    {(status === "ready" || status === "error") &amp;&amp; &lt;button onClick={regenerate}&gt;Regenerate&lt;/button&gt;}
+  &lt;/div&gt;
+  &lt;div className="reply__body" style={{ minHeight: "6lh" }}&gt; {/* space held from the start */}
+    {status === "submitted" ? &lt;Thinking /&gt; : &lt;Markdown text={text} /&gt;}
+  &lt;/div&gt;
+  {status === "error" &amp;&amp; &lt;p role="alert"&gt;The reply failed. Your message is kept.&lt;/p&gt;}
+&lt;/div&gt;
+&lt;Sources hidden={status !== "ready"} /&gt; {/* shown once, after the text stops growing */}</code></pre>
+          <ol>
+            <li><strong>Map every state.</strong> Each of the four gets UI. The send button stays disabled until ready.</li>
+            <li><strong>Reserve, then grow downward only.</strong> The reply box exists from the click, with a minimum height. Controls sit above the text or in a fixed bar, never below the growing edge. Panels that belong below the reply appear once, when it is ready.</li>
+            <li><strong>Stop aborts the request.</strong> In the AI SDK, Stop aborts the fetch, which “avoids consuming unnecessary resources.” In plain code, that is the cancel from AIE.04: <code>stream.controller.abort()</code>.</li>
+            <li><strong>Regenerate replaces.</strong> It asks for the last reply again and swaps it in, so the old one does not stack up below.</li>
+          </ol>
+          <form class="check" data-check="AIE.30-3" data-accept="above|top|fixed|reserve|after|ready|end|once|sticky|bar|space" data-hint="Not yet. Either move the button out of the growing edge, or show it when growth stops."><fieldset><legend>Apply it. Your design puts “Thumbs up / Thumbs down” under each reply. How do you stop them moving while it streams?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Either move them above the reply or into a fixed bar, or render them only when the reply is ready, so they appear once and never move.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Not every move is bad. web.dev counts shifts within 500 milliseconds of user input as expected, and smooth, gradual movement can help readers follow a change. A short reply that streams in well under a second may not need any of this. One more rule of my own, not from the sources: a reader who scrolls up mid-stream to reread should not be pulled back down to the newest line.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Open a chat app you use. Ask for a long answer and watch: what moves while it streams? Where is Stop, and does it move? Sketch the same screen with every control fixed and the four states labelled.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> show all four states, build the frame before the first token, and let only the text grow.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. A Stop button should be enabled while the reply is...</legend><label><input type="radio" name="q-AIE.30-1" value="a" /> ready or error</label><label><input type="radio" name="q-AIE.30-1" value="b" /> submitted or streaming</label><label><input type="radio" name="q-AIE.30-1" value="c" /> only streaming</label><p class="quiz__why" hidden><strong>Why:</strong> you can abort while waiting for the first chunk as well as during the stream.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. Where should controls for a streaming reply go?</legend><label><input type="radio" name="q-AIE.30-2" value="a" /> Directly under the last line, so they follow the text</label><label><input type="radio" name="q-AIE.30-2" value="b" /> Anywhere, as long as they are large</label><label><input type="radio" name="q-AIE.30-2" value="c" /> Above the text or in a fixed bar, or shown only when it is ready</label><p class="quiz__why" hidden><strong>Why:</strong> anything below the growing edge moves on every new line.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">3. What does Stop do besides hide the text?</legend><label><input type="radio" name="q-AIE.30-3" value="a" /> Aborts the request, so the rest is not generated and paid for</label><label><input type="radio" name="q-AIE.30-3" value="b" /> Deletes the user's message</label><label><input type="radio" name="q-AIE.30-3" value="c" /> Saves a draft of the reply on the server</label><p class="quiz__why" hidden><strong>Why:</strong> the AI SDK aborts the fetch, which avoids consuming unnecessary resources.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://ai-sdk.dev/docs/ai-sdk-ui/chatbot">AI SDK, Chatbot</a> (status values, stop, regenerate); <a href="https://web.dev/articles/cls">web.dev, Cumulative Layout Shift</a>; <a href="https://web.dev/articles/optimize-cls">web.dev, Optimize CLS</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.29-context-engineering.html" rel="prev">← AIE.29 Context engineering</a><a href="AIE.31-honest-ui.html" rel="next">AIE.31 Honest UI →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

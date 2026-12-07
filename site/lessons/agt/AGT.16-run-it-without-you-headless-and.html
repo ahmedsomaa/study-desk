@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Run it without you: headless and GitHub Actions — Study Desk</title>
+    <meta name="description" content="Run Claude Code from a script with claude -p, and from a pull request or a schedule with the Claude Code GitHub Action." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.16" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.16-run-it-without-you-headless-and.html" aria-current="page">AGT.16</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.16 · about 5 min · 3 checks</p>
+          <h1>Run it without you: headless and GitHub Actions</h1>
+          <p class="subtitle">After this you can run Claude Code once from a script with <code>claude -p</code>, decide up front what it may do, and explain how the GitHub Action runs it on a comment or a schedule.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.13-permission-modes-and-plan-mode.html">AGT.13 Permission modes and plan mode</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>In a script or CI job nobody is there to answer a permission prompt.</dd>
+            <dt>What</dt><dd><code>claude -p</code> runs one task and exits; the GitHub Action runs Claude Code inside a workflow.</dd>
+            <dt>How</dt><dd>Allow the tools up front, read the result as text or JSON, and cap the cost.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>non-interactive mode</dfn></dt><dd>Running <code>claude</code> with <code>-p</code> (or <code>--print</code>): one prompt in, one result out, then exit.</dd>
+            <dt><dfn>bare mode</dfn></dt><dd><code>--bare</code>: skip auto-discovery of hooks, skills, subagents, MCP servers, auto memory and CLAUDE.md.</dd>
+            <dt><dfn>Claude Code GitHub Action</dfn></dt><dd><code>anthropics/claude-code-action</code>, which “runs Claude Code inside your repository's workflows.”</dd>
+            <dt><a href="AGT.13-permission-modes-and-plan-mode.html">permission mode</a></dt><dd>from AGT.13: which actions run without asking.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.16-0" data-accept="dontask|dont ask|don t ask" data-hint="Not yet. One mode denies every call that would prompt, and lets only pre-approved tools run.">
+            <fieldset>
+              <legend>Your turn. From memory: which permission mode do the docs suggest for locked-down CI and scripts?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>dontAsk</code>. Anything that would prompt is denied; only reads and pre-approved tools run.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: nobody at the keyboard</h2>
+          <p>You want Claude to explain every failed build, or to review each pull request, or to answer when a teammate writes <code>@claude</code> on an issue. In all three, no person sits at a terminal to say yes or no.</p>
+          <p>So every decision you would make in a session has to be made before the run starts: which tools, which mode, how far it may go.</p>
+          <form class="check" data-check="AGT.16-1" data-accept="denied|deny|denies|refused|blocked|not allowed|fails" data-hint="Not yet. Nobody can answer the prompt. What does a Manual mode -p run do with a call that needs approval?">
+            <fieldset>
+              <legend>Your turn. A <code>claude -p</code> run in Manual mode, with no <code>--allowedTools</code>, tries to edit a file. Predict what happens to that edit.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It is denied. “In a Manual mode <code>claude -p</code> run, a call that needs approval is denied unless something approves it”, such as an allow rule or a hook.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: one task in, one result out</h2>
+          <p>“Add the <code>-p</code> (or <code>--print</code>) flag to any <code>claude</code> command to run it non-interactively.” It reads stdin, prints the result and exits with code 0 on success and non-zero on failure, so a script can branch on it.</p>
+          <p>The GitHub Action wraps the same agent in a workflow. With no <code>prompt</code> input it runs in <strong>interactive mode</strong>: it waits for <code>@claude</code> in a comment and replies there. With a <code>prompt</code> it runs in <strong>automation mode</strong> on any GitHub event, including a schedule.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A session is a phone call: Claude can ask and you answer. A <code>-p</code> run is a letter with instructions: anything the reader may need to ask has to be answered in the letter.</p>
+            <p>Where the analogy breaks: you can send a follow-up letter that continues the same conversation, with <code>--continue</code> or <code>--resume</code>. And the reader acts on your files while you are away.</p>
+          </aside>
+          <form class="check" data-check="AGT.16-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why do the docs recommend <code>--bare</code> for scripts and CI?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It starts faster and loads only what you pass on the command line. Without it, <code>claude -p</code> loads whatever is configured in the working directory or <code>~/.claude</code>: hooks, MCP servers, CLAUDE.md. A repository's hooks then run even in a folder you never trusted.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: allow, read, cap</h2>
+          <p>Three commands from the docs, from simple to scripted:</p>
+          <pre><code class="language-bash">cat build-error.txt | claude -p 'concisely explain the root cause of this build error' &gt; output.txt
+claude -p "Run the test suite and fix any failures" --allowedTools "Bash,Read,Edit"
+claude -p "Summarize this project" --output-format json | jq -r '.result'</code></pre>
+          <p>The first pipes a log in. The second allows three tools so the fixes are not denied. The third returns JSON with the result, the session ID and usage; <code>jq</code> pulls out the text.</p>
+          <p>For GitHub, run <code>/install-github-app</code> in Claude Code, or install the Claude GitHub App and add an <code>ANTHROPIC_API_KEY</code> secret yourself. The docs' workflow for mentions:</p>
+          <pre><code class="language-yaml">name: Claude Code
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+jobs:
+  claude:
+    if: contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}</code></pre>
+          <p>To cap a run, the docs suggest <code>--max-turns</code> in <code>claude_args</code>, workflow timeouts and GitHub's concurrency controls.</p>
+          <form class="check" data-check="AGT.16-3" data-accept="no|automation|doesn t wait|does not wait|runs" data-hint="Not yet. Which mode does a workflow with a prompt input run in?">
+            <fieldset>
+              <legend>Your turn. A workflow runs on a daily cron and gives the action a <code>prompt</code> input. Does it wait for someone to write <code>@claude</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. A <code>prompt</code> input means automation mode: it runs on the event, and by default the result goes to the workflow run log, not a comment.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Without <code>--bare</code>, <code>claude -p</code> “runs the hooks in a project's <code>.claude/settings.json</code> and connects the MCP servers in its <code>.mcp.json</code>, even in a folder you've never trusted.” Never commit an API key; keep it in GitHub Secrets. The cost in JSON output is a client-side estimate, not your bill. And a person still reviews Claude's changes before merge.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>In a small repository, run <code>claude -p "Summarize this project" --output-format json</code> and read the fields it returns. Then save the last build or test failure you had to a file, pipe it into <code>claude -p</code> as in the first example, and judge whether the explanation is right.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a headless run cannot ask, so you decide its tools, mode and limits before it starts, and a person still reviews what it changed.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Which flag returns the result plus session ID and usage as structured data?</legend>
+            <label><input type="radio" name="q-AGT.16-1" value="a" /> --bare</label>
+            <label><input type="radio" name="q-AGT.16-1" value="b" /> --output-format json</label>
+            <label><input type="radio" name="q-AGT.16-1" value="c" /> --allowedTools</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>json</code> gives “structured JSON with result, session ID, and metadata”.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. The workflow has no <code>prompt</code> input. When does Claude run?</legend>
+            <label><input type="radio" name="q-AGT.16-2" value="a" /> When someone writes @claude in an issue or PR comment</label>
+            <label><input type="radio" name="q-AGT.16-2" value="b" /> On every push</label>
+            <label><input type="radio" name="q-AGT.16-2" value="c" /> Never</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> No prompt means interactive mode: it waits for the trigger phrase, <code>@claude</code> by default.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. Where should the API key for the workflow live?</legend>
+            <label><input type="radio" name="q-AGT.16-3" value="a" /> In the workflow YAML</label>
+            <label><input type="radio" name="q-AGT.16-3" value="b" /> In CLAUDE.md</label>
+            <label><input type="radio" name="q-AGT.16-3" value="c" /> In GitHub Secrets, referenced as <code>${{ secrets.ANTHROPIC_API_KEY }}</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Never commit API keys or OAuth tokens directly to your repository. Always store them as GitHub Secrets”.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/headless.md">Claude Code docs, Run Claude Code programmatically</a> ·
+            <a href="https://code.claude.com/docs/en/github-actions.md">Claude Code docs, Claude Code GitHub Actions</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.15-custom-subagents.html" rel="prev">← AGT.15 Custom subagents</a>
+            <a href="AGT.17-make-it-yours-output-styles-status.html" rel="next">AGT.17 Make it yours: output styles, status line, keys →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

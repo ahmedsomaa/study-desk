@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plan before edits — Study Desk</title>
+    <meta name="description" content="Plan mode makes the agent read and propose before it touches a file. Read the plan, fix it, then approve." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.07" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.07-plan-before-edits.html" aria-current="page">AGT.07</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.07 · about 5 min · 3 checks</p>
+          <h1>Plan before edits</h1>
+          <p class="subtitle">After this you can explain what plan mode blocks, how to read and change a plan before approving it, and when to skip the plan.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.06-one-loop-written-down.html">AGT.06 One loop, written down</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A vague request leaves decisions to the agent's guess, and you find out in the diff.</dd>
+            <dt>What</dt><dd>Plan mode lets the agent read and propose, and blocks edits until you approve.</dd>
+            <dt>How</dt><dd>Enter plan mode, read the plan, change it, then pick how edits get approved.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>plan mode</dfn></dt><dd>A permission mode where Claude researches and writes a plan “but does not edit your source” until you approve.</dd>
+            <dt><dfn>approval prompt</dfn></dt><dd>The question Claude asks when the plan is ready: approve one way or another, or keep planning.</dd>
+            <dt><a href="AGT.06-one-loop-written-down.html">diff</a></dt><dd>from AGT.06: the line changes a task makes.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.07-0">
+            <fieldset>
+              <legend>Your turn. From memory: name the six steps of the task loop, in order.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Explore, plan, implement, verify, review, PR. Each one leaves something you can read.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the guess shows up in the diff</h2>
+          <p>A short request hides decisions. The agent still has to make them, so it guesses. The Claude Code docs add that Claude “tends to read a request conservatively and build the smallest thing that satisfies it, since it can't see how much you were hoping for.”</p>
+          <p>Without a plan, you discover the guesses when you read the diff. By then several files have changed and every fix means undoing work.</p>
+          <form class="check" data-check="AGT.07-1" data-accept="per user|per key|per api key|over the limit|limit|scope|what happens|which endpoints" data-hint="Not yet. Think about who gets limited and what happens to a request past the limit.">
+            <fieldset>
+              <legend>Your turn. You type “add rate limiting to the public API” and nothing else. Name one decision the agent now has to guess.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Any of them: limit per user or per API key, what happens to a request over the limit, what is out of scope. The docs list exactly these as the parts “you haven't pinned down”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: research, propose, wait</h2>
+          <p>The permission-modes page defines it: “Plan mode tells Claude to research and propose changes without making them. Claude reads files, runs shell commands to explore, and writes a plan, but does not edit your source.” Edits stay blocked until you approve. The one exception the page names is an interactive terminal session with bypass permissions available.</p>
+          <p>The page's table gives plan mode's best use as “Exploring a codebase before changing it.” <a href="AGT.06-one-loop-written-down.html">AGT.06</a> put the plan step right after explore for that reason.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A builder shows you the drawing before pouring concrete. Moving a wall on paper costs an eraser.</p>
+            <p>Where the analogy breaks: a builder follows the drawing. An agent can drift from an approved plan while it works, so the plan does not replace verify and review. And plan mode is not fully read-only: it runs shell commands to explore.</p>
+          </aside>
+          <form class="check" data-check="AGT.07-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why is it better to catch a wrong approach in the plan than in the diff?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A plan is a few lines in plain words, so a wrong turn is easy to spot and fixing it is a sentence. In a diff the same mistake is spread across files and you have to undo edits. Plan mode exists “for changes you want to review before they touch disk”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: enter, read, change, approve</h2>
+          <ol>
+            <li><strong>Enter.</strong> Press <kbd>Shift+Tab</kbd> until the status bar shows <code>⏸ plan mode on</code>, or put <code>/plan</code> in front of one prompt, or start with <code>claude --permission-mode plan</code>.</li>
+            <li><strong>Read.</strong> Claude explores and writes the plan.</li>
+            <li><strong>Change.</strong> Press <kbd>Ctrl+G</kbd> to open the plan in your text editor, or answer “No, keep planning” and say what to change.</li>
+            <li><strong>Approve.</strong> Pick how the edits run: “Yes, and use auto mode”, or “Yes, manually approve edits” to see each edit as it comes.</li>
+          </ol>
+          <p>Here is a short plan for the rate-limit task, shaped the way this repo's own rules ask: files, why, what could break. That shape is this repo's convention, not a format from the docs.</p>
+          <pre><code class="language-text">Files:  src/middleware/rateLimiter.ts (new), src/app.ts (register it)
+Why:    limit each API key to a fixed number of requests per minute
+Breaks: health check must stay unlimited; existing tests that call
+        the API in a loop may now get 429
+Check:  bun test src/middleware</code></pre>
+          <p>Reading it takes a minute. If you meant per user, not per API key, you change one word now instead of a middleware later.</p>
+          <p>When is a plan overkill? The docs give no rule for skipping plan mode. This repo's rule is “anything beyond a typo” gets a plan. Use it as a starting point and adjust.</p>
+          <form class="check" data-check="AGT.07-3" data-accept="ctrl g|ctrl+g|control g|ctrlg|keep planning|no keep planning" data-hint="Not yet. There is a key that opens the plan in your editor.">
+            <fieldset>
+              <legend>Your turn. The plan is on screen and one step is wrong. You want to edit that line yourself before any edit happens. What do you press?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><kbd>Ctrl+G</kbd> opens the plan in your text editor so you can edit it before Claude goes on. Picking “No, keep planning” and saying what to change also works.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> At the approval prompt, <kbd>Shift+Tab</kbd> approves the plan. To leave plan mode from there, press <kbd>Esc</kbd> first. And an approved plan is a promise, not a proof: the diff can still differ from it. That is what verify and review are for. AGT.13 covers permission modes in depth.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Take a real task that touches two or more files. Start it in plan mode. Before approving, change one thing in the plan with <kbd>Ctrl+G</kbd>. Approve with “manually approve edits”. When the diff is in, put it next to the plan and mark every place where they differ.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> In plan mode the agent reads and proposes but edits nothing until you approve, so the cheapest place to fix a wrong guess is the plan.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What can Claude do in plan mode before you approve?</legend>
+            <label><input type="radio" name="q-AGT.07-1" value="a" /> Edit files, but not commit them</label>
+            <label><input type="radio" name="q-AGT.07-1" value="b" /> Read files, run shell commands to explore, and write a plan</label>
+            <label><input type="radio" name="q-AGT.07-1" value="c" /> Nothing at all until you approve</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs: it “reads files, runs shell commands to explore, and writes a plan, but does not edit your source.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. You are at the approval prompt and press Shift+Tab to leave plan mode. What happens?</legend>
+            <label><input type="radio" name="q-AGT.07-2" value="a" /> It approves the plan</label>
+            <label><input type="radio" name="q-AGT.07-2" value="b" /> It leaves plan mode without approving</label>
+            <label><input type="radio" name="q-AGT.07-2" value="c" /> Nothing</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> At the approval prompt, Shift+Tab approves. Press Esc first to leave without approving.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. The plan was approved. Why do you still need verify and review?</legend>
+            <label><input type="radio" name="q-AGT.07-3" value="a" /> Because plan mode stays on after approval</label>
+            <label><input type="radio" name="q-AGT.07-3" value="b" /> Because the plan does not include file names</label>
+            <label><input type="radio" name="q-AGT.07-3" value="c" /> Because the diff can still differ from the plan</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Approval exits plan mode and Claude starts editing. Nothing forces the edits to match the plan.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/permission-modes.md">Claude Code docs, Choose a permission mode</a> ·
+            <a href="https://code.claude.com/docs/en/common-workflows.md">Claude Code docs, Common workflows</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.06-one-loop-written-down.html" rel="prev">← AGT.06 One loop, written down</a>
+            <a href="AGT.08-the-verify-step-you-cant-skip.html" rel="next">AGT.08 The verify step you can't skip →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

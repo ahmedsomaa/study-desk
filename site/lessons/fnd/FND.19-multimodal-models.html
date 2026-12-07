@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multimodal models — Study Desk</title>
+    <meta name="description" content="An image becomes tokens too: patches go in, and training puts pictures and words on the same map." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.19" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.19-multimodal-models.html" aria-current="page">FND.19</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.19 · about 5 min · 3 checks</p>
+          <h1>Multimodal models</h1>
+          <p class="subtitle">After this you can explain how an image becomes tokens, what a shared image-text space is, and where image reading still fails.</p>
+          <p class="lesson-meta">Before this: <a href="FND.09-embeddings.html">FND.09 Embeddings</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A language model reads tokens, and a photo is not text.</dd>
+            <dt>What</dt><dd>Cut the image into patches, turn each into a vector, and train pictures and words onto one map.</dd>
+            <dt>How</dt><dd>Count the patches to know the cost; compare vectors to match a picture with a caption.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>multimodal</dfn></dt><dd>A model that takes more than one kind of input, such as text and images.</dd>
+            <dt><dfn>patch</dfn></dt><dd>A small square block of an image. Claude's docs call one patch a visual token.</dd>
+            <dt><dfn>shared embedding space</dfn></dt><dd>One map where image vectors and text vectors can be compared directly.</dd>
+            <dt><a href="FND.09-embeddings.html">embedding</a></dt><dd>from FND.09</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.19-0" data-accept="no|not|similar use|used alike|context" data-hint="Not yet. FND.09 said what “close” actually measures. Is it meaning?">
+            <fieldset>
+              <legend>From <a href="FND.09-embeddings.html">FND.09</a>: if two token embeddings are close, do the tokens mean the same thing?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. Close means the training text used them alike. Keep that in mind: the same is true when one of the two is a picture.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the model only reads tokens</h2>
+          <p>You photograph a receipt and ask a model for the total. Everything you learned so far says the model reads <a href="FND.08-tokens.html">tokens</a>. A photo is a grid of pixels. Something has to bridge the two.</p>
+          <form class="check" data-check="FND.19-1" data-accept="tokens|token|vectors|vector|patches|embedding|embeddings" data-hint="Not yet. What is the only thing the model can take as input?">
+            <fieldset>
+              <legend>Your turn. Predict: what must happen to the photo before the model can use it?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It has to become tokens: a list of vectors the model can read like any other input. The next section shows how.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: patches in, one shared map</h2>
+          <p>Anthropic's vision docs describe it for Claude: “Claude processes images in patches instead of pixels.” Each patch is a 28×28-pixel block, called a visual token.</p>
+          <figure>
+            <svg viewBox="0 0 600 150" role="img" aria-label="A square image on the left is divided into a four by four grid of patches. An arrow points right to a row of small boxes, one per patch, labelled visual tokens.">
+              <rect x="20" y="15" width="120" height="120" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <line x1="50" y1="15" x2="50" y2="135" stroke="#8A8F99" />
+              <line x1="80" y1="15" x2="80" y2="135" stroke="#8A8F99" />
+              <line x1="110" y1="15" x2="110" y2="135" stroke="#8A8F99" />
+              <line x1="20" y1="45" x2="140" y2="45" stroke="#8A8F99" />
+              <line x1="20" y1="75" x2="140" y2="75" stroke="#8A8F99" />
+              <line x1="20" y1="105" x2="140" y2="105" stroke="#8A8F99" />
+              <rect x="20" y="15" width="30" height="30" fill="none" stroke="#2A55E5" stroke-width="2" />
+              <line x1="160" y1="75" x2="220" y2="75" stroke="#15171C" stroke-width="1.5" />
+              <polygon points="220,70 230,75 220,80" fill="#15171C" />
+              <rect x="245" y="60" width="26" height="30" fill="#fff" stroke="#2A55E5" stroke-width="2" />
+              <rect x="276" y="60" width="26" height="30" fill="#fff" stroke="#15171C" />
+              <rect x="307" y="60" width="26" height="30" fill="#fff" stroke="#15171C" />
+              <rect x="338" y="60" width="26" height="30" fill="#fff" stroke="#15171C" />
+              <text x="380" y="80" font-family="Gentium Book Plus, serif" font-size="15" fill="#4A4F5A">… 16 visual tokens</text>
+            </svg>
+            <figcaption>An image cut into a grid of patches. Each patch becomes one visual token; the highlighted patch is the first in the row.</figcaption>
+          </figure>
+          <p>Tokens alone are not enough. The picture's vectors must land near the words that describe it. CLIP (Radford et al., 2021) trained exactly that. It learned from 400 million image-and-caption pairs found online, with one task: “predicting which caption goes with which image”. An image encoder and a text encoder are trained together so true pairs score high and wrong pairs score low. The paper calls the result a “multi-modal embedding space”.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Think of a museum where every painting hangs next to its label. After enough rooms, you can read a new label and walk straight to the right painting.</p>
+            <p>Where the analogy breaks: a museum label is written by an expert. CLIP's captions are whatever the internet wrote, so “near” means “appeared together online”, not “understood”.</p>
+          </aside>
+          <form class="check" data-check="FND.19-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why can CLIP label a photo with a class it was never given a labelled example of?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Because the class can be written as text. CLIP embeds captions like “A photo of a {label}.” for each class, then picks the one closest to the image. The paper calls this zero-shot transfer.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: count the patches</h2>
+          <p>If patches are tokens, an image has a token cost you can work out. The docs give the rule: ⌈width / 28⌉ × ⌈height / 28⌉ visual tokens, where ⌈ ⌉ means round up.</p>
+          <p>Worked case, a 1000×1000 image: 1000 ÷ 28 is 35.7, round up to 36. Then 36 × 36 = 1,296 visual tokens. The docs' own table lists the same number. Very large images are first scaled down to a per-model limit, which caps the cost.</p>
+          <form class="check" data-check="FND.19-3" data-accept="200" data-hint="Not yet. Divide each side by 28, round up, then multiply.">
+            <fieldset>
+              <legend>Your turn. A screenshot is 280 pixels wide and 560 tall. How many visual tokens?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>200. 280 ÷ 28 = 10 and 560 ÷ 28 = 20, both exact, and 10 × 20 = 200. It counts against the <a href="FND.10-context-window.html">context window</a> like any other token.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Seeing is not reading perfectly. Anthropic lists the limits: Claude “might hallucinate or make mistakes” on low-quality, rotated or very small images, gives approximate counts, and “cannot determine whether an image is AI-generated”. CLIP's paper finds it “quite weak” on tasks like counting objects in synthetic scenes. This lesson covers images only; audio needs its own source.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Take a photo with ten small objects in it. Before asking a model, work out its visual-token cost. Then ask the model to count the objects, and to read any text in the photo. Note which answer was right. Then rotate the photo and ask again.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> an image enters a model as patches turned into tokens, and training puts those tokens near the words that describe them.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">2021</span> Radford et al., “Learning Transferable Visual Models From Natural Language Supervision” (CLIP): images and text trained onto one shared space. <a href="../../timeline.html#FND.19">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. How does Claude take in an image?</legend>
+            <label><input type="radio" name="q-FND.19-1" value="a" /> As one token per pixel</label>
+            <label><input type="radio" name="q-FND.19-1" value="b" /> By converting it to a text description first</label>
+            <label><input type="radio" name="q-FND.19-1" value="c" /> As patches, each one a visual token</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say it processes patches, not pixels, each 28×28 pixels.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. What was CLIP trained to do?</legend>
+            <label><input type="radio" name="q-FND.19-2" value="a" /> Predict which caption goes with which image</label>
+            <label><input type="radio" name="q-FND.19-2" value="b" /> Generate new images from text</label>
+            <label><input type="radio" name="q-FND.19-2" value="c" /> Count the objects in an image</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> matching pairs is what puts images and text on one map.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. A model gives you a count of 47 coins in a photo. What should you do?</legend>
+            <label><input type="radio" name="q-FND.19-3" value="a" /> Trust it; vision models count exactly</label>
+            <label><input type="radio" name="q-FND.19-3" value="b" /> Treat it as approximate and check it</label>
+            <label><input type="radio" name="q-FND.19-3" value="c" /> Ask again until it says the same number twice</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs list counting many small objects as a known limit.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://arxiv.org/abs/2103.00020">Radford et al., Learning Transferable Visual Models From Natural Language Supervision (2021)</a> ·
+            <a href="https://platform.claude.com/docs/en/build-with-claude/vision">Anthropic, Vision</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.18-small-vs-large-models.html" rel="prev">← FND.18 Small vs large models</a>
+            <a href="FND.20-open-vs-closed-models.html" rel="next">FND.20 Open vs closed models →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Timeline — Study Desk</title>
     <meta name="description" content="Where AI started and where it is now: one stop per lesson, for the FND and AIE paths." />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css" /><link rel="icon" href="favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
@@ -41,7 +41,7 @@
         </section>
 
         <section aria-labelledby="era-learning">
-          <h2 id="era-learning">Learning from examples, 1950–1969</h2>
+          <h2 id="era-learning">Learning from examples, 1950–1986</h2>
           <ol class="spine">
             <li id="FND.02" data-lesson="FND.02">
               <span class="lesson__id">1950</span> Turing proposes a child machine you teach instead of program.
@@ -54,6 +54,10 @@
             <li data-lesson="FND.02">
               <span class="lesson__id">1969</span> Minsky and Papert's <cite>Perceptrons</cite>; enthusiasm fades.
               <a href="lessons/fnd/FND.02-from-rules-to-learning.html">FND.02</a>
+            </li>
+            <li id="FND.14" data-lesson="FND.14">
+              <span class="lesson__id">1986</span> Back-propagation: “a new learning procedure … for networks of neurone-like units.”
+              <a href="lessons/fnd/FND.14-backpropagation.html">FND.14</a>
             </li>
           </ol>
         </section>
@@ -80,9 +84,73 @@
           </ol>
         </section>
 
+        <section aria-labelledby="era-scale">
+          <h2 id="era-scale">Scale, senses and alignment, 2015–2023</h2>
+          <ol class="spine">
+            <li id="FND.18" data-lesson="FND.18">
+              <span class="lesson__id">2015</span> Distillation: a small model learns from a large model's soft targets.
+              <a href="lessons/fnd/FND.18-small-vs-large-models.html">FND.18</a>
+            </li>
+            <li id="FND.15" data-lesson="FND.15">
+              <span class="lesson__id">2017</span> Attention as queries, keys and values: softmax(QKᵀ/√d<sub>k</sub>)V.
+              <a href="lessons/fnd/FND.15-attention.html">FND.15</a>
+            </li>
+            <li id="FND.16" data-lesson="FND.16">
+              <span class="lesson__id">2017</span> The transformer block: attention and a feed-forward network, with residuals and layer norm, stacked.
+              <a href="lessons/fnd/FND.16-the-transformer-block.html">FND.16</a>
+            </li>
+            <li data-lesson="FND.18">
+              <span class="lesson__id">2020</span> Scaling laws: loss falls as a power law as models, data and compute grow.
+              <a href="lessons/fnd/FND.18-small-vs-large-models.html">FND.18</a>
+            </li>
+            <li id="FND.21" data-lesson="FND.21">
+              <span class="lesson__id">2020</span> MMLU: 57 multiple-choice tasks, where random guessing scores 25%.
+              <a href="lessons/fnd/FND.21-reading-a-benchmark.html">FND.21</a>
+            </li>
+            <li id="FND.19" data-lesson="FND.19">
+              <span class="lesson__id">2021</span> CLIP: 400 million image–caption pairs, one shared embedding space.
+              <a href="lessons/fnd/FND.19-multimodal-models.html">FND.19</a>
+            </li>
+            <li id="FND.17" data-lesson="FND.17">
+              <span class="lesson__id">2022</span> InstructGPT: a 1.3B instruction-tuned model is preferred over the 175B GPT-3.
+              <a href="lessons/fnd/FND.17-pretraining-to-alignment.html">FND.17</a>
+            </li>
+            <li data-lesson="FND.18">
+              <span class="lesson__id">2022</span> Chinchilla: a 70B model trained on 4x the data matches a 280B model's compute.
+              <a href="lessons/fnd/FND.18-small-vs-large-models.html">FND.18</a>
+            </li>
+            <li data-lesson="FND.21">
+              <span class="lesson__id">2023</span> SWE-bench: real GitHub issues, solved only if the tests pass.
+              <a href="lessons/fnd/FND.21-reading-a-benchmark.html">FND.21</a>
+            </li>
+          </ol>
+        </section>
+
         <section aria-labelledby="era-now">
           <h2 id="era-now">Now: what the model does</h2>
           <p>From <a href="lessons/fnd/FND.04-next-token-not-thinking.html">FND.04</a> on, the path stops telling history and explains the machine you use. New stops are added here as AIE lessons are written, each with its source.</p>
+          <ol class="spine">
+            <li id="AIE.27" data-lesson="AIE.27">
+              <span class="lesson__id">2024</span> Building effective agents: an agent is an LLM using tools in a loop, with a stopping condition such as a maximum number of iterations.
+              <a href="lessons/aie/AIE.27-the-agent-loop.html">AIE.27</a>
+            </li>
+            <li id="AIE.28" data-lesson="AIE.28">
+              <span class="lesson__id">2025</span> A multi-agent research system: a lead agent starts subagents in parallel, each with an objective, an output format and clear task boundaries.
+              <a href="lessons/aie/AIE.28-master-and-subagents.html">AIE.28</a>
+            </li>
+            <li id="AIE.29" data-lesson="AIE.29">
+              <span class="lesson__id">2025</span> Context engineering: context is a finite budget; compaction, note-taking and sub-agents keep long tasks inside it.
+              <a href="lessons/aie/AIE.29-context-engineering.html">AIE.29</a>
+            </li>
+            <li id="AIE.42" data-lesson="AIE.42">
+              <span class="lesson__id">2023</span> The Rise of the AI Engineer: a Latent Space essay names the engineer who builds products on the right side of the model API.
+              <a href="lessons/aie/AIE.42-the-ai-engineer.html">AIE.42</a>
+            </li>
+            <li id="AIE.43" data-lesson="AIE.43">
+              <span class="lesson__id">2025</span> The Forward Deployed Engineer, a role Palantir created in the early 2010s, becomes the AI startups' sought-after hire.
+              <a href="lessons/aie/AIE.43-the-forward-deployed-engineer.html">AIE.43</a>
+            </li>
+          </ol>
         </section>
 
         <p class="lesson-meta">A filled dot means you ticked that lesson in this browser.</p>
@@ -98,7 +166,9 @@
       (function () {
         var done = {};
         try {
-          done = JSON.parse(localStorage.getItem("aistudy:progress:fnd-ai-foundations.html") || "{}") || {};
+          ["fnd-ai-foundations.html", "aie-ai-engineering.html"].forEach(function (k) {
+            Object.assign(done, JSON.parse(localStorage.getItem("aistudy:progress:" + k) || "{}") || {});
+          });
         } catch (e) {}
         document.querySelectorAll(".spine li[data-lesson]").forEach(function (li) {
           if (done[li.dataset.lesson]) li.classList.add("is-done");

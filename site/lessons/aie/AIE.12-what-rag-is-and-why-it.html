@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What RAG is, and why it exists — Study Desk</title>
+    <meta name="description" content="RAG retrieves relevant documents and gives them to the model before generation, so answers can use outside knowledge and cite sources." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.12" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.12-what-rag-is-and-why-it.html" aria-current="page">AIE.12</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.12 · about 5 min · 3 checks</p><h1>What RAG is, and why it exists</h1><p class="subtitle">After this you can explain why a model's weights are not enough for fresh, checkable knowledge, and what retrieve-then-generate adds.</p><p class="lesson-meta">Before this: <a href="../fnd/FND.09-embeddings.html">FND.09 Embeddings</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A model can sound sure and still be outdated or wrong.</dd><dt>What</dt><dd>RAG uses the model's memory plus an outside index it can search.</dd><dt>How</dt><dd>Retrieve relevant text, put it in context, then generate an answer grounded in it.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>RAG (retrieval-augmented generation)</dfn></dt><dd>A pattern that retrieves outside text and gives it to the model before it generates.</dd><dt><dfn>parametric memory</dfn></dt><dd>Knowledge stored in model weights from training.</dd><dt><dfn>non-parametric memory</dfn></dt><dd>Knowledge stored outside the model, such as documents in an index.</dd><dt><a href="../fnd/FND.10-context-window.html">context window</a></dt><dd>from FND.10</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.12-0" data-accept="meaning|similar|close|distance|vector" data-hint="Not yet. FND.09: embeddings place similar meaning near each other."><fieldset><legend>From FND.09: what does an embedding help you compare?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Meaning/similarity. Text with similar meaning ends up close in vector space, so you can search by meaning.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: weights are not a library</h2>
+          <p>You ask a model, “What is our refund policy?” The model was not trained on your policy. It may answer with a polite guess.</p>
+          <p>Even for public facts, model weights are hard to update and hard to inspect. The RAG paper (Lewis et al., 2020) says large pre-trained models “store factual knowledge in their parameters”, but on knowledge-intensive tasks their ability to access and precisely manipulate knowledge is limited. It also notes the value of “provenance” for decisions.</p>
+          <form class="check" data-check="AIE.12-1" data-accept="outdated|wrong|guess|no source|can't cite|cannot cite|update" data-hint="Not yet. The policy changed yesterday; weights did not."><fieldset><legend>Your turn. Why is a model's memory alone risky for your company's current policy?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It may be missing, outdated, or wrong, and it cannot point to your real policy document. You need current text and a source you can check.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: retrieve, then generate</h2>
+          <p>RAG combines two memories. The paper frames it as combining “pre-trained parametric and non-parametric memory for language generation”. Parametric = model weights. Non-parametric = an external index of documents you can retrieve from.</p>
+          <aside class="note"><p><strong>Analogy.</strong> An open-book exam. The student still writes the answer, but can look up the book first.</p><p>Where the analogy breaks: the student can judge bad pages. A model may still misuse a retrieved chunk unless you ask it to ground and cite.</p></aside>
+          <form class="check" data-check="AIE.12-2"><fieldset><legend>Your turn. In your own words: what does retrieval add that the model weights do not?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Outside, updatable evidence. You can store your own docs, retrieve the relevant ones at question time, and show where the answer came from.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: the smallest RAG loop</h2>
+<pre><code class="language-ts">const question = "What is our refund policy?";
+const chunks = await searchIndex(question);      // retrieve top matches
+const context = chunks.map(c => c.text).join("\n\n");
+const answer = await llm({
+  system: "Answer using only the context. If missing, say you don't know.",
+  user: `Context:\n${context}\n\nQuestion: ${question}`
+});</code></pre>
+          <ol>
+            <li><strong>Retrieve.</strong> Find chunks related to the question.</li>
+            <li><strong>Augment.</strong> Put those chunks in the prompt/context.</li>
+            <li><strong>Generate.</strong> Ask the model to answer from that context.</li>
+          </ol>
+          <p>This does not guarantee truth. It gives the model evidence and gives you a place to inspect.</p>
+          <form class="check" data-check="AIE.12-3" data-accept="context|prompt|window" data-hint="Not yet. After retrieval, where do the chunks go before generation?"><fieldset><legend>Your turn. After retrieval, where do the selected chunks go?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Into the model's context (the prompt/input). The model generates with that retrieved text available.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> RAG can retrieve the wrong chunks, miss the right one, or pass noisy text. A grounded prompt helps, but “retrieve then generate” is not proof. You still need evals (AIE.19) and citations (AIE.18).</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Write one question your model cannot answer from training (a rule from your own notes). Then list the 2 document chunks you would want retrieved before answering.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> RAG gives the model a book to open at answer time, not just a memory to trust.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. What does RAG add before generation?</legend><label><input type="radio" name="q-AIE.12-1" value="a" /> More random tokens</label><label><input type="radio" name="q-AIE.12-1" value="b" /> Retrieved outside text</label><label><input type="radio" name="q-AIE.12-1" value="c" /> A bigger GPU only</label><p class="quiz__why" hidden><strong>Why:</strong> RAG retrieves relevant documents and includes them as context for generation.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. In the RAG paper's framing, model weights are...</legend><label><input type="radio" name="q-AIE.12-2" value="a" /> Parametric memory</label><label><input type="radio" name="q-AIE.12-2" value="b" /> Non-parametric memory</label><label><input type="radio" name="q-AIE.12-2" value="c" /> A vector database</label><p class="quiz__why" hidden><strong>Why:</strong> weights are learned parameters. An external document index is non-parametric memory.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. Why is RAG useful for company docs?</legend><label><input type="radio" name="q-AIE.12-3" value="a" /> It makes training free</label><label><input type="radio" name="q-AIE.12-3" value="b" /> It guarantees perfect answers</label><label><input type="radio" name="q-AIE.12-3" value="c" /> It can use current docs and support provenance</label><p class="quiz__why" hidden><strong>Why:</strong> external docs can be updated and cited. The answer can be checked against retrieved sources.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://arxiv.org/abs/2005.11401">Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="../../curriculum/aie-ai-engineering.html#AIE.11">← AIE path</a><a href="AIE.13-chunking.html" rel="next">AIE.13 Chunking →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vector search — Study Desk</title>
+    <meta name="description" content="Vector search compares embeddings to find text with similar meaning. It is strong for paraphrases and weak for exact names or codes." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.14" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.14-vector-search.html" aria-current="page">AIE.14</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.14 · about 5 min · 3 checks</p><h1>Vector search</h1><p class="subtitle">After this you can explain how vector search finds similar meaning, what top-k means, and when it misses exact matches.</p><p class="lesson-meta">Before this: <a href="AIE.13-chunking.html">AIE.13 Chunking</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Users ask with different words than your docs use.</dd><dt>What</dt><dd>Vector search finds chunks whose embeddings are close to the question embedding.</dd><dt>How</dt><dd>Embed chunks, embed the query, compare by distance/similarity, return top-k.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>vector search</dfn></dt><dd>Search that ranks items by how close their vectors are.</dd><dt><dfn>similarity</dfn></dt><dd>A score or distance showing how near two vectors are.</dd><dt><dfn>top-k</dfn></dt><dd>The first k best matches returned by a search.</dd><dt><a href="../fnd/FND.09-embeddings.html">embedding</a></dt><dd>from FND.09</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.14-0" data-accept="meaning|similar|close" data-hint="Not yet. FND.09: near vectors usually mean similar use/meaning."><fieldset><legend>From FND.09: when two embeddings are close, what does that usually mean?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>They usually represent similar meaning or similar use in text.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: same meaning, different words</h2>
+          <p>A user asks “How do I get my money back?” Your policy says “refunds”. A keyword search may miss it. A vector search can still find it because the question and the policy chunk land near each other in embedding space.</p>
+          <p>Anthropic's Contextual Retrieval post explains this split: embedding models capture semantic relationships, but they can miss crucial exact matches. That is why vector search is powerful and also not enough by itself.</p>
+          <form class="check" data-check="AIE.14-1" data-accept="exact|code|id|name|number|ts-999" data-hint="Not yet. Think of an error code or product SKU."><fieldset><legend>Your turn. Name one kind of query where exact word match may beat meaning search.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>An exact identifier: error code, order id, SKU, legal clause number, or a rare name. Semantic similarity can miss the exact string.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: nearest neighbors</h2>
+          <p>Vector search turns both the question and each chunk into vectors. Then it ranks chunks by distance or similarity. The closest ones come back as the top-k results.</p>
+          <p>pgvector, a Postgres extension for vector similarity search, supports common distance choices such as L2 distance, inner product, and cosine distance. Different metrics fit different embedding models and needs.</p>
+          <aside class="note"><p><strong>Analogy.</strong> A map of meanings. You drop a pin for the question and pick the nearest pins.</p><p>Where the analogy breaks: "near" is mathematical, not human understanding. Two texts can be near for the wrong reason.</p></aside>
+          <form class="check" data-check="AIE.14-2"><fieldset><legend>Your turn. What does top-k = 5 mean?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Return the 5 best-matching chunks (the 5 nearest/most similar results), not every chunk in the index.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: embed, store, query</h2>
+<pre><code class="language-ts">// 1) index time
+for (const chunk of chunks) {
+  const vector = await embed(chunk.text);
+  await db.query("insert into docs (text, embedding) values ($1,$2)", [chunk.text, vector]);
+}
+
+// 2) query time
+const q = await embed("How do I get my money back?");
+const top = await db.query(
+  "select text from docs order by embedding <=> $1 limit 5", [q]
+); // <=> is cosine distance in pgvector</code></pre>
+          <p>The retrieval step gives you candidates. You still choose k, the distance metric, and what metadata to filter by (source, date, tenant). Then you pass the chosen chunks to the model as in AIE.12.</p>
+          <form class="check" data-check="AIE.14-3" data-accept="query|question|user" data-hint="Not yet. You already embedded chunks. What do you embed at search time?"><fieldset><legend>Your turn. At query time, what do you embed before comparing?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The user's question (query). Then you compare that query vector to stored chunk vectors.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Vector search can return chunks that are semantically near but factually wrong for the question. It can also miss exact strings like error codes. Use filters, hybrid search (AIE.16), and reranking (AIE.17) when plain top-k is not enough.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Write two queries for the same policy: one paraphrase ("money back") and one exact code ("ERR-402"). Which one is vector search good at? Which one needs exact match?</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> vector search finds similar meaning by nearest vectors; it is great for paraphrases, not perfect for exact facts.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. What does vector search compare?</legend><label><input type="radio" name="q-AIE.14-1" value="a" /> Embedding distance/similarity</label><label><input type="radio" name="q-AIE.14-1" value="b" /> File size only</label><label><input type="radio" name="q-AIE.14-1" value="c" /> Alphabetical order</label><p class="quiz__why" hidden><strong>Why:</strong> it ranks chunks by how close their vectors are to the query vector.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. A weakness of vector search is...</legend><label><input type="radio" name="q-AIE.14-2" value="a" /> It can read numbers</label><label><input type="radio" name="q-AIE.14-2" value="b" /> It uses embeddings</label><label><input type="radio" name="q-AIE.14-2" value="c" /> It can miss exact identifiers</label><p class="quiz__why" hidden><strong>Why:</strong> semantic similarity is not the same as exact string match. Codes and IDs can be missed.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. What does top-k control?</legend><label><input type="radio" name="q-AIE.14-3" value="a" /> The model's training data</label><label><input type="radio" name="q-AIE.14-3" value="b" /> How many best matches come back</label><label><input type="radio" name="q-AIE.14-3" value="c" /> The font size</label><p class="quiz__why" hidden><strong>Why:</strong> top-k is the number of nearest results returned.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://github.com/pgvector/pgvector">pgvector (GitHub)</a> · <a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic, Contextual Retrieval</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.13-chunking.html" rel="prev">← AIE.13</a><a href="AIE.15-vector-databases-postgres-first.html" rel="next">AIE.15 Vector databases →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

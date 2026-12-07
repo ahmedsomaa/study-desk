@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Lessons FND.12 to FND.21 written: the three AI roads are now fully written (FND 21, AGT 45, AIE 43).
+- The AGT road written in full: AGT.01 to AGT.45.
+- The AIE road written in full: AIE.01 to AIE.43, including the libraries (AI SDK, TanStack AI, LangChain, LangGraph, LangSmith, Claude Agent SDK), three build briefs, and the AI Engineer and Forward Deployed Engineer lessons.
+- Timeline stops for AIE lessons; timeline dots now read FND and AIE ticks.
+- A favicon on every page.
+- `CLAUDE.md`: which model to use for which job.
+
+### Changed
+
+- The FND and AGT cards no longer show a "written" count.
+
+### Fixed
+
+- AIE.24 is marked written and linked on the AIE road page.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

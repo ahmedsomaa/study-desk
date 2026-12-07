@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sessions, checkpoints and rewind — Study Desk</title>
+    <meta name="description" content="Pick up yesterday's work with --continue and --resume, branch a session to try another approach, and roll back an edit with /rewind." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.14" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.14-sessions-checkpoints-and-rewind.html" aria-current="page">AGT.14</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.14 · about 5 min · 3 checks</p>
+          <h1>Sessions, checkpoints and rewind</h1>
+          <p class="subtitle">After this you can resume yesterday's conversation by name, branch it to try another approach, and pick the right rewind option to undo code, conversation or both.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.11-when-to-stop-the-agent.html">AGT.11 When to stop the agent</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Work spans days and some attempts go wrong; you need to get back to a known point.</dd>
+            <dt>What</dt><dd>A session is a saved conversation; a checkpoint is a restore point for the files Claude edits.</dd>
+            <dt>How</dt><dd><code>--continue</code> and <code>--resume</code> to come back, <code>/branch</code> to fork, <code>/rewind</code> to undo.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>session</dfn></dt><dd>“A saved conversation tied to a project directory”, stored locally as a transcript file while you work.</dd>
+            <dt><dfn>branch (fork)</dfn></dt><dd>A copy of the conversation so far that you switch into, “leaving the original intact.”</dd>
+            <dt><a href="AGT.11-when-to-stop-the-agent.html">checkpoint</a></dt><dd>from AGT.11: a restore point for the files Claude edits; every prompt creates one.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.14-0" data-accept="clear|/clear" data-hint="Not yet. It starts over with an empty context, plus one better prompt.">
+            <fieldset>
+              <legend>Your turn. From memory: after two failed corrections, which command does AGT.11 say to run?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>/clear</code>, plus one new prompt that folds in what you learned.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: work does not fit in one sitting</h2>
+          <p>You spend an hour with Claude on an auth refactor. It has read the right files and you have agreed on an approach. Then you close the laptop. Tomorrow, starting from zero means explaining it all again.</p>
+          <p>Or the opposite: the last three prompts went the wrong way, and you want the code and the talk back as they were before them.</p>
+          <form class="check" data-check="AGT.14-1" data-accept="no|not gone|resume|still saved|saved" data-hint="Not yet. Does /clear delete the old conversation, or only start a new one?">
+            <fieldset>
+              <legend>Your turn. You run <code>/clear</code>, then realise you needed that conversation. Predict: is it gone?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. “Claude Code saves the previous session; resume it with <code>/resume</code>”. In the same process, the rewind menu also lists it at the top as <code>/resume &lt;session-id&gt; (previous session)</code>.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a saved conversation with restore points</h2>
+          <p>Sessions “are saved continuously to local transcript files as you work, so you can return to one after exiting or running <code>/clear</code>.” A resumed session brings back the messages, tool calls and results, and usually the model and permission mode.</p>
+          <p>Checkpoints sit inside the session. Every prompt that starts a turn creates one. Claude Code keeps file snapshots “for the 100 most recent checkpoints in a session” and saves them with the conversation, so <code>/rewind</code> still works after you resume.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A notebook with a bookmark at the top of each page. Resume opens the notebook where you left it. Rewind tears back to a bookmark. Branch photocopies the notebook so you can try an idea in the copy.</p>
+            <p>Where the analogy breaks: the bookmarks only cover files Claude changed with its own file tools. A file only a shell command changed, or most subagent edits, are not in the notebook at all.</p>
+          </aside>
+          <form class="check" data-check="AGT.14-2">
+            <fieldset>
+              <legend>Your turn. In your own words: when would you <code>/branch</code> instead of <code>/rewind</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Branch when you want to try a different approach and keep the current path too: it makes a copy and leaves the original intact. Rewind when the recent steps were wrong and you want this session to go back.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: name, resume, branch, rewind</h2>
+          <p>A worked case across two days:</p>
+          <pre><code class="language-bash">claude -n auth-refactor          # Monday: start a named session
+claude --resume auth-refactor    # Tuesday: come back to it by name
+claude --continue                # or: the most recent session in this directory</code></pre>
+          <p>Inside a session, <code>/rename auth-refactor</code> names it later, and <code>/resume</code> opens the picker. To try another approach without losing this one, run <code>/branch try-streaming-approach</code>, or from the shell <code>claude --continue --fork-session</code>.</p>
+          <p>Tuesday afternoon Claude's last edit breaks the tests. Run <code>/rewind</code> (alias <code>/undo</code>, or <kbd>Esc</kbd> twice on an empty prompt) and select the prompt before it. Then pick:</p>
+          <ul>
+            <li><strong>Restore code and conversation</strong>: both go back.</li>
+            <li><strong>Restore conversation</strong>: the talk goes back, your current code stays.</li>
+            <li><strong>Restore code</strong>: the files go back, the talk stays, so Claude remembers what failed.</li>
+            <li><strong>Summarize from here</strong> or <strong>Summarize up to here</strong>: compress part of the conversation to free context. Files do not change.</li>
+          </ul>
+          <form class="check" data-check="AGT.14-3" data-accept="no|again|pass it|add dir|add-dir" data-hint="Not yet. Some launch flags are not restored on resume. Is --add-dir one of them?">
+            <fieldset>
+              <legend>Your turn. Yesterday you launched with <code>--add-dir ../shared</code>. Today you run <code>claude --continue</code> with no flags. Is <code>../shared</code> available to Claude?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. Claude Code doesn't restore flags such as <code>--add-dir</code>, <code>--mcp-config</code> or <code>--allowedTools</code>. Pass them again: <code>claude --continue --add-dir ../shared</code>.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Checkpoints are “not a replacement for version control.” Snapshots are deleted by default about 30 days after the session last saved one. And if you resume the same session in two terminals at once, “both write to one transcript” and messages can go missing later; add <code>--fork-session</code> to each command to keep both.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Start a session with <code>claude -n</code> and a name. Ask for a small edit, then a second one. Exit. Come back with <code>claude --resume</code> and the name, run <code>/rewind</code>, choose <strong>Restore code</strong> on the second prompt, and check with <code>git diff</code> that only the first edit is left.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> name a session so you can resume it, branch to try another path, and rewind to undo, but commit to git for anything you need to keep.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. What does <code>claude --continue</code> open?</legend>
+            <label><input type="radio" name="q-AGT.14-1" value="a" /> The most recent session in the current directory</label>
+            <label><input type="radio" name="q-AGT.14-1" value="b" /> The session picker</label>
+            <label><input type="radio" name="q-AGT.14-1" value="c" /> A new empty session</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>--continue</code> “reopens the most recent session in the current directory”. <code>--resume</code> with no argument opens the picker.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. You want Claude's broken edit gone but want Claude to remember what it tried. Which rewind option?</legend>
+            <label><input type="radio" name="q-AGT.14-2" value="a" /> Restore conversation</label>
+            <label><input type="radio" name="q-AGT.14-2" value="b" /> Summarize from here</label>
+            <label><input type="radio" name="q-AGT.14-2" value="c" /> Restore code</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs describe Restore code as “revert file changes while keeping the conversation”.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. What happens to the original session when you run <code>/branch</code>?</legend>
+            <label><input type="radio" name="q-AGT.14-3" value="a" /> It is deleted</label>
+            <label><input type="radio" name="q-AGT.14-3" value="b" /> It stays unchanged and you can resume it</label>
+            <label><input type="radio" name="q-AGT.14-3" value="c" /> It is merged with the branch later</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “The original is unchanged on disk and remains in the session picker.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/sessions.md">Claude Code docs, Manage sessions</a> ·
+            <a href="https://code.claude.com/docs/en/checkpointing.md">Claude Code docs, Checkpointing</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.13-permission-modes-and-plan-mode.html" rel="prev">← AGT.13 Permission modes and plan mode</a>
+            <a href="AGT.15-custom-subagents.html" rel="next">AGT.15 Custom subagents →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

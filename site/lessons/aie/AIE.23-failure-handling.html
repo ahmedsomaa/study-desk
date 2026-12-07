@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rate limits and retries — Study Desk</title>
+    <meta name="description" content="Rate limits cap request traffic; good retries back off, add jitter, and avoid making overload worse." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.23" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.23-failure-handling.html" aria-current="page">AIE.22</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.23 · about 5 min · 3 checks</p><h1>Failure handling</h1><p class="subtitle">After this you can explain what rate limits protect and how to retry without creating a traffic jam.</p><p class="lesson-meta">Before this: <a href="AIE.22-observability-and-replay.html">AIE.22 Observability and replay</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Real apps hit limits: too many requests, too many tokens, or a busy service.</dd><dt>What</dt><dd>A rate limit is a cap over time; a retry is a second attempt after a failure.</dd><dt>How</dt><dd>Respect limit headers/errors, back off with jitter, and cap retries.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>rate limit</dfn></dt><dd>A rule that caps how many requests or tokens you can use in a time window.</dd><dt><dfn>backoff</dfn></dt><dd>Waiting longer between retries after failures.</dd><dt><dfn>jitter</dfn></dt><dd>A small random delay added to retries so many clients do not retry at the same moment.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.23-0" data-accept="cache|prefix|reuse" data-hint="Not yet. AIE.21: caching helps when requests share a prefix."><fieldset><legend>From AIE.21: when does prompt caching help?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>When requests share an unchanged prompt prefix, so earlier processed work can be reused.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: retry storms make outages worse</h2>
+          <p>Your app gets a rate-limit error. Every client retries at once. The service is still busy, so they all fail again, faster and louder. You turned one error into a stampede.</p>
+          <p>OpenAI's rate-limits guide says rate limits protect against abuse, keep access fair, and help manage load on infrastructure. The practical lesson is simple: limits are normal system behavior, not rare bad luck.</p>
+          <form class="check" data-check="AIE.23-1" data-accept="load|protect|abuse|fair|busy|overload" data-hint="Not yet. Limits protect the service and other users."><fieldset><legend>Your turn. Why do APIs use rate limits?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>To protect the service from overload or abuse and keep access fair. Limits keep one burst from drowning everyone else.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: a polite second try</h2>
+          <p>A retry means “try again later”. A good retry waits, spreads out, and stops after a limit. A bad retry hammers the same door immediately. For rate limits, you usually wait for the window to reset or use exponential backoff with jitter.</p>
+          <aside class="note"><p><strong>Analogy.</strong> Calling a busy phone line. If 100 people redial every second, nobody gets through. If each person waits a bit, with slightly different waits, the line recovers.</p><p>Where the analogy breaks: API retries can also cost money and trigger duplicate side effects unless you make requests safe to repeat.</p></aside>
+          <form class="check" data-check="AIE.23-2" data-accept="wait|backoff|jitter|random|spread" data-hint="Not yet. Immediate synchronized retries are bad."><fieldset><legend>Your turn. What makes a retry safer during rate limiting?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Waiting before retrying, backing off, and adding jitter so retries spread out. Also cap the number of attempts.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: back off, do not pile on</h2>
+<pre><code class="language-ts">async function callWithRetry(fn, tries = 4) {
+  for (let i = 0; i &lt; tries; i++) {
+    try { return await fn(); }
+    catch (e) {
+      if (!isRetryable(e) || i === tries - 1) throw e;
+      const wait = (2 ** i) * 300 + Math.random() * 200;
+      await sleep(wait);
+    }
+  }
+}</code></pre>
+          <ol>
+            <li><strong>Retry only retryable errors.</strong> Rate limits and transient network failures may recover; bad requests will not.</li>
+            <li><strong>Use backoff + jitter.</strong> Wait longer each time, with randomness.</li>
+            <li><strong>Bound the damage.</strong> Set max attempts and timeouts, then fall back or degrade: show a simpler answer, cached result, or a clear “try later”.</li>
+          </ol>
+          <form class="check" data-check="AIE.23-3" data-accept="bad request|invalid|not retry|forever|duplicate" data-hint="Not yet. Some errors will never succeed, and some actions should not repeat blindly."><fieldset><legend>Your turn. Give one case where retrying is a bad idea.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>A bad/invalid request, a permission error, or a non-idempotent action that could duplicate work (like charging twice). These need fixing or careful handling, not blind retries.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Retries are not free. They add latency, can duplicate side effects, and can hide a real capacity problem. If you hit limits often, reduce request rate, batch wisely, or request higher limits.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Write a tiny retry rule for your app: which errors retry, max tries, first wait time, and when to stop and show the user an error.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> retry like a polite human: wait, spread out, and know when to stop.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. What is a rate limit?</legend><label><input type="radio" name="q-AIE.23-1" value="a" /> A cap on requests/tokens over time</label><label><input type="radio" name="q-AIE.23-1" value="b" /> A prompt template</label><label><input type="radio" name="q-AIE.23-1" value="c" /> A model training step</label><p class="quiz__why" hidden><strong>Why:</strong> rate limits control how much traffic a client can send in a time window.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. Why add jitter to retries?</legend><label><input type="radio" name="q-AIE.23-2" value="a" /> To make errors permanent</label><label><input type="radio" name="q-AIE.23-2" value="b" /> To retry faster</label><label><input type="radio" name="q-AIE.23-2" value="c" /> To spread retries out so clients do not slam the API together</label><p class="quiz__why" hidden><strong>Why:</strong> random spread prevents synchronized retry storms.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. Which error should usually not be retried blindly?</legend><label><input type="radio" name="q-AIE.23-3" value="a" /> A brief network timeout</label><label><input type="radio" name="q-AIE.23-3" value="b" /> An invalid request</label><label><input type="radio" name="q-AIE.23-3" value="c" /> A temporary rate limit</label><p class="quiz__why" hidden><strong>Why:</strong> an invalid request will fail the same way until the input is fixed.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://developers.openai.com/api/docs/guides/rate-limits">OpenAI, Rate limits</a>; <a href="https://developers.openai.com/api/docs/guides/production-best-practices">OpenAI, Production best practices</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.22-observability-and-replay.html" rel="prev">← AIE.22 Observability and replay</a><a href="AIE.24-owasp-top-10-llm-apps.html" rel="next">AIE.24 The OWASP Top 10 for LLM apps →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

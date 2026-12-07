@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Raw call or a library? — Study Desk</title>
+    <meta name="description" content="Do the job once with the plain model API. Then you can tell what a library saves you, what it hides, and what it ties you to." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.32" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.32-raw-call-or-a-library.html" aria-current="page">AIE.32</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.32 · about 5 min · 3 checks</p><h1>Raw call or a library?</h1><p class="subtitle">After this you can say what an AI library adds, what it hides and what it ties you to, and decide when to use one.</p><p class="lesson-meta">Before this: <a href="AIE.05-tool-calling.html">AIE.05 Tool calling</a>. The loop you would write by hand is <a href="AIE.27-the-agent-loop.html">AIE.27</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A library makes the first version fast and the first bug hard, because you cannot see what it sent.</dd><dt>What</dt><dd>A library saves low-level work and hides the prompts and responses behind it. Both the raw API and a library tie you to something.</dd><dt>How</dt><dd>Build it raw once, list what you wrote, then pick a library for what it saves and keep a way to see the raw traffic.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>raw call</dfn></dt><dd>Calling a model provider's API yourself, with its official SDK or plain HTTP, and writing the loop, retries and parsing.</dd><dt><dfn>library / framework</dfn></dt><dd>Code between you and the API that handles calling, tool parsing and chaining for you, such as the AI SDK, LangChain or TanStack AI.</dd><dt><dfn>lock-in</dfn></dt><dd>How much code you must change to switch away from a choice.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.32-0" data-accept="stop_reason|tool_use|stop reason" data-hint="Not yet. AIE.27: what field does the loop check?"><fieldset><legend>From AIE.27: the agent loop keeps going while which field has the value <code>"tool_use"</code>?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p><code>stop_reason</code>. That loop is about twenty lines. Every agent library writes some version of it for you.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the prompt you never saw</h2>
+          <p>You build a support agent with a framework in an afternoon. A week later it starts ignoring one tool. You open your code: it has the tool and a one-line description. What the framework actually sent, how it phrased the tool list, what system text it added, is not in your code.</p>
+          <p>Anthropic's agents guide names this cost. Frameworks “make it easy to get started by simplifying standard low-level tasks like calling LLMs, defining and parsing tools, and chaining calls together. However, they often create extra layers of abstraction that can obscure the underlying prompts and responses, making them harder to debug.”</p>
+          <form class="check" data-check="AIE.32-1" data-accept="see|log|print|inspect|request|prompt|what was sent|underlying|read the code|source" data-hint="Not yet. What do you need to look at that your code does not contain?"><fieldset><legend>Predict. What is the first thing you need to debug the ignored tool, and why is it harder with the framework?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The exact request the model received. With a raw call you built it, so you can print it. With a framework it was assembled for you, so you must find a debug log or read the framework's code.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: adds, hides, ties</h2>
+          <ul>
+            <li><strong>Adds.</strong> Calling, tool definition and parsing, chaining, streaming helpers. The AI SDK adds one more: it “standardizes integrating artificial intelligence (AI) models across supported providers,” so one call shape works for several providers.</li>
+            <li><strong>Hides.</strong> The prompts and responses on the wire. The guide: “Incorrect assumptions about what's under the hood are a common source of customer error.”</li>
+            <li><strong>Ties.</strong> Both sides lock you in. A raw call ties you to one provider's API shape; the AI SDK page says integration is “heavily dependent on the specific model provider you use.” A library ties your code to its own shapes and release cycle instead.</li>
+          </ul>
+          <aside class="note"><p><strong>Analogy.</strong> Cooking from scratch versus a meal kit. The kit is faster and the portions are right. But you do not know exactly what is in the sauce, and if you switch kits, every recipe changes.</p><p>Where the analogy breaks: you can open a library and read its source. That is the guide's advice: if you use a framework, “ensure you understand the underlying code.”</p></aside>
+          <form class="check" data-check="AIE.32-2" data-accept="provider|both|api shape|vendor|either|library|switch" data-hint="Not yet. What does a raw call tie you to?"><fieldset><legend>Your turn. “Use the raw API and you avoid lock-in.” What is wrong with that claim?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The raw API locks you to one provider's request and response shapes. You trade library lock-in for provider lock-in; neither choice is free.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: raw once, then choose</h2>
+          <p>The guide's order: “start by using LLM APIs directly: many patterns can be implemented in a few lines of code.” Then decide with evidence.</p>
+          <ol>
+            <li><strong>Build the smallest version raw.</strong> One call, one tool, the loop from AIE.27.</li>
+            <li><strong>List what you wrote by hand.</strong> Retries? Stream parsing? A second provider? UI state for a chat? That list is what a library could save you.</li>
+            <li><strong>Pick for the list, not the demo.</strong> If the list is long and matches what a library does, use it. If it is short, keep the raw code.</li>
+            <li><strong>Keep the raw view.</strong> Whatever you choose, make sure you can log the exact request and response.</li>
+          </ol>
+          <p>For a sense of scale, here is the AI SDK's own example. The model is a string, and the provider is part of it:</p>
+<pre><code class="language-ts">import { generateText } from "ai";
+
+const { text } = await generateText({
+  model: "anthropic/claude-sonnet-5.5",
+  prompt: "What is love?",
+});</code></pre>
+          <form class="check" data-check="AIE.32-3" data-accept="raw|direct|plain|no library|sdk|official|api" data-hint="Not yet. Run the list from step 2."><fieldset><legend>Apply it. Your app makes one model call per request to tag support tickets, with one provider and no chat UI. Raw call or library?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Raw call, with the provider's official SDK. The step-2 list is nearly empty: no loop, no second provider, no chat state. A library would add a dependency and hide the request for very little saved.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Raw code is not free either: you own retries, stream parsing and every provider difference. “Standardized” also has limits; the AI SDK's own provider table shows different features for different providers. And the guide's advice runs both ways: frameworks “can help you get started quickly,” but “don't hesitate to reduce abstraction layers” as you move to production.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick one AI feature you plan to build. Write the step-2 list for it: everything you would write by hand. Next to each line, write whether AIE.33 (AI SDK), AIE.34 (TanStack AI) or AIE.35 (LangChain) is likely to cover it. Check your guesses when you reach those lessons.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> build it raw once; then a library is a trade you can price, not a guess.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. The main debugging cost of a framework, per Anthropic's guide?</legend><label><input type="radio" name="q-AIE.32-1" value="a" /> It can obscure the underlying prompts and responses</label><label><input type="radio" name="q-AIE.32-1" value="b" /> It makes the model slower</label><label><input type="radio" name="q-AIE.32-1" value="c" /> It cannot call tools</label><p class="quiz__why" hidden><strong>Why:</strong> extra layers of abstraction hide what was actually sent and received.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. A raw call to one provider's API...</legend><label><input type="radio" name="q-AIE.32-2" value="a" /> Has no lock-in</label><label><input type="radio" name="q-AIE.32-2" value="b" /> Works with every provider unchanged</label><label><input type="radio" name="q-AIE.32-2" value="c" /> Ties you to that provider's API shape</label><p class="quiz__why" hidden><strong>Why:</strong> provider integration is “heavily dependent on the specific model provider you use.”</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. The guide's suggested order is...</legend><label><input type="radio" name="q-AIE.32-3" value="a" /> Pick the most popular framework first</label><label><input type="radio" name="q-AIE.32-3" value="b" /> Start with the API directly; if you use a framework, understand its code</label><label><input type="radio" name="q-AIE.32-3" value="c" /> Never use a framework</label><p class="quiz__why" hidden><strong>Why:</strong> many patterns are a few lines of code; frameworks are fine when you know what is under them.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a> (“When and how to use frameworks”); <a href="https://ai-sdk.dev/docs/introduction">AI SDK, Introduction</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.31-honest-ui.html" rel="prev">← AIE.31 Honest UI</a><a href="AIE.33-vercel-ai-sdk.html" rel="next">AIE.33 Vercel AI SDK →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

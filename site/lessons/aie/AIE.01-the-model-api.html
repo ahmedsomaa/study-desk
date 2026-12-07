@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The model API — Study Desk</title>
+    <meta name="description" content="The Messages API takes a conversation and returns the next message. Roles, the system prompt, and why the API key stays on your server." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.01" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li>
+          <li><a href="AIE.01-the-model-api.html" aria-current="page">AIE.01</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.01 · about 5 min · 3 checks</p>
+          <h1>The model API</h1>
+          <p class="subtitle">After this you can explain what one API call sends and gets back, where the system prompt goes, and why the API key never reaches the browser.</p>
+          <p class="lesson-meta">Before this: <a href="../fnd/FND.10-context-window.html">FND.10 The context window</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A follow-up question fails if you send only the new message: the API keeps no memory.</dd>
+            <dt>What</dt><dd>The Messages API is a function: a conversation goes in, the next message comes out.</dd>
+            <dt>How</dt><dd>Your server sends <code>system</code> plus the full list of <code>user</code> and <code>assistant</code> turns, with a key the browser never sees.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>Messages API</dfn></dt><dd>The endpoint <code>POST /v1/messages</code>: you send a list of messages, the model writes the next one.</dd>
+            <dt><dfn>role</dfn></dt><dd>Who said a turn: <code>user</code> (your app or its user) or <code>assistant</code> (the model).</dd>
+            <dt><dfn>system prompt</dfn></dt><dd>Standing instructions for the whole conversation, sent in the top-level <code>system</code> field, not as a turn.</dd>
+            <dt><dfn>API key</dfn></dt><dd>The secret that bills calls to your account. Whoever holds it can spend your money.</dd>
+            <dt><a href="../fnd/FND.10-context-window.html">context window</a></dt><dd>from FND.10</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the second question fails</h2>
+          <p>You add a help chat to a shop. A customer types “Where is order 1042?” Your server sends it to the model and shows the reply. Then the customer types “And when will it arrive?”</p>
+          <p>If your server sends only that second line, the model sees a question about “it” with nothing before it. It has no record of the first exchange. The Claude docs say it plainly: “By default, the Messages API is stateless, so you send the full conversation history with each request.”</p>
+          <form class="check" data-check="AIE.01-1" data-accept="no|not|doesn t|does not|nothing" data-hint="Not yet. The API is stateless. What does the model see in the second request?">
+            <fieldset>
+              <legend>Your turn. The second request holds only “And when will it arrive?” Does the model know which order “it” is? (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. Each request is read on its own. The model sees only what that request carries, so the first question and answer must be sent again.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a conversation in, the next message out</h2>
+          <p>The API reference describes it in one sentence: “Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation.”</p>
+          <p>So you do not send one long string. You send a list of turns, each tagged with a role. The docs say the models “are trained to operate on alternating <code>user</code> and <code>assistant</code> conversational turns”. Instructions that hold for the whole chat, such as “You answer for an online shop”, go in the separate <code>system</code> field.</p>
+          <p>This is the same desk from <a href="../fnd/FND.10-context-window.html">FND.10</a>. The context window is rebuilt on every request, and the request is where you rebuild it.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Writing to a pen pal who keeps no letters. Every time you write, you staple the whole exchange so far to the new page, and they reply to the bundle.</p>
+            <p>Where the analogy breaks: you can rewrite the old letters. The docs say “Earlier <code>assistant</code> messages don’t have to come from Claude. You can write them yourself.” The model only sees the bundle, not where it came from.</p>
+          </aside>
+          <form class="check" data-check="AIE.01-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does the instruction “Answer for an online shop” belong in <code>system</code> and not in a <code>user</code> turn?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It is a standing rule for the whole conversation, not something the customer said. The <code>system</code> field keeps your app's rules apart from the turns, which carry what the user and the model said.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one call from your server</h2>
+          <p>The house stack is Bun and TypeScript. The official SDK lists “Bun 1.0 or later” as a supported runtime. Install it, set your key, and run one file:</p>
+<pre><code class="language-bash">bun add @anthropic-ai/sdk
+export ANTHROPIC_API_KEY="your key here"
+bun run ask.ts</code></pre>
+<pre><code class="language-ts">// ask.ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the environment
+
+const message = await client.messages.create({
+  model: "claude-opus-5-5",
+  max_tokens: 1024,
+  system: "You answer for an online shop. Keep it to two sentences.",
+  messages: [
+    { role: "user", content: "Where is order 1042?" },
+    { role: "assistant", content: "Order 1042 left our warehouse on Monday." },
+    { role: "user", content: "And when will it arrive?" },
+  ],
+});
+
+for (const block of message.content) {
+  if (block.type === "text") console.log(block.text);
+}
+console.log(message.stop_reason, message.usage);</code></pre>
+          <p>Read it step by step:</p>
+          <ol>
+            <li><strong><code>model</code></strong> picks the model. The id comes from the docs; check the models page before you copy one.</li>
+            <li><strong><code>max_tokens</code></strong> is “The maximum number of tokens to generate before stopping.” It caps the output, measured in <a href="../fnd/FND.08-tokens.html">tokens</a>.</li>
+            <li><strong><code>messages</code></strong> is the whole conversation. The second turn was written by your server, which is allowed.</li>
+            <li><strong>The reply</strong> has <code>role: "assistant"</code>, a <code>content</code> array of blocks, a <code>stop_reason</code> such as <code>end_turn</code>, and a <code>usage</code> object with <code>input_tokens</code> and <code>output_tokens</code>.</li>
+          </ol>
+          <p>Now the key. The SDK refuses to run in a web browser by default, “to avoid exposing your secret API credentials”. You can turn that off with <code>dangerouslyAllowBrowser</code>, and the docs warn that “Any user with access to the browser can potentially inspect, extract, and misuse these credentials.” So the browser calls your server, and only your server calls the model.</p>
+          <form class="check" data-check="AIE.01-3" data-accept="server|backend|back end|api route|my server|your server" data-hint="Not yet. Anything shipped to the browser can be read by the user. Where can a secret stay secret?">
+            <fieldset>
+              <legend>Your turn. A teammate puts the API key in a Vite env variable so a React page can call Claude directly. Where should the call happen instead?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>On your server. If the page's own code can read the key, so can anyone who opens the page: the docs warn that a user “can potentially inspect, extract, and misuse these credentials.” The page calls your own endpoint; that endpoint holds the key and calls the model.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Stateless has a price. In the docs' examples, one “Hello, Claude” costs 12 input tokens, and the same chat three turns later costs 30, because every earlier turn is sent again. A long chat grows its bill and fills the <a href="../fnd/FND.10-context-window.html">window</a> on every call. The docs also describe message threads, in beta, where the API keeps the conversation for a short time, but they add that “your application still keeps the whole conversation.”</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Run <code>ask.ts</code>. Then delete the first two turns, run it again, and compare the answers and <code>usage.input_tokens</code>. Write one line on what changed and why. If you have no key yet, write the <code>messages</code> array for a three-turn chat of your own by hand, and mark which field your server owns.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> the model API is a function from a whole conversation to the next message; your server rebuilds that conversation on every call and keeps the key.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What does the Messages API remember between two of your requests?</legend>
+            <label><input type="radio" name="q-AIE.01-1" value="a" /> The last ten turns</label>
+            <label><input type="radio" name="q-AIE.01-1" value="b" /> Nothing, by default; you send the history each time</label>
+            <label><input type="radio" name="q-AIE.01-1" value="c" /> Everything, tied to your API key</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say the API “is stateless, so you send the full conversation history with each request.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Where do standing instructions for the whole chat go?</legend>
+            <label><input type="radio" name="q-AIE.01-2" value="a" /> In the first <code>assistant</code> turn</label>
+            <label><input type="radio" name="q-AIE.01-2" value="b" /> In the <code>model</code> field</label>
+            <label><input type="radio" name="q-AIE.01-2" value="c" /> In the top-level <code>system</code> field</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the reference says “if you want to include a system prompt, you can use the top-level <code>system</code> parameter.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Why does the SDK refuse to run in a browser by default?</legend>
+            <label><input type="radio" name="q-AIE.01-3" value="a" /> Anyone using the page could read the API key</label>
+            <label><input type="radio" name="q-AIE.01-3" value="b" /> Browsers cannot send JSON</label>
+            <label><input type="radio" name="q-AIE.01-3" value="c" /> Browser calls are billed twice</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> browser support is “disabled by default to avoid exposing your secret API credentials”. Keep the key on your server.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://platform.claude.com/docs/en/api/messages">Claude API reference, Messages</a> ·
+            <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Claude docs, Using the Messages API</a> ·
+            <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript">Claude docs, TypeScript SDK</a> ·
+            <a href="https://github.com/anthropics/anthropic-sdk-typescript">anthropic-sdk-typescript README</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="../../curriculum/aie-ai-engineering.html">← AIE path</a>
+            <a href="AIE.02-the-prompt-as-an-interface.html" rel="next">AIE.02 The prompt as an interface →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

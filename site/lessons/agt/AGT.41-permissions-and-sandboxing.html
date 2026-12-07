@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Permissions and sandboxing — Study Desk</title>
+    <meta name="description" content="Write down what an agent may touch and what it may never touch: allow, ask and deny rules in Claude Code, and the OS-level sandbox around shell commands." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.41" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.41-permissions-and-sandboxing.html" aria-current="page">AGT.41</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.41 · about 7 min · 3 checks</p>
+          <h1>Permissions and sandboxing</h1>
+          <p class="subtitle">After this you can write allow, ask and deny rules for a repo, say which calls they can't catch, and turn on the sandbox that catches those.</p>
+          <p class="lesson-meta">Before this: <a href="../../curriculum/aie-ai-engineering.html#AIE.11">AIE.11 Permissions and approvals</a>, <a href="AGT.13-permission-modes-and-plan-mode.html">AGT.13 Permission modes and plan mode</a> and <a href="AGT.39-hooks-and-slash-commands-that-block.html">AGT.39 Hooks that block</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Secrets and never-touch files need a limit the model can't talk its way past.</dd>
+            <dt>What</dt><dd>Two layers: permission rules decide which tool calls run; the sandbox limits what shell commands can reach, enforced by the operating system.</dd>
+            <dt>How</dt><dd>One settings file: a few allows, an ask for risky commands, denies for secrets and <code>DESIGN.md</code>, then the sandbox in strict mode.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.13-permission-modes-and-plan-mode.html">permission rule</a></dt><dd>from AGT.13</dd>
+            <dt><dfn>deny rule</dfn></dt><dd>A permission rule that stops matching calls. Deny is checked first, then ask, then allow.</dd>
+            <dt><dfn>sandbox</dfn></dt><dd>“a boundary that the operating system enforces around the shell commands Claude runs on your machine.”</dd>
+            <dt><dfn>strict sandbox mode</dfn></dt><dd><code>"allowUnsandboxedCommands": false</code>: Claude can't retry a blocked command outside the sandbox.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.41-0" data-accept="2|two" data-hint="Not yet. AGT.39: 0 means no objection. Which code means stop?">
+            <fieldset>
+              <legend>From AGT.39: which exit code makes a <code>PreToolUse</code> hook block the tool call?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>2. Its stderr goes back to Claude as the reason.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a list the model can't argue with</h2>
+          <p>A repo has a <code>.env</code> with an API key. AGENTS.md says not to read it. That line is a request. The permissions page says what is not: “Permission rules are enforced by Claude Code, not by the model.”</p>
+          <p>Rules have an order. “Rules are evaluated in order: deny, then ask, then allow. The first match in that order determines the outcome, and rule specificity doesn't change the order.”</p>
+          <form class="check" data-check="AGT.41-1" data-accept="no|not|blocked|denied" data-hint="Not yet. Which list is checked first, and does a narrower rule jump the queue?">
+            <fieldset>
+              <legend>Your turn. You deny <code>Bash(aws *)</code> and allow <code>Bash(aws s3 ls)</code>. Does <code>aws s3 ls</code> run? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. Deny is checked first and matches. The docs use this exact pair: “An allow rule can't carve an exception out of a deny rule.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: rules on calls, walls around the shell</h2>
+          <p>Permission rules look at each tool call Claude makes: <code>Read</code>, <code>Edit</code>, <code>Bash</code>, <code>WebFetch</code>, MCP tools. The sandbox looks at what a shell command does once it runs: which files it opens, which hosts it calls. The operating system enforces it, Seatbelt on macOS and bubblewrap on Linux and WSL2.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Permission rules are the guest list at the front desk: your name and what you came for are checked before you go in. The sandbox is the walls of the room: whatever you do inside, you can't walk through them.</p>
+            <p>Where the analogy breaks: the walls surround only part of the building. The sandbox covers shell commands; the docs say “Claude's file tools, MCP servers, and hooks run outside it.” Those follow the guest list alone.</p>
+          </aside>
+          <form class="check" data-check="AGT.41-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why use both layers if deny rules already block reading <code>.env</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Rules match the call, not what a program does inside it. A script can open a file without naming it in the command. The docs: use both, “since sandbox restrictions still apply even if a prompt injection bypasses Claude's decision-making.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one settings file for this repo</h2>
+          <p>Put this in <code>.claude/settings.json</code>. Each line comes from a pattern on the permissions, sandboxing or best-practices pages; the paths are this repo's.</p>
+          <pre><code class="language-json">{
+  "permissions": {
+    "allow": ["Bash(bun test)"],
+    "ask": ["Bash(git push *)"],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Edit(/docs/DESIGN.md)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "credentials": {
+      "envVars": [{ "name": "GITHUB_TOKEN", "mode": "deny" }]
+    }
+  }
+}</code></pre>
+          <p>Read it top to bottom:</p>
+          <ol>
+            <li><code>allow</code>: the test command runs without a prompt.</li>
+            <li><code>ask</code>: every push asks you first.</li>
+            <li><code>deny</code>: a <code>Read</code> deny also blocks <code>Edit</code> and <code>Write</code> on that path. <code>/docs/DESIGN.md</code> in project settings means the file under the project root.</li>
+            <li><code>sandbox</code>: shell commands may write only to the working directory, a temp directory and added directories. Network hosts start empty; Claude Code asks the first time a command needs a new one.</li>
+            <li><code>allowUnsandboxedCommands: false</code> turns off the escape hatch where Claude asks to rerun a failed command outside the sandbox.</li>
+            <li><code>credentials</code>: there is “no built-in credential deny list”. Reads are open by default, “including credential files such as <code>~/.ssh</code>”, so you name what to hide.</li>
+          </ol>
+          <p>Then test it. Run <code>/permissions</code> to see each rule and the file it came from. Ask Claude to read <code>.env</code>; the call is blocked. Ask Claude to run <code>touch ~/sandbox-probe</code>; on macOS it fails with <code>Operation not permitted</code>.</p>
+          <form class="check" data-check="AGT.41-3" data-accept="sandbox|the sandbox" data-hint="Not yet. The script opens the file itself; the command never names .env. Which layer watches what a process does?">
+            <fieldset>
+              <legend>Your turn. Claude writes a Python script that opens <code>.env</code> and prints it, then runs <code>python dump.py</code>. Your only guard is <code>Read(./.env)</code>. Which layer could stop this?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The sandbox. The permissions page warns that “a Python or Node script that opens files itself” can still read a denied file, and points to the sandbox for an OS-level limit.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The sandbox is off by default, and on native Windows commands run unsandboxed. If it can't start, Claude Code “runs commands without sandboxing” unless you set <code>sandbox.failIfUnavailable</code> to <code>true</code>. It also doesn't cover hooks, local MCP servers or commands you type at the <code>!</code> prompt. A deny rule written in user settings anchors somewhere else: <code>Read(/secrets/**)</code> there means <code>~/.claude/secrets/**</code>.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>In a throwaway repo, make a fake <code>.env</code> with a made-up value. Add the settings above. Ask Claude to read it, to <code>cat</code> it, and to write a script that prints it. Write down which attempt each layer stopped. Then set <code>"enabled": false</code> and try the script again.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Permission rules decide which calls Claude may make, deny first; the sandbox decides what a shell command can reach; you want both, because each misses what the other catches.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. A deny rule names a bare tool: <code>Bash</code>. What happens?</legend>
+            <label><input type="radio" name="q-AGT.41-1" value="a" /> Every Bash call prompts you</label>
+            <label><input type="radio" name="q-AGT.41-1" value="b" /> The tool is removed from Claude's context; Claude never sees it</label>
+            <label><input type="radio" name="q-AGT.41-1" value="c" /> Only <code>rm</code> is blocked</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “A bare tool name like <code>Bash</code> removes the tool from Claude's context entirely.” A scoped rule like <code>Bash(rm *)</code> blocks matching calls only.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. You set <code>sandbox.filesystem.denyRead</code> on a folder. Does it stop Claude's <code>Read</code> tool?</legend>
+            <label><input type="radio" name="q-AGT.41-2" value="a" /> Yes, the sandbox covers every tool</label>
+            <label><input type="radio" name="q-AGT.41-2" value="b" /> Only in auto mode</label>
+            <label><input type="radio" name="q-AGT.41-2" value="c" /> No; the Read tool follows permission rules, so add a <code>Read</code> deny too</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the sandboxing page: “A <code>denyRead</code> entry doesn't stop the Read tool, and <code>allowedDomains</code> doesn't limit WebFetch.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Your user settings allow a rule and the project settings deny it. What wins?</legend>
+            <label><input type="radio" name="q-AGT.41-3" value="a" /> The deny</label>
+            <label><input type="radio" name="q-AGT.41-3" value="b" /> The user allow, because it is yours</label>
+            <label><input type="radio" name="q-AGT.41-3" value="c" /> Whichever file was saved last</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “deny rules from any scope are evaluated before allow rules.” A deny at any level can't be allowed back by another.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/permissions.md">Claude Code docs, Configure permissions</a> ·
+            <a href="https://code.claude.com/docs/en/sandboxing.md">Configure the sandboxed Bash tool</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Best practices</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.40-mcp-servers-you-actually-use.html" rel="prev">← AGT.40</a>
+            <a href="AGT.42-debugging-an-agent.html" rel="next">AGT.42 Debugging an agent →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

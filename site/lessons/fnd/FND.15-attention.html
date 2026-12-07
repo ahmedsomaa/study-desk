@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attention — Study Desk</title>
+    <meta name="description" content="Attention lets each token score every other token with queries and keys, then take a weighted mix of their values." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.15" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.15-attention.html" aria-current="page">FND.15</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.15 · about 5 min · 3 checks</p>
+          <h1>Attention</h1>
+          <p class="subtitle">After this you can explain how one token decides which other tokens matter, and compute the attention weights for a toy case by hand.</p>
+          <p class="lesson-meta">Before this: <a href="FND.09-embeddings.html">FND.09 Embeddings</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A token's embedding is the same in every sentence, but its meaning depends on the words around it.</dd>
+            <dt>What</dt><dd>Attention lets each token score the others and pull in a weighted mix of what they carry.</dd>
+            <dt>How</dt><dd>Query times key gives a score, softmax turns scores into weights, the weights mix the values.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="FND.09-embeddings.html">embedding</a></dt><dd>From FND.09: one learned vector per token.</dd>
+            <dt><a href="FND.11-sampling.html">softmax</a></dt><dd>From FND.11: turns scores into positive numbers that add to 1.</dd>
+            <dt><dfn>query, key, value</dfn></dt><dd>Three vectors made from each token: what it is looking for, what it offers to be matched on, and what it hands over if picked.</dd>
+            <dt><dfn>attention weights</dfn></dt><dd>The softmax of the scores: how much each token counts for this one, right now.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.15-0" data-accept="same|identical|one vector" data-hint="Not yet. FND.09: an embedding is looked up by token id. Does the lookup see the rest of the sentence?">
+            <fieldset>
+              <legend>Your turn. From memory: “bank” appears in “river bank” and in “bank account”. Is its embedding the same in both, or different?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The same. An embedding is one learned vector per token, looked up by id. The lookup doesn't know which sentence it is in.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a word means what its neighbours say</h2>
+          <p>The embedding for “bank” is one fixed vector, but you read “bank” two ways depending on its neighbours.</p>
+          <p>The Illustrated Transformer uses this sentence: “The animal didn't cross the street because it was too tired”. You know “it” is the animal. The embedding for “it” can't know that. It has to look at the other words.</p>
+          <form class="check" data-check="FND.15-1" data-accept="street" data-hint="Not yet. Streets can't be tired. What could be wide?">
+            <fieldset>
+              <legend>Your turn. Predict: change “tired” to “wide”. Which word should “it” now look at most?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>“Street”. One word changed, and “it” now points elsewhere. So the link can't be stored in the embedding of “it”; it has to be worked out from the whole sentence each time.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: score, then mix</h2>
+          <p>The paper that introduced the Transformer defines attention as “mapping a query and a set of key-value pairs to an output”. The output is a weighted sum of the values. Each value's weight comes from how well the query matches that value's key.</p>
+          <p>The Illustrated Transformer puts the result simply: when the model processes “it”, “self-attention allows it to associate ‘it’ with ‘animal’.” <dfn>Self-attention</dfn> means the queries, keys and values all come from the same sentence.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> You walk into a library with a question (the query). Each book has a spine label (the key) and its contents (the value). You check your question against every label, then read a little from each book, more from the ones whose labels match best.</p>
+            <p>Where the analogy breaks: you'd pick one book. Attention reads from every token, in different amounts.</p>
+          </aside>
+          <form class="check" data-check="FND.15-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does each token need a key and a value, not just one vector?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>They do two different jobs. The key is what the token gets matched on, and the value is what it hands over once it is picked. What makes a token a good match need not be the same as what is useful to copy from it.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one token, by hand</h2>
+          <p>The Illustrated Transformer walks through the steps. First, “for each word, we create a Query vector, a Key vector, and a Value vector”, each made by multiplying the embedding by a learned matrix. In the paper these are 64 numbers long, while embeddings are 512. Then, for one word:</p>
+          <ol>
+            <li>Score every word: the dot product of this word's query with that word's key.</li>
+            <li>Divide by the square root of the key length (8, for 64). The paper does this because large dot products push softmax into “regions where it has extremely small gradients”.</li>
+            <li>Softmax the scores, so they are positive and add up to 1. These are the attention weights.</li>
+            <li>Multiply each value by its weight and add them up. That sum is the new vector for this word.</li>
+          </ol>
+          <p>In one line, from the paper: <code>Attention(Q, K, V) = softmax(QKᵀ / √d_k) V</code>.</p>
+          <p>A toy version with two-number vectors. The query for “it” is <code>(1, 0)</code>. The key for “animal” is <code>(2, 1)</code>, the key for “street” is <code>(0, 1)</code>.</p>
+          <ol>
+            <li>Scores: 1×2 + 0×1 = 2 for animal, 1×0 + 0×1 = 0 for street.</li>
+            <li>Divide by √2: about 1.41 and 0.</li>
+            <li>Softmax: about 0.80 for animal, 0.20 for street.</li>
+            <li>If the values are <code>(1, 0)</code> and <code>(0, 1)</code>, the output for “it” is <code>(0.80, 0.20)</code>: mostly animal.</li>
+          </ol>
+          <form class="check" data-check="FND.15-3" data-accept="0.5|half|50" data-hint="Not yet. If the two keys are the same, the two scores are the same. What does softmax do with two equal scores?">
+            <fieldset>
+              <legend>Your turn. Same query (1, 0), but now the street's key is also (2, 1). What attention weight does “animal” get?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>0.5. Both scores are 2, so softmax splits the weight evenly. Attention can only tell tokens apart if their keys differ.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A token can't always look at every other token. In the paper's decoder, the part that writes output, “the self-attention layer is only allowed to attend to earlier positions in the output sequence.” And the paper runs several attentions side by side: “the Transformer uses eight attention heads”, each with its own queries, keys and values.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write a five-word sentence with one ambiguous word. For that word, give each of the other four a score from 0 to 3 for how much it should matter. Softmax them on a calculator and see which word wins.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> attention scores a token's query against every key, softmaxes the scores into weights, and returns the weighted sum of the values, so context changes the vector.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">2017</span> Vaswani and others, “Attention Is All You Need”, first posted 12 June 2017, defines scaled dot-product attention. Its abstract notes that the best models of the time already used attention to link encoder and decoder. <a href="../../timeline.html#FND.15">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. Where does an attention score come from?</legend>
+            <label><input type="radio" name="q-FND.15-1" value="a" /> The distance between two words in the sentence</label>
+            <label><input type="radio" name="q-FND.15-1" value="b" /> The value vectors added together</label>
+            <label><input type="radio" name="q-FND.15-1" value="c" /> The dot product of one token's query with another token's key</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> query meets key. The values only come in after the weights are known.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. What is the output of attention for one token?</legend>
+            <label><input type="radio" name="q-FND.15-2" value="a" /> A weighted sum of all the value vectors</label>
+            <label><input type="radio" name="q-FND.15-2" value="b" /> The single value with the highest score</label>
+            <label><input type="radio" name="q-FND.15-2" value="c" /> The token's original embedding</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> every value is mixed in, in proportion to its attention weight.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Why does the paper divide scores by √d_k?</legend>
+            <label><input type="radio" name="q-FND.15-3" value="a" /> To make the vectors shorter to store</label>
+            <label><input type="radio" name="q-FND.15-3" value="b" /> Large dot products push softmax into regions with tiny gradients</label>
+            <label><input type="radio" name="q-FND.15-3" value="c" /> To make the weights add up to 1</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> scaling keeps the scores in a range where training still gets a useful slope. Softmax is what makes them add to 1.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://jalammar.github.io/illustrated-transformer/">Jay Alammar, The Illustrated Transformer</a> ·
+            <a href="https://arxiv.org/abs/1706.03762">Vaswani et al., Attention Is All You Need (2017)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.14-backpropagation.html" rel="prev">← FND.14 Backpropagation</a>
+            <a href="FND.16-the-transformer-block.html" rel="next">FND.16 The transformer block →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

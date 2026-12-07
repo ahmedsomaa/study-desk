@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Streaming — Study Desk</title>
+    <meta name="description" content="Streaming sends the reply as it is written. It shortens the wait for the first token, not the work, and it lets you stop early." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.04" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li>
+          <li><a href="AIE.04-streaming.html" aria-current="page">AIE.04</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.04 · about 5 min · 3 checks</p>
+          <h1>Streaming</h1>
+          <p class="subtitle">After this you can explain what streaming changes and what it doesn't, read the event order of a stream, and cancel one.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.01-the-model-api.html">AIE.01 The model API</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A long reply means a long blank wait, and the user can't tell work from a hang.</dd>
+            <dt>What</dt><dd>With <code>stream: true</code> the reply arrives as a series of events while it is being written.</dd>
+            <dt>How</dt><dd>Loop over the events, print each text delta, time the first one, and <code>break</code> to cancel.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>streaming</dfn></dt><dd>Getting the reply in pieces as it is generated, over server-sent events (SSE), instead of in one response at the end.</dd>
+            <dt><dfn>time to first token (TTFT)</dfn></dt><dd>The time from sending the prompt until the first token of the reply comes back.</dd>
+            <dt><dfn>delta</dfn></dt><dd>One small piece of a content block, such as a few characters of text.</dd>
+            <dt><a href="../fnd/FND.08-tokens.html">token</a></dt><dd>from FND.08</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.04-0" data-accept="retry|higher|increase|raise|more max tokens|bigger" data-hint="Not yet. The reply was cut off because it ran out of room. What do the docs say to change before trying again?">
+            <fieldset>
+              <legend>From AIE.03: a structured reply ends with <code>stop_reason: "max_tokens"</code>. What do you do?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Retry with a higher <code>max_tokens</code>. The reply was cut off, so it may be incomplete and not match the schema.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a blank screen looks like a broken app</h2>
+          <p>Your study app asks the model to explain HTTP caching in three paragraphs. Without streaming, your server waits for the whole reply, then sends it to the page. Until then, the user stares at a spinner and can't tell if anything is happening.</p>
+          <p>The Claude docs on latency name the number that matters here. Time to first token “measures the time it takes for the model to generate the first token of the response, from when the prompt was sent. It’s particularly relevant when you’re using streaming.”</p>
+          <p>Notice how the same page sorts its advice. Choosing a faster model and asking for fewer tokens are listed as ways to make the reply itself faster. Streaming is listed for something else: it “can significantly improve the perceived responsiveness of your application”.</p>
+          <form class="check" data-check="AIE.04-1" data-accept="no|not|same|doesn t|does not" data-hint="Not yet. Streaming changes when you see the tokens. Does it change how many tokens the model must write?">
+            <fieldset>
+              <legend>Your turn. You turn streaming on and change nothing else. Does the full three-paragraph reply finish much sooner? (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The model writes the same tokens. What changes is when you start seeing them: the first words show up after the time to first token, not after the whole reply.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: the reply as a series of events</h2>
+          <p>Set <code>"stream": true</code> and the API sends the reply “incrementally” as server-sent events. Each event has a type. The docs give the order every stream follows:</p>
+          <ol>
+            <li><code>message_start</code>: a message with empty <code>content</code>.</li>
+            <li>For each content block: <code>content_block_start</code>, any number of <code>content_block_delta</code> events, then <code>content_block_stop</code>.</li>
+            <li>One or more <code>message_delta</code> events, with changes to the whole message such as the stop reason.</li>
+            <li>A final <code>message_stop</code>.</li>
+          </ol>
+          <p>Text arrives as <code>text_delta</code> pieces, such as <code>"ello frien"</code> in the docs' example. There may also be <code>ping</code> events anywhere in between.</p>
+          <figure>
+            <svg viewBox="0 0 600 110" role="img" aria-label="A row of event boxes in order: message_start, content_block_start, three content_block_delta boxes, content_block_stop, message_delta, message_stop. The delta boxes are highlighted because they carry the text.">
+              <g font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#15171C">
+                <rect x="5" y="30" width="70" height="40" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="40" y="54" text-anchor="middle">msg_start</text>
+                <rect x="85" y="30" width="80" height="40" rx="3" fill="#F2F3EF" stroke="#8A8F99" />
+                <text x="125" y="54" text-anchor="middle">block_start</text>
+                <rect x="175" y="30" width="55" height="40" rx="3" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+                <text x="202" y="54" text-anchor="middle">delta</text>
+                <rect x="235" y="30" width="55" height="40" rx="3" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+                <text x="262" y="54" text-anchor="middle">delta</text>
+                <rect x="295" y="30" width="55" height="40" rx="3" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+                <text x="322" y="54" text-anchor="middle">delta</text>
+                <rect x="360" y="30" width="75" height="40" rx="3" fill="#F2F3EF" stroke="#8A8F99" />
+                <text x="397" y="54" text-anchor="middle">block_stop</text>
+                <rect x="445" y="30" width="70" height="40" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="480" y="54" text-anchor="middle">msg_delta</text>
+                <rect x="525" y="30" width="70" height="40" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="560" y="54" text-anchor="middle">msg_stop</text>
+              </g>
+              <text x="262" y="92" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#2A55E5">the text you show</text>
+              <text x="5" y="18" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">time →</text>
+            </svg>
+            <figcaption>One text block, streamed. Names are shortened: msg_start is <code>message_start</code>, block_start is <code>content_block_start</code>, delta is <code>content_block_delta</code>, and so on.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A live news ticker against the morning paper. The paper arrives once, complete. The ticker shows each line as it is written, so you start reading while the story is still coming in.</p>
+            <p>Where the analogy breaks: a ticker line is finished when you see it. A streamed piece may be only part of a word, and a tool call's input arrives as partial JSON that is not usable until its block ends.</p>
+          </aside>
+          <form class="check" data-check="AIE.04-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why can't you run a tool call as soon as its first <code>input_json_delta</code> arrives?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The deltas are “partial JSON strings”, such as <code>{"location": "San Fra</code>. The input is only a complete object once the block ends, so you collect the pieces and parse after <code>content_block_stop</code>, or let the SDK do it.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: print, time, cancel</h2>
+          <p>The TypeScript SDK returns the events as an async iterable when you pass <code>stream: true</code>. This script prints text as it comes, records the time to first token, and gives up after five seconds.</p>
+<pre><code class="language-ts">// stream.ts — run with: bun run stream.ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+const t0 = performance.now();
+let ttft: number | null = null;
+
+const stream = await client.messages.create({
+  model: "claude-opus-5-5",
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "Explain HTTP caching in three paragraphs." }],
+  stream: true,
+});
+
+for await (const event of stream) {
+  if (event.type === "content_block_delta" &amp;&amp; event.delta.type === "text_delta") {
+    ttft ??= performance.now() - t0;
+    process.stdout.write(event.delta.text);
+  }
+  if (performance.now() - t0 &gt; 5_000) break; // the user gave up: stop reading
+}
+
+console.log(`\nfirst token: ${Math.round(ttft ?? 0)} ms, stopped at: ${Math.round(performance.now() - t0)} ms`);</code></pre>
+          <ol>
+            <li><strong>Filter the events.</strong> Only <code>content_block_delta</code> with a <code>text_delta</code> carries text. Skip the rest, including event types you don't know; the docs say “new event types may be added”.</li>
+            <li><strong>Time the first one.</strong> That gap is your time to first token. The gap to the end is the full reply.</li>
+            <li><strong>Cancel.</strong> The SDK docs: “If you need to cancel a stream, you can <code>break</code> from the loop or call <code>stream.controller.abort()</code>.”</li>
+          </ol>
+          <p>If you want the whole message at the end as well, the SDK also has <code>client.messages.stream(...)</code>, with an <code>.on("text", ...)</code> handler and <code>finalMessage()</code>.</p>
+          <form class="check" data-check="AIE.04-3" data-accept="break|abort|cancel|stop|controller.abort" data-hint="Not yet. Nobody is reading the answer any more. What does the SDK let you do to the stream?">
+            <fieldset>
+              <legend>Your turn. A user closes the chat tab halfway through a long answer. Your server is still looping over the stream. What should it do?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Cancel it: <code>break</code> out of the loop or call <code>stream.controller.abort()</code>. Nobody will read the rest, so there is no reason to keep reading it.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A stream can fail halfway. The API may send an error event such as <code>overloaded_error</code>; with the SDK, “your code doesn’t receive this event”: the stream ends and your code gets an error, with half an answer already on screen. For Claude 4.6 and later, the docs' recovery is a new request with a user message holding the partial reply and an instruction to continue. Tool use and thinking blocks “cannot be partially recovered”. Also, the <code>usage</code> counts in <code>message_delta</code> are cumulative: don't add them up.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Run <code>stream.ts</code> three times and write down both numbers each time. Then ask for one paragraph instead of three. Which number moved more, the first token or the end? Write one sentence on why. No key? Draw the event order from memory, then compare it with the figure.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> streaming does not make the model write faster; it shows the first words sooner and lets you stop when nobody is reading.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What does streaming mainly improve?</legend>
+            <label><input type="radio" name="q-AIE.04-1" value="a" /> The number of tokens the model needs</label>
+            <label><input type="radio" name="q-AIE.04-1" value="b" /> How soon the user sees the first part of the reply</label>
+            <label><input type="radio" name="q-AIE.04-1" value="c" /> The price per token</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs list streaming for “perceived responsiveness”. Faster models and fewer tokens are the separate ways to shorten the reply itself.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Which event carries the text you print?</legend>
+            <label><input type="radio" name="q-AIE.04-2" value="a" /> <code>message_start</code></label>
+            <label><input type="radio" name="q-AIE.04-2" value="b" /> <code>message_stop</code></label>
+            <label><input type="radio" name="q-AIE.04-2" value="c" /> <code>content_block_delta</code> with a <code>text_delta</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>message_start</code> has empty content. Text arrives in <code>content_block_delta</code> events whose delta type is <code>text_delta</code>.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. With the SDK, what happens when the API sends an <code>overloaded_error</code> mid-stream?</legend>
+            <label><input type="radio" name="q-AIE.04-3" value="a" /> The stream ends and your code gets an error</label>
+            <label><input type="radio" name="q-AIE.04-3" value="b" /> Your loop receives it as a normal event and continues</label>
+            <label><input type="radio" name="q-AIE.04-3" value="c" /> The SDK silently restarts the reply</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “If you use the SDK, your code doesn’t receive this event. The SDK ends the stream, and the code that reads the stream gets an error instead.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://platform.claude.com/docs/en/build-with-claude/streaming">Claude docs, Streaming messages</a> ·
+            <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency">Claude docs, Reducing latency</a> ·
+            <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript">Claude docs, TypeScript SDK</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AIE.03-structured-output.html" rel="prev">← AIE.03</a>
+            <a href="AIE.05-tool-calling.html" rel="next">AIE.05 Tool calling →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

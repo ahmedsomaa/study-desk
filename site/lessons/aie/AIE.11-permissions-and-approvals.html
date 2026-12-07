@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Permissions and approvals — Study Desk</title>
+    <meta name="description" content="Agent tools need boundaries: read is not the same as write, risky actions need approval, and sandboxes limit damage." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.11" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.11-permissions-and-approvals.html" aria-current="page">AIE.11</a></li></ol></nav>
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.11 · about 5 min · 3 checks</p>
+          <h1>Permissions and approvals</h1>
+          <p class="subtitle">After this you can explain why read and write tools need different rules, where human approval belongs, and what a sandbox can and cannot protect.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.05-tool-calling.html">AIE.05 Tool calling</a></p>
+        </header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A tool that can act can also cause damage.</dd><dt>What</dt><dd>Permissions decide what a tool may do; approvals pause before risky actions; sandboxes limit blast radius.</dd><dt>How</dt><dd>Split read from write, ask before damage, run risky work in a bounded place, and log what happened.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>permission</dfn></dt><dd>A rule that allows, asks, or denies a tool action.</dd><dt><dfn>approval</dfn></dt><dd>A human check before an action runs.</dd><dt><dfn>sandbox</dfn></dt><dd>A bounded run space that limits what code or tools can touch.</dd><dt><a href="../agt/AGT.13-permission-modes-and-plan-mode.html">permission mode</a></dt><dd>from AGT.13</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.11-0" data-accept="your code|server|app|application" data-hint="Not yet. AIE.05: model requests, who executes?"><fieldset><legend>From AIE.05: when a model asks to run a client tool, who actually executes it?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Your code executes it. That means your code can also refuse it, gate it, or limit where it runs.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: write access is real power</h2>
+          <p>An agent can read your orders table. Useful. The same agent can also refund orders, delete files, or send emails. Also possible, if you give it those tools.</p>
+          <p>The risk is not that the model is “evil”. The risk is normal: bad input, prompt injection, a wrong guess, or a stale assumption can turn a tool call into damage. So you decide what it may touch before it touches it.</p>
+          <form class="check" data-check="AIE.11-1" data-accept="write|delete|send|change|damage|side effect" data-hint="Not yet. Reading is usually safer than changing things."><fieldset><legend>Your turn. Which is riskier by default: reading an order, or refunding an order? Why?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Refunding. It changes real state (money moves). Reading gives information; writing has side effects that may be hard to undo.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: allow, ask, deny</h2>
+          <p>A permission system puts a rule between a tool request and its execution. Claude Code's permission settings use three outcomes: allow, ask, or deny (with deny checked first). The same shape works in your own agent apps.</p>
+          <p>Read-only tools can often be allowed. Risky tools should ask. Dangerous or irrelevant tools should be denied. The MCP spec makes the same point for tool calls: "Hosts must obtain explicit user consent before invoking any tool" (and treat tool descriptions as untrusted unless from a trusted server).</p>
+          <aside class="note"><p><strong>Analogy.</strong> Keys in a building. Visitors get a lobby pass, staff get room keys, and nobody gets the server room by default.</p><p>Where the analogy breaks: an agent can be tricked into using a key it already has. Permissions reduce access; they do not make bad decisions impossible.</p></aside>
+          <form class="check" data-check="AIE.11-2"><fieldset><legend>Your turn. In your own words: why is "ask before damage" better than "allow everything and hope"?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Because risky actions have real side effects. An approval step gives a human a chance to catch a bad or mistimed action before it runs.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: small rules that hold</h2>
+          <ul>
+            <li><strong>Split read vs write.</strong> <code>get_order</code> is not the same as <code>refund_order</code>.</li>
+            <li><strong>Ask before damage.</strong> Anything that sends, deletes, pays, deploys, or changes prod should need approval.</li>
+            <li><strong>Use a sandbox.</strong> Run code/tools in a bounded place so mistakes hit a small area, not your whole machine.</li>
+            <li><strong>Log the action.</strong> Record who/what asked, what ran, and the result.</li>
+          </ul>
+<pre><code class="language-ts">const rules = {
+  "get_order": "allow",
+  "refund_order": "ask",   // human approves
+  "drop_table": "deny",
+};
+
+function canRun(tool: string) {
+  return rules[tool as keyof typeof rules] ?? "ask"; // default safe
+}</code></pre>
+          <p>This is the app-level version of the same idea you saw in Claude Code (<a href="../agt/AGT.13-permission-modes-and-plan-mode.html">AGT.13</a>) and Codex approval policies (<a href="../agt/AGT.22-codex-agents-md-and-its-config.html">AGT.22</a>): start narrow, widen only when needed.</p>
+          <form class="check" data-check="AIE.11-3" data-accept="ask|approval|human" data-hint="Not yet. It sends money. Should it run silently?"><fieldset><legend>Your turn. Your agent wants to call <code>refund_order</code>. What should the default rule be?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Ask for approval (or deny by default). Refunding has a real side effect, so a human should confirm before it runs.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Permissions are not a full safety system. A user can approve the wrong thing. A sandbox can be too wide. Prompt injection can still push an agent toward bad actions. Use layers: least privilege, approvals, sandboxing, logging, and tests. See also <a href="../../curriculum/aie-ai-engineering.html#AIE.26">AIE.26 Excessive agency and output handling</a>.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>List 5 tools for your app. Mark each allow/ask/deny. Then circle the one with the worst damage if it goes wrong.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> give an agent the smallest power that works, and put a human in front of damage.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. Which action most needs approval?</legend><label><input type="radio" name="q-AIE.11-1" value="a" /> Refunding a customer</label><label><input type="radio" name="q-AIE.11-1" value="b" /> Reading an order status</label><label><input type="radio" name="q-AIE.11-1" value="c" /> Formatting a date in UI code</label><p class="quiz__why" hidden><strong>Why:</strong> refunding changes real state and can cause loss. Read/format actions are lower risk.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. What does a sandbox mainly do?</legend><label><input type="radio" name="q-AIE.11-2" value="a" /> Makes the model smarter</label><label><input type="radio" name="q-AIE.11-2" value="b" /> Removes the need for permissions</label><label><input type="radio" name="q-AIE.11-2" value="c" /> Limits what code/tools can touch</label><p class="quiz__why" hidden><strong>Why:</strong> a sandbox bounds the blast radius. You still need permissions and approvals.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. A good default for unknown risky tools is...</legend><label><input type="radio" name="q-AIE.11-3" value="a" /> allow</label><label><input type="radio" name="q-AIE.11-3" value="b" /> ask or deny</label><label><input type="radio" name="q-AIE.11-3" value="c" /> hide the log</label><p class="quiz__why" hidden><strong>Why:</strong> default-safe means no silent risky action. Ask or deny until you trust the case.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://code.claude.com/docs/en/settings#permission-settings">Claude Code settings, permission settings</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/index">MCP spec (security/consent principles)</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Claude docs, Tool use overview</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.10-a2a-agents-talking-to-agents.html" rel="prev">← AIE.10</a><a href="../../curriculum/aie-ai-engineering.html#AIE.12" rel="next">AIE path (next: AIE.12) →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

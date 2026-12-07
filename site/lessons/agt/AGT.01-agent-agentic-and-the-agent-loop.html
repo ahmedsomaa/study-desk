@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent, agentic, and the agent loop — Study Desk</title>
+    <meta name="description" content="Anthropic's definitions: a workflow follows predefined code paths, an agent directs its own process and tool use in a loop. How an agent differs from a chatbot and from a workflow." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.01" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.01-agent-agentic-and-the-agent-loop.html" aria-current="page">AGT.01</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.01 · about 5 min · 3 checks</p>
+          <h1>Agent, agentic, and the agent loop</h1>
+          <p class="subtitle">After this you can explain how an agent differs from a chatbot and from a workflow, and draw the loop an agent runs.</p>
+          <p class="lesson-meta">Before this: nothing. This is where the road starts. It uses <a href="../fnd/FND.04-next-token-not-thinking.html">next-token prediction</a> (FND.04) and the <a href="../fnd/FND.10-context-window.html">context window</a> (FND.10) as known words.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A model on its own only writes text, so it can't check whether its answer works.</dd>
+            <dt>What</dt><dd>Anthropic splits “agentic systems” into workflows, where your code picks the steps, and agents, where the model does.</dd>
+            <dt>How</dt><dd>An agent is a model calling tools in a loop, reading what comes back, and deciding the next step until it stops.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>augmented LLM</dfn></dt><dd>A model given extras such as retrieval, tools and memory. Anthropic calls it “the basic building block of agentic systems”.</dd>
+            <dt><dfn>workflow</dfn></dt><dd>A system where models and tools are “orchestrated through predefined code paths”.</dd>
+            <dt><dfn>agent</dfn></dt><dd>A system where models “dynamically direct their own processes and tool usage”.</dd>
+            <dt><dfn>agentic system</dfn></dt><dd>Anthropic's umbrella word for both workflows and agents.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: text can't run a test</h2>
+          <p>Say a test in your repo fails. You paste the error into a chat window and ask the model to fix it. It writes back a patch that looks right.</p>
+          <p>Does the patch work? The model can't know. It produced a likely continuation of your message (<a href="../fnd/FND.04-next-token-not-thinking.html">FND.04</a>). It never ran the test. The Claude Code docs put it plainly: “Without tools, Claude can only respond with text.”</p>
+          <p>So you run the test and paste the result back. You are the loop.</p>
+          <form class="check" data-check="AGT.01-1" data-accept="no|not|can t|cannot|never" data-hint="Not yet. What would the model need to do to find out whether its patch passes?">
+            <fieldset>
+              <legend>Your turn. A chat model with no tools writes a fix for a failing test. Can it tell you whether the test now passes? (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. It can only write text. To know, something has to run the test and show it the result, and a chat with no tools has no way to do that.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: two kinds of agentic system</h2>
+          <p>Anthropic's essay “Building effective agents” splits “agentic systems” by one question: who decides the next step?</p>
+          <p>In a <strong>workflow</strong>, your code decides. The steps are written in advance: call the model, then a tool, then the model again. The model fills in each step but never picks the order.</p>
+          <p>In an <strong>agent</strong>, the model decides. It reads the task, picks a tool, looks at the result, and picks the next move. The essay says agents “are typically just LLMs using tools based on environmental feedback in a loop.”</p>
+          <p>A chatbot sits outside both. It answers and waits for you.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A workflow is a recipe card: step 3 comes after step 2, whatever the dish looks like. An agent is a cook who tastes the sauce after each step and decides what to add next.</p>
+            <p>Where the analogy breaks: a cook remembers last week's dinner. A model only knows what is in its <a href="../fnd/FND.10-context-window.html">context window</a> right now, so the “taste” has to be put back in front of it each time.</p>
+          </aside>
+          <form class="check" data-check="AGT.01-2" data-accept="code|your code|the code|program|developer|me|you" data-hint="Not yet. In a workflow, are the steps written before the run starts, or chosen by the model during it?">
+            <fieldset>
+              <legend>Your turn. In a workflow, who decides which step comes next: the model or your code?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Your code. A workflow runs “through predefined code paths”. In an agent, the model picks the next step from what the last tool returned.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the loop</h2>
+          <p>The agent loop has four moves, and it repeats them:</p>
+          <ol>
+            <li>The model reads the task and everything so far.</li>
+            <li>It picks a tool and the input for it, or decides it is done.</li>
+            <li>The tool runs in the real environment: a shell, a file, a web page.</li>
+            <li>The result goes back to the model, and the loop starts again.</li>
+          </ol>
+          <figure>
+            <svg viewBox="0 0 600 200" role="img" aria-label="A loop of three boxes. The model picks a tool call; the tool runs in the environment; the result goes back to the model. An arrow leaves the loop when the model decides it is done or a stopping condition is hit.">
+              <rect x="30" y="70" width="150" height="60" rx="4" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="105" y="105" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">model</text>
+              <rect x="300" y="20" width="170" height="60" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+              <text x="385" y="55" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">tool runs</text>
+              <rect x="300" y="120" width="170" height="60" rx="4" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <text x="385" y="155" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">result comes back</text>
+              <line x1="180" y1="85" x2="300" y2="50" stroke="#15171C" stroke-width="1.5" />
+              <text x="235" y="55" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">tool call</text>
+              <line x1="385" y1="80" x2="385" y2="120" stroke="#15171C" stroke-width="1.5" />
+              <line x1="300" y1="150" x2="180" y2="115" stroke="#15171C" stroke-width="1.5" />
+              <text x="235" y="155" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">feedback</text>
+              <line x1="105" y1="130" x2="105" y2="185" stroke="#8A8F99" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="115" y="180" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">done, or a stop limit</text>
+            </svg>
+            <figcaption>The agent loop: call a tool, read the result, decide again. It leaves the loop when the model is done or a stopping condition hits.</figcaption>
+          </figure>
+          <p>Here is the failing-test case as a loop. For “fix the failing tests”, Claude Code's docs list: run the tests, read the error, find and read the source, edit it, run the tests again. Each step uses what the last returned.</p>
+          <p>The essay names what makes this work: the agent has to get “ground truth” from the environment at each step. A test result is ground truth. The model's guess is not.</p>
+          <p>Two more parts keep the loop safe. Agents “can then pause for human feedback at checkpoints or when encountering blockers”. And it is common to add “stopping conditions (such as a maximum number of iterations)”.</p>
+          <form class="check" data-check="AGT.01-3" data-accept="stopping condition|stop condition|maximum|max|limit|cap|iterations" data-hint="Not yet. What does the essay say to add so the loop can't run forever?">
+            <fieldset>
+              <legend>Your turn. An agent edits, runs the tests, sees a failure, and tries again, forty times. What part of the loop was missing?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A stopping condition, such as a maximum number of iterations, or a checkpoint where it pauses for you. Without one, nothing ends the loop except the model deciding it is done.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> An agent is not always the better choice. The essay says “agentic systems often trade latency and cost for better task performance”, and that autonomy means “higher costs, and the potential for compounding errors”: one wrong step feeds the next. Its advice is to find “the simplest solution possible”, which “might mean not building agentic systems at all.”</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>List the steps of one task you did this week. Mark each <em>known</em> (you could write it before starting) or <em>feedback</em> (you only knew it after a result). All <em>known</em>: a workflow fits. Several <em>feedback</em>: an agent earns its cost.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a workflow follows steps your code wrote down; an agent is a model calling tools in a loop, choosing each next step from what the last one returned, until it is done or told to stop.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What makes a system an agent rather than a workflow, in Anthropic's terms?</legend>
+            <label><input type="radio" name="q-AGT.01-1" value="a" /> It uses a large model</label>
+            <label><input type="radio" name="q-AGT.01-1" value="b" /> The model directs its own process and tool use</label>
+            <label><input type="radio" name="q-AGT.01-1" value="c" /> It calls more than one tool</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a workflow can call many tools too. The line is who picks the next step: predefined code, or the model.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Why does an agent need a tool result at each step?</legend>
+            <label><input type="radio" name="q-AGT.01-2" value="a" /> To use fewer tokens</label>
+            <label><input type="radio" name="q-AGT.01-2" value="b" /> Because the model can't write text without one</label>
+            <label><input type="radio" name="q-AGT.01-2" value="c" /> It is ground truth from the environment, which the model's own guess is not</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the essay says agents need to gain “ground truth” from the environment at each step.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. What does an agent usually trade for better results on a task?</legend>
+            <label><input type="radio" name="q-AGT.01-3" value="a" /> Latency and cost</label>
+            <label><input type="radio" name="q-AGT.01-3" value="b" /> Accuracy</label>
+            <label><input type="radio" name="q-AGT.01-3" value="c" /> Nothing, agents are always cheaper</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> more loops mean more requests and more waiting, and errors can compound across steps.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a> ·
+            <a href="https://code.claude.com/docs/en/how-claude-code-works.md">Claude Code docs, How Claude Code works</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="../../curriculum/agt-agentic-workflow.html" rel="prev">← AGT path</a>
+            <a href="AGT.02-tools-what-a-model-can-call.html" rel="next">AGT.02 Tools: what a model can call, and how →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

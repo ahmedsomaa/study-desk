@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caching — Study Desk</title>
+    <meta name="description" content="Caching reuses previous AI work for repeated requests, cutting cost and latency when the answer or prompt prefix is safe to reuse." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.21" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.21-caching.html" aria-current="page">AIE.21</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.21 · about 5 min · 3 checks</p><h1>Caching</h1><p class="subtitle">After this you can explain what AI caching reuses, when it helps, and when stale reuse is dangerous.</p><p class="lesson-meta">Before this: <a href="AIE.20-cost-and-latency-budgets.html">AIE.20 Cost and latency budgets</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Many AI requests repeat the same work and pay the same cost again.</dd><dt>What</dt><dd>Caching stores reusable work: a full answer, or a prompt prefix the model already processed.</dd><dt>How</dt><dd>Cache only what is safe to reuse, set clear keys/invalidation, and measure hit rate.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>cache hit</dfn></dt><dd>A request finds reusable saved work instead of recomputing it.</dd><dt><dfn>prompt prefix</dfn></dt><dd>The unchanged beginning of a prompt that can be reused across requests.</dd><dt><dfn>invalidation</dfn></dt><dd>The rule for when cached data is no longer trusted and must be refreshed.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.21-0" data-accept="token|cost|latency|measure" data-hint="Not yet. AIE.20: cost/latency come from tokens and request shape."><fieldset><legend>From AIE.20: name one thing that makes an AI call costly or slow.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Large token counts, slow model choice, extra requests, or unnecessary work. Caching targets repeated work.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: paying twice for the same work</h2>
+          <p>Your app sends the same long system prompt and policy docs on every request. The model processes the same prefix again and again. You pay for the same reading over and over.</p>
+          <p>OpenAI's prompt caching guide says caching reuses work when requests share the same prompt prefix. The benefit is practical: fewer repeated computations, cheaper cached input tokens, and faster starts.</p>
+          <form class="check" data-check="AIE.21-1" data-accept="same|repeat|prefix|again" data-hint="Not yet. Cache helps when work repeats."><fieldset><legend>Your turn. When is caching most useful?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>When the same work repeats: same prompt prefix, same context, or same answerable request. No repeat, little value.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: save the repeatable part</h2>
+          <p>There are two common AI cache shapes. <em>Prompt/prefix caching</em> reuses processed prompt prefix work. <em>Response caching</em> stores an answer for an equivalent request. Response caches can be exact (same key) or semantic (similar meaning), but semantic matches need extra care. Both trade fresh computation for reuse.</p>
+          <aside class="note"><p><strong>Analogy.</strong> A coffee shop prep tray. If every order needs sliced lemons, prep them once. But do not serve yesterday's milk because "it was cached."</p><p>Where the analogy breaks: prompt caches depend on exact prefix/render details, and response caches depend on what counts as “same request.”</p></aside>
+          <form class="check" data-check="AIE.21-2" data-accept="stale|old|changed|wrong" data-hint="Not yet. Reuse is bad when the source changed."><fieldset><legend>Your turn. What is the risk of caching an answer too long?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It can go stale. If the underlying data changed, the cached answer becomes confidently wrong.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: cache with rules</h2>
+<pre><code class="language-ts">// Good prefix shape: stable first, variable last
+const prompt = [
+  systemRules,
+  policyDocs,      // stable
+  userQuestion     // changes
+].join("\n");</code></pre>
+          <ol>
+            <li><strong>Put stable content first.</strong> Prompt caching works on an unchanged prefix.</li>
+            <li><strong>Choose a key.</strong> For response caches, include the inputs that change meaning: prompt version, model, user scope, and data version.</li>
+            <li><strong>Invalidate.</strong> When source data changes, expire or refresh the cache.</li>
+          </ol>
+          <form class="check" data-check="AIE.21-3" data-accept="key|version|invalidate|expire|scope" data-hint="Not yet. You need a rule for sameness and freshness."><fieldset><legend>Your turn. Name one rule a safe cache needs.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>A clear cache key, scope, TTL/expiry, or invalidation rule. You need to know when reuse is valid and when it is stale.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Caching does not help unique requests, and it can hurt when answers depend on fresh or user-specific data. Never cache across users in a way that leaks private data.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick one AI endpoint. Decide: can you cache the prompt prefix, the full response, or neither? Write the reason in one sentence.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> cache repeated work, but only when “same input” really means “same safe answer.”</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. Prompt caching works best when requests share...</legend><label><input type="radio" name="q-AIE.21-1" value="a" /> An unchanged prompt prefix</label><label><input type="radio" name="q-AIE.21-1" value="b" /> A different model every time</label><label><input type="radio" name="q-AIE.21-1" value="c" /> Random token order</label><p class="quiz__why" hidden><strong>Why:</strong> the reused part is the matching prefix processed before.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. What makes a cached answer risky?</legend><label><input type="radio" name="q-AIE.21-2" value="a" /> It uses fewer tokens</label><label><input type="radio" name="q-AIE.21-2" value="b" /> It is fast</label><label><input type="radio" name="q-AIE.21-2" value="c" /> The source data changed but cache was not invalidated</label><p class="quiz__why" hidden><strong>Why:</strong> stale caches can serve wrong answers confidently.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. A good cache key should include...</legend><label><input type="radio" name="q-AIE.21-3" value="a" /> Only the current time</label><label><input type="radio" name="q-AIE.21-3" value="b" /> Inputs that change meaning, like prompt/model/scope/version</label><label><input type="radio" name="q-AIE.21-3" value="c" /> Nothing at all</label><p class="quiz__why" hidden><strong>Why:</strong> the key defines what “same request” means.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI, Prompt caching</a>; <a href="https://developers.openai.com/api/docs/guides/latency-optimization">OpenAI, Latency optimization</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.20-cost-and-latency-budgets.html" rel="prev">← AIE.20 Cost and latency budgets</a><a href="AIE.22-observability-and-replay.html" rel="next">AIE.22 Observability and replay →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

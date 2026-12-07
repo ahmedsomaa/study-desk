@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Traces and observability — Study Desk</title>
+    <meta name="description" content="Traces record what an AI app did on a request, so you can debug failures, latency, and cost with evidence." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.22" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.22-observability-and-replay.html" aria-current="page">AIE.20</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.22 · about 5 min · 3 checks</p><h1>Observability and replay</h1><p class="subtitle">After this you can explain what a trace captures in an AI app and why logs alone are often not enough.</p><p class="lesson-meta">Before this: <a href="AIE.21-caching.html">AIE.21 Caching</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>When an AI answer is bad or slow, “the model messed up” is not a diagnosis.</dd><dt>What</dt><dd>Observability is the records that show what happened: inputs, tool calls, latency, tokens, and errors.</dd><dt>How</dt><dd>Trace each request end to end, then inspect the step that failed or cost too much.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>observability</dfn></dt><dd>The ability to understand system behavior from the data it emits, such as logs, metrics, and traces.</dd><dt><dfn>trace</dfn></dt><dd>A record of one request's path through steps, often with timing and metadata per step.</dd><dt><dfn>latency</dfn></dt><dd>How long something takes. For AI apps, teams often measure time to first token and total time.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.22-0" data-accept="case|criteria|grader|score|measure" data-hint="Not yet. AIE.19: an eval needs a case and a way to score it."><fieldset><legend>From AIE.19: what makes an eval more than a vibe check?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>A clear case/criterion and a grader. It gives you a score you can compare, not just a feeling.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: bad answers have causes</h2>
+          <p>A user reports: “The bot gave a wrong answer and took 12 seconds.” That sentence contains three mysteries. Which prompt version ran? Did retrieval return bad chunks? Did a tool fail? Was the model slow, or was your server slow?</p>
+          <p>OpenAI's latency guide gives the practical rule: measure where users wait before changing the model or prompt. It separates time to first token from end-to-end latency, and says to compare medians and p95 on representative traffic.</p>
+          <form class="check" data-check="AIE.22-1" data-accept="measure|where|step|cause|bottleneck" data-hint="Not yet. You need to know which step was slow or wrong."><fieldset><legend>Your turn. Before changing the prompt, what should you measure?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Where the time or failure happened. Measure the steps so you know the real bottleneck instead of guessing.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: a flight recorder for requests</h2>
+          <p>A trace is like a flight recorder for one request. It can record the user input, retrieved context, model calls, tool calls, token counts, errors, and timing for each step. With that, you can answer: what did the system see, what did it do, and what did it return? Saved traces also let you replay a bad run after you change a prompt or retriever.</p>
+          <aside class="note"><p><strong>Analogy.</strong> A delivery tracking page. “Package late” is not useful. “Left warehouse 9:10, stuck at customs 14:00” is useful.</p><p>Where the analogy breaks: traces may contain sensitive data. You must decide what to log, redact, and keep.</p></aside>
+          <form class="check" data-check="AIE.22-2" data-accept="step|tool|token|time|error|input|output" data-hint="Not yet. Think: one request, many steps, each with details."><fieldset><legend>Your turn. Name one thing a trace can record for a request step.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Timing, input/output, tool call, token count, model name, error, or retrieved context. Any one of these helps explain behavior.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: debug with evidence</h2>
+<pre><code class="language-ts">trace("answer-request", async (span) => {
+  const docs = await span.step("retrieve", () => search(q));
+  const answer = await span.step("model", () => llm({ q, docs }));
+  span.record({ tokens: answer.usage, ms: answer.latencyMs });
+  return answer.text;
+});</code></pre>
+          <ol>
+            <li><strong>Trace the whole path.</strong> Include retrieval, model, tools, and post-processing.</li>
+            <li><strong>Record the numbers.</strong> Latency, token counts, and error rates show cost and bottlenecks.</li>
+            <li><strong>Inspect failures, not averages only.</strong> A good median can hide a bad p95.</li>
+          </ol>
+          <form class="check" data-check="AIE.22-3" data-accept="p95|slow|tail|worst|some users" data-hint="Not yet. Median can look fine while some users suffer."><fieldset><legend>Your turn. Why look at p95, not only the median?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Because the median hides slow tail cases. p95 shows the bad experience some users actually hit.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> More logging is not always better. Traces can leak secrets or private user data, and noisy dashboards can hide the signal. Log what you need, protect it, and set retention rules.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick one AI request in your app idea. List five facts you would want after a failure: for example model, prompt version, retrieved docs count, total ms, and tool error.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> traces turn “it feels broken” into “this step broke, and here is the evidence”.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. What is a trace best at?</legend><label><input type="radio" name="q-AIE.22-1" value="a" /> Showing one request's path and timing</label><label><input type="radio" name="q-AIE.22-1" value="b" /> Making the model smarter</label><label><input type="radio" name="q-AIE.22-1" value="c" /> Replacing evals</label><p class="quiz__why" hidden><strong>Why:</strong> a trace records what happened during a request, step by step.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. What does TTFT measure?</legend><label><input type="radio" name="q-AIE.22-2" value="a" /> Total training time</label><label><input type="radio" name="q-AIE.22-2" value="b" /> Total file transfer</label><label><input type="radio" name="q-AIE.22-2" value="c" /> Time until the first token/output starts</label><p class="quiz__why" hidden><strong>Why:</strong> TTFT is when output starts. End-to-end latency is when the whole result is done.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. Why not look only at averages?</legend><label><input type="radio" name="q-AIE.22-3" value="a" /> Averages are illegal</label><label><input type="radio" name="q-AIE.22-3" value="b" /> They can hide slow or failing tail cases</label><label><input type="radio" name="q-AIE.22-3" value="c" /> They are always zero</label><p class="quiz__why" hidden><strong>Why:</strong> median can look healthy while p95 users hit slow or broken requests.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://developers.openai.com/api/docs/guides/latency-optimization">OpenAI, Latency optimization</a>; <a href="https://developers.openai.com/api/docs/guides/production-best-practices">OpenAI, Production best practices</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.21-caching.html" rel="prev">← AIE.21 Caching</a><a href="AIE.23-failure-handling.html" rel="next">AIE.23 Failure handling →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

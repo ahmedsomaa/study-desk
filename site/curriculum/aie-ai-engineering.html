@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Building AI products — Study Desk</title>
     <meta name="description" content="The AI engineering path: what to learn, in order." />
-    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../style.css" /><link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
@@ -21,13 +21,13 @@
 
     <main class="wrapper">
       <article>
-        <p class="lesson-meta">AI engineering · 37 lessons</p>
+        <p class="lesson-meta">AI engineering · 43 lessons</p>
         <h1>Building AI products</h1>
         <p class="subtitle">Putting a model inside a product without shipping a demo.</p>
         <hr />
         <div class="progress" data-progress>
-          <div class="progress__label"><span data-progress-text>0 of 37 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
-          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
+          <div class="progress__label"><span data-progress-text>0 of 43 done</span> <span class="progress__hint">ticks are saved in this browser; the record is PROGRESS.md</span></div>
+          <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="43" aria-valuenow="0"><span class="progress__fill" data-progress-fill></span></div>
         </div>
         <div class="cols">
           <section class="cell" aria-labelledby="why-road"><h2 id="why-road">Why this road</h2><p>It is for a developer who can build a CRUD app and now has to put a model inside it without shipping a demo.</p></section>
@@ -42,26 +42,26 @@
 
         <h2>Part 1 — One call that works</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AIE.01" data-id="AIE.01">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.01</span><span class="lesson__title">The model API</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.01" data-id="AIE.01">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.01</span><a class="lesson__title" href="../lessons/aie/AIE.01-the-model-api.html">The model API</a></label>
             <p class="lesson__needs">after <a href="fnd-ai-foundations.html#FND.10">FND.10</a></p>
             <p class="lesson__tags"><code class="tag">messages vs raw prompt</code> <code class="tag">system vs user</code> <code class="tag">keys stay on the server</code></p>
             <p class="lesson__desc">The API is not a search box. It is a function that takes a conversation and returns the next message.</p>
           </li>
-          <li class="lesson" id="AIE.02" data-id="AIE.02">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.02</span><span class="lesson__title">The prompt as an interface</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.02" data-id="AIE.02">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.02</span><a class="lesson__title" href="../lessons/aie/AIE.02-the-prompt-as-an-interface.html">The prompt as an interface</a></label>
             <p class="lesson__needs">after <a href="#AIE.01">AIE.01</a></p>
             <p class="lesson__tags"><code class="tag">role, task, constraints</code> <code class="tag">examples</code> <code class="tag">a stated unsure-case</code></p>
             <p class="lesson__desc">A prompt without a contract is a verbal agreement. The contract is what makes the output repeatable.</p>
           </li>
-          <li class="lesson" id="AIE.03" data-id="AIE.03">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.03</span><span class="lesson__title">Structured output</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.03" data-id="AIE.03">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.03</span><a class="lesson__title" href="../lessons/aie/AIE.03-structured-output.html">Structured output</a></label>
             <p class="lesson__needs">after <a href="#AIE.01">AIE.01</a></p>
             <p class="lesson__tags"><code class="tag">schema</code> <code class="tag">validation</code> <code class="tag">retry on invalid</code></p>
             <p class="lesson__desc">Ask for JSON is a wish. Ask for a schema, then validate it, is an interface.</p>
           </li>
-          <li class="lesson" id="AIE.04" data-id="AIE.04">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.04</span><span class="lesson__title">Streaming</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.04" data-id="AIE.04">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.04</span><a class="lesson__title" href="../lessons/aie/AIE.04-streaming.html">Streaming</a></label>
             <p class="lesson__needs">after <a href="#AIE.01">AIE.01</a></p>
             <p class="lesson__tags"><code class="tag">token stream</code> <code class="tag">time to first token</code> <code class="tag">cancelling a stream</code></p>
             <p class="lesson__desc">Streaming does not make the model faster. It makes the wait visible sooner, which is the part humans feel.</p>
@@ -70,32 +70,44 @@
 
         <h2>Part 2 — Giving it tools</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AIE.05" data-id="AIE.05">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.05</span><span class="lesson__title">Tool calling</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.05" data-id="AIE.05">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.05</span><a class="lesson__title" href="../lessons/aie/AIE.05-tool-calling.html">Tool calling</a></label>
             <p class="lesson__needs">after <a href="#AIE.03">AIE.03</a></p>
             <p class="lesson__tags"><code class="tag">tool schema</code> <code class="tag">the model chooses</code> <code class="tag">your code executes</code></p>
             <p class="lesson__desc">Tool calling is a request form, not a key. The model fills the form; your server still checks it.</p>
           </li>
-          <li class="lesson" id="AIE.06" data-id="AIE.06">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.06</span><span class="lesson__title">Tool failure</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.06" data-id="AIE.06">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.06</span><a class="lesson__title" href="../lessons/aie/AIE.06-tool-failure.html">Tool failure</a></label>
             <p class="lesson__needs">after <a href="#AIE.05">AIE.05</a></p>
             <p class="lesson__tags"><code class="tag">errors as text</code> <code class="tag">retry vs stop</code> <code class="tag">narrow tools</code></p>
             <p class="lesson__desc">A tool that fails silently teaches the model to invent. A tool that fails loudly gives it something to recover from.</p>
           </li>
-          <li class="lesson" id="AIE.07" data-id="AIE.07">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.07</span><span class="lesson__title">MCP</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.07" data-id="AIE.07">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.07</span><a class="lesson__title" href="../lessons/aie/AIE.07-designing-tools-an-agent-can-use.html">Designing tools an agent can use</a></label>
+            <p class="lesson__needs">after <a href="#AIE.05">AIE.05</a></p>
+            <p class="lesson__tags"><code class="tag">fewer, better tools</code> <code class="tag">namespacing</code> <code class="tag">useful results</code></p>
+            <p class="lesson__desc">From Anthropic's “Writing effective tools for agents”: “choosing the right tools to implement (and not to implement)”, namespacing, and returning meaningful context.</p>
+          </li>
+          <li class="lesson is-written" id="AIE.08" data-id="AIE.08">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.08</span><a class="lesson__title" href="../lessons/aie/AIE.08-mcp.html">MCP</a></label>
             <p class="lesson__needs">after <a href="#AIE.05">AIE.05</a></p>
             <p class="lesson__tags"><code class="tag">client and server</code> <code class="tag">tools and resources</code> <code class="tag">when plain tools suffice</code></p>
             <p class="lesson__desc">MCP is a standard plug for tools and data. Useful when the plug must fit many apps; overkill for one tool in one app.</p>
           </li>
-          <li class="lesson" id="AIE.08" data-id="AIE.08">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.08</span><span class="lesson__title">WebMCP: tools a web page offers</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.07">AIE.07</a></p>
-            <p class="lesson__tags"><code class="tag">navigator.modelContext</code> <code class="tag">registerTool</code> <code class="tag">draft</code></p>
+          <li class="lesson is-written" id="AIE.09" data-id="AIE.09">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.09</span><a class="lesson__title" href="../lessons/aie/AIE.09-webmcp-tools-a-web-page-offers.html">WebMCP: tools a web page offers</a></label>
+            <p class="lesson__needs">after <a href="#AIE.08">AIE.08</a></p>
+            <p class="lesson__tags"><code class="tag">document.modelContext</code> <code class="tag">registerTool</code> <code class="tag">draft</code></p>
             <p class="lesson__desc">A proposed browser API for “JavaScript functions with natural language descriptions and structured schemas, designed for AI agent ingestion”. Your page becomes a set of tools an agent can call. A draft: check its status first.</p>
           </li>
-          <li class="lesson" id="AIE.09" data-id="AIE.09">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.09</span><span class="lesson__title">Permissions and approvals</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.10" data-id="AIE.10">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.10</span><a class="lesson__title" href="../lessons/aie/AIE.10-a2a-agents-talking-to-agents.html">A2A: agents talking to agents</a></label>
+            <p class="lesson__needs">after <a href="#AIE.08">AIE.08</a></p>
+            <p class="lesson__tags"><code class="tag">Agent2Agent</code> <code class="tag">MCP vs A2A</code> <code class="tag">opaque agents</code></p>
+            <p class="lesson__desc">“An open protocol enabling communication and interoperability between opaque agentic applications.” In the spec's words: “MCP connects an agent to tools, APIs, and data. A2A connects it to other agents.”</p>
+          </li>
+          <li class="lesson is-written" id="AIE.11" data-id="AIE.11">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.11</span><a class="lesson__title" href="../lessons/aie/AIE.11-permissions-and-approvals.html">Permissions and approvals</a></label>
             <p class="lesson__needs">after <a href="#AIE.05">AIE.05</a></p>
             <p class="lesson__tags"><code class="tag">read vs write</code> <code class="tag">approval before damage</code> <code class="tag">sandbox boundaries</code></p>
             <p class="lesson__desc">An agent with write access is a junior with production credentials. Decide what it may touch before it touches it.</p>
@@ -104,45 +116,45 @@
 
         <h2>Part 3 — Giving it knowledge</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AIE.10" data-id="AIE.10">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.10</span><span class="lesson__title">What RAG is, and why it exists</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.12" data-id="AIE.12">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.12</span><a class="lesson__title" href="../lessons/aie/AIE.12-what-rag-is-and-why-it.html">What RAG is, and why it exists</a></label>
             <p class="lesson__needs">after <a href="fnd-ai-foundations.html#FND.09">FND.09</a></p>
             <p class="lesson__tags"><code class="tag">parametric vs non-parametric memory</code> <code class="tag">retrieve, then generate</code> <code class="tag">provenance</code></p>
             <p class="lesson__desc">Lewis et al. (2020) combine “pre-trained parametric and non-parametric memory”: the model's weights, plus an index it can search. Why a model that only remembers can't cite or update what it knows.</p>
           </li>
-          <li class="lesson" id="AIE.11" data-id="AIE.11">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.11</span><span class="lesson__title">Chunking</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.13" data-id="AIE.13">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.13</span><a class="lesson__title" href="../lessons/aie/AIE.13-chunking.html">Chunking</a></label>
             <p class="lesson__needs">after <a href="fnd-ai-foundations.html#FND.09">FND.09</a></p>
             <p class="lesson__tags"><code class="tag">chunk size</code> <code class="tag">overlap</code> <code class="tag">structure beats guessing</code></p>
             <p class="lesson__desc">Retrieval quality is decided before the model is called. Cut the document where a reader would pause.</p>
           </li>
-          <li class="lesson" id="AIE.12" data-id="AIE.12">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.12</span><span class="lesson__title">Vector search</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.11">AIE.11</a></p>
+          <li class="lesson is-written" id="AIE.14" data-id="AIE.14">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.14</span><a class="lesson__title" href="../lessons/aie/AIE.14-vector-search.html">Vector search</a></label>
+            <p class="lesson__needs">after <a href="#AIE.13">AIE.13</a></p>
             <p class="lesson__tags"><code class="tag">embeddings</code> <code class="tag">similarity</code> <code class="tag">top-k</code></p>
             <p class="lesson__desc">Vector search finds text that means something similar, not text that shares words. That is the point, and the failure.</p>
           </li>
-          <li class="lesson" id="AIE.13" data-id="AIE.13">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.13</span><span class="lesson__title">Vector databases: Postgres first</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.12">AIE.12</a></p>
+          <li class="lesson is-written" id="AIE.15" data-id="AIE.15">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.15</span><a class="lesson__title" href="../lessons/aie/AIE.15-vector-databases-postgres-first.html">Vector databases: Postgres first</a></label>
+            <p class="lesson__needs">after <a href="#AIE.14">AIE.14</a></p>
             <p class="lesson__tags"><code class="tag">pgvector</code> <code class="tag">when Postgres is enough</code> <code class="tag">when a dedicated one earns its place</code></p>
             <p class="lesson__desc">pgvector is “open-source vector similarity search for Postgres”. Start there, measure, and move to a dedicated vector database only when a number says so.</p>
           </li>
-          <li class="lesson" id="AIE.14" data-id="AIE.14">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.14</span><span class="lesson__title">Hybrid search</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.12">AIE.12</a></p>
+          <li class="lesson is-written" id="AIE.16" data-id="AIE.16">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.16</span><a class="lesson__title" href="../lessons/aie/AIE.16-hybrid-search.html">Hybrid search</a></label>
+            <p class="lesson__needs">after <a href="#AIE.14">AIE.14</a></p>
             <p class="lesson__tags"><code class="tag">keyword plus vector</code> <code class="tag">merging lists</code> <code class="tag">why both win</code></p>
             <p class="lesson__desc">One search finds meaning, the other finds names. Products need both because users type both.</p>
           </li>
-          <li class="lesson" id="AIE.15" data-id="AIE.15">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.15</span><span class="lesson__title">Reranking</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.12">AIE.12</a></p>
+          <li class="lesson is-written" id="AIE.17" data-id="AIE.17">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.17</span><a class="lesson__title" href="../lessons/aie/AIE.17-reranking.html">Reranking</a></label>
+            <p class="lesson__needs">after <a href="#AIE.14">AIE.14</a></p>
             <p class="lesson__tags"><code class="tag">candidate set</code> <code class="tag">cross-encoder</code> <code class="tag">cost per query</code></p>
             <p class="lesson__desc">Cheap search fetches twenty. An expensive reranker reads them properly and keeps five.</p>
           </li>
-          <li class="lesson" id="AIE.16" data-id="AIE.16">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.16</span><span class="lesson__title">Citations and grounded answers</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.12">AIE.12</a></p>
+          <li class="lesson is-written" id="AIE.18" data-id="AIE.18">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.18</span><a class="lesson__title" href="../lessons/aie/AIE.18-citations-and-grounded-answers.html">Citations and grounded answers</a></label>
+            <p class="lesson__needs">after <a href="#AIE.14">AIE.14</a></p>
             <p class="lesson__tags"><code class="tag">quote the source</code> <code class="tag">refuse when missing</code> <code class="tag">show the chunk</code></p>
             <p class="lesson__desc">A citation is a promise the user can check. A grounded answer without one is a guess in a suit.</p>
           </li>
@@ -150,145 +162,171 @@
 
         <h2>Part 4 — Knowing it works</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AIE.17" data-id="AIE.17">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.17</span><span class="lesson__title">Evals</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.19" data-id="AIE.19">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.19</span><a class="lesson__title" href="../lessons/aie/AIE.19-evals.html">Evals</a></label>
             <p class="lesson__needs">after <a href="#AIE.02">AIE.02</a></p>
             <p class="lesson__tags"><code class="tag">real inputs</code> <code class="tag">scoring rule</code> <code class="tag">regression gate</code></p>
             <p class="lesson__desc">Evals are the smoke alarm. They do not put out the fire; they make sure you hear about it before users do.</p>
           </li>
-          <li class="lesson" id="AIE.18" data-id="AIE.18">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.18</span><span class="lesson__title">Cost and latency budgets</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.20" data-id="AIE.20">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.20</span><a class="lesson__title" href="../lessons/aie/AIE.20-cost-and-latency-budgets.html">Cost and latency budgets</a></label>
             <p class="lesson__needs">after <a href="#AIE.01">AIE.01</a></p>
             <p class="lesson__tags"><code class="tag">tokens in and out</code> <code class="tag">cost per request</code> <code class="tag">per-user quotas</code></p>
             <p class="lesson__desc">Every feature has a price per use. If you cannot say it, you cannot price the product.</p>
           </li>
-          <li class="lesson" id="AIE.19" data-id="AIE.19">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.19</span><span class="lesson__title">Caching</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.18">AIE.18</a></p>
+          <li class="lesson is-written" id="AIE.21" data-id="AIE.21">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.21</span><a class="lesson__title" href="../lessons/aie/AIE.21-caching.html">Caching</a></label>
+            <p class="lesson__needs">after <a href="#AIE.20">AIE.20</a></p>
             <p class="lesson__tags"><code class="tag">exact vs semantic</code> <code class="tag">invalidation</code> <code class="tag">when stale is a lie</code></p>
             <p class="lesson__desc">A cache is a promise that the answer has not changed. Make the promise explicit or it will break quietly.</p>
           </li>
-          <li class="lesson" id="AIE.20" data-id="AIE.20">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.20</span><span class="lesson__title">Observability and replay</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.17">AIE.17</a></p>
+          <li class="lesson is-written" id="AIE.22" data-id="AIE.22">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.22</span><a class="lesson__title" href="../lessons/aie/AIE.22-observability-and-replay.html">Observability and replay</a></label>
+            <p class="lesson__needs">after <a href="#AIE.19">AIE.19</a></p>
             <p class="lesson__tags"><code class="tag">traces</code> <code class="tag">prompt version</code> <code class="tag">replay a bad run</code></p>
             <p class="lesson__desc">When an answer is wrong, you need the exact prompt, model, chunks and tokens that produced it.</p>
           </li>
-          <li class="lesson" id="AIE.21" data-id="AIE.21">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.21</span><span class="lesson__title">Failure handling</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.23" data-id="AIE.23">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.23</span><a class="lesson__title" href="../lessons/aie/AIE.23-failure-handling.html">Failure handling</a></label>
             <p class="lesson__needs">after <a href="#AIE.01">AIE.01</a></p>
             <p class="lesson__tags"><code class="tag">timeouts</code> <code class="tag">retry with jitter</code> <code class="tag">fallback and degrade</code></p>
             <p class="lesson__desc">The provider will go down. The question is whether the product says "try later" or shows a stack trace.</p>
           </li>
         </ul>
 
-        <h2>Part 5 — The surface</h2>
+        <h2>Part 5 — Safe by design</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AIE.22" data-id="AIE.22">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.22</span><span class="lesson__title">The agent loop</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.24" data-id="AIE.24">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.24</span><a class="lesson__title" href="../lessons/aie/AIE.24-owasp-top-10-llm-apps.html">The OWASP Top 10 for LLM apps</a></label>
+            <p class="lesson__tags"><code class="tag">ten risks</code> <code class="tag">a checklist</code> <code class="tag">2025 list</code></p>
+            <p class="lesson__desc">From prompt injection (LLM01) to unbounded consumption (LLM10): the list to check an AI feature against before it ships.</p>
+          </li>
+          <li class="lesson is-written" id="AIE.25" data-id="AIE.25">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.25</span><a class="lesson__title" href="../lessons/aie/AIE.25-prompt-injection.html">Prompt injection</a></label>
+            <p class="lesson__needs">after <a href="#AIE.24">AIE.24</a></p>
+            <p class="lesson__tags"><code class="tag">instructions in data</code> <code class="tag">indirect injection</code> <code class="tag">defences</code></p>
+            <p class="lesson__desc">LLM01:2025. Text the model reads can carry instructions. Why it happens, and why no prompt fully stops it.</p>
+          </li>
+          <li class="lesson is-written" id="AIE.26" data-id="AIE.26">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.26</span><a class="lesson__title" href="../lessons/aie/AIE.26-excessive-agency-and-output-handling.html">Excessive agency and output handling</a></label>
+            <p class="lesson__needs">after <a href="#AIE.25">AIE.25</a>, <a href="#AIE.11">AIE.11</a></p>
+            <p class="lesson__tags"><code class="tag">least privilege</code> <code class="tag">treat output as input</code> <code class="tag">approvals</code></p>
+            <p class="lesson__desc">LLM06 and LLM05: an agent with too many tools, and model output passed on without a check.</p>
+          </li>
+        </ul>
+
+        <h2>Part 6 — The surface</h2>
+        <ul class="lesson-list">
+          <li class="lesson is-written" id="AIE.27" data-id="AIE.27">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.27</span><a class="lesson__title" href="../lessons/aie/AIE.27-the-agent-loop.html">The agent loop</a></label>
             <p class="lesson__needs">after <a href="#AIE.05">AIE.05</a></p>
             <p class="lesson__tags"><code class="tag">state</code> <code class="tag">tools</code> <code class="tag">stop condition</code></p>
             <p class="lesson__desc">An agent is a loop: look, decide, act, look again. Without a hard stop it is a billing incident.</p>
           </li>
-          <li class="lesson" id="AIE.23" data-id="AIE.23">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.23</span><span class="lesson__title">Master and subagents</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.22">AIE.22</a></p>
+          <li class="lesson is-written" id="AIE.28" data-id="AIE.28">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.28</span><a class="lesson__title" href="../lessons/aie/AIE.28-master-and-subagents.html">Master and subagents</a></label>
+            <p class="lesson__needs">after <a href="#AIE.27">AIE.27</a></p>
             <p class="lesson__tags"><code class="tag">non-overlapping scopes</code> <code class="tag">one owner per file</code> <code class="tag">merge and review</code></p>
             <p class="lesson__desc">Two agents editing one file is not parallel work. It is demolition with extra steps.</p>
           </li>
-          <li class="lesson" id="AIE.24" data-id="AIE.24">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.24</span><span class="lesson__title">Context engineering</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.22">AIE.22</a></p>
+          <li class="lesson is-written" id="AIE.29" data-id="AIE.29">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.29</span><a class="lesson__title" href="../lessons/aie/AIE.29-context-engineering.html">Context engineering</a></label>
+            <p class="lesson__needs">after <a href="#AIE.27">AIE.27</a></p>
             <p class="lesson__tags"><code class="tag">select</code> <code class="tag">compress</code> <code class="tag">remember</code></p>
             <p class="lesson__desc">The hardest part of a long task is not the model. It is deciding what deserves to be on the desk.</p>
           </li>
-          <li class="lesson" id="AIE.25" data-id="AIE.25">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.25</span><span class="lesson__title">Streaming UI</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.30" data-id="AIE.30">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.30</span><a class="lesson__title" href="../lessons/aie/AIE.30-streaming-ui.html">Streaming UI</a></label>
             <p class="lesson__needs">after <a href="#AIE.04">AIE.04</a></p>
             <p class="lesson__tags"><code class="tag">first paint</code> <code class="tag">stop and regenerate</code> <code class="tag">no layout jump</code></p>
             <p class="lesson__desc">Streaming text that moves the page while you read is worse than a spinner. Reserve the space first.</p>
           </li>
-          <li class="lesson" id="AIE.26" data-id="AIE.26">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.26</span><span class="lesson__title">Honest UI</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.17">AIE.17</a></p>
+          <li class="lesson is-written" id="AIE.31" data-id="AIE.31">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.31</span><a class="lesson__title" href="../lessons/aie/AIE.31-honest-ui.html">Honest UI</a></label>
+            <p class="lesson__needs">after <a href="#AIE.19">AIE.19</a></p>
             <p class="lesson__tags"><code class="tag">loading, error, partial</code> <code class="tag">citations</code> <code class="tag">approval for expensive actions</code></p>
             <p class="lesson__desc">An AI interface should never look more certain than the system behind it.</p>
           </li>
         </ul>
 
-        <h2>Part 6 — The libraries</h2>
+        <h2>Part 7 — The libraries</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AIE.27" data-id="AIE.27">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.27</span><span class="lesson__title">Raw call or a library?</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="AIE.32" data-id="AIE.32">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.32</span><a class="lesson__title" href="../lessons/aie/AIE.32-raw-call-or-a-library.html">Raw call or a library?</a></label>
             <p class="lesson__needs">after <a href="#AIE.05">AIE.05</a></p>
             <p class="lesson__tags"><code class="tag">what a library adds</code> <code class="tag">what it hides</code> <code class="tag">lock-in</code></p>
             <p class="lesson__desc">Do the job once with the plain model API. Then you can tell what a library saves you, and what it takes away.</p>
           </li>
-          <li class="lesson" id="AIE.28" data-id="AIE.28">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.28</span><span class="lesson__title">Vercel AI SDK</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.04">AIE.04</a>, <a href="#AIE.25">AIE.25</a></p>
+          <li class="lesson is-written" id="AIE.33" data-id="AIE.33">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.33</span><a class="lesson__title" href="../lessons/aie/AIE.33-vercel-ai-sdk.html">Vercel AI SDK</a></label>
+            <p class="lesson__needs">after <a href="#AIE.04">AIE.04</a>, <a href="#AIE.30">AIE.30</a></p>
             <p class="lesson__tags"><code class="tag">TypeScript toolkit</code> <code class="tag">streaming to the UI</code> <code class="tag">tools and agents</code></p>
             <p class="lesson__desc">The docs call it “the TypeScript toolkit designed to help developers build AI-powered applications and agents”. Rebuild your streaming lesson with it.</p>
           </li>
-          <li class="lesson" id="AIE.29" data-id="AIE.29">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.29</span><span class="lesson__title">TanStack AI</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.28">AIE.28</a></p>
+          <li class="lesson is-written" id="AIE.34" data-id="AIE.34">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.34</span><a class="lesson__title" href="../lessons/aie/AIE.34-tanstack-ai.html">TanStack AI</a></label>
+            <p class="lesson__needs">after <a href="#AIE.33">AIE.33</a></p>
             <p class="lesson__tags"><code class="tag">streaming chat</code> <code class="tag">tool calls</code> <code class="tag">compare with AI SDK</code></p>
-            <p class="lesson__desc">“A TypeScript SDK for streaming chat, tool calls, and media generation.” Build the same chat as AIE.28 and compare the two.</p>
+            <p class="lesson__desc">“A TypeScript SDK for streaming chat, tool calls, and media generation.” Build the same chat as AIE.33 and compare the two.</p>
           </li>
-          <li class="lesson" id="AIE.30" data-id="AIE.30">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.30</span><span class="lesson__title">LangChain agents</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.22">AIE.22</a></p>
+          <li class="lesson is-written" id="AIE.35" data-id="AIE.35">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.35</span><a class="lesson__title" href="../lessons/aie/AIE.35-langchain-agents.html">LangChain agents</a></label>
+            <p class="lesson__needs">after <a href="#AIE.27">AIE.27</a></p>
             <p class="lesson__tags"><code class="tag">create_agent</code> <code class="tag">agent harness</code> <code class="tag">when it fits</code></p>
             <p class="lesson__desc">The docs: “LangChain provides create_agent: a minimal, highly configurable agent harness.” One agent, one tool, read the trace.</p>
           </li>
-          <li class="lesson" id="AIE.31" data-id="AIE.31">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.31</span><span class="lesson__title">LangGraph</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.30">AIE.30</a></p>
+          <li class="lesson is-written" id="AIE.36" data-id="AIE.36">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.36</span><a class="lesson__title" href="../lessons/aie/AIE.36-langgraph.html">LangGraph</a></label>
+            <p class="lesson__needs">after <a href="#AIE.35">AIE.35</a></p>
             <p class="lesson__tags"><code class="tag">state</code> <code class="tag">long-running agents</code> <code class="tag">orchestration</code></p>
             <p class="lesson__desc">“A low-level orchestration framework and runtime for long-running, stateful agents.” Use it when the loop needs state that survives steps.</p>
           </li>
-          <li class="lesson" id="AIE.32" data-id="AIE.32">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.32</span><span class="lesson__title">LangSmith</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.17">AIE.17</a>, <a href="#AIE.20">AIE.20</a></p>
+          <li class="lesson is-written" id="AIE.37" data-id="AIE.37">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.37</span><a class="lesson__title" href="../lessons/aie/AIE.37-langsmith.html">LangSmith</a></label>
+            <p class="lesson__needs">after <a href="#AIE.19">AIE.19</a>, <a href="#AIE.22">AIE.22</a></p>
             <p class="lesson__tags"><code class="tag">traces</code> <code class="tag">production metrics</code> <code class="tag">evals</code></p>
-            <p class="lesson__desc">“Full visibility into your LLM application: from individual traces to production-wide performance metrics.” Wire it to the build from AIE.28.</p>
+            <p class="lesson__desc">“Full visibility into your LLM application: from individual traces to production-wide performance metrics.” Wire it to the build from AIE.33.</p>
           </li>
-          <li class="lesson" id="AIE.33" data-id="AIE.33">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.33</span><span class="lesson__title">Claude Agent SDK</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.22">AIE.22</a></p>
+          <li class="lesson is-written" id="AIE.38" data-id="AIE.38">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.38</span><a class="lesson__title" href="../lessons/aie/AIE.38-claude-agent-sdk.html">Claude Agent SDK</a></label>
+            <p class="lesson__needs">after <a href="#AIE.27">AIE.27</a></p>
             <p class="lesson__tags"><code class="tag">agent loop</code> <code class="tag">built-in tools</code> <code class="tag">context management</code></p>
             <p class="lesson__desc">“The same tools, agent loop, and context management that power Claude Code, programmable in Python and TypeScript.”</p>
           </li>
         </ul>
 
-        <h2>Part 7 — Builds</h2>
+        <h2>Part 8 — Builds</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AIE.34" data-id="AIE.34">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.34</span><span class="lesson__title">Build: ask the docs</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.16">AIE.16</a>, <a href="#AIE.28">AIE.28</a></p>
+          <li class="lesson is-written" id="AIE.39" data-id="AIE.39">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.39</span><a class="lesson__title" href="../lessons/aie/AIE.39-build-ask-the-docs.html">Build: ask the docs</a></label>
+            <p class="lesson__needs">after <a href="#AIE.18">AIE.18</a>, <a href="#AIE.33">AIE.33</a></p>
             <p class="lesson__tags"><code class="tag">retrieval</code> <code class="tag">citations</code> <code class="tag">streaming UI</code> <code class="tag">evals</code></p>
             <p class="lesson__desc">A chat over this repo's <code class="tag">docs/</code> that cites the file it answered from. React + Vite front, Nest back, AI SDK or TanStack AI. Done when it has an eval set and a cost per question.</p>
           </li>
-          <li class="lesson" id="AIE.35" data-id="AIE.35">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.35</span><span class="lesson__title">Build: a study agent</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.09">AIE.09</a>, <a href="#AIE.31">AIE.31</a>, <a href="#AIE.32">AIE.32</a></p>
+          <li class="lesson is-written" id="AIE.40" data-id="AIE.40">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.40</span><a class="lesson__title" href="../lessons/aie/AIE.40-build-a-study-agent.html">Build: a study agent</a></label>
+            <p class="lesson__needs">after <a href="#AIE.11">AIE.11</a>, <a href="#AIE.36">AIE.36</a>, <a href="#AIE.37">AIE.37</a></p>
             <p class="lesson__tags"><code class="tag">LangGraph state</code> <code class="tag">tools</code> <code class="tag">human approval</code> <code class="tag">traces</code></p>
             <p class="lesson__desc">An agent that quizzes you from the lessons you ticked and asks before it writes anything. LangGraph for the loop, LangSmith for traces.</p>
           </li>
-          <li class="lesson" id="AIE.36" data-id="AIE.36">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.36</span><span class="lesson__title">Build: an MCP server for Study Desk</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.07">AIE.07</a>, <a href="#AIE.33">AIE.33</a></p>
+          <li class="lesson is-written" id="AIE.41" data-id="AIE.41">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.41</span><a class="lesson__title" href="../lessons/aie/AIE.41-build-an-mcp-server-for-study-desk.html">Build: an MCP server for Study Desk</a></label>
+            <p class="lesson__needs">after <a href="#AIE.08">AIE.08</a>, <a href="#AIE.38">AIE.38</a></p>
             <p class="lesson__tags"><code class="tag">MCP server</code> <code class="tag">tool schemas</code> <code class="tag">permissions</code></p>
             <p class="lesson__desc">Expose <code class="tag">PROGRESS.md</code> and the review checks as MCP tools, so Claude Code can ask what is due. Done when an agent uses it in a real session.</p>
           </li>
         </ul>
 
-        <h2>Part 8 — The job</h2>
+        <h2>Part 9 — The job</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="AIE.37" data-id="AIE.37">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.37</span><span class="lesson__title">The Forward Deployed Engineer</span><span class="lesson__status">not written</span></label>
-            <p class="lesson__needs">after <a href="#AIE.36">AIE.36</a></p>
+          <li class="lesson is-written" id="AIE.42" data-id="AIE.42">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.42</span><a class="lesson__title" href="../lessons/aie/AIE.42-the-ai-engineer.html">The AI Engineer</a></label>
+            <p class="lesson__tags"><code class="tag">engineers, not researchers</code> <code class="tag">AI Engineer vs ML engineer</code> <code class="tag">what the job builds</code></p>
+            <p class="lesson__desc">Latent Space, 2023: “When it comes to shipping AI products, you want engineers, not researchers.” What the AI Engineer does, and how it differs from the ML engineer.</p>
+          </li>
+          <li class="lesson is-written" id="AIE.43" data-id="AIE.43">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">AIE.43</span><a class="lesson__title" href="../lessons/aie/AIE.43-the-forward-deployed-engineer.html">The Forward Deployed Engineer</a></label>
+            <p class="lesson__needs">after <a href="#AIE.41">AIE.41</a></p>
             <p class="lesson__tags"><code class="tag">embedded with customers</code> <code class="tag">core product engineering</code> <code class="tag">why AI made it grow</code></p>
             <p class="lesson__desc">“A software engineer who alternates between being embedded with customer teams and core product engineering teams” (Pragmatic Engineer, 2025). a16z calls it “the hottest job in startups”: someone has to “operationalize the model into a real-world solution”. What the job is, and how every road in this path prepares you for it.</p>
           </li>

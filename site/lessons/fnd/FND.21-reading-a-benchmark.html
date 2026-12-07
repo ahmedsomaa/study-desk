@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reading a benchmark — Study Desk</title>
+    <meta name="description" content="A benchmark score measures one exam, scored one way, that the model may have seen. Read it as a signal, then run your own test." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.21" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.21-reading-a-benchmark.html" aria-current="page">FND.21</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.21 · about 5 min · 3 checks</p>
+          <h1>Reading a benchmark</h1>
+          <p class="subtitle">After this you can say what a benchmark score measures, why a model may have seen the test, and why your own eval still decides.</p>
+          <p class="lesson-meta">Before this: <a href="FND.07-why-it-hallucinates.html">FND.07 Why it hallucinates</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A single number hides the questions, the format and the scoring rule behind it.</dd>
+            <dt>What</dt><dd>A benchmark is a fixed exam; if its questions leaked into training, the score is inflated.</dd>
+            <dt>How</dt><dd>Ask four questions of any score, then test the model on your own cases.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>benchmark</dfn></dt><dd>A fixed set of tasks plus a rule for scoring answers, used to compare models.</dd>
+            <dt><dfn>contamination</dfn></dt><dd>When test questions or their answers were in the model's training data.</dd>
+            <dt><dfn>eval</dfn></dt><dd>Your own test set, built from your real task, scored the same way every time.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.21-0" data-accept="no|not|plausible" data-hint="Not yet. FND.07: is the model's target “true” or “likely”?">
+            <fieldset>
+              <legend>From <a href="FND.07-why-it-hallucinates.html">FND.07</a>: does a confident, fluent answer mean the model checked it? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. It predicts plausible text. A benchmark is one way to measure how often plausible is also right.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a number without its exam</h2>
+          <p>A model “scores well on MMLU”. What did it do?</p>
+          <p>MMLU (Hendrycks et al., 2020) is a test of 57 tasks, “including elementary mathematics, US history, computer science, law, and more”. Every question is multiple choice, A to D. So a model that picks at random gets about 25%. The paper reports that several models of its day scored right at that level.</p>
+          <form class="check" data-check="FND.21-1" data-accept="random|chance|guessing|guess|nothing" data-hint="Not yet. Four options per question. What does blind guessing score?">
+            <fieldset>
+              <legend>Your turn. A model scores 26% on MMLU. What does that tell you about its knowledge?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Almost nothing: it is about random chance. A score only means something next to its baseline. The MMLU paper calls this “near random-chance accuracy”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a fixed exam the model may have seen</h2>
+          <p>Each benchmark measures one format on one set of questions. Compare SWE-bench (Jimenez et al., 2023). Its tasks come from real GitHub issues. “A model is given an issue text description and a complete codebase” and must edit the code. The scoring rule is strict: a task “is considered solved if all tests across FAIL_TO_PASS and PASS_TO_PASS pass”, meaning the bug's tests now pass and the old tests still do.</p>
+          <p>Both share one weakness. Benchmarks are public, and models are trained on huge amounts of public text. If the questions were in the training data, the model may recall answers instead of working them out. The SWE-bench authors guard against this. They can add “issues created after their training date, which ensures that the solution was not included in their training corpus”.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A student who got last year's exam paper in advance can score high without understanding the subject. The grade is real; what it says about the student is not.</p>
+            <p>Where the analogy breaks: the student knows they saw the paper. You can't ask a model whether it saw a question, and it can't reliably tell you.</p>
+          </aside>
+          <form class="check" data-check="FND.21-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does contamination make a score look better than the model really is?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The model may be repeating answers it saw in training. The score then measures memory of that test, not skill on new questions.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four questions, then your own eval</h2>
+          <p>When you read any score, ask:</p>
+          <ol>
+            <li><strong>Task and format:</strong> picking from options, or producing work that is checked, like a patch run against tests?</li>
+            <li><strong>Baseline:</strong> what does guessing score?</li>
+            <li><strong>Dates:</strong> was the test public before the model was trained?</li>
+            <li><strong>Fit:</strong> does it look like your task?</li>
+          </ol>
+          <p>Worked case: your team needs a model to fix bugs in a Python codebase. MMLU's computer science questions are multiple choice, so they fail question 4. SWE-bench is closer: real repositories, real tests.</p>
+          <p>So build an eval. Anthropic's guide says: “Design evals that mirror your real-world task distribution. Don't forget to factor in edge cases!” It also favours many automatically graded questions over a few hand-graded ones. Its model guide calls a good evaluation set “the most important step” in choosing a model.</p>
+          <form class="check" data-check="FND.21-3" data-accept="after|later|newer|the second|second|b" data-hint="Not yet. Which set could not have been in the training data?">
+            <fieldset>
+              <legend>Your turn. A model scores the same on two coding test sets. Set A was published before the model's training data was collected; set B was written after. Which score do you trust more?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Set B, written after. Its questions cannot have been in the training data, so the score reflects solving, not recall.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Even a clean, relevant score is an average. The MMLU paper found models “frequently do not know when they are wrong”, and that GPT-3's confidence was only weakly related to its accuracy. Leaderboards change often, so this lesson quotes none.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write a ten-question eval for one task you really use a model for. For each question, write the expected answer and how you would grade it automatically: exact match, contains a word, or a test that runs. Include two edge cases. Run it and record the score.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a benchmark score is one exam, scored one way, that the model may have seen; it is a signal, and your own eval is the verdict.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">2020</span> Hendrycks et al., “Measuring Massive Multitask Language Understanding” (MMLU). <span class="lesson__id">2023</span> Jimenez et al., “SWE-bench: Can Language Models Resolve Real-World GitHub Issues?”. <a href="../../timeline.html#FND.21">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. On a four-option multiple-choice test, what does random guessing score?</legend>
+            <label><input type="radio" name="q-FND.21-1" value="a" /> 0%</label>
+            <label><input type="radio" name="q-FND.21-1" value="b" /> About 25%</label>
+            <label><input type="radio" name="q-FND.21-1" value="c" /> About 50%</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> one right option in four. Read every score against that baseline.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. When does SWE-bench count a task as solved?</legend>
+            <label><input type="radio" name="q-FND.21-2" value="a" /> When the patch looks like the human one</label>
+            <label><input type="radio" name="q-FND.21-2" value="b" /> When a judge model approves the patch</label>
+            <label><input type="radio" name="q-FND.21-2" value="c" /> When the issue's tests and the existing tests all pass</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> all FAIL_TO_PASS and PASS_TO_PASS tests must pass.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. What is contamination?</legend>
+            <label><input type="radio" name="q-FND.21-3" value="a" /> Test questions or answers appearing in the training data</label>
+            <label><input type="radio" name="q-FND.21-3" value="b" /> A model giving toxic answers</label>
+            <label><input type="radio" name="q-FND.21-3" value="c" /> A bug in the scoring script</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the model may then recall answers instead of solving the task.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://arxiv.org/abs/2009.03300">Hendrycks et al., Measuring Massive Multitask Language Understanding (2020)</a> ·
+            <a href="https://arxiv.org/abs/2310.06770">Jimenez et al., SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (2023)</a> ·
+            <a href="https://www.swebench.com/">SWE-bench site</a> ·
+            <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic, Define success criteria and build evaluations</a> ·
+            <a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model">Anthropic, Choosing the right model</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.20-open-vs-closed-models.html" rel="prev">← FND.20 Open vs closed models</a>
+            <a href="../../curriculum/fnd-ai-foundations.html" rel="next">FND path →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

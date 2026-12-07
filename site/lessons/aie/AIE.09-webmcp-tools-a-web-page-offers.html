@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebMCP: tools a web page offers — Study Desk</title>
+    <meta name="description" content="WebMCP is a draft browser API that lets a web page register tools for AI agents through document.modelContext. Useful, but still early." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.09" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.09-webmcp-tools-a-web-page-offers.html" aria-current="page">AIE.09</a></li></ol></nav>
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.09 · about 5 min · 3 checks</p>
+          <h1>WebMCP: tools a web page offers</h1>
+          <p class="subtitle">After this you can explain what WebMCP does, what <code>document.modelContext.registerTool()</code> registers, and why its draft status matters.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.08-mcp.html">AIE.08 MCP</a></p>
+        </header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>An agent on a web page often guesses by clicking and scraping; the page already knows its real actions.</dd><dt>What</dt><dd>WebMCP is a draft browser API for exposing page tools to agents.</dd><dt>How</dt><dd>The page registers a tool with name, description, input schema, and execute function on <code>document.modelContext</code>.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>WebMCP</dfn></dt><dd>A proposed web API that lets web pages expose tools to AI agents.</dd><dt><dfn>document.modelContext</dfn></dt><dd>The browser entry point used by the WebMCP draft to register and expose tools.</dd><dt><dfn>draft</dfn></dt><dd>A spec that is still changing; not a W3C standard.</dd><dt><a href="AIE.08-mcp.html">MCP</a></dt><dd>from AIE.08</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.09-0" data-accept="tool|function|capability" data-hint="Not yet. MCP servers expose capabilities. Name one kind."><fieldset><legend>From AIE.08: name one capability an MCP server can expose.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Tools, resources, or prompts. WebMCP is closest to tools: page actions an agent can call.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: clicking is a bad API</h2>
+          <p>An agent can try to use a web app by reading the DOM and clicking buttons. It works until the layout changes, a label moves, or a button is hidden behind three menus.</p>
+          <p>The page already knows the real action: “filter templates”, “add to cart”, “book slot”. WebMCP gives the page a way to publish that action as a tool instead of making the agent guess from pixels and HTML.</p>
+          <form class="check" data-check="AIE.09-1" data-accept="fragile|break|guess|scrap|dom" data-hint="Not yet. What happens when the UI layout changes?"><fieldset><legend>Your turn. Why is DOM clicking a fragile way for an agent to use a page?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Because it depends on the current UI structure. Small layout or text changes can break the agent's guesses. A declared tool is a clearer contract.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: a page becomes a tool surface</h2>
+          <p>The WebMCP README says the goal is to let web pages “expose client-side actions that agents can discover and invoke in a standardized, permission-aware, and reliable way.” It describes tools as JavaScript functions with natural language descriptions and structured schemas.</p>
+          <p>The draft uses <code>document.modelContext</code>. A page registers a tool with <code>registerTool()</code>. The tool has a name, description, <code>inputSchema</code>, and an <code>execute</code> function.</p>
+          <aside class="note"><p><strong>Analogy.</strong> A front desk with a service list. Instead of wandering the building, the agent reads the list and asks for a named service.</p><p>Where the analogy breaks: the page still runs code in the user's browser context. A bad tool can still do the wrong thing.</p></aside>
+          <form class="check" data-check="AIE.09-2"><fieldset><legend>Your turn. In your own words: what does a page gain by registering a tool instead of relying on UI scraping?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It gives the agent an explicit, named action with a schema. The agent can call the action directly instead of guessing which UI steps mean that action.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: register one tool</h2>
+          <p>This is browser-side JavaScript (not a Bun server API). The shape follows the WebMCP README example:</p>
+<pre><code class="language-js">await document.modelContext.registerTool({
+  name: "filter_templates",
+  description: "Filter templates by category.",
+  inputSchema: {
+    type: "object",
+    properties: { category: { type: "string" } },
+    required: ["category"]
+  },
+  async execute({ category }) {
+    showTemplates(category);
+    return { content: [{ type: "text", text: `Showing ${category}` }] };
+  }
+});</code></pre>
+          <p>The browser mediates the call. The page handles the action. WebMCP is meant to complement backend MCP, not replace it: WebMCP is for in-page actions; MCP is for external systems.</p>
+          <form class="check" data-check="AIE.09-3" data-accept="draft|not standard|not a standard|early|changing" data-hint="Not yet. Check the spec status before building on it."><fieldset><legend>Your turn. The WebMCP spec says "Draft Community Group Report" and not a W3C standard. What should you do before depending on it?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Treat it as draft/experimental. Check current browser support and spec status, and keep a fallback path.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> WebMCP is early. The spec is a Draft Community Group Report (not a W3C Standard), and implementation status can change. The API shape has also changed during drafting (older material may mention <code>navigator.modelContext</code>; current draft material uses <code>document.modelContext</code>). Also, exposing a tool does not make it safe: the page still needs permission, validation, and human review for risky actions.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick one action on a web app you use (filter, search, add item). Write its WebMCP tool contract: name, description, one input field, and what text it would return.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> WebMCP lets a page offer real actions as tools, but it is still a draft so check status before you rely on it.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">1. What does WebMCP expose?</legend><label><input type="radio" name="q-AIE.09-1" value="a" /> GPU drivers</label><label><input type="radio" name="q-AIE.09-1" value="b" /> Only backend databases</label><label><input type="radio" name="q-AIE.09-1" value="c" /> Page actions as tools agents can call</label><p class="quiz__why" hidden><strong>Why:</strong> WebMCP is about web page tools/functions with descriptions and schemas for agent use.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. In the current draft examples, where is a tool registered?</legend><label><input type="radio" name="q-AIE.09-2" value="a" /> <code>document.modelContext.registerTool()</code></label><label><input type="radio" name="q-AIE.09-2" value="b" /> <code>window.sql.registerTool()</code></label><label><input type="radio" name="q-AIE.09-2" value="c" /> <code>server.listen()</code></label><p class="quiz__why" hidden><strong>Why:</strong> the WebMCP README/spec examples use <code>document.modelContext</code>.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. Is WebMCP a finished W3C standard?</legend><label><input type="radio" name="q-AIE.09-3" value="a" /> Yes, fully standardized</label><label><input type="radio" name="q-AIE.09-3" value="b" /> No, it is a draft and still changing</label><label><input type="radio" name="q-AIE.09-3" value="c" /> No, it was removed</label><p class="quiz__why" hidden><strong>Why:</strong> the spec is published as a Draft Community Group Report, not a W3C Standard.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://github.com/webmachinelearning/webmcp">WebMCP repo (W3C Web Machine Learning CG)</a> · <a href="https://webmachinelearning.github.io/webmcp/">WebMCP draft spec</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.08-mcp.html" rel="prev">← AIE.08</a><a href="AIE.10-a2a-agents-talking-to-agents.html" rel="next">AIE.10 A2A →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

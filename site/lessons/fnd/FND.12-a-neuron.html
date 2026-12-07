@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A neuron — Study Desk</title>
+    <meta name="description" content="A neuron is a weighted sum plus a bias, passed through an activation. One alone is weak; stacked with a nonlinearity, they are not." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.12" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.12-a-neuron.html" aria-current="page">FND.12</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.12 · about 5 min · 3 checks</p>
+          <h1>A neuron</h1>
+          <p class="subtitle">After this you can compute what one neuron outputs by hand, and explain why a network needs an activation between its layers.</p>
+          <p class="lesson-meta">Before this: <a href="FND.05-model-vs-program.html">FND.05 Model vs program</a>, for what weights are.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>“The model is made of weights” is true, but it doesn't say what the weights do.</dd>
+            <dt>What</dt><dd>A neuron multiplies each input by a weight, adds them up with a bias, and passes the total through an activation.</dd>
+            <dt>How</dt><dd>You run one neuron by hand, then see why stacking them only helps when the activation bends the line.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="FND.05-model-vs-program.html">weights</a></dt><dd>From FND.05: the learned numbers that shape behaviour.</dd>
+            <dt><dfn>neuron</dfn> (or node)</dt><dd>One unit: a weighted sum of its inputs, plus a bias, passed through an activation.</dd>
+            <dt><dfn>bias</dfn></dt><dd>One extra learned number added to the sum, so the neuron can shift its output up or down.</dd>
+            <dt><dfn>activation function</dfn></dt><dd>A fixed function applied to the sum, such as ReLU: if the input is below 0, return 0, otherwise return the input.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.12-0" data-accept="weights|weight|numbers|parameters" data-hint="Not yet. FND.05: the model is not a list of rules. It is a file full of what?">
+            <fieldset>
+              <legend>Your turn. From memory: if a model has no rule list, what does training change?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The weights: learned numbers. Behaviour comes from those numbers, not from rules someone wrote.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a pile of numbers explains nothing</h2>
+          <p>You know a model is mostly weights. But a number on its own does nothing. Something has to turn the input and the weights into an output.</p>
+          <p>That something is small. Google's Machine Learning Crash Course puts it plainly: each neuron in a hidden layer is “calculated the same way as the output of a linear model”. Multiply, add, done. A <dfn>hidden layer</dfn> is any layer between the input and the output.</p>
+          <p>Here is the trouble. If every neuron only multiplies and adds, the course warns that “Linear calculations performed on the output of linear calculations are also linear.”</p>
+          <form class="check" data-check="FND.12-1" data-accept="straight|line|linear|same" data-hint="Not yet. Multiply-and-add, then multiply-and-add again. What shape is the result?">
+            <fieldset>
+              <legend>Your turn. Predict: you stack three layers of neurons that only multiply and add. Can the whole thing draw a curve, or is it still a straight line?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Still a straight line. A linear step applied to a linear step is linear, so the extra layers add nothing the first one couldn't do.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a sum, then a bend</h2>
+          <p>A neuron does two things. First it takes a weighted sum: each input times its weight, all added up, plus the bias. Then it passes that sum through an activation function.</p>
+          <p>The activation is the bend. ReLU is the common one, defined as <code>max(0, x)</code>: anything below zero becomes zero, anything above passes through. Sigmoid, which squeezes the sum to “an output value between 0 and 1”, is another. The crash course says ReLU “often works a little better” than those smooth functions, and recommends starting with it.</p>
+          <figure>
+            <svg viewBox="0 0 600 170" role="img" aria-label="Two inputs, x1 and x2, each with an arrow labelled with its weight, flow into a sum box with a bias. The sum flows into a ReLU box, which gives the output.">
+              <text x="40" y="55" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">x₁</text>
+              <text x="40" y="125" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">x₂</text>
+              <line x1="65" y1="50" x2="230" y2="80" stroke="#15171C" stroke-width="1.5" />
+              <line x1="65" y1="120" x2="230" y2="90" stroke="#15171C" stroke-width="1.5" />
+              <text x="140" y="52" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">× w₁</text>
+              <text x="140" y="128" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">× w₂</text>
+              <rect x="230" y="55" width="120" height="60" rx="4" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <text x="290" y="82" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">sum + b</text>
+              <text x="290" y="102" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">weighted sum</text>
+              <line x1="350" y1="85" x2="410" y2="85" stroke="#15171C" stroke-width="1.5" />
+              <rect x="410" y="55" width="100" height="60" rx="4" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="460" y="82" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">ReLU</text>
+              <text x="460" y="102" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#2A55E5">the bend</text>
+              <line x1="510" y1="85" x2="560" y2="85" stroke="#15171C" stroke-width="1.5" />
+              <text x="575" y="90" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">y</text>
+            </svg>
+            <figcaption>One neuron: multiply each input by its weight, add the bias, then bend the total with ReLU.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A neuron is a judge scoring a dish. Each criterion (taste, look, smell) gets a score times how much the judge cares about it. The bias is the judge's mood that day. ReLU is the rule “a negative total means zero points”.</p>
+            <p>Where the analogy breaks: a judge chooses what to care about. A neuron's weights are set by training (FND.13).</p>
+          </aside>
+          <form class="check" data-check="FND.12-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does ReLU let stacked layers do more than one layer, when multiply-and-add alone can't?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>ReLU is not linear: it cuts everything below zero to zero. That bend means the next layer receives something a straight line can't produce, so stacking now adds shapes instead of collapsing into one line.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: run one by hand</h2>
+          <p>Karpathy's micrograd library has a neuron class that fits in a few lines. It makes one random weight per input, starts the bias at zero, and computes the sum like this:</p>
+          <pre><code class="language-python">act = sum((wi*xi for wi,xi in zip(self.w, x)), self.b)</code></pre>
+          <p>Then it applies ReLU, unless the neuron is marked as linear. Do the same by hand. Say the weights are <code>w = (0.5, −1)</code> and the bias is <code>b = 1</code>.</p>
+          <ol>
+            <li>Input <code>x = (4, 1)</code>. Sum: 0.5 × 4 + (−1) × 1 + 1 = 2 − 1 + 1 = <strong>2</strong>. ReLU(2) = <strong>2</strong>.</li>
+            <li>Input <code>x = (2, 3)</code>. Sum: 1 − 3 + 1 = <strong>−1</strong>. ReLU(−1) = <strong>0</strong>. The neuron is silent.</li>
+          </ol>
+          <p>That is all one unit does: it reacts to one weighted mix of its inputs. The strength comes from many of them in layers. The crash course counts the numbers in a small example network: three inputs, one hidden layer of four neurons and one output neuron hold “21 parameters”, every weight and bias included.</p>
+          <form class="check" data-check="FND.12-3" data-accept="0|zero" data-hint="Not yet. Compute 0.5 × 1 + (−1) × 4 + 1 first, then apply ReLU.">
+            <fieldset>
+              <legend>Your turn. Same neuron, w = (0.5, −1), b = 1. The input is x = (1, 4). What does it output?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>0. The sum is 0.5 − 4 + 1 = −2.5, and ReLU turns any negative number into 0.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The word “neuron” is borrowed from biology, but nothing in this lesson's sources claims the arithmetic works like a brain cell. Treat it as a name for multiply, add, bend. Also, not every neuron has an activation: micrograd lets you build a plain linear one.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick your own two weights and a bias. Run three inputs through it on paper, one of which gives a negative sum. Then feed the output into a second neuron of your own and run the pair.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a neuron is a weighted sum plus a bias, bent by an activation, and without the bend no number of layers gets past a straight line.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What does one neuron compute?</legend>
+            <label><input type="radio" name="q-FND.12-1" value="a" /> It looks up the input in a table of rules</label>
+            <label><input type="radio" name="q-FND.12-1" value="b" /> A weighted sum of its inputs plus a bias, passed through an activation</label>
+            <label><input type="radio" name="q-FND.12-1" value="c" /> The average of its inputs, with no weights</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> multiply each input by its weight, add them and the bias, then apply the activation.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. ReLU gets −3. What does it return?</legend>
+            <label><input type="radio" name="q-FND.12-2" value="a" /> −3</label>
+            <label><input type="radio" name="q-FND.12-2" value="b" /> 3</label>
+            <label><input type="radio" name="q-FND.12-2" value="c" /> 0</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> ReLU is max(0, x). Anything below zero becomes zero.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Why do networks put an activation between layers?</legend>
+            <label><input type="radio" name="q-FND.12-3" value="a" /> Without it, stacked layers are still linear and can't learn nonlinear patterns</label>
+            <label><input type="radio" name="q-FND.12-3" value="b" /> It makes the network run faster</label>
+            <label><input type="radio" name="q-FND.12-3" value="c" /> It removes the need for weights</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> linear on top of linear is linear. The activation adds the bend.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers">Google Machine Learning Crash Course, Neural networks: nodes and hidden layers</a> ·
+            <a href="https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions">Google Machine Learning Crash Course, Neural networks: activation functions</a> ·
+            <a href="https://github.com/karpathy/micrograd">Andrej Karpathy, micrograd</a> (the <code>Neuron</code> class in <code>micrograd/nn.py</code>)
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.11-sampling.html" rel="prev">← FND.11 Sampling</a>
+            <a href="FND.13-gradient-descent.html" rel="next">FND.13 Gradient descent →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

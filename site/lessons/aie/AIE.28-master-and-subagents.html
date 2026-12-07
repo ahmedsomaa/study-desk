@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Master and subagents — Study Desk</title>
+    <meta name="description" content="The orchestrator-workers pattern in your own app: a lead agent splits the task into non-overlapping briefs, each subagent owns one output, and the lead merges and reviews." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.28" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.28-master-and-subagents.html" aria-current="page">AIE.28</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.28 · about 5 min · 3 checks</p><h1>Master and subagents</h1><p class="subtitle">After this you can split one task across several agents in your own code so they do not repeat or overwrite each other, and say when the split is not worth it.</p><p class="lesson-meta">Before this: <a href="AIE.27-the-agent-loop.html">AIE.27 The agent loop</a>. The same rules for coding agents in your editor are in <a href="../agt/AGT.24-master-and-subagents.html">AGT.24</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Several agents on one task repeat each other's work, or overwrite it, unless someone divides the work.</dd><dt>What</dt><dd>A lead agent splits the task, gives each subagent a brief with a clear boundary, and merges what comes back.</dd><dt>How</dt><dd>Plan the briefs as data, run each subagent as its own loop on its own output, then merge and review in the lead.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>orchestrator-workers</dfn></dt><dd>A central LLM breaks a task down, hands the parts to worker LLMs, and combines their results.</dd><dt><dfn>subagent</dfn></dt><dd>A worker agent with its own prompt, tools and context window, started by the lead for one part of the task.</dd><dt><dfn>brief</dfn></dt><dd>What the lead gives a subagent: an objective, an output format, which tools and sources to use, and the task's boundaries.</dd><dt><a href="AIE.27-the-agent-loop.html">agent loop</a></dt><dd>from AIE.27: each subagent runs one.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.28-0" data-accept="message|list|history|conversation|messages" data-hint="Not yet. AIE.27: the API is stateless, so what carries the task?"><fieldset><legend>From AIE.27: where does an agent's memory of its task live between turns?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>In the message list your code sends on every request. That matters here: each subagent has its own list, so it sees only its own brief and results.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: three agents, one search</h2>
+          <p>Anthropic built a research feature where a lead agent starts several search agents at once. Early on, the lead gave short instructions like “research the semiconductor shortage.”</p>
+          <p>The result, in their words: one subagent explored the 2021 automotive chip crisis “while 2 others duplicated work investigating current 2025 supply chains.” Three agents, paid for three times, with two doing the same job. The same thing happens with files: two agents told “fix the login bug” may both edit <code>auth.ts</code>, and the second write wins.</p>
+          <form class="check" data-check="AIE.28-1" data-accept="duplicat|same|overlap|repeat|both|conflict|overwrite" data-hint="Not yet. What did the vague brief cause in the research case?"><fieldset><legend>Predict. A lead sends the same one-line brief, “summarise our competitors,” to four subagents. What goes wrong?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>They overlap: several pick the same well-known competitors, others get missed, and you pay four times for a patchy result. Nothing told them where their part ends.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: split, brief, merge</h2>
+          <p>Anthropic's agents guide calls this the orchestrator-workers workflow: “a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.” It fits when you cannot know the subtasks in advance, such as how many files a change touches.</p>
+          <p>Each subagent works in its own context window. It can read a lot, then hand back only the part that matters. The research post calls this compression. The cost is that it knows nothing except its brief, so the brief has to carry the whole job: “an objective, an output format, guidance on the tools and sources to use, and clear task boundaries.”</p>
+          <figure>
+            <svg viewBox="0 0 600 190" role="img" aria-label="A lead agent at the top sends three briefs down to three subagents. Each subagent has its own scope label: companies A to F, G to M, N to Z. Each sends one result back up to a merge and review step.">
+              <g font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">
+                <rect x="220" y="10" width="160" height="40" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="300" y="35" text-anchor="middle">lead: split the task</text>
+                <rect x="30" y="80" width="150" height="44" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="105" y="100" text-anchor="middle">subagent 1</text>
+                <rect x="225" y="80" width="150" height="44" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="300" y="100" text-anchor="middle">subagent 2</text>
+                <rect x="420" y="80" width="150" height="44" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="495" y="100" text-anchor="middle">subagent 3</text>
+                <rect x="220" y="150" width="160" height="34" rx="3" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+                <text x="300" y="172" text-anchor="middle" fill="#2A55E5">lead: merge and review</text>
+              </g>
+              <g font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#4A4F5A">
+                <text x="105" y="117" text-anchor="middle">scope: A–F</text>
+                <text x="300" y="117" text-anchor="middle">scope: G–M</text>
+                <text x="495" y="117" text-anchor="middle">scope: N–Z</text>
+              </g>
+              <g stroke="#8A8F99" fill="none" stroke-width="1.2">
+                <path d="M260 50 L105 80" /><path d="M300 50 V80" /><path d="M340 50 L495 80" />
+                <path d="M105 124 L250 150" /><path d="M300 124 V150" /><path d="M495 124 L350 150" />
+              </g>
+            </svg>
+            <figcaption>Each brief has a boundary that does not overlap the others. Each subagent returns one result; only the lead combines them.</figcaption>
+          </figure>
+          <aside class="note"><p><strong>Analogy.</strong> An editor commissions a guidebook. Each writer gets one city, a word count and a format. No two writers get the same city. The editor stitches the chapters and checks them.</p><p>Where the analogy breaks: a human writer who finds overlap phones a colleague. Here, subagents in the research system cannot talk to each other; the lead waits for all of them and cannot steer them mid-task.</p></aside>
+          <form class="check" data-check="AIE.28-2" data-accept="context|only|brief|nothing else|own|isolat|separate|doesn't know|does not know|can't see|cannot see" data-hint="Not yet. What does a subagent start with?"><fieldset><legend>Your turn. Why must the brief carry the boundaries, instead of trusting subagents to avoid each other?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Each subagent has its own context window and sees only its brief. It cannot know what the others are doing, so the split must be decided before they start.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: plan as data, one owner per output</h2>
+<pre><code class="language-ts">// 1. Lead plans the split as structured output (AIE.03).
+const plan = await planBriefs(task); // [{ id, objective, scope, outputFormat, tools }]
+
+// 2. Each subagent runs its own loop (AIE.27) and owns one output key.
+const results = await Promise.all(
+  plan.map((brief) =&gt; runAgent({ brief, writesTo: `results/${brief.id}` })),
+);
+
+// 3. Only the lead merges, then checks for gaps and overlaps.
+const answer = await mergeAndReview(task, plan, results);</code></pre>
+          <ol>
+            <li><strong>Non-overlapping scopes.</strong> Check the plan before you run it: no two briefs share a scope. Then gaps and duplicates are visible in data, not discovered in the bill.</li>
+            <li><strong>One owner per output.</strong> Each subagent writes only its own result, file or record. The research post goes further: subagents can store large outputs in an external system and pass back a light reference, instead of copying everything through the lead.</li>
+            <li><strong>Merge and review in one place.</strong> The lead combines results and checks the whole against the task. A subagent cannot see whether its part fits.</li>
+          </ol>
+          <form class="check" data-check="AIE.28-3" data-accept="file|split|separate|own|each|one per|different|scope|owner" data-hint="Not yet. Apply one owner per output to the code."><fieldset><legend>Apply it. You want three subagents to add input validation to an app with <code>signup.ts</code>, <code>login.ts</code> and <code>profile.ts</code>. How do you write the briefs?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>One file per subagent, named in its brief as the only file it may change, with the same output format for all three. A shared helper they all need is written by the lead first, or by one named owner, not by all three.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> More agents cost more. In Anthropic's data, agents used about 4× the tokens of chat, and multi-agent systems about 15×. The same post says most coding tasks have “fewer truly parallelizable tasks than research,” and that tasks where all agents must share one context are a poor fit. If the parts depend on each other, one agent is often the better design.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick a task you would split, such as “compare five note-taking apps.” Write the briefs as a JSON array: objective, scope, output format, tools. Then read them as the subagent would, with nothing else. Can two of them end up doing the same thing? Fix the scopes until they cannot.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> split by boundary before you start, give each output one owner, and merge in one place.</p>
+        <section aria-labelledby="timeline"><h2 id="timeline">Timeline entry</h2><p>June 2025: Anthropic's <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a> describes a lead agent that starts subagents in parallel, and what their briefs must contain. See the <a href="../../timeline.html#AIE.28">timeline</a>.</p></section>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. In orchestrator-workers, who combines the results?</legend><label><input type="radio" name="q-AIE.28-1" value="a" /> The last subagent to finish</label><label><input type="radio" name="q-AIE.28-1" value="b" /> The central lead agent</label><label><input type="radio" name="q-AIE.28-1" value="c" /> Each subagent merges its neighbour's work</label><p class="quiz__why" hidden><strong>Why:</strong> the lead breaks the task down, delegates, and synthesizes the results.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. Vague briefs in Anthropic's research system led to...</legend><label><input type="radio" name="q-AIE.28-2" value="a" /> Subagents duplicating each other's work</label><label><input type="radio" name="q-AIE.28-2" value="b" /> Faster answers</label><label><input type="radio" name="q-AIE.28-2" value="c" /> Fewer tokens used</label><p class="quiz__why" hidden><strong>Why:</strong> two of three subagents investigated the same thing because no boundary separated them.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. When is a single agent likely the better design?</legend><label><input type="radio" name="q-AIE.28-3" value="a" /> When the task has many independent parts</label><label><input type="radio" name="q-AIE.28-3" value="b" /> When the sources do not fit in one context window</label><label><input type="radio" name="q-AIE.28-3" value="c" /> When the parts depend on each other and need one shared context</label><p class="quiz__why" hidden><strong>Why:</strong> the research post names shared context and many dependencies as a poor fit, and multi-agent runs cost far more tokens.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, How we built our multi-agent research system</a> (Jun 2025); <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a> (orchestrator-workers)</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.27-the-agent-loop.html" rel="prev">← AIE.27 The agent loop</a><a href="AIE.29-context-engineering.html" rel="next">AIE.29 Context engineering →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

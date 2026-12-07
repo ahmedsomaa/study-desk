@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build: an MCP server for Study Desk — Study Desk</title>
+    <meta name="description" content="Build a small stdio MCP server that exposes PROGRESS.md and the lesson checks as read-only tools, so Claude Code can tell you what is next and what is due." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.41" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.41-build-an-mcp-server-for-study-desk.html" aria-current="page">AIE.41</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.41 · build, a few sessions · 3 checks</p><h1>Build: an MCP server for Study Desk</h1><p class="subtitle">After this you have an MCP server that Claude Code uses in a real session to answer “what is next?” and “what is due?” from this repo.</p><p class="lesson-meta">Before this: <a href="AIE.08-mcp.html">AIE.08 MCP</a>, <a href="AIE.38-claude-agent-sdk.html">AIE.38 Claude Agent SDK</a>. Tool design from <a href="AIE.07-designing-tools-an-agent-can-use.html">AIE.07</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Every session, you paste <code>PROGRESS.md</code> into the chat to say where you are. A tool can fetch it when the agent needs it.</dd><dt>What</dt><dd>A small stdio MCP server with three read-only tools over the repo's files, plus an export of the review data the browser keeps.</dd><dt>How</dt><dd>Register the tools with the TypeScript SDK, serve over stdio, add it to Claude Code, and use it in a real session.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><a href="AIE.08-mcp.html">MCP server, tool</a></dt><dd>from AIE.08.</dd><dt><dfn>stdio transport</dfn></dt><dd>The client starts your server as a process and talks JSON-RPC over its standard input and output.</dd><dt><dfn>inputSchema</dfn></dt><dd>The tool's typed arguments. MCP validates them with JSON Schema; the TypeScript SDK takes a Zod object.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.41-0" data-accept="tools|resources|prompts" data-hint="Not yet. AIE.08: what can a server offer?"><fieldset><legend>From AIE.08: name one of the three things an MCP server can offer.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Tools, resources and prompts. This build uses tools.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the agent cannot see your desk</h2>
+          <p>You open Claude Code and ask, “What should I study next?” It does not know. Your next lesson is in <code>docs/PROGRESS.md</code>. Your ticks and your review answers are in the browser's <code>localStorage</code>: <code>app.js</code> keeps answers under <code>aistudy:checks</code>, and a check answered before today is due.</p>
+          <p>A file on disk, a server process can read. The browser's storage, it cannot.</p>
+          <form class="check" data-check="AIE.41-1" data-accept="can't|cannot|no|browser|localstorage|export|not on disk" data-hint="Not yet. Where does aistudy:checks live?"><fieldset><legend>Predict. Can a server process on your laptop read <code>aistudy:checks</code> directly? Why?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>No. It lives inside the browser's storage for the page, not in a file the server can open. You export it to a file first.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: three read-only tools</h2>
+          <ol>
+            <li><code>whats_next</code>: returns the “Next” section of <code>docs/PROGRESS.md</code>.</li>
+            <li><code>lesson_checks</code>, with input <code>{ id: "AIE.27" }</code>: returns the check questions and answers from that lesson's HTML.</li>
+            <li><code>due_checks</code>: reads <code>review.json</code>, a file you export from the browser, and returns the checks answered before today.</li>
+          </ol>
+          <p>None of them writes. The MCP docs say tools are model-controlled, so the model decides when to call them; a tool that can only read keeps that safe without approvals (AIE.11).</p>
+          <aside class="note"><p><strong>Analogy.</strong> A librarian at the desk. You ask a question; they fetch the right page from the shelves.</p><p>Where it breaks: a librarian can see a book you left on your own table. This server sees only the files on disk; your browser's storage needs exporting first.</p></aside>
+          <form class="check" data-check="AIE.41-2" data-accept="model|decides|automatically|read only|read-only|no approval|safe|cannot write|can't write" data-hint="Not yet. Who decides when a tool runs?"><fieldset><legend>Your turn. Why keep all three tools read-only, when MCP tools are allowed to write?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Tools are model-controlled: the model decides when to call them. A read-only tool cannot damage anything when it is called at the wrong time, so it needs no approval step.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: the build</h2>
+          <p><strong>1. Set up.</strong> A folder with its own <code>README.md</code>. The MCP docs install <code>@modelcontextprotocol/server</code> and <code>zod</code>; use <code>bun add</code> for both.</p>
+          <p><strong>2. Register the tools.</strong> The shape is from the docs' TypeScript server: a <code>createServer()</code> that returns a new <code>McpServer</code> each call, and <code>serveStdio</code>.</p>
+<pre><code class="language-ts">import { McpServer } from "@modelcontextprotocol/server";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { z } from "zod";
+
+function createServer() {
+  const server = new McpServer({ name: "study-desk", version: "0.1.0" });
+  server.registerTool(
+    "lesson_checks",
+    {
+      description: "Get the check questions and answers of one Study Desk lesson, by id like AIE.27",
+      inputSchema: z.object({ id: z.string().regex(/^[A-Z]{3}\.\d{2}$/) }),
+    },
+    async ({ id }) =&gt; ({ content: [{ type: "text", text: await readChecks(id) }] }),
+  );
+  // whats_next and due_checks are registered the same way
+  return server;
+}
+
+serveStdio(createServer, { onerror: (e) =&gt; console.error(e) });</code></pre>
+          <p><strong>3. Never write to stdout.</strong> The docs: <code>console.log()</code> on a stdio server “will corrupt the JSON-RPC messages and break your server.” Log with <code>console.error()</code>.</p>
+          <p><strong>4. Test it alone.</strong> The docs list tools with the Inspector CLI, once with <code>--protocol-era modern</code> and once with <code>legacy</code>. Both runs should list your three tools.</p>
+          <p><strong>5. Add it to Claude Code.</strong> The Claude Code docs: <code>claude mcp add --transport stdio &lt;name&gt; -- &lt;command&gt; [args...]</code>.</p>
+          <p><strong>6. Done when:</strong> a <code>bun test</code> checks <code>readChecks("AIE.27")</code> against the lesson file, and in a real Claude Code session you ask “what is due today?”, the agent calls <code>due_checks</code>, and you answer one check. Save the transcript as proof.</p>
+          <form class="check" data-check="AIE.41-3" data-accept="stdout|console.log|log|print" data-hint="Not yet. What corrupts a stdio server's messages?"><fieldset><legend>Apply it. The server works in the Inspector, then breaks after you add a debug line. What did you most likely add?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>A <code>console.log()</code>. It writes to stdout, where the JSON-RPC messages travel. Use <code>console.error()</code>.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> <code>review.json</code> is a copy; it goes stale the moment you answer a check in the browser, so export it before each session. <code>readChecks</code> and the export step are yours to write. The SDK names and the two protocol eras come from the MCP docs as fetched on 7 December 2026; the SDK has changed shape before, so check the docs for your version.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Before coding, write the three tool descriptions as the model will read them (AIE.07). Then ask a friend, or a fresh chat, which tool they would call for “what did AIE.27 ask me?” If they pick wrong, rewrite the description.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> an MCP server reads what is on disk, speaks only JSON-RPC on stdout, and is done when an agent uses it in a real session.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. On a stdio MCP server, logs go to...</legend><label><input type="radio" name="q-AIE.41-1" value="a" /> stdout, with <code>console.log()</code></label><label><input type="radio" name="q-AIE.41-1" value="b" /> stderr, with <code>console.error()</code></label><label><input type="radio" name="q-AIE.41-1" value="c" /> Nowhere; servers cannot log</label><p class="quiz__why" hidden><strong>Why:</strong> stdout carries the JSON-RPC messages; anything else there breaks them.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. Who decides when an MCP tool is called?</legend><label><input type="radio" name="q-AIE.41-2" value="a" /> The model</label><label><input type="radio" name="q-AIE.41-2" value="b" /> The user, every time</label><label><input type="radio" name="q-AIE.41-2" value="c" /> The server</label><p class="quiz__why" hidden><strong>Why:</strong> the MCP docs call tools model-controlled; the app may add approvals.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. The server is done when...</legend><label><input type="radio" name="q-AIE.41-3" value="a" /> It compiles</label><label><input type="radio" name="q-AIE.41-3" value="b" /> The Inspector lists its tools</label><label><input type="radio" name="q-AIE.41-3" value="c" /> An agent uses it in a real session, with a test passing</label><p class="quiz__why" hidden><strong>Why:</strong> the Inspector proves the protocol; only a real session proves the descriptions and the data work.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I built it, an agent used it, and I can explain each part out loud.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: MCP docs: <a href="https://modelcontextprotocol.io/docs/develop/build-server">Build an MCP server</a> (TypeScript), <a href="https://modelcontextprotocol.io/docs/learn/server-concepts">Understanding MCP servers</a>; Claude Code docs: <a href="https://code.claude.com/docs/en/mcp">Connect Claude Code to tools via MCP</a> (fetched 7 December 2026). Repo: <code>site/lessons/app.js</code> for <code>aistudy:checks</code>.</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.40-build-a-study-agent.html" rel="prev">← AIE.40 Build: a study agent</a><a href="AIE.42-the-ai-engineer.html" rel="next">AIE.42 The AI Engineer →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

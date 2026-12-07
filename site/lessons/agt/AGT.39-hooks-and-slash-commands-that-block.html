@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hooks and slash commands that block — Study Desk</title>
+    <meta name="description" content="A PreToolUse hook that exits with code 2 stops a bad step; onFailure block makes it fail closed; UserPromptExpansion and disable-model-invocation gate slash commands." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.39" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.39-hooks-and-slash-commands-that-block.html" aria-current="page">AGT.39</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.39 · about 7 min · 3 checks</p>
+          <h1>Hooks and slash commands that block</h1>
+          <p class="subtitle">After this you can write a hook that stops an edit to a file, make it fail closed, and gate a slash command so it runs only when you mean it.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">AGT.04 Rules, skills, tools, MCP, hooks: side by side</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A line in AGENTS.md is the model's call on every turn, however loudly you write it.</dd>
+            <dt>What</dt><dd>A hook is your script, run by Claude Code at a fixed point; exit code 2 before a tool call stops the call.</dd>
+            <dt>How</dt><dd>A <code>PreToolUse</code> hook guards <code>DESIGN.md</code>, <code>onFailure</code> makes a broken hook block, and two switches gate slash commands.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">hook</a></dt><dd>from AGT.04</dd>
+            <dt><dfn><code>PreToolUse</code></dfn></dt><dd>The hook event that fires “Before a tool call executes. Can block it”.</dd>
+            <dt><dfn>exit code 2</dfn></dt><dd>How a command hook says “stop, don't do this”. Its stderr text explains why.</dd>
+            <dt><dfn>fail closed</dfn></dt><dd>When the guard itself breaks, the action is blocked, not let through. In Claude Code: <code>"onFailure": "block"</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.39-0" data-accept="disable model invocation|disable model invocation true" data-hint="Not yet. AGT.38: the field that means only you can start the skill.">
+            <fieldset>
+              <legend>From AGT.38: which frontmatter field stops Claude from starting a skill on its own?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>disable-model-invocation: true</code>. You can still run it by typing its name.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a rule that hopes</h2>
+          <p>This repo's AGENTS.md says: “<strong>Don't touch <code>DESIGN.md</code></strong> unless I ask.” Claude follows it nearly every time. The best-practices page is blunt about the rest: “no matter how strongly you word it, whether Claude follows that line on a given turn is still Claude's call.”</p>
+          <form class="check" data-check="AGT.39-1" data-accept="no|not|isn t|is not" data-hint="Not yet. Who decides whether the line is followed: Claude Code, or the model reading it?">
+            <fieldset>
+              <legend>Your turn. You rewrite the line as “NEVER, EVER edit DESIGN.md”, in capitals. Is the file now safe every time? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The docs: “If you keep adding emphasis to a <code>CLAUDE.md</code> line and Claude still misses it, that's a sign the line belongs in a hook.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: the harness runs it, not the model</h2>
+          <p>A hook is a command you configure in a settings file. Claude Code runs it at an event, such as just before a tool call. It sends the event as JSON on stdin. Your script answers with an exit code: 0 means no objection, 2 means block. On <code>PreToolUse</code>, a 2 blocks the tool call, and Claude gets your stderr text as feedback so it can change course.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A sign on a door says “staff only”. A turnstile at the same door checks a badge. The sign asks; the turnstile stops you.</p>
+            <p>Where the analogy breaks: the turnstile guards one door. A hook on the <code>Edit</code> and <code>Write</code> tools doesn't see a shell command that writes the same file. The hooks guide says so: “Claude can still change the protected files with shell commands.”</p>
+          </aside>
+          <form class="check" data-check="AGT.39-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does an exit-2 hook hold when a capitalised rule doesn't?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The hook runs in Claude Code, outside the model. It fires on the event whatever the model decided, and exit 2 stops the call before it happens. The rule is only text the model weighs.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: guard a file, then gate a command</h2>
+          <p>This is the hooks guide's “Block edits to protected files” script, with this repo's file added to the list. Save it as <code>.claude/hooks/protect-files.sh</code> and run <code>chmod +x</code> on it.</p>
+          <pre><code class="language-bash">#!/bin/bash
+# protect-files.sh
+
+INPUT=$(cat)
+FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty')
+
+# Normalize Windows backslash separators so the patterns below match
+FILE_PATH="${FILE_PATH//\\//}"
+
+PROTECTED_PATTERNS=("docs/DESIGN.md" ".env" ".git/")
+
+for pattern in "${PROTECTED_PATTERNS[@]}"; do
+  if [[ "$FILE_PATH" == *"$pattern"* ]]; then
+    echo "Blocked: $FILE_PATH matches protected pattern '$pattern'" &gt;&amp;2
+    exit 2
+  fi
+done
+
+exit 0</code></pre>
+          <p>Register it in <code>.claude/settings.json</code>:</p>
+          <pre><code class="language-json">{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-files.sh",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+          <p>The matcher is the tool name, case-sensitive: <code>Edit|Write</code>. The last line is the one people skip. The hooks reference: “On most events, when a hook fails or times out, Claude Code still carries out the action. A policy hook with a wrong path or a crashing script then lets everything through.” <code>"onFailure": "block"</code> turns that around: the hook fails closed. It needs Claude Code v2.1.295 or later.</p>
+          <p>Now the slash commands. Two switches, for two doors:</p>
+          <ul>
+            <li><strong>Claude starts it.</strong> <code>disable-model-invocation: true</code> on a <code>/deploy</code> skill. If Claude tries without you typing it, “Claude Code blocks the call.”</li>
+            <li><strong>You type it.</strong> A <code>UserPromptExpansion</code> hook. It fires when a typed command expands, which <code>PreToolUse</code> never sees. The docs' example: a hook matching <code>deploy</code> “can block <code>/deploy</code> unless an approval file is present.”</li>
+          </ul>
+          <form class="check" data-check="AGT.39-3" data-accept="no|not|isn t|is not|goes through|runs" data-hint="Not yet. The script can't start. Without onFailure, is that a blocking or a non-blocking error?">
+            <fieldset>
+              <legend>Your turn. Someone deletes the <code>onFailure</code> line and renames the script. Claude edits <code>docs/DESIGN.md</code>. Is the edit blocked? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. A hook that can't start is a failure, and without <code>onFailure</code> set the action goes ahead; the docs' own test shows “the same missing script is a non-blocking error”. With <code>"block"</code>, it would stop.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A hook guards the events and tools it matches, nothing more; shell writes need deny rules or the sandbox (AGT.41). A <code>prompt</code> or <code>agent</code> hook asks another model, so the docs say it “isn't deterministic either”. And a command hook runs with your full access, outside the sandbox, so read any hook before you install it.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Add the script and the settings above. Before you start Claude, test the script by hand, the way the hooks guide does:</p>
+          <pre><code class="language-bash">echo '{"tool_name":"Edit","tool_input":{"file_path":"docs/DESIGN.md"}}' | .claude/hooks/protect-files.sh
+echo $?</code></pre>
+          <p>You should see the <code>Blocked:</code> line and <code>2</code>. Then start <code>claude</code>, run <code>/hooks</code> to see it listed, and ask Claude to add a comment to <code>docs/DESIGN.md</code>. Remove the hook afterwards if you don't want it.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> A rule that must hold every time is a hook that exits 2 before the tool runs, set to fail closed, and a slash command with side effects is gated on both doors.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. A <code>PostToolUse</code> hook exits 2. What happens?</legend>
+            <label><input type="radio" name="q-AGT.39-1" value="a" /> The tool call is undone</label>
+            <label><input type="radio" name="q-AGT.39-1" value="b" /> Claude sees the stderr; the tool already ran</label>
+            <label><input type="radio" name="q-AGT.39-1" value="c" /> The session ends</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the per-event table: <code>PostToolUse</code> can't block. To stop a call, use <code>PreToolUse</code>.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Your hook's matcher is <code>"edit|write"</code>. It never fires and shows no error. Why?</legend>
+            <label><input type="radio" name="q-AGT.39-2" value="a" /> Matchers must be JSON arrays</label>
+            <label><input type="radio" name="q-AGT.39-2" value="b" /> <code>|</code> is not allowed</label>
+            <label><input type="radio" name="q-AGT.39-2" value="c" /> Matching is case-sensitive; the tools are <code>Edit</code> and <code>Write</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> debug-your-config lists a lowercase matcher as a cause of “Hook never fires”. An array is a different mistake.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. You type <code>/deploy</code> yourself. Which hook event can stop it?</legend>
+            <label><input type="radio" name="q-AGT.39-3" value="a" /> <code>UserPromptExpansion</code></label>
+            <label><input type="radio" name="q-AGT.39-3" value="b" /> <code>PreToolUse</code> on the <code>Skill</code> tool</label>
+            <label><input type="radio" name="q-AGT.39-3" value="c" /> <code>SessionStart</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “typing <code>/skillname</code> directly bypasses <code>PreToolUse</code>. <code>UserPromptExpansion</code> fires on that direct path.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/hooks-guide.md">Claude Code docs, Automate actions with hooks</a> ·
+            <a href="https://code.claude.com/docs/en/hooks.md">Hooks reference</a> ·
+            <a href="https://code.claude.com/docs/en/skills.md">Skills</a> ·
+            <a href="https://code.claude.com/docs/en/commands.md">Commands</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Best practices</a> ·
+            <a href="https://code.claude.com/docs/en/sandboxing.md">Sandboxing</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.38-skills-for-work-you-repeat.html" rel="prev">← AGT.38</a>
+            <a href="AGT.40-mcp-servers-you-actually-use.html" rel="next">AGT.40 MCP servers you actually use →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

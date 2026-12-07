@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Backpropagation — Study Desk</title>
+    <meta name="description" content="Backpropagation walks the computation backwards from the loss and uses the chain rule to give every weight its share of the blame." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.14" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.14-backpropagation.html" aria-current="page">FND.14</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.14 · about 5 min · 3 checks</p>
+          <h1>Backpropagation</h1>
+          <p class="subtitle">After this you can work out by hand how much each input of a small calculation is to blame for its output, and explain why that walk runs backwards.</p>
+          <p class="lesson-meta">Before this: <a href="FND.13-gradient-descent.html">FND.13 Gradient descent</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Gradient descent needs a slope for every weight, and a deep network hides most weights far from the loss.</dd>
+            <dt>What</dt><dd>Backpropagation starts at the loss and walks backwards, passing each step's share of the blame to the step before it.</dd>
+            <dt>How</dt><dd>You run micrograd's two rules, for add and for multiply, on a three-step calculation.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="FND.13-gradient-descent.html">gradient</a></dt><dd>From FND.13: how much the loss changes when you nudge one number.</dd>
+            <dt><dfn>forward pass</dfn></dt><dd>Running the calculation from inputs to output, keeping every middle value.</dd>
+            <dt><dfn>backward pass</dfn></dt><dd>Walking the same steps in reverse to fill in a gradient for every value.</dd>
+            <dt><dfn>chain rule</dfn></dt><dd>The calculus rule that the effect of a chain of steps is the product of each step's local effect.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.14-0" data-accept="learning rate|rate|step size|step" data-hint="Not yet. FND.13: the step is the gradient times which number you set?">
+            <fieldset>
+              <legend>Your turn. From memory: in gradient descent, what do you multiply the gradient by to get the size of the step?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The learning rate. The step is the gradient times the learning rate.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: blame is far from the mistake</h2>
+          <p>In FND.13 the model had one weight, and school calculus gave its slope. A network has layers. A first-layer weight feeds a neuron, which feeds the next layer, then the output, then the loss.</p>
+          <p>Gradient descent still needs its slope. Google's crash course calls backpropagation “the most common training algorithm for neural networks”, and it is the thing that gets each weight its slope.</p>
+          <p>Here is a tiny chain. <code>a = 2</code>, <code>b = −3</code>. Then <code>c = a × b = −6</code>, and <code>d = c + 10 = 4</code>. <code>d</code> is the output.</p>
+          <form class="check" data-check="FND.14-1" data-accept="0.03|3.97" data-hint="Not yet. Recompute: c = 2.01 × (−3), then d = c + 10. How far did d move?">
+            <fieldset>
+              <legend>Your turn. Predict: you nudge a from 2 to 2.01. By how much does d change?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It falls by 0.03, from 4 to 3.97. c becomes −6.03. Each unit of a moves d by −3, which is b. That −3 is the gradient of d with respect to a.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: pass the blame backwards</h2>
+          <p>Nudging each weight in turn would need one run per weight. Backpropagation gets every slope in one backward walk.</p>
+          <p>The 1986 paper that named it describes “a new learning procedure, back-propagation, for networks of neurone-like units.” It adjusts the weights to shrink the gap between the output and the output you wanted, so hidden units learn useful features of their own.</p>
+          <p>The idea is the <dfn>chain rule</dfn>. If <code>d</code> moves 1 for each unit of <code>c</code>, and <code>c</code> moves −3 for each unit of <code>a</code>, then <code>d</code> moves 1 × −3 = −3 for each unit of <code>a</code>. Each step needs only its local effect times the blame handed back to it.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A dish comes back to a restaurant kitchen too salty. The head chef blames the sauce station. The sauce cook passes that blame on to the stock and the seasoning, in proportion to how much each added.</p>
+            <p>Where the analogy breaks: a kitchen argues. The backward pass is exact arithmetic.</p>
+          </aside>
+          <form class="check" data-check="FND.14-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does the walk start at the output and go backwards, not forwards?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Each step's blame is its local effect times the blame of the step after it. You only know that later blame once you've done the later steps, so you have to start at the loss and work back.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: two rules from micrograd</h2>
+          <p>Karpathy's micrograd is a tiny engine that “Implements backpropagation (reverse-mode autodiff)”. Each <code>Value</code> remembers how it was made. Its <code>backward()</code> method sorts the steps, sets the output's own gradient to 1, and then, in its own comment, goes “one variable at a time and apply the chain rule to get its gradient”.</p>
+          <p>Each operation brings its own small rule. For addition, both inputs get the output's gradient as is:</p>
+          <pre><code class="language-python">self.grad += out.grad
+other.grad += out.grad</code></pre>
+          <p>For multiplication, each input gets the output's gradient times the other input:</p>
+          <pre><code class="language-python">self.grad += other.data * out.grad
+other.grad += self.data * out.grad</code></pre>
+          <p>Run it on the chain from above, backwards:</p>
+          <ol>
+            <li><code>d</code> is the output, so <code>d.grad = 1</code>.</li>
+            <li><code>d = c + 10</code> is an add. <code>c.grad = 1</code>.</li>
+            <li><code>c = a × b</code> is a multiply. <code>a.grad = b × c.grad = −3</code>. <code>b.grad = a × c.grad = 2</code>.</li>
+          </ol>
+          <p>That −3 matches the nudge from the Why check, and <code>b</code>'s slope came free.</p>
+          <form class="check" data-check="FND.14-3" data-accept="6" data-hint="Not yet. Start with e.grad = 1. A multiply by 2 gives d.grad = 2. Then pass it back through the add and the multiply.">
+            <fieldset>
+              <legend>Your turn. Add one more step: e = d × 2, and e is now the output. What is a.grad? (Give the number; the sign is negative.)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>−6. e.grad = 1, so d.grad = 2 × 1 = 2. The add passes it on: c.grad = 2. The multiply gives a.grad = b × c.grad = −3 × 2 = −6.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The walk always gives a gradient, but not always a useful one. Many small factors multiplied together can shrink to almost nothing: the crash course warns that “Layers with vanishing gradients train very slowly, or not at all.” They can also blow up, with “exploding gradients: gradients that get too large to converge.” And a ReLU neuron stuck below zero passes no gradient back at all.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write your own chain of three steps with two inputs, using only add and multiply. Do the forward pass, then the backward pass with the two rules.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> backpropagation starts at the loss with a gradient of 1 and walks backwards, multiplying local effects by the chain rule, so one pass gives every weight its slope.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">1986</span> Rumelhart, Hinton and Williams, “Learning representations by back-propagating errors”, in <cite>Nature</cite> 323, published 9 October 1986. <a href="../../timeline.html#FND.14">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What does backpropagation compute?</legend>
+            <label><input type="radio" name="q-FND.14-1" value="a" /> The model's prediction for a new input</label>
+            <label><input type="radio" name="q-FND.14-1" value="b" /> The gradient of the loss for every weight, in one backward pass</label>
+            <label><input type="radio" name="q-FND.14-1" value="c" /> The best learning rate</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> it fills in the slopes. Gradient descent then uses them to step.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. c = a × b, with a = 4 and b = 5, and c.grad = 1. What is a.grad?</legend>
+            <label><input type="radio" name="q-FND.14-2" value="a" /> 5</label>
+            <label><input type="radio" name="q-FND.14-2" value="b" /> 4</label>
+            <label><input type="radio" name="q-FND.14-2" value="c" /> 20</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> for a multiply, each input gets the other input times the output's gradient: 5 × 1.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. Early layers of a deep network barely learn. Which problem fits?</legend>
+            <label><input type="radio" name="q-FND.14-3" value="a" /> The forward pass ran backwards</label>
+            <label><input type="radio" name="q-FND.14-3" value="b" /> The loss is too small to measure</label>
+            <label><input type="radio" name="q-FND.14-3" value="c" /> Vanishing gradients: many small factors multiplied together shrink to almost nothing</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> blame is multiplied at every step back, so it can fade before it reaches the first layers.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://github.com/karpathy/micrograd">Andrej Karpathy, micrograd</a> (<code>micrograd/engine.py</code>) ·
+            <a href="https://karpathy.ai/zero-to-hero.html">Andrej Karpathy, Neural Networks: Zero to Hero, lecture 1</a> ·
+            <a href="https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation">Google Machine Learning Crash Course, Neural networks: backpropagation</a> ·
+            <a href="https://www.nature.com/articles/323533a0">Rumelhart, Hinton, Williams, Learning representations by back-propagating errors (Nature, 1986)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.13-gradient-descent.html" rel="prev">← FND.13 Gradient descent</a>
+            <a href="FND.15-attention.html" rel="next">FND.15 Attention →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

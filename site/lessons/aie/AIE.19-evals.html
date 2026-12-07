@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evals — Study Desk</title>
+    <meta name="description" content="Evals measure an AI system against clear criteria, so prompt and model changes are tested instead of guessed." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.19" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.19-evals.html" aria-current="page">AIE.19</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.19 · about 5 min · 3 checks</p><h1>Evals</h1><p class="subtitle">After this you can explain why AI features need evals, and what a useful eval is made of.</p><p class="lesson-meta">Before this: <a href="AIE.18-citations-and-grounded-answers.html">AIE.18 Citations and grounded answers</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A prompt that looks good on three examples can fail on the next hundred.</dd><dt>What</dt><dd>An eval is a repeatable test: input, expected outcome, and a grader.</dd><dt>How</dt><dd>Define success criteria, build a small test set, grade it, then change one thing at a time.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>eval (evaluation)</dfn></dt><dd>A structured test that measures how an AI system performs on cases you care about.</dd><dt><dfn>success criteria</dfn></dt><dd>The specific, measurable result you want the system to achieve.</dd><dt><dfn>grader</dfn></dt><dd>The rule or judge that scores an output: exact match, code check, or model-based grading.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.19-0" data-accept="source|evidence|citation|context|ground" data-hint="Not yet. AIE.18: a grounded answer should point to support."><fieldset><legend>From AIE.18: what should a grounded answer be able to show?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Its support. A grounded answer should be tied to retrieved evidence, with citations or another clear source trail.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: vibes do not scale</h2>
+          <p>You tweak a prompt and the answer looks better. Better on which cases? Better than what? If you cannot answer, you are guessing.</p>
+          <p>Anthropic's testing guide says building an LLM application starts with clearly defining success criteria and then designing evaluations to measure performance against them. OpenAI's evals guide adds the reason: generative AI is variable, so the same input can produce different output and normal software tests are not enough by themselves.</p>
+          <form class="check" data-check="AIE.19-1" data-accept="variable|different|nondetermin|guess|measure|repeat" data-hint="Not yet. The model can vary, so one good demo is weak evidence."><fieldset><legend>Your turn. Why is one good demo not enough proof?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Because outputs can vary. A demo shows one path; an eval measures behavior across cases you care about.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: a test with a score</h2>
+          <p>An eval has three parts: an input case, the outcome you want, and a way to grade the result. The case can be a question, a document, a chat, or a tool-using task. The grader can be exact (did it return valid JSON?), rule-based (did tests pass?), or model-based (did a judge rate it against a rubric?).</p>
+          <aside class="note"><p><strong>Analogy.</strong> A driving test. You do not trust a driver because one parking attempt looked smooth. You give a route, watch key moves, and score against rules.</p><p>Where the analogy breaks: driving tests are stable. AI outputs can change across runs, so you need enough cases and repeated checks.</p></aside>
+          <form class="check" data-check="AIE.19-2" data-accept="input|case|criteria|expected|grader|score" data-hint="Not yet. Name the parts: case, desired outcome, grader."><fieldset><legend>Your turn. Name two parts of a useful eval.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>An input case, a clear expected outcome/success criterion, and a grader that scores the output. Any two of those show the shape.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: make changes measurable</h2>
+<pre><code class="language-ts">const cases = [
+  { input: "Refund policy for late shipment?", must_cite: true },
+  { input: "How do I reset my password?", must_cite: true },
+];
+
+for (const c of cases) {
+  const out = await runApp(c.input);
+  score(c, out); // valid? grounded? cited? helpful?
+}</code></pre>
+          <ol>
+            <li><strong>Write criteria first.</strong> Anthropic says make them specific and measurable, not “good performance”.</li>
+            <li><strong>Start small.</strong> A handful of real cases is better than no eval. Grow the set when failures repeat.</li>
+            <li><strong>Change one thing.</strong> If you change prompt, model, and retriever together, you will not know what helped.</li>
+          </ol>
+          <form class="check" data-check="AIE.19-3" data-accept="one|single|same time|together" data-hint="Not yet. If three things changed, which one fixed it?"><fieldset><legend>Your turn. Why change one thing at a time when an eval score moves?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>So you can tell what caused the change. If you change several things at once, the score cannot tell you which one mattered.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> A passing eval only covers the cases and grader you wrote. Bad cases, weak rubrics, or leaked answers can give false confidence. Keep hard real failures in the set.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick one AI feature you use. Write 3 cases: one easy, one tricky, one that should make it say “I don't know.” For each, write how you would score it.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> an eval turns “seems better” into a score you can compare.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. What is an eval mainly for?</legend><label><input type="radio" name="q-AIE.19-1" value="a" /> Making the model bigger</label><label><input type="radio" name="q-AIE.19-1" value="b" /> Measuring performance against clear criteria</label><label><input type="radio" name="q-AIE.19-1" value="c" /> Replacing all user testing</label><p class="quiz__why" hidden><strong>Why:</strong> evals test system behavior against defined criteria so you can compare changes.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. Which success criterion is stronger?</legend><label><input type="radio" name="q-AIE.19-2" value="a" /> “Classifies sentiment correctly on the test set”</label><label><input type="radio" name="q-AIE.19-2" value="b" /> “Has good performance”</label><label><input type="radio" name="q-AIE.19-2" value="c" /> “Feels smart”</label><p class="quiz__why" hidden><strong>Why:</strong> good criteria are specific and measurable. “Good performance” is too vague to test.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. Why keep a small test set from the start?</legend><label><input type="radio" name="q-AIE.19-3" value="a" /> So you never ship</label><label><input type="radio" name="q-AIE.19-3" value="b" /> Because one case proves everything</label><label><input type="radio" name="q-AIE.19-3" value="c" /> So prompt/model changes can be compared</label><p class="quiz__why" hidden><strong>Why:</strong> a repeatable case set lets you see whether a change actually improved behavior.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic, Define success criteria and build evaluations</a>; <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI, Evaluation best practices</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.18-citations-and-grounded-answers.html" rel="prev">← AIE.18 Citations and grounded answers</a><a href="AIE.20-cost-and-latency-budgets.html" rel="next">AIE.20 Cost and latency budgets →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

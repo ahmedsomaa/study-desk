@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The transformer block — Study Desk</title>
+    <meta name="description" content="A transformer block is attention, then a small feed-forward network, each with a shortcut and a normalisation. A model stacks the block." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.16" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.16-the-transformer-block.html" aria-current="page">FND.16</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.16 · about 5 min · 3 checks</p>
+          <h1>The transformer block</h1>
+          <p class="subtitle">After this you can draw one transformer block from memory, say what each of its two parts does, and explain how a model is built by stacking it.</p>
+          <p class="lesson-meta">Before this: <a href="FND.15-attention.html">FND.15 Attention</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Attention mixes tokens together, but on its own it doesn't make a model.</dd>
+            <dt>What</dt><dd>A block is attention, then a small feed-forward network, each wrapped in a shortcut and a normalisation.</dd>
+            <dt>How</dt><dd>You follow one token's vector through a block, then through a stack of six.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="FND.15-attention.html">self-attention</a></dt><dd>From FND.15: each token takes a weighted mix of the others' values.</dd>
+            <dt><dfn>feed-forward network</dfn></dt><dd>Two layers of <a href="FND.12-a-neuron.html">neurons</a> with a ReLU between them, applied to each token on its own.</dd>
+            <dt><dfn>residual connection</dfn></dt><dd>A shortcut: a part's input is added back to its output, <code>x + Sublayer(x)</code>.</dd>
+            <dt><dfn>layer normalisation</dfn></dt><dd>A step that rescales the numbers in each vector after the shortcut is added.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.16-0" data-accept="weighted sum|weighted mix|sum|mix|values" data-hint="Not yet. FND.15: the softmax weights are used on which vectors, and how are they combined?">
+            <fieldset>
+              <legend>Your turn. From memory: what does attention output for one token?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A weighted sum of the value vectors, with the attention weights from the softmax of query-key scores.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: mixing is not thinking about it</h2>
+          <p>Attention, from FND.15, moves information between tokens. After it, the vector for “it” carries some of “animal”. But look at what attention is: a weighted sum. Sums of vectors are linear. FND.12 showed that linear steps stacked on linear steps stay linear.</p>
+          <p>So attention needs a partner with a bend in it, working on each token after the mixing.</p>
+          <form class="check" data-check="FND.16-1" data-accept="relu|activation|nonlinear|non linear|bend" data-hint="Not yet. FND.12: what does a layer of neurons need between layers to escape a straight line?">
+            <fieldset>
+              <legend>Your turn. Predict: the partner network after attention needs one ingredient so it isn't just more linear arithmetic. Which one?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>An activation, such as ReLU. The paper's feed-forward part is two linear layers “with a ReLU activation in between.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: two parts, each with a shortcut</h2>
+          <p>In <cite>Attention Is All You Need</cite>, each layer of the encoder has two sub-layers. The first is self-attention. The second is a position-wise feed-forward network:</p>
+          <pre><code class="language-text">FFN(x) = max(0, x W₁ + b₁) W₂ + b₂</code></pre>
+          <p>That is two layers of neurons with ReLU (the <code>max(0, …)</code>) between them. The Illustrated Transformer adds the key detail: “The exact same feed-forward network is independently applied to each position.” Attention lets tokens talk to each other; the feed-forward part works on each token alone.</p>
+          <p>Each sub-layer is wrapped the same way. The paper writes its output as <code>LayerNorm(x + Sublayer(x))</code>. There is a <dfn>residual connection</dfn> around it (add the input back), followed by layer normalisation.</p>
+          <figure>
+            <svg viewBox="0 0 600 190" role="img" aria-label="A token vector x enters on the left. It goes through a self-attention box, then an add-and-normalise box; a curved shortcut carries x around the attention box into the add step. Then the same pattern again with a feed-forward box. The result leaves on the right.">
+              <text x="20" y="105" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">x</text>
+              <line x1="35" y1="100" x2="80" y2="100" stroke="#15171C" stroke-width="1.5" />
+              <rect x="80" y="75" width="110" height="50" rx="4" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="135" y="105" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">self-attention</text>
+              <line x1="190" y1="100" x2="220" y2="100" stroke="#15171C" stroke-width="1.5" />
+              <rect x="220" y="75" width="90" height="50" rx="4" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <text x="265" y="98" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">add +</text>
+              <text x="265" y="115" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">normalise</text>
+              <path d="M 55 100 C 55 30, 265 30, 265 75" fill="none" stroke="#8A8F99" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="160" y="38" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">shortcut</text>
+              <line x1="310" y1="100" x2="340" y2="100" stroke="#15171C" stroke-width="1.5" />
+              <rect x="340" y="75" width="110" height="50" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+              <text x="395" y="105" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">feed-forward</text>
+              <line x1="450" y1="100" x2="480" y2="100" stroke="#15171C" stroke-width="1.5" />
+              <rect x="480" y="75" width="90" height="50" rx="4" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <text x="525" y="98" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">add +</text>
+              <text x="525" y="115" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">normalise</text>
+              <path d="M 325 100 C 325 160, 525 160, 525 125" fill="none" stroke="#8A8F99" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="425" y="172" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">shortcut</text>
+            </svg>
+            <figcaption>One block, as in the paper's encoder: self-attention, then feed-forward. Each part's input is added back to its output, then normalised.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A block is a team meeting followed by desk work. In the meeting (attention), everyone hears from everyone else. At their desks (feed-forward), each person works through what they heard, alone. The shortcut: everyone keeps the notes they brought in.</p>
+            <p>Where the analogy breaks: here every “person” runs the same desk routine, with the same weights.</p>
+          </aside>
+          <form class="check" data-check="FND.16-2">
+            <fieldset>
+              <legend>Your turn. In your own words: what does attention do that the feed-forward part can't, and the other way round?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Attention moves information between tokens, but it is a weighted sum. The feed-forward part has the ReLU bend, but it sees one token at a time. You need both: mix, then work on what was mixed.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one block, then a stack</h2>
+          <p>Follow one token's vector through a block, with the paper's sizes. Every vector going in and out has <code>d_model = 512</code> numbers.</p>
+          <ol>
+            <li>Self-attention gives a new 512-number vector that mixes in the other tokens.</li>
+            <li>Add the input back, then normalise: <code>x₁ = LayerNorm(x + Attention(x))</code>.</li>
+            <li>The feed-forward part widens it to <code>d_ff = 2048</code> numbers, applies ReLU, and narrows it back to 512.</li>
+            <li>Add and normalise again: <code>x₂ = LayerNorm(x₁ + FFN(x₁))</code>.</li>
+          </ol>
+          <p>Because the output has the same shape as the input, the next block can take it as is. The paper's encoder “is composed of a stack of N=6 identical layers.” The Illustrated Transformer explains the flow: the bottom block gets the word embeddings, and each block above gets the output of the one below. The blocks are “all identical in structure (yet they do not share weights)”.</p>
+          <p>One thing is missing so far. Attention is a weighted sum, so it doesn't care about word order. The paper notes that since the model “contains no recurrence and no convolution”, it adds a positional encoding to each input embedding, so the model can tell where each token sits.</p>
+          <form class="check" data-check="FND.16-3" data-accept="12" data-hint="Not yet. Count the add-and-normalise steps in one block, then multiply by the number of blocks.">
+            <fieldset>
+              <legend>Your turn. In the paper's six-block encoder, how many add-and-normalise steps does a token's vector pass through?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>12. Each block has two sub-layers, and each sub-layer ends in one add-and-normalise. Two times six.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> This is the block from one paper. The sizes (6 blocks, 512, 2048) are that paper's choices, not a rule; check a model's own docs for its numbers. And the paper's decoder, the half that writes output, is not quite this block: between self-attention and feed-forward it has a third part, an attention layer that looks at the encoder's output.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Close this page and draw one block from memory: the two parts, both shortcuts, both add-and-normalise steps. Label which part lets tokens see each other. Then stack three and mark where the embeddings go in.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a transformer block is attention to mix tokens, then a feed-forward network to work on each token, each with a shortcut and a normalisation, and a model is that block stacked.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">2017</span> Vaswani and others, “Attention Is All You Need”, first posted 12 June 2017, proposes the Transformer, “based solely on attention mechanisms”. <a href="../../timeline.html#FND.16">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What are the two sub-layers of a block in the paper's encoder?</legend>
+            <label><input type="radio" name="q-FND.16-1" value="a" /> Embedding, then softmax</label>
+            <label><input type="radio" name="q-FND.16-1" value="b" /> Self-attention, then a position-wise feed-forward network</label>
+            <label><input type="radio" name="q-FND.16-1" value="c" /> Two attention layers</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> attention mixes tokens, the feed-forward network works on each token with a ReLU.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. What does the residual connection do?</legend>
+            <label><input type="radio" name="q-FND.16-2" value="a" /> Removes tokens that don't matter</label>
+            <label><input type="radio" name="q-FND.16-2" value="b" /> Shares weights between blocks</label>
+            <label><input type="radio" name="q-FND.16-2" value="c" /> Adds a sub-layer's input back to its output, x + Sublayer(x)</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the shortcut keeps the input and adds the sub-layer's change to it. The blocks do not share weights.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Why does the model add positional encodings to the embeddings?</legend>
+            <label><input type="radio" name="q-FND.16-3" value="a" /> With no recurrence or convolution, nothing else tells it the order of the tokens</label>
+            <label><input type="radio" name="q-FND.16-3" value="b" /> To make the vectors longer</label>
+            <label><input type="radio" name="q-FND.16-3" value="c" /> To replace the attention weights</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> attention is a weighted sum, so on its own it would read a shuffled sentence the same way.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://arxiv.org/abs/1706.03762">Vaswani et al., Attention Is All You Need (2017)</a>, section 3 ·
+            <a href="https://jalammar.github.io/illustrated-transformer/">Jay Alammar, The Illustrated Transformer</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.15-attention.html" rel="prev">← FND.15 Attention</a>
+            <a href="FND.17-pretraining-to-alignment.html" rel="next">FND.17 Pretraining to alignment →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

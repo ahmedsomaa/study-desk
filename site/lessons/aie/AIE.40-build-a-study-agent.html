@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build: a study agent — Study Desk</title>
+    <meta name="description" content="Build an agent that quizzes you from the lessons you ticked and asks before it writes anything: LangGraph for the loop and the pauses, LangSmith for the traces." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.40" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.40-build-a-study-agent.html" aria-current="page">AIE.40</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.40 · build, a few sessions · 3 checks</p><h1>Build: a study agent</h1><p class="subtitle">After this you have an agent that quizzes you from your ticked lessons, waits for your answer, and asks before it writes, with every run traced.</p><p class="lesson-meta">Before this: <a href="AIE.11-permissions-and-approvals.html">AIE.11 Permissions and approvals</a>, <a href="AIE.36-langgraph.html">AIE.36 LangGraph</a>, <a href="AIE.37-langsmith.html">AIE.37 LangSmith</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A quiz agent waits on a person twice per question, and it must never write without a yes.</dd><dt>What</dt><dd>A LangGraph graph with two pauses: one for your answer, one for approval before any write. LangSmith records every run.</dd><dt>How</dt><dd>Fixed nodes for loading and writing, model nodes for asking and grading, <code>interrupt()</code> for each pause, and a durable checkpointer.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>interrupt()</dfn></dt><dd>LangGraph's function that pauses a node, saves the state, and returns a value to the caller under <code>__interrupt__</code>.</dd><dt><dfn>Command({ resume })</dfn></dt><dd>How you continue a paused graph: invoke it again with the same thread id; the resume value becomes what <code>interrupt()</code> returns.</dd><dt><a href="AIE.36-langgraph.html">checkpointer, thread</a></dt><dd>from AIE.36.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.40-0" data-accept="ram|memory|restart|lost|postgres|not durable|not persist" data-hint="Not yet. AIE.36: where does MemorySaver keep checkpoints?"><fieldset><legend>From AIE.36: why is <code>MemorySaver</code> wrong for an agent that may wait a day for your answer?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It keeps checkpoints in RAM, so a restart loses the paused run. Use a durable checkpointer such as <code>PostgresSaver</code>.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: two waits and one rule</h2>
+          <p>The agent picks a lesson you ticked, asks you a question from it, and waits. You answer an hour later. It grades the answer and proposes a note for your review log. Then it waits again, because AIE.11's rule holds: approval before damage.</p>
+          <p>There is a trap in the second wait. The LangGraph docs say that when you resume, “the node restarts from the beginning of the node where the interrupt was called.” Any code above the <code>interrupt()</code> runs a second time.</p>
+          <form class="check" data-check="AIE.40-1" data-accept="twice|two|again|double|duplicate|re-run|rerun" data-hint="Not yet. What runs again on resume?"><fieldset><legend>Predict. A node appends to <code>review-log.md</code>, then calls <code>interrupt()</code> to ask “keep this note?”. You resume with yes. What is in the file?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The note twice. The node restarts from its beginning on resume, so the append runs again. And the write happened before you approved it, which breaks the rule anyway.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: the graph</h2>
+          <p>Six nodes. Two call the model; two pause; two are plain code.</p>
+          <ol>
+            <li><strong>loadTicked</strong> (code): the ticked lesson ids. Ticks live in the browser's <code>localStorage</code> under <code>aistudy:progress:*</code>, so the client sends them in the request; the server cannot read them.</li>
+            <li><strong>askQuestion</strong> (model): pick one lesson, read its HTML, and write one question from its checks.</li>
+            <li><strong>waitForAnswer</strong> (pause): <code>interrupt(question)</code>; resumes with your answer.</li>
+            <li><strong>grade</strong> (model): compare your answer with the lesson's own answer text, and draft a one-line note.</li>
+            <li><strong>approveWrite</strong> (pause): <code>interrupt({ note })</code>; resumes with yes or no.</li>
+            <li><strong>writeNote</strong> (code): runs only after a yes, as its own node.</li>
+          </ol>
+          <aside class="note"><p><strong>Analogy.</strong> A tutor with a notebook. They ask, wait for you, mark your answer, and ask “shall I write this down?” before writing.</p><p>Where it breaks: a tutor who steps out remembers where they were. The graph only remembers because the checkpointer wrote it down, under your thread id.</p></aside>
+          <form class="check" data-check="AIE.40-2" data-accept="own node|separate|after|nothing before|no side effect|split|next node" data-hint="Not yet. Where must the write be, relative to the interrupt?"><fieldset><legend>Your turn. Why is <code>writeNote</code> its own node after <code>approveWrite</code>, instead of code inside it?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>So nothing with a side effect sits in a node that restarts on resume, and the write can only happen after the yes.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: the build</h2>
+          <p><strong>1. Pauses.</strong> From the interrupts docs: you need a checkpointer, a thread id, and a call to <code>interrupt()</code> with a JSON-serializable value.</p>
+<pre><code class="language-ts">async function approveWrite(state: State) {
+  const ok = interrupt({ note: state.note, ask: "Write this to review-log.md?" });
+  return { approved: ok === true }; // nothing above this line has side effects
+}
+
+// caller
+const config = { configurable: { thread_id: sessionId } };
+let out = await graph.invoke({ ticked }, config);  // pauses at waitForAnswer
+out = await graph.invoke(new Command({ resume: answer }), config); // pauses at approveWrite
+await graph.invoke(new Command({ resume: true }), config);  // writes, then ends</code></pre>
+          <p><strong>2. Edges.</strong> From <code>approveWrite</code>, a conditional edge goes to <code>writeNote</code> on yes and to <code>END</code> on no (AIE.36).</p>
+          <p><strong>3. Durable state.</strong> Compile with a persistent checkpointer, not <code>MemorySaver</code>.</p>
+          <p><strong>4. Traces.</strong> Turn on LangSmith tracing (AIE.37). For LangChain and LangGraph, its docs say one environment variable is enough.</p>
+          <p><strong>5. Done when:</strong></p>
+          <ul>
+            <li>One full session runs: question, your answer, grade, approval, note written.</li>
+            <li>A “no” at approval leaves <code>review-log.md</code> unchanged, checked by a <code>bun test</code> with a fake model.</li>
+            <li>Stopping the server between your answer and the approval, then resuming with the same thread id, still works.</li>
+            <li>The LangSmith trace shows both interrupts and both resumes.</li>
+            <li>A <code>README.md</code> says how to run it and the test.</li>
+          </ul>
+          <form class="check" data-check="AIE.40-3" data-accept="same thread|thread id|thread_id|same id" data-hint="Not yet. How does the checkpointer know which run to load?"><fieldset><legend>Apply it. You resume after a restart, but the agent starts a fresh quiz instead of continuing. What did you most likely get wrong?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The thread id. The docs: reusing it resumes the same checkpoint; a new value “starts a brand-new thread with an empty state.” Store it with the session.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> The graph above is a sketch; node code, prompts and the model are yours, and LangGraph's names come from its JavaScript docs as fetched on 7 December 2026. The grade is a model's opinion; compare it with the lesson's own answer, and expect it to be wrong sometimes. A paused graph “waits indefinitely,” so decide how long an unanswered quiz lives and clean old threads up.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Draw the six nodes and their edges before coding. Mark each node “code”, “model” or “pause”, and circle every line with a side effect. None may sit above an <code>interrupt()</code>.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> pause with <code>interrupt()</code>, resume with the same thread id, and keep every side effect after the yes, in its own node.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. On resume, a node that called <code>interrupt()</code>...</legend><label><input type="radio" name="q-AIE.40-1" value="a" /> Restarts from its beginning</label><label><input type="radio" name="q-AIE.40-1" value="b" /> Continues from the line after <code>interrupt()</code> without re-running anything</label><label><input type="radio" name="q-AIE.40-1" value="c" /> Is skipped</label><p class="quiz__why" hidden><strong>Why:</strong> the docs say the node restarts, so code before the interrupt runs again.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. Where do the ticked lessons come from?</legend><label><input type="radio" name="q-AIE.40-2" value="a" /> <code>PROGRESS.md</code></label><label><input type="radio" name="q-AIE.40-2" value="b" /> The server's database</label><label><input type="radio" name="q-AIE.40-2" value="c" /> The browser's <code>localStorage</code>, sent by the client</label><p class="quiz__why" hidden><strong>Why:</strong> ticks live in the browser; <code>PROGRESS.md</code> records what is written, not what you ticked.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. How do you continue a paused graph?</legend><label><input type="radio" name="q-AIE.40-3" value="a" /> Call the node function directly</label><label><input type="radio" name="q-AIE.40-3" value="b" /> Invoke it with <code>new Command({ resume: value })</code> and the same thread id</label><label><input type="radio" name="q-AIE.40-3" value="c" /> Start a new thread</label><p class="quiz__why" hidden><strong>Why:</strong> the resume value becomes the return value of <code>interrupt()</code>.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I built it, the tests pass, and I can explain each part out loud.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: LangGraph JavaScript docs: <a href="https://docs.langchain.com/oss/javascript/langgraph/interrupts">Interrupts</a>, <a href="https://docs.langchain.com/oss/javascript/langgraph/persistence">Persistence</a>; LangSmith: <a href="https://docs.langchain.com/langsmith/observability-quickstart">Tracing quickstart</a> (fetched 7 December 2026)</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.39-build-ask-the-docs.html" rel="prev">← AIE.39 Build: ask the docs</a><a href="AIE.41-build-an-mcp-server-for-study-desk.html" rel="next">AIE.41 Build: an MCP server for Study Desk →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plugins and mods for Claude Code — Study Desk</title>
+    <meta name="description" content="A plugin bundles skills, agents, hooks and MCP servers into one installable unit. A mod is a plugin whose JavaScript handlers run inside Claude Code." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.05" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.05-plugins-and-mods-for-claude-code.html" aria-current="page">AGT.05</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.05 · about 5 min · 3 checks</p>
+          <h1>Plugins and mods for Claude Code</h1>
+          <p class="subtitle">After this you can explain what a plugin adds on top of a loose skill or hook, what makes a plugin a mod, and what to check before you install either.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">AGT.04 Rules, skills, tools, MCP, hooks: side by side</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A setup built from loose files is hard to copy to a second repo or share with a team.</dd>
+            <dt>What</dt><dd>A plugin packages skills, agents, hooks and MCP servers as one unit; a mod is a plugin whose code runs inside Claude Code.</dd>
+            <dt>How</dt><dd>A folder with a manifest, installed from a marketplace with one command.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>plugin</dfn></dt><dd>“A directory of skills, agents, hooks, MCP servers, or other components that Claude Code installs and loads as one unit.”</dd>
+            <dt><dfn>marketplace</dfn></dt><dd>A catalog that lists plugins and where to fetch each one: “a catalog, not a hosted store.”</dd>
+            <dt><dfn>mod</dfn></dt><dd>A plugin made of JavaScript or TypeScript event handlers that run inside Claude Code.</dd>
+            <dt><a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">skill, hook, MCP</a></dt><dd>from AGT.04</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.05-0" data-accept="hook|hooks|a hook" data-hint="Not yet. Skills and MCP tools wait for someone to choose them. Which one doesn't?">
+            <fieldset>
+              <legend>From AGT.04: which feature fires on its event without Claude deciding?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A hook. It runs at a lifecycle event, such as after every edit.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a setup you can't carry</h2>
+          <p>Your repo now has a review skill, a formatting hook and a database MCP server. You start a second repo and want the same setup. You copy three folders and a settings block by hand, then do it again for a teammate.</p>
+          <p>The docs give this exact trigger: “A second repository needs the same setup.” The answer they give is “Package it as a plugin.”</p>
+          <form class="check" data-check="AGT.05-1" data-accept="package|packaging|bundle|unit|one unit|install|share|sharing|distribute" data-hint="Not yet. A skill works fine on its own. What does a plugin do with several of them?">
+            <fieldset>
+              <legend>Your turn. Skills, hooks and MCP servers all work without a plugin. So what does a plugin add?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Packaging. A plugin installs several of them as one unit, so you can reuse the setup across repos or share it, with updates from its marketplace.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a box of parts, and a box that runs code</h2>
+          <p>A <strong>plugin</strong> is a folder of components, usually with a manifest at <code>.claude-plugin/plugin.json</code>. The manifest gives the plugin its name. The components are the pieces from AGT.04: skills, agents (subagent definitions), hooks and MCP servers.</p>
+          <p>Plugin skills are namespaced. A skill called <code>review</code> in a plugin called <code>my-plugin</code> runs as <code>/my-plugin:review</code>, “so multiple plugins can coexist”.</p>
+          <p>A <strong>mod</strong> is a plugin with one more part: a hooks module, written in JavaScript or TypeScript. Settings hooks run a script from outside. A mod's handlers are functions that run inside Claude Code, so a mod can do what the others can't: draw a pane beside the transcript, rewrite a tool call, or add a <code>/command</code> that runs with no Claude turn.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A plugin is a flat-pack box: the parts you already know, packed together with a label. A mod is a box that also holds a small machine you plug into the wall.</p>
+            <p>Where the analogy breaks: even the flat-pack box is live. An enabled plugin's hooks fire and its MCP servers run in every session, and both kinds run as you.</p>
+          </aside>
+          <form class="check" data-check="AGT.05-2" data-accept="my-plugin:review|/my-plugin:review" data-hint="Not yet. Plugin skills are namespaced: plugin name, a colon, then the skill name.">
+            <fieldset>
+              <legend>Your turn. A plugin named <code>my-plugin</code> ships a skill named <code>review</code>. What do you type to run it, and why not just <code>/review</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>/my-plugin:review</code>. The plugin name is a namespace, so two plugins can each ship a <code>review</code> skill without a clash.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: install one, then read one</h2>
+          <p><strong>Install.</strong> Run <code>/plugin</code> in a session and pick one from the <strong>Discover</strong> tab, or install by name. The docs' example uses a plugin <code>token-chart</code> from a marketplace <code>your-org</code>:</p>
+<pre><code class="language-bash">claude plugin install token-chart@your-org</code></pre>
+          <p>Claude Code adds Anthropic's official marketplace the first time you start an interactive terminal session. To try a plugin from a folder for one session, start Claude Code with <code>--plugin-dir</code>.</p>
+          <p><strong>Read.</strong> A small mod has three files: <code>.claude-plugin/plugin.json</code>, <code>hooks/hooks.json</code> which points to your code, and <code>hooks/register.js</code>. The docs' example counts tool calls and shows the count beside the spinner. Here is its first hook:</p>
+<pre><code class="language-javascript">let calls = 0
+
+export function register(on) {
+  on('tool.call', async ($, e, next) => {
+    calls += 1
+    $.ui.invalidate('ui.render')
+    return next(e)
+  })
+  // a second hook, on 'ui.render', adds the count to the spinner
+}</code></pre>
+          <p>Each hook gets the event before Claude Code acts on it, and can <em>observe</em> it, <em>rewrite</em> it, or <em>answer</em> it so the usual behaviour doesn't run. This one observes: it counts, then lets the tool run with <code>next(e)</code>.</p>
+          <form class="check" data-check="AGT.05-3" data-accept="mod|a mod|mods" data-hint="Not yet. Of mod, settings hook, skill and MCP server, which one can draw in the interface?">
+            <fieldset>
+              <legend>Your turn. You want a pane beside the transcript that charts how full the context is. Settings hook, skill, MCP server, or mod?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A mod. In the docs' comparison, only a mod can draw in the interface; the others run a script or give Claude text or tools.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A plugin is not a free add-on. Every skill and agent Claude can invoke puts its name and description in context “on every turn”, even when nothing from the plugin runs. And “a mod is code that runs with your permissions”: it can read your files and secrets, see every prompt, and approve tool calls. “Mods aren't sandboxed.” Before you install one, list what it does with <code>claude plugin validate ./some-mod</code>.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Run <code>/plugin</code> and open the <strong>Installed</strong> tab. Find the <strong>Built-in</strong> group: some of Claude Code's own features are mods. Pick one plugin, open its <code>plugin.json</code> and list its components. Then say out loud which AGT.04 row each component is.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a plugin packs skills, agents, hooks and MCP servers into one installable unit; a mod is a plugin whose code runs inside Claude Code, with your permissions, so read it before you install it.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Where does a plugin's manifest live?</legend>
+            <label><input type="radio" name="q-AGT.05-1" value="a" /> <code>package.json</code> at the root</label>
+            <label><input type="radio" name="q-AGT.05-1" value="b" /> <code>.claude-plugin/plugin.json</code></label>
+            <label><input type="radio" name="q-AGT.05-1" value="c" /> <code>~/.claude/settings.json</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the manifest is a JSON file at <code>.claude-plugin/plugin.json</code>; it gives the plugin its name.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. What makes a plugin a mod?</legend>
+            <label><input type="radio" name="q-AGT.05-2" value="a" /> It has a hooks module of JavaScript or TypeScript handlers</label>
+            <label><input type="radio" name="q-AGT.05-2" value="b" /> It comes from Anthropic's marketplace</label>
+            <label><input type="radio" name="q-AGT.05-2" value="c" /> It has more than one skill</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs: a plugin with a hooks module “is called a mod”.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. You install a plugin but never use its skills. What does it still cost?</legend>
+            <label><input type="radio" name="q-AGT.05-3" value="a" /> Nothing until you run a skill</label>
+            <label><input type="radio" name="q-AGT.05-3" value="b" /> Only disk space</label>
+            <label><input type="radio" name="q-AGT.05-3" value="c" /> Context on every turn for skill and agent descriptions, plus its hooks and MCP servers</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> an enabled plugin is part of every session: descriptions sit in context, MCP servers run, hooks fire.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/plugins/overview.md">Claude Code docs, Plugins overview</a> ·
+            <a href="https://code.claude.com/docs/en/plugins/mods/overview.md">Mods overview</a> ·
+            <a href="https://code.claude.com/docs/en/features-overview.md">Extend Claude Code</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html" rel="prev">← AGT.04</a>
+            <a href="AGT.06-one-loop-written-down.html" rel="next">AGT.06 One loop, written down →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

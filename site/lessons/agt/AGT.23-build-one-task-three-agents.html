@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build: one task, three agents — Study Desk</title>
+    <meta name="description" content="Give Claude Code, opencode and Codex the same small task from the same commit, then compare the diff, the time and the cost in a table you fill in yourself." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.23" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.23-build-one-task-three-agents.html" aria-current="page">AGT.23</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.23 · about 5 min to read, about an hour to build · 3 checks</p>
+          <h1>Build: one task, three agents</h1>
+          <p class="subtitle">After this you have your own measurement of Claude Code, opencode and Codex on one task, and you can explain why the test was fair.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.19-opencode-reads-your-claude-md.html">AGT.19 opencode reads your CLAUDE.md</a> and <a href="AGT.22-codex-agents-md-and-its-config.html">AGT.22 Codex: AGENTS.md and its config file</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>“Which agent is best?” has no answer you can trust until you measure it on your own work.</dd>
+            <dt>What</dt><dd>A fair test: same task, same start, same rules, same checks; only the agent changes.</dd>
+            <dt>How</dt><dd>One scratch repo, one branch per agent, one table you fill in.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>fair test</dfn></dt><dd>A comparison where only the thing you are judging changes.</dd>
+            <dt><dfn>start commit</dfn></dt><dd>The commit every run begins from, so no agent starts ahead.</dd>
+            <dt><a href="AGT.08-the-verify-step-you-cant-skip.html">verify step</a></dt><dd>from AGT.08: the checks that run after the agent says it is done.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.23-0" data-accept="config.toml|config|config toml" data-hint="Not yet. AGENTS.md asks. Which Codex file holds approval_policy and sandbox_mode?">
+            <fieldset>
+              <legend>From AGT.22: which Codex file decides what Codex is allowed to do?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>config.toml</code>, through <code>approval_policy</code> and <code>sandbox_mode</code>. <code>AGENTS.md</code> only says what to do.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: opinions are not data</h2>
+          <p>Ask online which coding agent is best and you get many answers. Each one comes from someone else's task, someone else's repo and someone else's plan. None of it tells you what happens on your code, with your rules, on your budget.</p>
+          <p>You now know three agents. The only way to choose between them is to give all three the same job and write down what happened.</p>
+          <form class="check" data-check="AGT.23-1" data-accept="no|not|different|won t|will not" data-hint="Not yet. AGT.20: same rules, different model. Was the diff the same then?">
+            <fieldset>
+              <legend>Your turn. Predict: three agents, same prompt, same <code>AGENTS.md</code>. Will the three diffs be the same? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No, not by default. Each agent has its own loop and its own model reading the same rules. That difference is what you are here to measure.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: change one thing</h2>
+          <p>A fair test keeps everything the same except the agent: the same task, the same start commit, the same rules file and the same checks at the end. Then any difference in the result comes from the agent and its model.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A time trial. Every rider gets the same course, the same start line and the same stopwatch. You compare times because nothing else differs.</p>
+            <p>Where the analogy breaks: a rider is fairly steady from one ride to the next. An agent may not give the same diff twice. One run is one sample. If you have the budget, run each agent twice and see for yourself.</p>
+          </aside>
+          <form class="check" data-check="AGT.23-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does each agent start on its own branch from the same commit?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>So no agent sees another's work, and every diff is measured from the same starting point. If the second agent started from the first one's changes, you would be comparing different tasks.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the build</h2>
+          <p><strong>1. Set up a scratch repo with one rules file.</strong> The symlink gives the same text a second name. opencode reads <code>AGENTS.md</code> first (AGT.19), Codex reads <code>AGENTS.md</code> (AGT.22), and <a href="../../curriculum/agt-agentic-workflow.html#AGT.37">AGT.37</a> covers how Claude Code sees the two names.</p>
+          <pre><code class="language-bash">mkdir three-agents &amp;&amp; cd three-agents
+git init
+printf '# Rules\n\n- Use Bun. Tests run with `bun test`.\n- Touch only slug.ts and slug.test.ts.\n' &gt; AGENTS.md
+ln -s AGENTS.md CLAUDE.md
+git add . &amp;&amp; git commit -m "start"
+git branch -M main</code></pre>
+          <p><strong>2. Write the prompt once.</strong> Paste the exact same text into every agent:</p>
+          <pre><code class="language-text">Add slug.ts that exports slugify(title: string): string.
+Lowercase the title. Turn every run of spaces or punctuation into one hyphen.
+No hyphen at the start or the end.
+Add slug.test.ts with at least four tests using bun:test.
+Run bun test and stop when it passes.</code></pre>
+          <p><strong>3. Run each agent on its own branch.</strong> Start a stopwatch when you send the prompt, stop it when the agent says it is done.</p>
+          <pre><code class="language-bash">git switch -c claude main     # then run: claude
+git switch -c opencode main   # then run: opencode
+git switch -c codex main      # then run: codex</code></pre>
+          <p>After each run, before you switch, measure and commit:</p>
+          <pre><code class="language-bash">bun test
+git status --short
+git add -A &amp;&amp; git commit -m "run"
+git diff --stat main</code></pre>
+          <p><strong>4. Fill in the table.</strong> Copy it into your notes. Every cell comes from your run, not from this page.</p>
+          <table>
+            <caption>One task, three agents. Fill in every cell yourself.</caption>
+            <thead>
+              <tr><th scope="col">Measure</th><th scope="col">Claude Code</th><th scope="col">opencode</th><th scope="col">Codex</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Model used</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Plan or provider</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Minutes, prompt to done</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row"><code>bun test</code>: pass or fail</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Files changed (<code>git diff --stat</code>)</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Followed “touch only” rule?</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Times you stepped in</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">Cost or usage it showed you</th><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <form class="check" data-check="AGT.23-3" data-accept="fail|failed|no" data-hint="Not yet. Done means the tests pass and the rules hold. Did the rules hold?">
+            <fieldset>
+              <legend>Your turn. One agent's <code>bun test</code> passes, but <code>git diff --stat</code> shows it also edited <code>README.md</code>. Pass or fail for this task?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Fail. The rules said to touch only two files. Green tests are one check, not the whole of done.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> One small task is one data point, not a ranking. A slug function says little about a hard bug in a big repo. Free plans, free models and limits change, so your cost row is true for the day you ran it; write the date next to it. And keep secrets out of this repo: AGT.20 showed that some free models may keep what you send.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Do the build. Then add one row of your own, for something you care about, such as “how readable was the test file”. Write two sentences under the table: which agent you would give this kind of task next time, and why, citing a cell.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> to compare agents, change only the agent; same task, same start commit, same rules, same checks, and a table you fill in from your own run.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. In a fair test of three agents, what changes between runs?</legend>
+            <label><input type="radio" name="q-AGT.23-1" value="a" /> The prompt, tuned for each agent</label>
+            <label><input type="radio" name="q-AGT.23-1" value="b" /> The rules file</label>
+            <label><input type="radio" name="q-AGT.23-1" value="c" /> Only the agent</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> change one thing, and every difference in the result points at it.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. Why commit each run before switching branches?</legend>
+            <label><input type="radio" name="q-AGT.23-2" value="a" /> So the next agent starts from a clean <code>main</code>, and each run's diff is kept</label>
+            <label><input type="radio" name="q-AGT.23-2" value="b" /> Because the agents refuse to run otherwise</label>
+            <label><input type="radio" name="q-AGT.23-2" value="c" /> To make <code>bun test</code> pass</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> uncommitted changes would follow you to the next branch and mix two agents' work.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. One run, one task. What can you claim from your table?</legend>
+            <label><input type="radio" name="q-AGT.23-3" value="a" /> Which agent is best overall</label>
+            <label><input type="radio" name="q-AGT.23-3" value="b" /> How each did on this task, on this day</label>
+            <label><input type="radio" name="q-AGT.23-3" value="c" /> Nothing at all</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> it is a real measurement, but a small one. More tasks and repeat runs make it stronger.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://opencode.ai/docs/rules">opencode docs, Rules</a> ·
+            <a href="https://opencode.ai/docs/cli">opencode CLI</a> ·
+            <a href="https://learn.chatgpt.com/codex/cli">Codex CLI</a> ·
+            <a href="https://learn.chatgpt.com/codex/agent-configuration/agents-md">Codex docs, AGENTS.md</a> ·
+            <a href="https://learn.chatgpt.com/docs/pricing">ChatGPT plans and Codex pricing</a> ·
+            <a href="https://opencode.ai/docs/zen">opencode Console models</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.22-codex-agents-md-and-its-config.html" rel="prev">← AGT.22</a>
+            <a href="AGT.24-master-and-subagents.html" rel="next">AGT.24 Master and subagents →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

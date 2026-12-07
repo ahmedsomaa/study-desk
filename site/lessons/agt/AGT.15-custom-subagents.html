@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Custom subagents — Study Desk</title>
+    <meta name="description" content="Write a Claude Code subagent with its own prompt, tools and model, so a side task does not fill the main context." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.15" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.15-custom-subagents.html" aria-current="page">AGT.15</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.15 · about 5 min · 3 checks</p>
+          <h1>Custom subagents</h1>
+          <p class="subtitle">After this you can write a subagent file with its own prompt, tools and model, say what it starts with and what it never sees, and decide when a side task belongs in one.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.12-the-context-window-and-what-fills.html">AGT.12 The context window and what fills it</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Side tasks flood your context with output you never read again, and you keep retyping the same instructions.</dd>
+            <dt>What</dt><dd>A custom subagent is a Markdown file: a description for when to use it, and a system prompt, tools and model for how.</dd>
+            <dt>How</dt><dd>Save it in <code>.claude/agents/</code> or <code>~/.claude/agents/</code>, then name it, @-mention it, or let Claude delegate.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.03-claude-code-what-it-is-and.html">subagent</a></dt><dd>from AGT.03: a helper that works in its own context window and returns a summary.</dd>
+            <dt><dfn>frontmatter</dfn></dt><dd>YAML between <code>---</code> markers at the top of the file; it configures the subagent.</dd>
+            <dt><dfn>delegation</dfn></dt><dd>Claude handing a task to a subagent, based on your request and the subagent's <code>description</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.15-0" data-accept="context|/context" data-hint="Not yet. It is a slash command named after the thing it measures.">
+            <fieldset>
+              <legend>Your turn. From memory: which command shows a live breakdown of what is using your context?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>/context</code>, from AGT.12.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the side task that eats the session</h2>
+          <p>You ask Claude to run the test suite. The full log lands in your conversation, and every later turn re-sends it. You only wanted the three failing tests.</p>
+          <p>The docs name the fix: use a subagent “when a side task would flood your main conversation with search results, logs, or file contents you won't reference again.” And they name when to write your own: “when you keep spawning the same kind of worker with the same instructions.”</p>
+          <form class="check" data-check="AGT.15-1" data-accept="summary|only the summary|failing|its own|own context" data-hint="Not yet. Where does the log go, and what comes back to you?">
+            <fieldset>
+              <legend>Your turn. You ask a subagent to run the tests. Predict what reaches your main conversation.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Only a summary. “The verbose output stays in the subagent's context while only the relevant summary returns to your main conversation.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a file with a job description</h2>
+          <p>“Subagents are Markdown files with YAML frontmatter.” Only <code>name</code> and <code>description</code> are required. The body becomes the subagent's system prompt.</p>
+          <p>Each one “starts with a fresh, isolated context window.” It does not see your conversation history or the files Claude already read. Claude writes a delegation message that summarizes the task, and the subagent works from that. A custom subagent still loads your CLAUDE.md files.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A contractor with a pinned job description. They arrive knowing their trade and the house rules, but not your morning meeting. They get a short brief, do the job and hand back a one-page report.</p>
+            <p>Where the analogy breaks: the brief is written by Claude, not you, so a rule that must reach the subagent belongs in your prompt or its file. And the contractor is not free: “each subagent spends tokens of its own while it runs.”</p>
+          </aside>
+          <form class="check" data-check="AGT.15-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does the <code>description</code> field matter more than the file name?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Claude reads the description to decide when to delegate. A vague one means the subagent is never picked, or picked for the wrong job. The file name does not even have to match <code>name</code>.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: write it, place it, call it</h2>
+          <p>The docs' example, saved as <code>.claude/agents/code-reviewer.md</code>:</p>
+          <pre><code class="language-text">---
+name: code-reviewer
+description: Reviews code for quality and best practices
+tools: Read, Glob, Grep
+model: sonnet
+---
+
+You are a code reviewer. When invoked, analyze the code and provide
+specific, actionable feedback on quality, security, and best practices.</code></pre>
+          <ol>
+            <li><strong>Tools.</strong> <code>tools</code> lists what it may use. Leave it out and it inherits every tool available to subagents. This one can read and search, nothing else.</li>
+            <li><strong>Model.</strong> <code>sonnet</code>, <code>opus</code>, <code>haiku</code>, a full model ID, or <code>inherit</code>. Routing a task to a cheaper model is one reason to write a subagent.</li>
+            <li><strong>Place.</strong> <code>.claude/agents/</code> for this project, checked into git for the team. <code>~/.claude/agents/</code> for all your projects. If two share a name, the project one wins.</li>
+            <li><strong>Call.</strong> Name it (“Have the code-reviewer subagent look at my recent changes”), @-mention it (<code>@agent-code-reviewer</code>), or run a whole session as it: <code>claude --agent code-reviewer</code>. To have Claude pick it on its own, put “use proactively” in the description.</li>
+          </ol>
+          <form class="check" data-check="AGT.15-3" data-accept="no|cannot|can t|can not" data-hint="Not yet. Look at the tools line. Which tool changes a file?">
+            <fieldset>
+              <legend>Your turn. You ask the <code>code-reviewer</code> above to fix the bug it found. Can it edit the file? (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. Its <code>tools</code> are <code>Read, Glob, Grep</code>, so it has no edit tool. It can report the fix; the main conversation or another subagent has to make it.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A subagent is the wrong tool when the task needs back-and-forth, shares a lot of context across phases, or is a quick targeted change; a subagent “starts fresh and may need time to gather context.” Many subagents that each return detailed results “can consume significant context” too. And a misspelled frontmatter field is ignored with no error.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write <code>.claude/agents/test-runner.md</code> with a one-line description, <code>tools: Read, Grep, Glob, Bash</code>, and a prompt that says to report only failing tests with their error messages. Ask Claude to use it. Run <code>/context</code> before and after, and compare with running the tests in the main conversation.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a subagent is a Markdown file whose description says when, whose body and tools say how, and whose output stays in its own window.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Which frontmatter fields are required?</legend>
+            <label><input type="radio" name="q-AGT.15-1" value="a" /> name, tools and model</label>
+            <label><input type="radio" name="q-AGT.15-1" value="b" /> name and description</label>
+            <label><input type="radio" name="q-AGT.15-1" value="c" /> description only</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Only name and description are required.” Without tools it inherits; without model Claude Code picks one.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. What does a new custom subagent see when it starts?</legend>
+            <label><input type="radio" name="q-AGT.15-2" value="a" /> Its own prompt, Claude's task message and your CLAUDE.md, not your conversation</label>
+            <label><input type="radio" name="q-AGT.15-2" value="b" /> Your whole conversation so far</label>
+            <label><input type="radio" name="q-AGT.15-2" value="c" /> Nothing but its system prompt</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> It “doesn't see your conversation history”; it gets its system prompt, the task message, CLAUDE.md files and a git status snapshot.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. A project <code>.claude/agents/reviewer.md</code> and a user <code>~/.claude/agents/reviewer.md</code> share the name <code>reviewer</code>. Which runs?</legend>
+            <label><input type="radio" name="q-AGT.15-3" value="a" /> The user one</label>
+            <label><input type="radio" name="q-AGT.15-3" value="b" /> Both, one after the other</label>
+            <label><input type="radio" name="q-AGT.15-3" value="c" /> The project one</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Project subagents have priority 3, user subagents priority 4; the higher-priority location wins.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/sub-agents.md">Claude Code docs, Create custom subagents</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.14-sessions-checkpoints-and-rewind.html" rel="prev">← AGT.14 Sessions, checkpoints and rewind</a>
+            <a href="AGT.16-run-it-without-you-headless-and.html" rel="next">AGT.16 Run it without you: headless and GitHub Actions →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

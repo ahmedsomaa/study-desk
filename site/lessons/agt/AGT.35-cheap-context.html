@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cheap context — Study Desk</title>
+    <meta name="description" content="Most cost is context. Name the file, search before you read, filter output, keep the base small, and send noisy work to a subagent." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.35" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.35-cheap-context.html" aria-current="page">AGT.35</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.35 · about 5 min · 3 checks</p>
+          <h1>Cheap context</h1>
+          <p class="subtitle">After this you can explain why context is most of the cost of an agent session, and cut it with five habits: name the target, search before you read, filter output, keep the base small, and delegate noisy work.</p>
+          <p class="lesson-meta">Before this: <a href="../aie/AIE.29-context-engineering.html">AIE.29 Context engineering</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Everything in the context is sent again with every request, so a file read once is paid for many times.</dd>
+            <dt>What</dt><dd>Cheap context means only the part you need enters the window.</dd>
+            <dt>How</dt><dd>Specific prompts, search before reading, filtered output, a small base, and subagents for noisy work.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.12-the-context-window-and-what-fills.html">what fills the context</a></dt><dd>from AGT.12: system prompt, project context, then the conversation and every tool result.</dd>
+            <dt><dfn>targeted read</dfn></dt><dd>Reading the one file or the few lines a step needs, found by name or by search, instead of whole folders.</dd>
+            <dt><dfn>code intelligence plugin</dfn></dt><dd>A Claude Code plugin that gives Claude symbol navigation, such as “go to definition”, through a language server.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.35-0" data-accept="claude.md|claude md|memory|auto memory|mcp|skill|skills|system prompt|tool names" data-hint="Not yet. Think of AGT.12's first layers: what is in context before your first prompt?">
+            <fieldset>
+              <legend>Your turn. From memory: name one thing that loads into Claude Code's context before you type anything.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Any of: the system prompt, CLAUDE.md, auto memory, MCP tool names, skill descriptions.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: you pay for a read on every turn after it</h2>
+          <p>The cost docs: “Token costs scale with context size: the more context Claude processes, the more tokens you use.” And the best-practices page: “Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth.”</p>
+          <p>Prompt caching makes the repeat cheaper while the cache is warm, not free (<a href="AGT.12-the-context-window-and-what-fills.html">AGT.12</a>). So a file Claude reads in turn 2 is still in every request at turn 20.</p>
+          <p>The docs' example session shows the size of reads. Four file reads add 2,400, 1,100, 1,800 and 1,600 tokens, 6,900 together. Your prompt was 45. The docs call these counts illustrative; yours depend on your files.</p>
+          <form class="check" data-check="AGT.35-1" data-accept="scan|scans|broad|more files|reads more|many files|everything|whole repo|lots" data-hint="Not yet. If the prompt names no file, how does Claude find out where to look?">
+            <fieldset>
+              <legend>Your turn. You type “improve this codebase”. Predict what Claude does with your context before it changes a line.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It scans broadly and reads many files. The docs: “Vague requests like ‘improve this codebase’ trigger broad scanning.” A request that names the function and the file lets Claude work “with minimal file reads.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: only the part you need enters the window</h2>
+          <p>Cheap context is a habit, not a setting: each step pulls in the smallest slice that lets it do its job. You name the target, the agent searches, and it reads only the lines that matter.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> At a library you ask for one page, not the whole shelf carried to your desk.</p>
+            <p>Where the analogy breaks: carrying a book is a one-time effort. In an agent session, whatever is on the desk is paid for again on every turn until you <code>/clear</code> or <code>/compact</code>.</p>
+          </aside>
+          <form class="check" data-check="AGT.35-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does a big read early in a session cost more than the same read near the end?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Every later request carries it again. An early read rides along on many turns; a late one on only a few. Caching lowers the price of each repeat but does not remove it.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: five habits from the cost docs</h2>
+          <ol>
+            <li><strong>Name the target.</strong> “Add input validation to the login function in auth.ts”, not “improve this codebase”.</li>
+            <li><strong>Search before you read.</strong> A search result is a few lines; a file is all of it. For typed languages, a code intelligence plugin helps: “A single ‘go to definition’ call replaces what might otherwise be a grep followed by reading multiple candidate files.”</li>
+            <li><strong>Filter output before Claude sees it.</strong> The docs' example: instead of reading a 10,000-line log, a hook greps for <code>ERROR</code> and returns only matching lines, “reducing context from tens of thousands of tokens to hundreds.” You can ask for the same thing in a command:
+              <pre><code class="language-bash">bun test 2>&amp;1 | tail -n 100</code></pre></li>
+            <li><strong>Keep the base small.</strong> CLAUDE.md loads at every session start. Move workflow detail into skills, which load only when used, and “aim to keep CLAUDE.md under 200 lines.” Disable MCP servers you don't use; the docs call CLI tools like <code>gh</code> “more context-efficient than MCP servers”.</li>
+            <li><strong>Send noisy work to a subagent.</strong> In the docs' example, a subagent used 9,890 tokens in its own window and sent back a 420-token summary.</li>
+          </ol>
+          <p>Run <code>/context</code> to see what is using space before and after.</p>
+          <form class="check" data-check="AGT.35-3" data-accept="grep|error|errors|filter|search|subagent|tail|only the errors|matching lines" data-hint="Not yet. Which habit fits a huge file where only a few lines matter?">
+            <fieldset>
+              <legend>Your turn. A build failed and left a 10,000-line log. You want the cause. What do you ask Claude to do first?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Search or filter it: grep for the error lines, or hand the log to a subagent that returns only the cause. Do not read the whole log into the main session.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A subagent is not free: its 9,890 tokens still count against your usage. The best-practices page says “running out of context is rarely the problem anymore”, and that subagents for noisy output “cost extra tokens.” And cutting too much can backfire: if Claude lacks the file it needs, it guesses or reads it later anyway. That last point is reasoning, not a quote from the docs.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Start a session and run <code>/context</code>. Note the size of your CLAUDE.md and MCP tool rows. Give one vague prompt, run <code>/context</code> again, then <code>/clear</code> and give the same task as a named, specific prompt. Write down both numbers.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> everything in context is paid for on every turn, so name the target, search before you read, and let filters and subagents carry the bulk.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Why move a long PR-review workflow out of CLAUDE.md and into a skill?</legend>
+            <label><input type="radio" name="q-AGT.35-1" value="a" /> Skills run on a cheaper model</label>
+            <label><input type="radio" name="q-AGT.35-1" value="b" /> CLAUDE.md loads every session; a skill loads only when used</label>
+            <label><input type="radio" name="q-AGT.35-1" value="c" /> CLAUDE.md can't hold workflows</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Instructions in CLAUDE.md are in context “even when you're doing unrelated work.” Skills load on demand.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. What does a code intelligence plugin save?</legend>
+            <label><input type="radio" name="q-AGT.35-2" value="a" /> Your plan's weekly limit resets sooner</label>
+            <label><input type="radio" name="q-AGT.35-2" value="b" /> It removes the need for tests</label>
+            <label><input type="radio" name="q-AGT.35-2" value="c" /> File reads: one “go to definition” call replaces a grep plus reading candidate files</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Precise symbol navigation cuts the reads Claude needs to find code.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. In the docs' example, what reaches the main session from the research subagent?</legend>
+            <label><input type="radio" name="q-AGT.35-3" value="a" /> A summary of about 420 tokens</label>
+            <label><input type="radio" name="q-AGT.35-3" value="b" /> All 9,890 tokens it read</label>
+            <label><input type="radio" name="q-AGT.35-3" value="c" /> Nothing at all</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The subagent works in its own window and sends back only the summary and a small trailer.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/costs.md">Claude Code docs, Manage costs effectively</a> ·
+            <a href="https://code.claude.com/docs/en/context-window.md">Claude Code docs, Explore the context window</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices</a> ·
+            <a href="https://code.claude.com/docs/en/prompt-caching.md">Claude Code docs, How Claude Code uses prompt caching</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.34-the-second-opinion-pass.html" rel="prev">← AGT.34 The second-opinion pass</a>
+            <a href="AGT.36-measure-cost-per-task.html" rel="next">AGT.36 Measure cost per task →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

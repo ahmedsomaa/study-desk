@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hybrid search — Study Desk</title>
+    <meta name="description" content="Hybrid search combines keyword/sparse search with semantic vector search so you can match exact terms and meaning in the same system." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.16" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.16-hybrid-search.html" aria-current="page">AIE.16</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.16 · about 5 min · 3 checks</p><h1>Hybrid search</h1><p class="subtitle">After this you can explain why keyword and vector search miss different things, and how hybrid search combines them.</p><p class="lesson-meta">Before this: <a href="AIE.14-vector-search.html">AIE.14 Vector search</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Users type both meanings and exact strings.</dd><dt>What</dt><dd>Hybrid search combines lexical/keyword signals with semantic vector signals.</dd><dt>How</dt><dd>Run both searches (or one combined index), then merge and rank the results.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>keyword search</dfn></dt><dd>Search that matches words or terms, often with BM25-style ranking.</dd><dt><dfn>hybrid search</dfn></dt><dd>Search that combines two or more retrieval signals, such as keyword and vector.</dd><dt><dfn>fusion</dfn></dt><dd>A way to merge ranked result lists into one list.</dd><dt><a href="AIE.14-vector-search.html">vector search</a></dt><dd>from AIE.14</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.16-0" data-accept="exact|id|code|name|sku" data-hint="Not yet. AIE.14: vector search can miss exact strings."><fieldset><legend>From AIE.14: what kind of query can vector search miss?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Exact identifiers like error codes, IDs, SKUs, or rare names.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: one search misses</h2>
+          <p>A support user types “Error code TS-999”. A vector search may return general error-code docs. A keyword search can find the exact string “TS-999”. Another user types “how to get money back” and your doc says “refund policy” — keyword may miss, vector may find it.</p>
+          <p>Anthropic's Contextual Retrieval post makes this contrast: embeddings capture semantic relationships but can miss crucial exact matches; BM25 uses lexical matching to find precise word or phrase matches.</p>
+          <form class="check" data-check="AIE.16-1" data-accept="keyword|bm25|lexical|exact" data-hint="Not yet. Which method is good at the exact string TS-999?"><fieldset><legend>Your turn. Which search style is better for the exact string “TS-999”?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Keyword/lexical search (like BM25). It can match the exact term.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: both signals</h2>
+          <p>Pinecone's hybrid search overview says hybrid search combines two or more retrieval signals so results benefit from each. Full-text search (BM25) and sparse-vector search match specific terms like product codes and error strings. Semantic (dense vector) search matches meaning, so a query can find an answer phrased with different words.</p>
+          <aside class="note"><p><strong>Analogy.</strong> Looking for a book by title and by topic. The title search finds the exact name; the topic search finds the right shelf.</p><p>Where the analogy breaks: search systems need a scoring rule to merge two ranked lists; humans just use judgment.</p></aside>
+          <form class="check" data-check="AIE.16-2"><fieldset><legend>Your turn. In your own words: what does hybrid search combine?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It combines lexical/keyword matching and semantic/vector matching, so you get exact-term hits and meaning-based hits.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: merge the lists</h2>
+          <p>One common pattern:</p>
+          <ol>
+            <li>Run keyword/BM25 search for top chunks.</li>
+            <li>Run vector search for top chunks.</li>
+            <li>Merge and dedupe results (for example with rank fusion).</li>
+            <li>Pass top results to the model.</li>
+          </ol>
+<pre><code class="language-ts">const byKeyword = await bm25Search(query, 20);
+const byVector  = await vectorSearch(embed(query), 20);
+const merged = fuse(byKeyword, byVector); // e.g. reciprocal rank fusion
+const context = merged.slice(0, 10);</code></pre>
+          <p>Pinecone notes reciprocal rank fusion (RRF) as one fusion method. The key idea is simpler: do not force one search mode to do every job.</p>
+          <form class="check" data-check="AIE.16-3" data-accept="merge|combine|fuse|dedupe|rank" data-hint="Not yet. You have two lists of results. What next?"><fieldset><legend>Your turn. After keyword and vector search each return results, what must you do?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Merge/fuse them into one ranked list (and dedupe duplicates), then pick the top chunks for context.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Hybrid search improves recall, not truth. You can still retrieve wrong or noisy chunks. It also adds complexity (two indexes/signals, tuning, fusion). Start simple and measure.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Write 3 test queries for your docs: one paraphrase, one exact code/name, one mixed. Predict which search mode wins each.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> use keyword search for exact terms and vector search for meaning; hybrid uses both.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">1. Hybrid search combines...</legend><label><input type="radio" name="q-AIE.16-1" value="a" /> Two fonts</label><label><input type="radio" name="q-AIE.16-1" value="b" /> Training and inference</label><label><input type="radio" name="q-AIE.16-1" value="c" /> Lexical/keyword and semantic/vector signals</label><p class="quiz__why" hidden><strong>Why:</strong> it uses both term matching and meaning matching.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. BM25 is strongest at...</legend><label><input type="radio" name="q-AIE.16-2" value="a" /> Exact words/phrases</label><label><input type="radio" name="q-AIE.16-2" value="b" /> Drawing images</label><label><input type="radio" name="q-AIE.16-2" value="c" /> Guessing future stock prices</label><p class="quiz__why" hidden><strong>Why:</strong> BM25 is lexical matching; it is good at precise term matches.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. Why not use only vector search?</legend><label><input type="radio" name="q-AIE.16-3" value="a" /> It never works</label><label><input type="radio" name="q-AIE.16-3" value="b" /> It can miss exact identifiers and names</label><label><input type="radio" name="q-AIE.16-3" value="c" /> It cannot use embeddings</label><p class="quiz__why" hidden><strong>Why:</strong> semantic similarity is not exact matching; hybrid covers both cases better.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic, Contextual Retrieval</a> · <a href="https://docs.pinecone.io/guides/search/hybrid-search-overview">Pinecone, Hybrid search overview</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.15-vector-databases-postgres-first.html" rel="prev">← AIE.15</a><a href="AIE.17-reranking.html" rel="next">AIE.17 Reranking →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

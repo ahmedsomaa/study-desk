@@ -143,7 +143,7 @@ A lesson may use these without defining them again — link back instead. When a
 
 | Term | Defined in | One-line meaning |
 | --- | --- | --- |
-| imitation game | FND.01 | Turing's test: can an interrogator tell the machine from a person by typed questions |
+| imitation game | FND.01 | Turing's three-player guessing game; a machine takes one player's seat and the interrogator guesses from typed answers |
 | artificial intelligence | FND.01 | the 1955 Dartmouth proposal's name for the field |
 | child machine | FND.02 | Turing's idea: a simple program you teach instead of program |
 | perceptron | FND.02 | single-layer network that sorts into two groups and adjusts itself when wrong |

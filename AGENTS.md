@@ -34,6 +34,10 @@ Every lesson and every section inside it runs **Why → What → How**:
 - Analogies are welcome and expected. A good analogy is worth three definitions. Say where it breaks.
 - Second person ("you"), active voice, present tense.
 - Define a term the first time it appears. Then use it.
+- **Easy to read beats complete.** A lesson should feel simple and enjoyable on the first read: everyday words, one new idea at a time, a concrete case before the abstract claim. If a sentence needs a second read, rewrite it.
+- **Every quote gets a plain-words line.** Right after a quoted source line, say what it means in everyday words ("In plain words: …"). Never leave a historical or technical quote for the reader to decode.
+- **Quotation marks mean exact words.** A paraphrase never goes in quotes, and a cut quote keeps its meaning.
+- **Key terms match the body.** A key-term definition says what the lesson teaches, not a popular simplification the body later corrects.
 - No hype words: revolutionary, game-changing, seamless, effortless, unlock, supercharge, delve.
 - No emoji in prose. No "in today's fast-paced world". No closing summary paragraph that repeats the section.
 - Prefer a concrete example over an abstraction. Prefer a number with a source over an adjective.
@@ -129,6 +133,7 @@ Every lesson page follows `docs/lessons.md`. The parts that are easy to get wron
 - **Quiz.** Three questions, each a `fieldset.quiz__q[data-answer]`, with the reason in `p.quiz__why[hidden]`. The shared `site/lessons/app.js` scores it and stores best score plus attempts under `aistudy:quiz:<lessonId>`. Nothing is sent anywhere.
 - **Done.** One checkbox in `div.done[data-done]`. `app.js` writes it to the path key in the page's `data-path`, so the curriculum bar and the index table see the same tick.
 - **No build step.** Pages open from disk. `app.js` is plain browser JavaScript; do not add a framework or a bundler.
+- **One figure per step.** When an idea has steps or a before/after, draw one figure per step and put each right under the paragraph that explains it. Never stack them together under one explanation.
 - **Figures.** Greyscale wireframe by default: ink `#15171C`, body grey `#4A4F5A`, muted `#8A8F99`, fills `#F2F3EF`, on white. Colour only with a job: one accent to highlight (blue `#2A55E5` or orange `#F27A30`, not both), or green `#3A9A4A` / red `#B83F45` to show a diff, always with a `+`/`−` or a word. High-fidelity figures of a real interface use the full palette. No gradients, shadows, photos or dark mode. Every figure needs a `figcaption` and an accessible `aria-label` on the SVG.
 - **Do not edit `DESIGN.md`.** If a figure needs a style the palette does not cover, ask.
 
@@ -156,6 +161,7 @@ Rules for checks:
 - **Feedback in place.** A wrong answer says why it is wrong, in one line, and the reader tries again. A right answer says why it is right.
 - **Gate the next part.** The next section opens after the check is answered. *(segmenting)*
 - **Ask about relations, not only definitions:** how two ideas differ, what happens next, why it fails.
+- **Test reasoning, not trivia.** A check asks why or what follows, not which detail the source mentioned (ask "why would a poll not settle it?", not "what kind of study?").
 - Until `app.js` supports typed checks and the next-day review, lessons keep the current three-question quiz at the end, and the checks are written inline as questions with the answer in a `<details>`.
 
 Cut everything that does not serve the promise: no side stories, no decorative images. *(coherence)*
@@ -182,6 +188,7 @@ One page = one lesson = one `<article>`, and each step above is one `<section>` 
 - **Report honestly.** Say what changed, what was checked, and what was not. No "should work".
 - **Ask when the task is ambiguous in a way that changes the output.** A wrong guess costs more than a question.
 - **One claim, one check.** If the answer says "this is faster", it comes with the before and after.
+- **Conventional Commits.** Every commit message follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary`, e.g. `docs(fnd): simplify FND.01`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `chore`, `ci`. Update `CHANGELOG.md` in the same commit.
 
 ## Cost rules
 

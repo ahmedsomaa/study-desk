@@ -15,10 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Timeline stops for AIE lessons; timeline dots now read FND and AIE ticks.
 - A favicon on every page.
 - `CLAUDE.md`: which model to use for which job.
+- GitHub Actions workflow that deploys `site/` to GitHub Pages on every push to `main`.
 
 ### Changed
 
 - The FND and AGT cards no longer show a "written" count.
+- Links to `LICENSE`, `AGENTS.md` and `docs/` now point to GitHub, so they work on GitHub Pages.
 
 ### Fixed
 

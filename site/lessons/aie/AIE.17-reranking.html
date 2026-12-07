@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reranking — Study Desk</title>
+    <meta name="description" content="Reranking takes a cheap first-pass result set and scores it again with a slower model so the most relevant chunks reach the prompt." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.17" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.17-reranking.html" aria-current="page">AIE.17</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.17 · about 5 min · 3 checks</p><h1>Reranking</h1><p class="subtitle">After this you can explain why retrieval uses a cheap first pass and a careful second pass, and what reranking costs.</p><p class="lesson-meta">Before this: <a href="AIE.14-vector-search.html">AIE.14 Vector search</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>The first search returns candidates, not the final answer.</dd><dt>What</dt><dd>Reranking scores those candidates again for relevance to the query.</dd><dt>How</dt><dd>Retrieve many cheaply, rerank to pick the best few, then pass those to the model.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>reranking</dfn></dt><dd>A second pass that scores retrieved chunks by relevance to the query.</dd><dt><dfn>candidate set</dfn></dt><dd>The first batch of chunks returned by search before reranking.</dd><dt><dfn>relevance score</dfn></dt><dd>A number showing how well a chunk matches the query for the reranker.</dd><dt><a href="AIE.16-hybrid-search.html">hybrid search</a></dt><dd>from AIE.16</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.17-0" data-accept="top-k|k|closest|best" data-hint="Not yet. AIE.14: search returns the nearest k results."><fieldset><legend>From AIE.14: what is the small result set returned by search called in this course?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Top-k (the k best/nearest matches).</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: nearest is not always most useful</h2>
+          <p>Vector search gives you 20 chunks that are “near” the question. Some are truly useful. Some just share words or topic. If you stuff all 20 into the prompt, you waste context and may bury the right chunk.</p>
+          <p>Anthropic's Contextual Retrieval post describes reranking as a filtering step: do an initial retrieval to get top potentially relevant chunks, then pass them with the query through a reranking model, score by relevance, and select the top chunks for the prompt.</p>
+          <form class="check" data-check="AIE.17-1" data-accept="context|noise|wrong|irrelevant|cost|tokens" data-hint="Not yet. What happens when you put weak chunks in the prompt?"><fieldset><legend>Your turn. Why not pass all 20 first-pass chunks to the model?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Some may be irrelevant or noisy. Extra chunks cost tokens and can distract the model from the best evidence.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: a slower, sharper second look</h2>
+          <p>First-pass retrieval is cheap and fast. Reranking is slower but more careful: it looks at the query and each candidate together and gives a relevance score.</p>
+          <aside class="note"><p><strong>Analogy.</strong> A quick library scan gives you 20 books. Then you read the back covers and keep 5.</p><p>Where the analogy breaks: a reranker scores by a model, not human judgment, and it adds latency and cost.</p></aside>
+          <form class="check" data-check="AIE.17-2"><fieldset><legend>Your turn. Why rerank 20 candidates instead of reranking the whole document store?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Reranking is more expensive. You use cheap search to narrow the set, then spend the expensive scoring only on a small candidate set.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: retrieve wide, then narrow</h2>
+<pre><code class="language-ts">const candidates = await hybridSearch(query, 20); // cheap, broad
+const ranked = await reranker.rank({
+  query,
+  documents: candidates.map(c => c.text),
+  topN: 5,
+});
+const context = ranked.map(r => candidates[r.index].text);</code></pre>
+          <p>Anthropic's post notes the tradeoff: reranking more chunks can improve performance, but adds latency and cost. Test on your use case. Also keep the final set small enough that the model can use it.</p>
+          <form class="check" data-check="AIE.17-3" data-accept="latency|cost|slower|money|time" data-hint="Not yet. The second pass is smarter but not free."><fieldset><legend>Your turn. Name one cost of adding reranking.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Extra latency and/or money per query. Reranking is another model step.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Reranking cannot rescue a bad candidate set. If retrieval never found the right chunk, reranking only ranks the wrong ones better. Fix retrieval/chunking first.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick numbers for one feature: retrieve 20, rerank to 5. Then write when you would change them (short docs? strict latency? high-stakes answers?).</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> retrieve wide, rerank narrow, then answer from the best evidence.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. Reranking happens...</legend><label><input type="radio" name="q-AIE.17-1" value="a" /> After first-pass retrieval, before final prompt</label><label><input type="radio" name="q-AIE.17-1" value="b" /> Before you have any documents</label><label><input type="radio" name="q-AIE.17-1" value="c" /> Only during model training</label><p class="quiz__why" hidden><strong>Why:</strong> you retrieve candidates first, rerank them, then send top results as context.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. Why not rerank every chunk in the database?</legend><label><input type="radio" name="q-AIE.17-2" value="a" /> It is illegal</label><label><input type="radio" name="q-AIE.17-2" value="b" /> Rerankers cannot read text</label><label><input type="radio" name="q-AIE.17-2" value="c" /> It would be too slow and costly</label><p class="quiz__why" hidden><strong>Why:</strong> reranking is more expensive per candidate, so you apply it to a small candidate set.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. Reranking cannot fix...</legend><label><input type="radio" name="q-AIE.17-3" value="a" /> A result list that is too long</label><label><input type="radio" name="q-AIE.17-3" value="b" /> A candidate set that never contained the right chunk</label><label><input type="radio" name="q-AIE.17-3" value="c" /> Result ordering</label><p class="quiz__why" hidden><strong>Why:</strong> reranking only reorders/filters candidates it was given.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic, Contextual Retrieval</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.16-hybrid-search.html" rel="prev">← AIE.16</a><a href="AIE.18-citations-and-grounded-answers.html" rel="next">AIE.18 Citations and grounded answers →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

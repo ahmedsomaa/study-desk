@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent reviews agent — Study Desk</title>
+    <meta name="description" content="A second agent with fresh context reads the diff against a checklist. You read the diff and the findings, and you decide." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.09" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.09-agent-reviews-agent.html" aria-current="page">AGT.09</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.09 · about 5 min · 3 checks</p>
+          <h1>Agent reviews agent</h1>
+          <p class="subtitle">After this you can explain why a reviewer with fresh context catches what the writer missed, what a checklist adds, and why you still read both the diff and the findings.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.08-the-verify-step-you-cant-skip.html">AGT.08 The verify step you can't skip</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>The agent that wrote the code agrees with its own reasoning.</dd>
+            <dt>What</dt><dd>A second agent that never saw the conversation reads the diff, ideally against a checklist.</dd>
+            <dt>How</dt><dd>Run <code>/code-review</code> or a reviewer with your checklist, then judge each finding yourself.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>fresh context</dfn></dt><dd>A reviewer that starts without the writer's conversation, so it sees only the diff and the code.</dd>
+            <dt><dfn>finding</dfn></dt><dd>One problem a reviewer reports, tied to a place in the code.</dd>
+            <dt><dfn>evaluator-optimizer</dfn></dt><dd>Anthropic's name for a pattern where one model call writes and another evaluates and gives feedback, in a loop.</dd>
+            <dt><a href="AGT.08-the-verify-step-you-cant-skip.html">check</a></dt><dd>from AGT.08: something that comes back pass or fail.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.09-0">
+            <fieldset>
+              <legend>Your turn. From memory: name three kinds of check an agent can run to verify its work.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Any three of: a test file, a build's exit code, a linter, a script that diffs output against a fixture, a browser screenshot next to the mockup.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the writer agrees with itself</h2>
+          <p>An agent that wrote a change carries the reasons for it in its context. When you ask it to review its own work, it reads the code through those same reasons. A wrong assumption looks right twice.</p>
+          <p>The Claude Code docs separate two ideas. Handing the same task to a subagent “doesn't make the answer any better.” But “a fresh reviewer does help, because it hasn't seen your reasoning, which is a different thing from delegating.”</p>
+          <form class="check" data-check="AGT.09-1" data-accept="reasoning|same context|own reasoning|seen|bias|biased|assumptions|same session" data-hint="Not yet. What does that session already have in its context that a stranger would not?">
+            <fieldset>
+              <legend>Your turn. You ask the same session that wrote the code: “check your work”. What is the weak point of that review?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The reviewer has the writer's reasoning in its context, so it tends to judge the code by the same assumptions. The docs say a fresh reviewer helps “because it hasn't seen your reasoning”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a second reader with a list</h2>
+          <p>Agent reviews agent means a second agent, with fresh context, reads the diff and reports findings. Anthropic's “Building effective agents” calls the general shape <em>evaluator-optimizer</em>: “one LLM call generates a response while another provides evaluation and feedback in a loop.”</p>
+          <p>It says the pattern is “particularly effective when we have clear evaluation criteria”. A checklist is how you write those criteria down.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> You never proofread your own essay well, because you read what you meant to write. A friend reads what is on the page.</p>
+            <p>Where the analogy breaks: the friend is a different mind. A reviewer agent can share the writer's blind spots, and the docs warn it “may miss bugs”. So you still read the diff yourself.</p>
+          </aside>
+          <form class="check" data-check="AGT.09-2">
+            <fieldset>
+              <legend>Your turn. In your own words: what does a checklist give the reviewer that “find problems” does not?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Clear criteria. Anthropic says the evaluate-and-feedback pattern works best “when we have clear evaluation criteria”. Without them, the docs warn, “a reviewer that's asked to find problems will always find something.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: run a reviewer, then review the review</h2>
+          <p><strong>1. Pick a reviewer.</strong> Three options from the docs:</p>
+          <ul>
+            <li><code>/code-review</code> in your session. In a terminal it “runs as a background subagent with its own context window” and looks for correctness bugs in your branch's changes. Add a target, like a PR number or a path, to review something else.</li>
+            <li>A reviewer prompt you write, against your spec.</li>
+            <li>A second session. One writes, another reviews the file “without having watched it being written”, and you carry the findings back.</li>
+          </ul>
+          <p><strong>2. Give it the checklist.</strong> The docs' example:</p>
+          <pre><code class="language-text">use a subagent to review the rate limiter diff against SPEC.md,
+check every requirement is implemented and the listed edge cases
+have tests, report gaps that affect correctness and skip style</code></pre>
+          <p>Keep “skip style”. The docs explain why: a reviewer asked to find problems will always find something.</p>
+          <p><strong>3. Read both.</strong> Read the diff, then each finding, and mark it keep or drop with a reason. Anthropic's article says that even when code passes tests, “human review remains crucial for ensuring solutions align with broader system requirements.”</p>
+          <p>On GitHub, the managed Code Review service runs the same idea at scale: several agents find, a verification step filters false positives, findings are ranked by severity and posted inline. By itself, a review “doesn't approve or block the pull request.” Custom reviewer subagents are AGT.15.</p>
+          <form class="check" data-check="AGT.09-3" data-accept="drop|ignore|skip|reject|discard|leave|nothing|dismiss" data-hint="Not yet. Your checklist already answered this.">
+            <fieldset>
+              <legend>Your turn. Your reviewer returns 12 findings. Nine are about variable names, and your checklist said “skip style”. What do you do with those nine?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Drop them. The docs: if you fix every finding, “you end up with extra abstraction layers and tests for cases that can't happen.” You keep the three that match the checklist, after checking each one in the code.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> “A review with no findings doesn't mean your code is error-free or secure.” The managed Code Review reads the diff and surrounding code “without building or running your code”, so it is not a check from <a href="AGT.08-the-verify-step-you-cant-skip.html">AGT.08</a>. Run the check too.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Make a small change on a branch. Run <code>/code-review</code>. Then open a second session and give it your own three-line checklist for the same diff. Put the two lists side by side and mark every finding keep or drop, with one reason each.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> A reviewer that never saw the writing conversation, given a checklist, catches what the writer can't; you still decide which findings are real.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Why does a fresh reviewer help when delegating the same task to a subagent does not?</legend>
+            <label><input type="radio" name="q-AGT.09-1" value="a" /> The reviewer uses a bigger model</label>
+            <label><input type="radio" name="q-AGT.09-1" value="b" /> The reviewer has not seen the writer's reasoning</label>
+            <label><input type="radio" name="q-AGT.09-1" value="c" /> The reviewer runs the code</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs: a fresh reviewer helps “because it hasn't seen your reasoning”. It does not need a bigger model, and Code Review does not run your code.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. When does Anthropic say the evaluator-optimizer pattern works best?</legend>
+            <label><input type="radio" name="q-AGT.09-2" value="a" /> When there are clear evaluation criteria</label>
+            <label><input type="radio" name="q-AGT.09-2" value="b" /> When the task has no right answer</label>
+            <label><input type="radio" name="q-AGT.09-2" value="c" /> When there is no human involved</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “particularly effective when we have clear evaluation criteria”. A checklist is those criteria.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. The review comes back with zero findings. What does that tell you?</legend>
+            <label><input type="radio" name="q-AGT.09-3" value="a" /> The code is correct and secure</label>
+            <label><input type="radio" name="q-AGT.09-3" value="b" /> The code passed its tests</label>
+            <label><input type="radio" name="q-AGT.09-3" value="c" /> Only that this reviewer found nothing; you still read the diff and run the check</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs: “A review with no findings doesn't mean your code is error-free or secure.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a> ·
+            <a href="https://code.claude.com/docs/en/code-review-local.md">Claude Code docs, Review locally with /code-review</a> ·
+            <a href="https://code.claude.com/docs/en/code-review.md">Claude Code docs, Code Review</a> ·
+            <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents (2024)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.08-the-verify-step-you-cant-skip.html" rel="prev">← AGT.08 The verify step you can't skip</a>
+            <a href="AGT.10-the-pr-step.html" rel="next">AGT.10 The PR step →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

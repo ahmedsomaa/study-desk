@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The second-opinion pass — Study Desk</title>
+    <meta name="description" content="A cheaper agent reviews the strong agent's diff, and the reverse. Read the disagreements yourself." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.34" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.34-the-second-opinion-pass.html" aria-current="page">AGT.34</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.34 · about 5 min · 3 checks</p>
+          <h1>The second-opinion pass</h1>
+          <p class="subtitle">After this you can run a cheap second reviewer over a strong agent's diff, and the reverse, and explain why you read the disagreements first.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.09-agent-reviews-agent.html">AGT.09 Agent reviews agent</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A fresh reviewer helps, but a review on your strongest model spends the same plan as the writing.</dd>
+            <dt>What</dt><dd>A cheaper reader, ideally a different tool, reviews the diff against the same checklist.</dd>
+            <dt>How</dt><dd>Run a Sonnet reviewer subagent or a free tool, put the two sets of findings side by side, and check the disagreements.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>second-opinion pass</dfn></dt><dd>A review of a finished diff by a different, cheaper reader that never saw it being written.</dd>
+            <dt><dfn>cross-review</dfn></dt><dd>Each agent reviews the other's work: the cheap one checks the strong one's diff, and the strong one checks the cheap one's.</dd>
+            <dt><a href="AGT.09-agent-reviews-agent.html">fresh-context reviewer</a></dt><dd>from AGT.09: a reviewer that has not seen the writer's reasoning.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.34-0" data-accept="reasoning|not seen|hasn t seen|never saw|fresh|context|assumptions" data-hint="Not yet. What does the writer have in its context that a stranger does not?">
+            <fieldset>
+              <legend>Your turn. From memory: why does a fresh reviewer catch what the writing session misses?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It has not seen the writer's reasoning, so a wrong assumption does not look right to it. The docs: “A fresh reviewer does help, because it hasn't seen your reasoning.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a review costs as much as the model doing it</h2>
+          <p>AGT.09 showed that a second reader catches what the writer can't. That reader is not free. The best-practices page says subagents are “great for parallel work, keeping noisy output out of your way, and independent review, but each of those costs extra tokens.” The cost docs add: “The subagent's own requests still draw on your usage.”</p>
+          <p>If your session runs on Opus and the reviewer has no <code>model</code> field, the review also runs on Opus (<a href="AGT.32-model-tiers.html">AGT.32</a>). On a Pro plan, that review comes out of the same five-hour window as the writing (<a href="AGT.33-plan-the-message-budget.html">AGT.33</a>).</p>
+          <form class="check" data-check="AGT.34-1" data-accept="drain|drains|faster|runs out|less|uses more|more usage|limit|budget" data-hint="Not yet. Where do a subagent's requests draw their usage from?">
+            <fieldset>
+              <legend>Your turn. On Pro, you run an Opus reviewer subagent after every small edit. Predict what happens to your session limit.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It drains faster. Every review is a full set of extra requests on the strongest model, drawn from the same plan. Review the finished diff once, on a cheaper reader.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a different reader, the same checklist</h2>
+          <p>A second-opinion pass gives the finished diff to a cheaper reader. The reader can be inside Claude Code, a subagent on Sonnet. Or it can be outside your plan: Codex or opencode on a free plan (<a href="AGT.21-codex-what-it-is-and-where.html">AGT.21</a>, <a href="AGT.18-opencode-what-it-is.html">AGT.18</a>).</p>
+          <p>Cross-review runs it both ways. When the strong model wrote the code, the cheap one reviews. When a cheap model wrote it, the strong one reviews. Either way the writer is not its own reviewer.</p>
+          <p>Then you compare. Findings both readers report are likely real. Findings only one reports are the ones you read yourself. This is a working rule for this course, not a measured result from the docs.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Two proofreaders read the same page. Where both mark a line, you fix it. Where one marks it and the other doesn't, you read that line yourself.</p>
+            <p>Where the analogy breaks: two proofreaders trained in different schools miss different things. Two models can share a blind spot, so “both missed it” proves nothing. Your tests still decide (<a href="AGT.08-the-verify-step-you-cant-skip.html">AGT.08</a>).</p>
+          </aside>
+          <form class="check" data-check="AGT.34-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why read a disagreement before an agreement?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>An agreement is probably right or probably noise you have already filtered. A disagreement means one reader saw something the other did not. That is the spot where your own reading changes the outcome.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one diff, two readers</h2>
+          <p><strong>1. A cheaper reviewer in Claude Code.</strong> The best-practices page gives a read-only reviewer. Add a <code>model</code> line so it does not inherit Opus. Save it as <code>.claude/agents/reviewer.md</code>:</p>
+          <pre><code class="language-markdown">---
+name: reviewer
+description: Reviews changed files against the spec they were built from. Use after implementing a feature, before opening the PR.
+tools: Read, Grep, Glob
+model: sonnet
+---
+You're reviewing code you didn't write. Compare the changed files against the spec you're given,
+check that every requirement is implemented and the listed edge cases have tests,
+and report only the gaps that affect correctness. Skip style.</code></pre>
+          <p>With <code>tools: Read, Grep, Glob</code> it “can't edit anything, and that limit is enforced by Claude Code rather than requested in a prompt.”</p>
+          <p><strong>2. A reader outside the plan.</strong> In the Codex CLI, the <code>/review</code> command will “review any changes and find issues”. In opencode, <code>opencode run</code> sends one prompt without opening the interface:</p>
+          <pre><code class="language-bash">opencode run "Review the uncommitted diff against SPEC.md. Report only gaps that affect correctness. Skip style."</code></pre>
+          <p><strong>3. Compare.</strong> Two columns, one per reader. Mark each finding <em>both</em>, <em>only A</em> or <em>only B</em>. Fix the “both” ones after a look. Open the code for each “only” one and decide keep or drop, with a reason.</p>
+          <form class="check" data-check="AGT.34-3" data-accept="read|check|look|test|verify|myself|reproduce|open the code" data-hint="Not yet. This is a disagreement. Who decides?">
+            <fieldset>
+              <legend>Your turn. Codex flags a missing null check in your diff. The Sonnet reviewer did not. What do you do next?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Read that code yourself, and if the gap is real, write a test that fails without the check. You do not fix it just because one tool said so, and you do not drop it just because the other stayed quiet.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Two reviewers can mean twice the noise. The docs warn that “a reviewer that's asked to find problems will always find <em>something</em>”, so both readers get the same “skip style” checklist. A free tool also has its own limits and its own data terms; read them before you send it your code (<a href="AGT.20-opencode-with-free-and-cheap-models.html">AGT.20</a>).</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Take one finished diff. Run the <code>reviewer</code> subagent on it, and run Codex <code>/review</code> or <code>opencode run</code> on the same diff. Put both lists in a two-column table and mark each finding both, only A or only B. Decide every “only” finding by reading the code.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> let a cheaper, different reader review the strong agent's diff with the same checklist, and spend your own attention on where the two readers disagree.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Your session runs on Opus. Why add <code>model: sonnet</code> to the reviewer file?</legend>
+            <label><input type="radio" name="q-AGT.34-1" value="a" /> Sonnet is the only model that can review code</label>
+            <label><input type="radio" name="q-AGT.34-1" value="b" /> Without it the reviewer inherits Opus and spends more of your plan</label>
+            <label><input type="radio" name="q-AGT.34-1" value="c" /> It gives the reviewer write access</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> A subagent runs on the parent's model unless its file sets one, and its requests draw on your usage.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. What makes the reviewer unable to edit files?</legend>
+            <label><input type="radio" name="q-AGT.34-2" value="a" /> Its <code>tools</code> line lists only Read, Grep and Glob</label>
+            <label><input type="radio" name="q-AGT.34-2" value="b" /> The words “skip style” in its prompt</label>
+            <label><input type="radio" name="q-AGT.34-2" value="c" /> Running it on a cheaper model</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The tool list is enforced by Claude Code, not requested in the prompt.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. Both reviewers found nothing. What does that prove?</legend>
+            <label><input type="radio" name="q-AGT.34-3" value="a" /> The diff has no bugs</label>
+            <label><input type="radio" name="q-AGT.34-3" value="b" /> The cheaper reviewer was enough</label>
+            <label><input type="radio" name="q-AGT.34-3" value="c" /> Nothing on its own; two models can share a blind spot, so tests still decide</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Agreement is a signal, not proof. The verify step from AGT.08 still runs.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices</a> ·
+            <a href="https://code.claude.com/docs/en/sub-agents.md">Claude Code docs, Create custom subagents</a> ·
+            <a href="https://code.claude.com/docs/en/costs.md">Claude Code docs, Manage costs effectively</a> ·
+            <a href="https://learn.chatgpt.com/codex/cli">Codex CLI</a> ·
+            <a href="https://opencode.ai/docs/cli">opencode docs, CLI</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.33-plan-the-message-budget.html" rel="prev">← AGT.33 Plan the message budget</a>
+            <a href="AGT.35-cheap-context.html" rel="next">AGT.35 Cheap context →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

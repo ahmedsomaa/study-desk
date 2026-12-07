@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>When not to use an agent — Study Desk</title>
+    <meta name="description" content="Four signs that a task is faster, cheaper or safer by hand: an unclear problem, high risk, a tiny task, and no way to verify." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.43" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.43-when-not-to-use-an-agent.html" aria-current="page">AGT.43</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.43 · about 5 min · 3 checks</p>
+          <h1>When not to use an agent</h1>
+          <p class="subtitle">After this you can look at a task before you start it and name which of four signs says “do this by hand”: an unclear problem, high risk, a tiny task, or no way to verify.</p>
+          <p class="lesson-meta">Before this: <a href="../../curriculum/agt-agentic-workflow.html#AGT.42">AGT.42 Debugging an agent</a>. It extends the “faster by hand” sign from <a href="AGT.11-when-to-stop-the-agent.html">AGT.11 When to stop the agent</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>An agent costs time and money, and its errors compound, so some tasks come out worse with one.</dd>
+            <dt>What</dt><dd>Four signs, checked before you start, say the task is faster, cheaper or safer by hand.</dd>
+            <dt>How</dt><dd>Ask four questions about the task; one “no” means you do it yourself, or fix the gap first.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>check</dfn></dt><dd>Something the agent can run that comes back pass or fail: a test, a build's exit code, a linter.</dd>
+            <dt><dfn>irreversible step</dfn></dt><dd>An action you can't take back, such as a merge or a deploy.</dd>
+            <dt><a href="AGT.11-when-to-stop-the-agent.html">drift</a></dt><dd>from AGT.11: the agent heading somewhere you didn't intend.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.43-0" data-accept="clear|/clear|start over|new session" data-hint="Not yet. What does AGT.11 say to run after two failed corrections?">
+            <fieldset>
+              <legend>Your turn. From memory: you have corrected the same mistake twice and it is still wrong. Which command do you run instead of a third correction?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>/clear</code>, then one better prompt that folds in what you learned. A third correction mostly adds to a conversation full of failed attempts.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: an agent is not free</h2>
+          <p>Anthropic's “Building effective agents” is plain about the trade. Agentic systems “often trade latency and cost for better task performance”, and “The autonomous nature of agents means higher costs, and the potential for compounding errors.” Its advice is to find “the simplest solution possible”, which “might mean not building agentic systems at all.”</p>
+          <p>Developers feel this too. In the 2025 Stack Overflow Developer Survey, “More developers actively distrust the accuracy of AI tools (46%) than trust it (33%)”. The biggest single frustration, at 66%, is “AI solutions that are almost right, but not quite”.</p>
+          <form class="check" data-check="AGT.43-1">
+            <fieldset>
+              <legend>Your turn. A task has no test, and the agent's answer will be “almost right”. Predict who finds the part that is wrong, and when.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>You do, whenever you happen to notice. The Claude Code docs: without a check, “that makes you the test suite, and every mistake sits there until you happen to notice it.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: four signs to do it by hand</h2>
+          <p>Four signs, any one of them, say the task is faster, cheaper or safer by hand, unless you fix the gap first.</p>
+          <ul>
+            <li><strong>Unclear problem.</strong> You can't say what “done” looks like. The docs' first question for any run is “Does it know what done looks like?” If you can't write it down, the agent can't either.</li>
+            <li><strong>High risk.</strong> The task ends in something you can't take back. The docs keep “a person approving the merge, the deploy, or anything else you can't take back.” Anthropic says agents suit “trusted environments” and recommends testing “in sandboxed environments, along with the appropriate guardrails.”</li>
+            <li><strong>Tiny task.</strong> You already know the exact edit. The docs name this failure: the result was right, “but it took more time, tokens, or permission prompts than the task was worth.”</li>
+            <li><strong>No way to verify.</strong> Nothing comes back pass or fail. Anthropic's case for coding agents rests on the opposite: “Code solutions are verifiable through automated tests”.</li>
+          </ul>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A moving van. It is the right tool for a flat full of furniture. You don't book one to carry a chair across the room.</p>
+            <p>Where the analogy breaks: a van never changes what it carries. An agent can edit the task itself, so an unclear task doesn't just go slowly; it turns into a different task.</p>
+          </aside>
+          <form class="check" data-check="AGT.43-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why is “no way to verify” worse for an agent run than for a run where you type the code yourself?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>When you type it, you know each line and why it is there. The agent stops when the work <em>looks</em> done; without a check it can't close the loop itself, so every line it wrote waits for you to read it, and “almost right” slips through.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four questions before you start</h2>
+          <p>Each “no” means: do it by hand, or fix the gap first.</p>
+          <pre><code class="language-text">1. Can I say what done looks like?      no → explore by hand, or write the spec first
+2. Can I take every step back?          no → I do the step I can't undo
+3. Is it more than an edit I can see?   no → type it myself
+4. Does something come back pass/fail?  no → write the test first, or do it by hand</code></pre>
+          <p>A worked case. Three tasks land on your desk.</p>
+          <ul>
+            <li><em>Rename one misspelled variable in one file.</em> Question 3 says no. Type it.</li>
+            <li><em>Run tonight's database migration on production.</em> Question 2 says no. The agent can draft it; the production run is yours.</li>
+            <li><em>Make the dashboard “feel faster”.</em> Questions 1 and 4 say no. Measure first; with a number and a target, the task has a check.</li>
+          </ul>
+          <p>The four questions are my own wording, built from the docs' checklist for unattended runs.</p>
+          <form class="check" data-check="AGT.43-3" data-accept="2|two|risk|high risk|take back|irreversible|can t undo" data-hint="Not yet. What happens when the email goes out wrong?">
+            <fieldset>
+              <legend>Your turn. A task: send a launch email to every user on the mailing list. Which of the four questions says no? (give its number or its name)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Question 2, high risk. A sent email can't be taken back. An agent can draft the email and the recipient query; a person presses send.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> An open-ended task is not the same as an unclear one. Anthropic says agents fit “open-ended problems where it's difficult or impossible to predict the required number of steps”. If you can say what done looks like, many steps are fine. And when you are only exploring, the docs say a vague prompt “is completely fine”; you just correct more as you go.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Take the last five tasks you gave an agent. Run each through the four questions. Mark which ones had a “no”, and whether that run went badly. Then take one “no” and write the missing piece: the definition of done, or the test.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Before you start a run, ask whether done is clear, every step is undoable, the task is bigger than one edit, and something checks it; one “no” means your hands, or fix it first.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. What does Anthropic say agentic systems often trade for better task performance?</legend>
+            <label><input type="radio" name="q-AGT.43-1" value="a" /> Accuracy and safety</label>
+            <label><input type="radio" name="q-AGT.43-1" value="b" /> Nothing; they are strictly better</label>
+            <label><input type="radio" name="q-AGT.43-1" value="c" /> Latency and cost</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Agentic systems often trade latency and cost for better task performance”. That is why a tiny task loses.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. You want an agent on a task with no test. What is the better move than doing it by hand?</legend>
+            <label><input type="radio" name="q-AGT.43-2" value="a" /> Write a check that comes back pass or fail, then hand it over</label>
+            <label><input type="radio" name="q-AGT.43-2" value="b" /> Tell the agent to be careful</label>
+            <label><input type="radio" name="q-AGT.43-2" value="c" /> Let it run longer</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> With a pass-or-fail check the agent can close the loop itself. Without one, you are the test suite.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Which task fits an agent, by Anthropic's description?</legend>
+            <label><input type="radio" name="q-AGT.43-3" value="a" /> A one-line fix you can already see</label>
+            <label><input type="radio" name="q-AGT.43-3" value="b" /> An open-ended task with a clear done and tests to check it</label>
+            <label><input type="radio" name="q-AGT.43-3" value="c" /> A production deploy nobody reviews</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Agents fit “open-ended problems” in trusted environments, and coding work is “verifiable through automated tests”.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents (2024)</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a> ·
+            <a href="https://survey.stackoverflow.co/2025/ai">Stack Overflow Developer Survey 2025, AI</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="../../curriculum/agt-agentic-workflow.html#AGT.42" rel="prev">← AGT.42 Debugging an agent</a>
+            <a href="AGT.44-one-real-task-a-month.html" rel="next">AGT.44 One real task a month →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

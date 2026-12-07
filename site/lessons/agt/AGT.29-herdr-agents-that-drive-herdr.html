@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>herdr: agents that drive herdr — Study Desk</title>
+    <meta name="description" content="How one agent opens a pane, starts a helper agent, gives it work and waits for it through the herdr CLI and socket API." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.29" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.29-herdr-agents-that-drive-herdr.html" aria-current="page">AGT.29</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.29 · about 6 min · 3 checks</p>
+          <h1>herdr: agents that drive herdr</h1>
+          <p class="subtitle">After this you can explain how one agent starts a helper in a herdr pane, gives it work, and waits for it without checking the screen over and over.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.24-master-and-subagents.html">AGT.24 Master and subagents</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A master agent that hands work to a helper needs to know when the helper is finished or stuck.</dd>
+            <dt>What</dt><dd>herdr exposes its panes and agents through a CLI and a socket API, and the server tracks each agent's state.</dd>
+            <dt>How</dt><dd>Split a pane, <code>agent start</code>, <code>agent prompt --wait</code>, then <code>agent read</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>socket API</dfn></dt><dd>Newline-delimited JSON requests sent to a local socket, by default <code>~/.config/herdr/herdr.sock</code>.</dd>
+            <dt><dfn>CLI wrapper</dfn></dt><dd>A <code>herdr …</code> command that makes a socket request for you and prints the JSON result.</dd>
+            <dt><dfn>agent state</dfn></dt><dd>What herdr says an agent is doing: working, blocked, done, idle or unknown.</dd>
+            <dt><a href="AGT.24-master-and-subagents.html">master and subagents</a></dt><dd>from AGT.24</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.29-0" data-accept="prefix q|ctrl b q|ctrl b then q" data-hint="Not yet. It is the prefix, then one letter. Which letter leaves everything running?">
+            <fieldset>
+              <legend>From AGT.28: which key detaches the herdr client and leaves every pane running?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>prefix+q</code>: <code>ctrl+b</code>, release, then <code>q</code>.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a master that can't see its helpers</h2>
+          <p>In AGT.24 a master agent splits work across helpers. In herdr each helper sits in its own pane. The master now has a problem: how does it know a helper is done, or waiting for an approval?</p>
+          <p>Reading the helper's screen every few seconds works, but it costs turns and fills context with text that mostly says “still working”. The README describes a better way: agents “can spawn panes, prompt each other, and wait until another agent is genuinely blocked.”</p>
+          <form class="check" data-check="AGT.29-1" data-accept="never|forever|indefinitely|doesn t|does not|it doesn t|it does not" data-hint="Not yet. Is blocked the same state as done? And how long does a wait last with no timeout?">
+            <fieldset>
+              <legend>Your turn. The master runs <code>herdr agent wait reviewer --until done</code> with no timeout. The reviewer stops on an approval question. When does the wait return?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It doesn't. The reviewer is blocked, not done, and the docs say wait commands “have no default timeout and can wait indefinitely.” Wait for <code>--until done --until blocked</code>, or set <code>--timeout</code>.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: panes and agents are different targets</h2>
+          <p>The agent automation docs name three primitives. Layout makes workspaces, tabs and panes. A pane is a raw terminal: run commands, send input, read output. An agent is “the recognized process currently running inside a pane.”</p>
+          <p>Pane commands don't care what runs in the terminal. Agent commands know whether the agent is working, blocked, done, idle or unknown. And the wait lives in the server: <code>agent.wait</code> is “server-owned and event-driven”, so the caller doesn't poll.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A pane is a desk. An agent is the person sitting at it. Pane commands type on the desk's keyboard, whoever is there. Agent commands talk to the person, and a receptionist (the server) tells you the moment they finish or raise a hand.</p>
+            <p>Where the analogy breaks: the person's name is only a label for whoever sits there now. The docs say an agent name “is cleared when that agent exits, is released, or is replaced”; it does not rename the pane.</p>
+          </aside>
+          <form class="check" data-check="AGT.29-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why wait on a coding agent with <code>agent wait</code> instead of <code>pane wait-output</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>pane wait-output</code> only searches the screen text and “does not interpret agent lifecycle”. <code>agent wait</code> knows the agent's state, so it can tell working from blocked from done.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: start, prompt, wait, read</h2>
+          <p>This recipe is from the agent automation docs. Run it from a shell inside a herdr pane, so <code>--current</code> knows which pane is “here”.</p>
+          <pre><code class="language-bash">split=$(herdr pane split --current --direction right --no-focus)
+review_pane=$(printf '%s\n' "$split" | jq -r '.result.pane.pane_id')
+herdr agent start reviewer --kind codex --pane "$review_pane" -- -m gpt-5.4
+herdr agent prompt reviewer "Review the current diff" --wait --timeout 120000
+herdr agent read reviewer --source recent-unwrapped --lines 120</code></pre>
+          <ol>
+            <li><strong>Split.</strong> Creation commands print JSON. Take the new pane ID from <code>.result.pane.pane_id</code> instead of guessing it.</li>
+            <li><strong>Start.</strong> <code>agent start</code> needs an existing shell pane at its prompt. It returns once herdr sees the agent ready. Arguments after <code>--</code> go to the agent unchanged.</li>
+            <li><strong>Prompt and wait.</strong> <code>--wait</code> submits and waits in one step. By default it settles on idle, done or blocked. <code>--timeout</code> is in milliseconds.</li>
+            <li><strong>Read.</strong> <code>agent read</code> prints the agent's recent output as plain text.</li>
+          </ol>
+          <p>Under every command is one JSON line, for example <code>{"id":"req_1","method":"ping","params":{}}</code>. The socket docs say to prefer the CLI “unless you need request/response control or long-lived subscriptions.”</p>
+          <form class="check" data-check="AGT.29-3" data-accept="pane wait output|wait output" data-hint="Not yet. A test runner is not a coding agent. Which wait searches a pane's text?">
+            <fieldset>
+              <legend>Your turn. Pane <code>w1:p3</code> runs <code>just test --watch</code>. You want to wait until it prints “passed” or “failed”. Which herdr command?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>herdr pane wait-output w1:p3 --regex "passed|failed" --timeout 120000</code>. It is an ordinary process, so a pane command fits; <code>agent wait</code> is for recognized agents.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A timeout “does not prove that no input was sent”; read the agent before you retry, or it may get the same prompt twice. IDs and names belong to one server. And this is the herdr TUI: the desktop app shows a different command, <code>hc</code>, for the same idea, as in <code>hc run --bg codex …</code>. Check its own docs before you mix them.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>In a herdr pane, run the recipe with an agent you have installed (change <code>--kind</code> and the arguments after <code>--</code>; the agent automation docs list the supported kinds, <code>claude</code> among them). Give it a small job, such as “list the files in this folder”. Then, in a third pane, start <code>sleep 20; echo finished</code> and wait for it with <code>pane wait-output</code>. Write one line on when you would use each wait.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Pane commands drive a terminal; agent commands drive the agent in it, and <code>agent wait</code> lets the herdr server do the watching.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. What does <code>herdr agent start</code> need before it runs?</legend>
+            <label><input type="radio" name="q-AGT.29-1" value="a" /> An existing shell pane, sitting at its prompt.</label>
+            <label><input type="radio" name="q-AGT.29-1" value="b" /> Nothing; it creates a new pane itself.</label>
+            <label><input type="radio" name="q-AGT.29-1" value="c" /> A new workspace.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs say <code>agent start</code> “requires an existing shell pane and never creates, splits, or moves layout.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. You run <code>herdr agent prompt reviewer "…"</code> while the reviewer is blocked on a question. What happens?</legend>
+            <label><input type="radio" name="q-AGT.29-2" value="a" /> The prompt answers the question.</label>
+            <label><input type="radio" name="q-AGT.29-2" value="b" /> The prompt is queued until the agent is idle.</label>
+            <label><input type="radio" name="q-AGT.29-2" value="c" /> herdr returns <code>agent_blocked</code> and sends nothing.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> A blocked agent gets no prompt. Read the dialog and answer it on purpose with <code>agent send-keys</code>.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. When is the raw socket API a better choice than the CLI wrappers?</legend>
+            <label><input type="radio" name="q-AGT.29-3" value="a" /> Always; it is faster.</label>
+            <label><input type="radio" name="q-AGT.29-3" value="b" /> When you need request/response control or a long-lived event subscription.</label>
+            <label><input type="radio" name="q-AGT.29-3" value="c" /> When the agent runs on Windows.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> That is the docs' advice. On Windows the socket is a named pipe, which is a reason to prefer the CLI, not the socket.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://github.com/herdrdev/herdr">herdr README</a> ·
+            <a href="https://herdr.dev/tui/docs/agent-automation/">herdr docs, Agent automation</a> ·
+            <a href="https://herdr.dev/tui/docs/socket-api/">herdr docs, Socket API</a> ·
+            <a href="https://herdr.dev/tui/docs/cli-reference/">herdr docs, CLI reference</a> ·
+            <a href="https://herdr.dev/">herdr.dev (desktop app)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.28-herdr-detach-reattach-restore.html" rel="prev">← AGT.28</a>
+            <a href="AGT.30-herdr-config-keys-and-themes.html" rel="next">AGT.30 herdr: config, keys and themes →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

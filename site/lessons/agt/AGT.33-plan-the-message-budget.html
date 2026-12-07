@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plan the message budget — Study Desk</title>
+    <meta name="description" content="How Pro plan usage limits work in Claude Code, how to budget messages per task, and when to stop." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.33" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.33-plan-the-message-budget.html" aria-current="page">AGT.33</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.33 · about 5 min · 3 checks</p>
+          <h1>Plan the message budget</h1>
+          <p class="subtitle">After this you can explain the two usage windows on a Pro plan, give a task a message budget before you start, and say when to stop spending.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.32-model-tiers.html">AGT.32 Model tiers</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Running out of plan usage halfway through a task leaves the work half done.</dd>
+            <dt>What</dt><dd>A Pro plan has a five-hour session limit and a weekly limit, shared by every Claude surface.</dd>
+            <dt>How</dt><dd>Check where you are, give each task a budget, spend less per message, and stop by rule.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>session limit</dfn></dt><dd>How much you can use Claude in a five-hour period that starts with your first message.</dd>
+            <dt><dfn>weekly limit</dfn></dt><dd>A second cap that resets at a fixed time each week assigned to your account.</dd>
+            <dt><dfn>usage credits</dfn></dt><dd>Paid usage you can turn on to keep working past your plan's limit.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.33-0" data-accept="plan|planning|plan mode" data-hint="Not yet. opusplan uses two models. When does it use Opus?">
+            <fieldset>
+              <legend>Your turn. From memory: with the <code>opusplan</code> alias, in which mode does Opus run?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Plan mode. It uses Opus to plan, then switches to Sonnet for execution (AGT.32).</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the limit arrives mid-task</h2>
+          <p>The Help Center calls a usage limit your “conversation budget”: it decides “how long you can work with Claude Code, before needing to wait for your limit to reset.”</p>
+          <p>When you hit it in the middle of a reply, Claude Code may keep working briefly to finish the step in progress, and you see “Usage limit reached · wrapping up”. On Pro, that small allowance applies “up to once per weekly usage period.” After that, a half-done refactor waits for the reset.</p>
+          <p>The budget is also shared. “Your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit.”</p>
+          <form class="check" data-check="AGT.33-1" data-accept="less|lower|smaller|shared|same limit|counts|eats|uses|drains" data-hint="Not yet. Do chat and Claude Code draw from separate budgets?">
+            <fieldset>
+              <legend>Your turn. You spend the morning in long claude.ai chats on your Pro plan. Predict what that does to your Claude Code work in the afternoon.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It leaves less for Claude Code. Both draw on the same limits, so the chat counts against the same session and weekly windows.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: two windows, and messages that are not equal</h2>
+          <p>Paid plans have “a session limit that resets every five hours, and weekly limits that reset once every week.” The five-hour period starts when you send your first message. The weekly reset is a fixed day and time for your account.</p>
+          <p>The Help Center gives no fixed number of messages. It says the number “will vary based on your Claude plan”, and lists what moves it: message length, file size, conversation length, tool use, model choice, effort level and multi-step tasks such as running code. It also says: “We may adjust usage limits at our discretion.” Plans change, so read your own bars, not a number from a blog.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A phone data plan with a daily cap and a monthly cap. You watch both, and a heavy morning leaves less for the evening.</p>
+            <p>Where the analogy breaks: a megabyte is always a megabyte. A message is not a fixed size. In a long session, the cost docs say, “a one-line question in a session that has been open all day still draws usage for the whole conversation.”</p>
+          </aside>
+          <form class="check" data-check="AGT.33-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why is “messages per task” only a rough unit for your budget?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Each message re-sends the whole conversation, so the same short prompt costs more late in a long session. Model, effort, files and tools change the cost too. Messages are a unit you can count, not a unit of usage.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: budget messages the way you budget hours</h2>
+          <ol>
+            <li><strong>Check where you are.</strong> On claude.ai, <a href="https://claude.ai/settings/usage">Settings › Usage</a> shows bars for the current session and the weekly limit, with reset times. Inside Claude Code, <code>/usage</code> shows plan usage bars too.</li>
+            <li><strong>Give the task a budget before you start.</strong> Pick it yourself, the way you would estimate hours. For example: plan 3 messages, build 5, verify 2. These numbers are yours to choose; Anthropic publishes none.</li>
+            <li><strong>Spend less per message.</strong> The Help Center's advice: combine related questions into one message and be specific. The cost docs add: run <code>/clear</code> between unrelated tasks, so the new task does not pay for the old history.</li>
+            <li><strong>Stop by rule, not by mood.</strong> The best-practices page: “after two failed corrections run <code>/clear</code> and write a better prompt instead of a third.” If the budget is gone and the task is not done, stop and re-plan (<a href="AGT.11-when-to-stop-the-agent.html">AGT.11</a>).</li>
+          </ol>
+          <p>When you hit the limit anyway, the Help Center lists the Pro options: wait for the reset, turn on usage credits, or move to a Claude Console account with API credits. You can also finish the step in opencode or Codex on their free plans (<a href="AGT.20-opencode-with-free-and-cheap-models.html">AGT.20</a>, <a href="AGT.21-codex-what-it-is-and-where.html">AGT.21</a>).</p>
+          <form class="check" data-check="AGT.33-3" data-accept="clear|/clear|stop|restart|start over|new prompt|rewrite|better prompt|replan|re plan" data-hint="Not yet. What does the stop rule say after two failed corrections?">
+            <fieldset>
+              <legend>Your turn. A task has a budget of 8 messages. After 6, Claude has failed the same fix twice. What is your next message?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No third correction. Run <code>/clear</code> and send one better prompt that folds in what you learned. A third correction adds to a conversation that already holds two failed attempts, and every later message pays to re-read them.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The breakdown in <code>/usage</code> is “computed from local session history on this machine, so usage from other devices or claude.ai is not included.” Your morning chat is in the plan bars but not in that breakdown. And if an <code>ANTHROPIC_API_KEY</code> variable is set, the Help Center warns that Claude Code uses it instead of your subscription, “resulting in API usage charges”.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Before your next task, open Settings › Usage and write down both percentages. Write a message budget for the task. Count your messages as you go. At the end, write the percentages again next to the count, and whether you kept to the budget.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a Pro plan has a five-hour window and a weekly window shared by every Claude surface, so give each task a message budget and stop by rule when it runs out.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. When does the five-hour session period start?</legend>
+            <label><input type="radio" name="q-AGT.33-1" value="a" /> When you send your first message</label>
+            <label><input type="radio" name="q-AGT.33-1" value="b" /> At midnight in your time zone</label>
+            <label><input type="radio" name="q-AGT.33-1" value="c" /> When your subscription renews</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The Help Center: “The period starts when you send your first message, and your limit resets in full five hours later.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. How many messages does a Pro plan give you per five hours?</legend>
+            <label><input type="radio" name="q-AGT.33-2" value="a" /> A fixed number listed in the docs</label>
+            <label><input type="radio" name="q-AGT.33-2" value="b" /> Unlimited, if you use Claude Code</label>
+            <label><input type="radio" name="q-AGT.33-2" value="c" /> No fixed number: it depends on length, files, tools, model and effort, and limits can change</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The Help Center lists the factors and says limits may be adjusted. Read your own bars.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Why does <code>/clear</code> between unrelated tasks save usage?</legend>
+            <label><input type="radio" name="q-AGT.33-3" value="a" /> It resets your five-hour window</label>
+            <label><input type="radio" name="q-AGT.33-3" value="b" /> The next task stops re-sending the old task's history with every message</label>
+            <label><input type="radio" name="q-AGT.33-3" value="c" /> It switches you to a cheaper model</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Every request sends the whole conversation. Stale context “wastes tokens on every subsequent message.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://support.claude.com/en/articles/11647753">Claude Help Center, How do usage and length limits work?</a> ·
+            <a href="https://support.claude.com/en/articles/11145838">Claude Help Center, Use Claude Code with your Pro, Max, or Ultra plan</a> ·
+            <a href="https://support.claude.com/en/articles/9797557">Claude Help Center, Usage limit best practices</a> ·
+            <a href="https://code.claude.com/docs/en/costs.md">Claude Code docs, Manage costs effectively</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.32-model-tiers.html" rel="prev">← AGT.32 Model tiers</a>
+            <a href="AGT.34-the-second-opinion-pass.html" rel="next">AGT.34 The second-opinion pass →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

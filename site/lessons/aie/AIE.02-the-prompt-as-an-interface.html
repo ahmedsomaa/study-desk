@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The prompt as an interface — Study Desk</title>
+    <meta name="description" content="Write a prompt like a contract: role, task, constraints with reasons, examples, and a stated case for when the model is unsure." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.02" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li>
+          <li><a href="AIE.02-the-prompt-as-an-interface.html" aria-current="page">AIE.02</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.02 · about 5 min · 3 checks</p>
+          <h1>The prompt as an interface</h1>
+          <p class="subtitle">After this you can write a prompt as a contract, with a role, a task, constraints, examples and a stated unsure-case, and explain why each part is there.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.01-the-model-api.html">AIE.01 The model API</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Your code calls the model the same way every time, and a vague prompt gives it a different job every time.</dd>
+            <dt>What</dt><dd>Treat the prompt as an interface: the written contract between your code and the model.</dd>
+            <dt>How</dt><dd>Put a role in <code>system</code>, then the task, constraints with reasons, tagged examples, and what to say when unsure.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>few-shot prompting</dfn></dt><dd>Putting a few worked examples in the prompt. The docs also call it multishot.</dd>
+            <dt><dfn>unsure-case</dfn></dt><dd>A sentence in the prompt that says exactly what to answer when the input lacks the information.</dd>
+            <dt><dfn>XML tags</dfn></dt><dd>Labels such as <code>&lt;ticket&gt;</code> that wrap each kind of content, so instructions and data don't blur together.</dd>
+            <dt><a href="AIE.01-the-model-api.html">system prompt</a></dt><dd>from AIE.01</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.02-0" data-accept="system|system field|system parameter" data-hint="Not yet. It is not a turn in messages. Which top-level field holds standing instructions?">
+            <fieldset>
+              <legend>From AIE.01: which field of a Messages API request holds instructions for the whole conversation?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The top-level <code>system</code> field. It sits beside <code>messages</code>, not inside it.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the same call, a different job each time</h2>
+          <p>Your support app sends every new ticket to the model with one line: “Classify this ticket.” One reply is a word. The next is a paragraph. The next asks a question back. Your code expected one label and now has three shapes to handle.</p>
+          <p>You might reach for a dial such as <a href="../fnd/FND.11-sampling.html">temperature</a> to calm it down. On current models you can't. The docs say <code>temperature</code>, <code>top_p</code> and <code>top_k</code> “are not supported on Claude 4.7 and later models”, and tell you to “use prompting to guide the model’s behavior instead.”</p>
+          <form class="check" data-check="AIE.02-1" data-accept="prompt|prompting|the prompt|system prompt" data-hint="Not yet. The docs say to omit the sampling parameters and use something else. What is left that you control?">
+            <fieldset>
+              <legend>Your turn. Sampling dials are gone on newer models. What do the docs tell you to use to steer the output instead?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The prompt. “Omit them from request payloads and use prompting to guide the model’s behavior instead.” The prompt is the main lever you hold.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a contract, not a wish</h2>
+          <p>The Claude docs give the frame: “Think of Claude as a brilliant but new employee who lacks context on your norms and workflows.” Their test is simple. Show the prompt to a colleague with little context. “If they’d be confused, Claude will be too.”</p>
+          <p>So write the prompt the way you would write an interface between two services. It says who is answering, what the job is, what the output must look like, what a good answer looks like, and what to do when the input is not enough.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> An API contract. Before two teams wire services together, they write down the inputs, the outputs and the error cases. A prompt is that document, written for a model.</p>
+            <p>Where the analogy breaks: a real API rejects a request that breaks the contract. A model never rejects; it does its best guess and replies anyway. The contract is a strong request, not a check. AIE.03 adds the check.</p>
+          </aside>
+          <p>One detail matters more than it looks: give the reason with the rule. The docs compare “NEVER use ellipses” with “Your response will be read aloud by a text-to-speech engine, so never use ellipses since the text-to-speech engine will not know how to pronounce them.” The second works better because “Claude can generalize from the explanation.”</p>
+          <form class="check" data-check="AIE.02-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does a rule with its reason beat the same rule in capital letters?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The reason tells the model what you are protecting, so it can apply it to cases the rule never named. A text-to-speech reason also rules out other symbols a voice can't read. Capitals only say the rule is important.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: five parts, one request</h2>
+          <p>Here is the ticket classifier with each part of the contract in place. Each piece maps to a section of the docs' prompting guide.</p>
+<pre><code class="language-ts">// classify.ts — run with: bun run classify.ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic();
+const ticket = "I was charged twice for order 1042.";
+
+const instructions = [
+  "Label the ticket as billing, shipping or other.", // 2. task
+  "Reply with the label only, because a program reads your reply.", // 3. constraint + reason
+  "If the ticket does not say enough to choose, reply: unclear", // 5. unsure-case
+].join("\n");
+
+const examples = [ // 4. examples
+  "&lt;example&gt;Where is my parcel? -&gt; shipping&lt;/example&gt;",
+  "&lt;example&gt;My card was declined -&gt; billing&lt;/example&gt;",
+  "&lt;example&gt;Hi -&gt; unclear&lt;/example&gt;",
+].join("\n");
+
+const message = await client.messages.create({
+  model: "claude-opus-5-5",
+  max_tokens: 1024,
+  system: "You triage support tickets for an online shop.", // 1. role
+  messages: [{
+    role: "user",
+    content: `&lt;instructions&gt;\n${instructions}\n&lt;/instructions&gt;
+&lt;examples&gt;\n${examples}\n&lt;/examples&gt;
+&lt;ticket&gt;${ticket}&lt;/ticket&gt;`,
+  }],
+});
+
+const block = message.content.find((b) =&gt; b.type === "text");
+console.log(block?.text.trim());</code></pre>
+          <ol>
+            <li><strong>Role.</strong> “Setting a role in the system prompt focuses Claude’s behavior and tone for your use case. Even a single sentence makes a difference.”</li>
+            <li><strong>Task.</strong> One job, stated plainly. “Be specific about the output format and constraints you want.”</li>
+            <li><strong>Constraints, with the reason.</strong> “Label only, because a program reads it” is the ellipses lesson applied.</li>
+            <li><strong>Examples.</strong> The docs call examples “one of the most reliable ways to steer Claude’s output format, tone, and structure.” Make them relevant and diverse, and wrap them in <code>&lt;example&gt;</code> tags. The docs suggest 3–5; this sketch has three.</li>
+            <li><strong>Unsure-case.</strong> From the docs on hallucinations: “Explicitly give Claude permission to admit uncertainty.” Name the exact words, here <code>unclear</code>, so your code can branch on them.</li>
+          </ol>
+          <p>The XML tags keep the parts apart. The docs say wrapping each type of content in its own tag “reduces misinterpretation”, which matters most when the ticket itself contains text that looks like an instruction.</p>
+          <form class="check" data-check="AIE.02-3" data-accept="unsure|unsure case|unsure-case|uncertain|uncertainty|i don t know|don t know|not enough|fallback" data-hint="Not yet. Some notes have nothing to summarise. Which of the five parts says what to do when the input lacks the information?">
+            <fieldset>
+              <legend>Your turn. You write a prompt that summarises meeting notes. Some notes are empty. Which part of the contract keeps the model from inventing a summary?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The unsure-case. Say what to reply when the notes are empty, for example “No notes to summarise.”, so the model has an allowed answer that is not a made-up summary.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A contract in words is still not enforced. The docs say a system prompt instruction “doesn’t guarantee how the response starts, so check the response’s text in your code.” The unsure-case lowers made-up answers but, in the docs' words, these techniques “don’t eliminate them entirely.” And “better” only means something if you can measure it: the prompting guide assumes you already have success criteria and a way to test against them. That is AIE.19.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Take a prompt you already use, at work or in a side project. Rewrite it with the five parts, labelled. Then show it to someone who has never seen the task, without explaining it. Write down every question they ask: each one is a gap in the contract.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a prompt is the interface between your code and the model; write the role, task, reasons, examples and unsure-case down, then check the reply anyway.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What is the docs' test for a clear prompt?</legend>
+            <label><input type="radio" name="q-AIE.02-1" value="a" /> It fits on one line</label>
+            <label><input type="radio" name="q-AIE.02-1" value="b" /> A colleague with little context could follow it</label>
+            <label><input type="radio" name="q-AIE.02-1" value="c" /> It uses capital letters for every rule</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Show your prompt to a colleague with minimal context on the task … If they’d be confused, Claude will be too.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. Why wrap examples in <code>&lt;example&gt;</code> tags?</legend>
+            <label><input type="radio" name="q-AIE.02-2" value="a" /> So the model can tell examples apart from instructions</label>
+            <label><input type="radio" name="q-AIE.02-2" value="b" /> Because the API rejects examples without tags</label>
+            <label><input type="radio" name="q-AIE.02-2" value="c" /> To make the prompt cost fewer tokens</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say to wrap examples in tags “so Claude can distinguish them from instructions.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. Your prompt says “reply with the label only”. What should your code still do?</legend>
+            <label><input type="radio" name="q-AIE.02-3" value="a" /> Nothing; the system prompt guarantees it</label>
+            <label><input type="radio" name="q-AIE.02-3" value="b" /> Raise the temperature</label>
+            <label><input type="radio" name="q-AIE.02-3" value="c" /> Check the reply is one of the allowed labels</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a system prompt instruction “doesn’t guarantee how the response starts, so check the response’s text in your code.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Claude docs, Prompt engineering overview</a> ·
+            <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Claude docs, Prompting best practices</a> ·
+            <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Claude docs, Reduce hallucinations</a> ·
+            <a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Claude docs, Using the Messages API</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AIE.01-the-model-api.html" rel="prev">← AIE.01</a>
+            <a href="AIE.03-structured-output.html" rel="next">AIE.03 Structured output →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

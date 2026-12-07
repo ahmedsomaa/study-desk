@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Excessive agency and output handling — Study Desk</title>
+    <meta name="description" content="Too much tool power and unchecked model output create risk: give least agency, require approval, and treat LLM output as untrusted input." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.26" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.26-excessive-agency-and-output-handling.html" aria-current="page">AIE.26</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.26 · about 5 min · 3 checks</p><h1>Excessive agency and output handling</h1><p class="subtitle">After this you can spot two related risks: an agent with too much power, and model output used without checks.</p><p class="lesson-meta">Before this: <a href="AIE.25-prompt-injection.html">AIE.25 Prompt injection</a>, <a href="AIE.11-permissions-and-approvals.html">AIE.11 Permissions and approvals</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A bad model output becomes dangerous when it can act or flow into another system.</dd><dt>What</dt><dd>Excessive agency is too much functionality, permission, or autonomy. Improper output handling is using LLM output without validation.</dd><dt>How</dt><dd>Minimize tools and permissions, require approval for high-impact actions, and treat model output as untrusted input.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>excessive agency</dfn></dt><dd>An LLM system can take damaging actions because it has too much capability, access, or freedom.</dd><dt><dfn>improper output handling</dfn></dt><dd>Downstream code uses LLM output without enough validation, sanitization, or encoding.</dd><dt><a href="AIE.11-permissions-and-approvals.html">least privilege</a></dt><dd>from AIE.11: give only the access needed.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.26-0" data-accept="approval|ask|human|permission" data-hint="Not yet. AIE.11: risky actions need a gate."><fieldset><legend>From AIE.11: what should happen before a risky tool action like a refund?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It should require approval (or be denied by default). Risky side effects need a human gate.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: bad text becomes bad action</h2>
+          <p>An agent reads a malicious email and decides to forward private messages. Another app asks an LLM to generate SQL and runs it directly. In both cases the model output is not just words on screen. It becomes an action.</p>
+          <p>OWASP's 2025 LLM Top 10 separates these risks: <strong>Excessive Agency</strong> (LLM06) is about damaging actions an LLM system can perform. <strong>Improper Output Handling</strong> (LLM05) is about passing LLM output downstream without enough checks.</p>
+          <form class="check" data-check="AIE.26-1" data-accept="action|tool|database|downstream|execute|run" data-hint="Not yet. Text is dangerous when something acts on it."><fieldset><legend>Your turn. When does LLM text become more than text?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>When another system acts on it: a tool call, shell command, SQL query, HTML render, email send, or file write.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: too much power, too much trust</h2>
+          <p>Excessive agency usually comes from three causes: too many functions, too many permissions, or too much autonomy. A mail-summary plugin that can also send mail has excessive functionality. A read task using a database identity that can delete has excessive permissions. Posting without confirmation has excessive autonomy.</p>
+          <p>Improper output handling is the other side: the app trusts model output as if it were safe. That can lead to XSS, SQL injection, SSRF, privilege escalation, or remote code execution, depending on where the output goes.</p>
+          <aside class="note"><p><strong>Analogy.</strong> Giving an intern every office key is excessive agency. Copying their draft contract into production without review is improper output handling.</p><p>Where the analogy breaks: an LLM can be steered by hidden instructions inside data, so the "intern" may be following an attacker.</p></aside>
+          <form class="check" data-check="AIE.26-2" data-accept="function|permission|autonomy" data-hint="Not yet. OWASP names three root causes."><fieldset><legend>Your turn. Name one root cause of excessive agency.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Excessive functionality, excessive permissions, or excessive autonomy.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: limit power and check output</h2>
+<pre><code class="language-ts">const tools = [readInbox]; // no sendMail
+
+const draft = await llm({ user: emailText });
+const safeHtml = escapeForHtml(draft); // validate/encode before use
+
+if (action === "send") await requireHumanApproval(draft);</code></pre>
+          <ol>
+            <li><strong>Minimize agency.</strong> Fewer tools, fewer functions, fewer permissions, less autonomy.</li>
+            <li><strong>Gate impact.</strong> Human approval before high-impact actions like send, delete, pay, deploy.</li>
+            <li><strong>Handle output as input.</strong> Validate, encode, parameterize, and log before passing model output to browsers, shells, databases, or APIs.</li>
+          </ol>
+          <form class="check" data-check="AIE.26-3" data-accept="validate|encode|parameter|sanitize|check|untrusted" data-hint="Not yet. Treat LLM output like untrusted user input."><fieldset><legend>Your turn. What should you do before putting LLM-generated SQL or HTML into a real system?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Validate and handle it safely: parameterize SQL, encode HTML/JS context, and never execute raw output blindly.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Smaller permissions and output checks reduce damage, but they do not make the model correct. You still need logging, rate limits, tests, and a clear fallback when the model or a tool misbehaves.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick one agent feature. Write its tools in two columns: "can read" and "can change." Remove one change tool, then add one output check you would need before using its result.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> limit what the model can do, and never trust what it produces.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. Excessive agency is mainly about...</legend><label><input type="radio" name="q-AIE.26-1" value="a" /> Slow token generation</label><label><input type="radio" name="q-AIE.26-1" value="b" /> Too much functionality, permission, or autonomy</label><label><input type="radio" name="q-AIE.26-1" value="c" /> A small context window</label><p class="quiz__why" hidden><strong>Why:</strong> OWASP LLM06 points to excessive functionality, permissions, and autonomy.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. Improper output handling means...</legend><label><input type="radio" name="q-AIE.26-2" value="a" /> LLM output is passed downstream without enough validation</label><label><input type="radio" name="q-AIE.26-2" value="b" /> The model is too small</label><label><input type="radio" name="q-AIE.26-2" value="c" /> The prompt is too short</label><p class="quiz__why" hidden><strong>Why:</strong> the risk is in how downstream systems use model output.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. Best default for a tool that sends email on behalf of a user?</legend><label><input type="radio" name="q-AIE.26-3" value="a" /> Let the model send silently</label><label><input type="radio" name="q-AIE.26-3" value="b" /> Give it admin mail permissions</label><label><input type="radio" name="q-AIE.26-3" value="c" /> Minimize scope and require user approval</label><p class="quiz__why" hidden><strong>Why:</strong> high-impact actions need least privilege and a human confirmation step.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM06_ExcessiveAgency.md">OWASP, LLM06:2025 Excessive Agency</a>; <a href="https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/blob/main/2_0_vulns/LLM05_ImproperOutputHandling.md">OWASP, LLM05:2025 Improper Output Handling</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.25-prompt-injection.html" rel="prev">← AIE.25 Prompt injection</a><a href="AIE.27-the-agent-loop.html" rel="next">AIE.27 The agent loop →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

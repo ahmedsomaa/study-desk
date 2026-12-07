@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Make it yours: output styles, status line, keys — Study Desk</title>
+    <meta name="description" content="Change how Claude Code answers with an output style, what the terminal shows with a status line, and which keys do what with keybindings.json." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.17" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.17-make-it-yours-output-styles-status.html" aria-current="page">AGT.17</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.17 · about 5 min · 3 checks</p>
+          <h1>Make it yours: output styles, status line, keys</h1>
+          <p class="subtitle">After this you can switch or write an output style, set up a status line that shows context use, and rebind a key, and say which of the three is enforced and which is only an instruction.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.12-the-context-window-and-what-fills.html">AGT.12 The context window and what fills it</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>You repeat the same tone request every prompt, you can't see context filling up, and a key clashes with your terminal.</dd>
+            <dt>What</dt><dd>Three settings: an output style for how Claude answers, a status line for what you see, keybindings for what keys do.</dd>
+            <dt>How</dt><dd><code>/output-style</code>, a <code>statusLine</code> command in settings, and <code>~/.claude/keybindings.json</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>output style</dfn></dt><dd>“A set of instructions that sets Claude's role, tone, and response format for every response in a session.”</dd>
+            <dt><dfn>status line</dfn></dt><dd>A bar at the bottom of Claude Code that runs your shell script and shows what it prints.</dd>
+            <dt><dfn>keybinding</dfn></dt><dd>A keystroke mapped to an action, such as <code>chat:submit</code>, inside a context, such as <code>Chat</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.17-0" data-accept="p|print|-p|--print" data-hint="Not yet. It is a one-letter flag, short for print.">
+            <fieldset>
+              <legend>Your turn. From memory: which flag makes <code>claude</code> run one task non-interactively and exit?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>-p</code>, or <code>--print</code>, from AGT.16.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: three small frictions</h2>
+          <p>You start every prompt with “be brief”. You find out the context is nearly full only when compaction starts. You press <kbd>Ctrl+B</kbd> inside tmux and tmux takes it. Each is small, and each costs you every day.</p>
+          <p>Claude Code lets you fix all three in files, once, instead of in every prompt.</p>
+          <form class="check" data-check="AGT.17-1" data-accept="default|the default" data-hint="Not yet. The outputStyle value is case-sensitive. What do you get when it matches no style?">
+            <fieldset>
+              <legend>Your turn. You write <code>"outputStyle": "explanatory"</code>, all lower case, in a settings file. Predict which style you get.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Default. “The value is case-sensitive”; a value that doesn't match exactly, “such as <code>explanatory</code>, gives you the Default style.” The <code>/output-style</code> command ignores case.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: voice, dashboard, controls</h2>
+          <p><strong>Output styles.</strong> Besides Default there are four built-ins: Proactive, Concise, Explanatory and Learning. Concise leads with the result and drops preamble and recaps. Learning leaves <code>TODO(human)</code> spots for you to write. A style is an instruction: it “doesn't guarantee that something always happens or never happens.”</p>
+          <p><strong>Status line.</strong> Claude Code sends your script JSON session data on stdin and shows what the script prints. It “runs locally and does not consume API tokens.”</p>
+          <p><strong>Keybindings.</strong> A JSON file maps keystrokes to actions per context. Changes apply “without restarting Claude Code.”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A car. The output style is how you ask the driver to talk. The status line is the dashboard. Keybindings are where the pedals sit.</p>
+            <p>Where the analogy breaks: the dashboard and the pedals are mechanical and always work. The output style is a request the driver usually follows, not a rule, so it is not like the other two.</p>
+          </aside>
+          <form class="check" data-check="AGT.17-2">
+            <fieldset>
+              <legend>Your turn. In your own words: you want the code formatted after every edit, without fail. Why is an output style the wrong tool, and what is the right one?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A style is an instruction Claude follows, so nothing enforces it. “For something that has to happen every time, such as formatting after each edit or blocking a command, use a hook.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one change of each</h2>
+          <p><strong>Style.</strong> Run <code>/output-style concise</code>. For your own, save a Markdown file in <code>~/.claude/output-styles</code> or <code>.claude/output-styles</code>. Set <code>keep-coding-instructions: true</code> in its frontmatter if Claude should still code the same way. Restart after editing a style file in the terminal.</p>
+          <p><strong>Status line.</strong> Run <code>/statusline show model name and context percentage with a progress bar</code> and Claude Code writes the script for you. Or add this to <code>~/.claude/settings.json</code>; it uses <code>jq</code> to show the model and how full the context is:</p>
+          <pre><code class="language-json">{
+  "statusLine": {
+    "type": "command",
+    "command": "jq -r '\"[\\(.model.display_name)] \\(.context_window.used_percentage // 0)% context\"'"
+  }
+}</code></pre>
+          <p><strong>Keys.</strong> Run <code>/keybindings</code> to open <code>~/.claude/keybindings.json</code>. The docs' example binds <kbd>Ctrl+E</kbd> to the external editor and unbinds <kbd>Ctrl+S</kbd>:</p>
+          <pre><code class="language-json">{
+  "bindings": [
+    {
+      "context": "Chat",
+      "bindings": {
+        "ctrl+e": "chat:externalEditor",
+        "ctrl+s": null
+      }
+    }
+  ]
+}</code></pre>
+          <form class="check" data-check="AGT.17-3" data-accept="command:compact|command compact" data-hint="Not yet. Actions that run a slash command use the command: namespace followed by the command name.">
+            <fieldset>
+              <legend>Your turn. In the <code>Chat</code> block you want <code>"meta+g"</code> to run <code>/compact</code>. What action value do you write?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>"meta+g": "command:compact"</code>. The <code>command:&lt;name&gt;</code> action runs the command <code>/&lt;name&gt;</code>.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Some keys cannot be rebound: <kbd>Ctrl+C</kbd> and <kbd>Ctrl+D</kbd> are hardcoded, and <kbd>Ctrl+M</kbd> always arrives as Enter. The <code>cmd</code> modifier works only in terminals that report it, so “use <code>ctrl</code> or <code>meta</code> for bindings you want to work everywhere.” And no output style changes your permission mode: Proactive still shows the same permission prompts.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Set up a status line that shows context percentage. Work one normal session and note the number when you would have guessed “about half full”. Then switch to <code>/output-style concise</code> for a day and write down one answer you liked shorter and one you missed in full.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> the status line and keybindings are settings that always apply; an output style is an instruction for every response, and a hook is what you use when it must happen without fail.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. What does a status line script receive, and what is shown?</legend>
+            <label><input type="radio" name="q-AGT.17-1" value="a" /> JSON session data on stdin; whatever it prints to stdout</label>
+            <label><input type="radio" name="q-AGT.17-1" value="b" /> The full conversation; a summary Claude writes</label>
+            <label><input type="radio" name="q-AGT.17-1" value="c" /> Nothing; a fixed template</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Claude Code runs your script with JSON session data on stdin and displays whatever the script prints to stdout.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Which built-in style leaves pieces of code for you to write?</legend>
+            <label><input type="radio" name="q-AGT.17-2" value="a" /> Concise</label>
+            <label><input type="radio" name="q-AGT.17-2" value="b" /> Explanatory</label>
+            <label><input type="radio" name="q-AGT.17-2" value="c" /> Learning</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Learning marks the spot with a <code>TODO(human)</code> comment and waits for you. Explanatory only adds <code>Insight</code> blocks.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. You edit keybindings.json while Claude Code is running. When does the change apply?</legend>
+            <label><input type="radio" name="q-AGT.17-3" value="a" /> After a restart</label>
+            <label><input type="radio" name="q-AGT.17-3" value="b" /> Right away, without a restart</label>
+            <label><input type="radio" name="q-AGT.17-3" value="c" /> After /clear</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Changes to the keybindings file are automatically detected and applied without restarting Claude Code.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/output-styles.md">Claude Code docs, Output styles</a> ·
+            <a href="https://code.claude.com/docs/en/statusline.md">Claude Code docs, Customize your status line</a> ·
+            <a href="https://code.claude.com/docs/en/keybindings.md">Claude Code docs, Customize keyboard shortcuts</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.16-run-it-without-you-headless-and.html" rel="prev">← AGT.16 Run it without you: headless and GitHub Actions</a>
+            <a href="AGT.18-opencode-what-it-is.html" rel="next">AGT.18 opencode: what it is →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

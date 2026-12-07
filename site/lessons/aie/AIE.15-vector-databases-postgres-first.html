@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vector databases: Postgres first — Study Desk</title>
+    <meta name="description" content="Store embeddings where your other data already lives. pgvector adds vector similarity search to Postgres; use a dedicated vector DB only when measurements demand it." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.15" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.15-vector-databases-postgres-first.html" aria-current="page">AIE.15</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.15 · about 5 min · 3 checks</p><h1>Vector databases: Postgres first</h1><p class="subtitle">After this you can explain what pgvector gives you, when Postgres is enough, and what to measure before moving to a dedicated vector database.</p><p class="lesson-meta">Before this: <a href="AIE.14-vector-search.html">AIE.14 Vector search</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Embeddings are data; they need a place to live and be queried.</dd><dt>What</dt><dd>pgvector adds vector columns and similarity search to Postgres.</dd><dt>How</dt><dd>Store vectors next to your rows, add an index when needed, and move only when numbers force it.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>pgvector</dfn></dt><dd>An open-source Postgres extension for vector similarity search.</dd><dt><dfn>exact search</dfn></dt><dd>Checks candidates fully; perfect recall, slower at scale.</dd><dt><dfn>approximate search</dfn></dt><dd>Uses an index to trade some recall for speed.</dd><dt><a href="AIE.14-vector-search.html">vector search</a></dt><dd>from AIE.14</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.15-0" data-accept="top-k|nearest|closest|k" data-hint="Not yet. AIE.14: what does top-k mean?"><fieldset><legend>From AIE.14: what does top-k return?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The k closest/best-matching results, not the whole table.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: don't add a new database too early</h2>
+          <p>Your app already has Postgres: users, docs, permissions, timestamps. Your embeddings need the same things. A separate vector database means another system to run, sync, back up, and secure.</p>
+          <p>So the first question is not "Which vector DB is coolest?" It is "Can Postgres do this job well enough?"</p>
+          <form class="check" data-check="AIE.15-1" data-accept="sync|another system|ops|backup|security|complex" data-hint="Not yet. What extra work appears when data lives in two databases?"><fieldset><legend>Your turn. Name one cost of adding a separate vector database.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Extra ops: syncing data, another backup/security surface, more failure modes, more tooling to learn.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: vectors inside Postgres</h2>
+          <p>pgvector says it plainly: "Open-source vector similarity search for Postgres". It lets you store vectors with the rest of your data. It supports exact and approximate nearest neighbor search, multiple vector types, and distance metrics (L2, inner product, cosine, L1, Hamming, Jaccard).</p>
+          <aside class="note"><p><strong>Analogy.</strong> Add a new column type to a spreadsheet you already use, instead of buying a second spreadsheet app.</p><p>Where the analogy breaks: vector indexes and recall/speed trade-offs are real database work, not spreadsheet work.</p></aside>
+          <form class="check" data-check="AIE.15-2"><fieldset><legend>Your turn. Why is "store vectors with the rest of your data" useful?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>You can filter by normal columns (tenant, date, status) and keep one source of truth. Less sync and simpler app logic.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: start exact, then measure</h2>
+<pre><code class="language-sql">create extension vector;
+create table docs (
+  id bigserial primary key,
+  text text not null,
+  embedding vector(1536)
+);
+
+-- exact nearest neighbors by cosine distance
+select text from docs
+order by embedding <=> '[...]'
+limit 5;</code></pre>
+          <p>pgvector notes: without an index you get exact nearest neighbor search (perfect recall). With an index you get approximate nearest neighbor search, trading some recall for speed. It supports HNSW and IVFFlat indexes; HNSW has better query performance (speed-recall tradeoff) but slower build and more memory.</p>
+          <p>So: start with Postgres + pgvector. Measure query latency, recall, and memory. Move to a dedicated vector database only when those numbers show Postgres is the bottleneck.</p>
+          <form class="check" data-check="AIE.15-3" data-accept="recall|speed|latency|memory|measure" data-hint="Not yet. Approximate search trades something for speed."><fieldset><legend>Your turn. What should you measure before leaving Postgres for a dedicated vector DB?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>At least recall, latency/speed, and memory/index cost on real data. Don't migrate on vibes.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Postgres first is a default, not a law. Very large scale, special filtering needs, or managed vector features may justify a dedicated system. But the burden of proof is on the extra system: show the measured need.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Write down 3 numbers you would want before choosing a vector store: how many vectors, how fast a query must be, and how much recall loss is acceptable.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> keep vectors near your data first; earn extra infrastructure with measurements.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. What is pgvector?</legend><label><input type="radio" name="q-AIE.15-1" value="a" /> A new programming language</label><label><input type="radio" name="q-AIE.15-1" value="b" /> A Postgres extension for vector similarity search</label><label><input type="radio" name="q-AIE.15-1" value="c" /> A chat UI</label><p class="quiz__why" hidden><strong>Why:</strong> pgvector adds vector storage and similarity search to Postgres.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. Exact nearest neighbor search gives...</legend><label><input type="radio" name="q-AIE.15-2" value="a" /> Perfect recall</label><label><input type="radio" name="q-AIE.15-2" value="b" /> No results</label><label><input type="radio" name="q-AIE.15-2" value="c" /> Random vectors</label><p class="quiz__why" hidden><strong>Why:</strong> exact search checks candidates fully; approximate indexes trade some recall for speed.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. When should you move off Postgres first?</legend><label><input type="radio" name="q-AIE.15-3" value="a" /> Immediately, because blogs say so</label><label><input type="radio" name="q-AIE.15-3" value="b" /> Never, no matter what</label><label><input type="radio" name="q-AIE.15-3" value="c" /> When measurements show it is the bottleneck</label><p class="quiz__why" hidden><strong>Why:</strong> the move has real ops cost. Make it earn its place with data.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://github.com/pgvector/pgvector">pgvector (GitHub README)</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.14-vector-search.html" rel="prev">← AIE.14</a><a href="AIE.16-hybrid-search.html" rel="next">AIE.16 Hybrid search →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>herdr: config, keys and themes — Study Desk</title>
+    <meta name="description" content="Where herdr's config file lives, how to change keys and add your own popup commands, and how to pick a theme that follows light and dark." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.30" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.30-herdr-config-keys-and-themes.html" aria-current="page">AGT.30</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.30 · about 5 min · 3 checks</p>
+          <h1>herdr: config, keys and themes</h1>
+          <p class="subtitle">After this you can find herdr's config file, add a key that opens your own command, and set a theme that follows light and dark.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.29-herdr-agents-that-drive-herdr.html">AGT.29 herdr: agents that drive herdr</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Defaults clash with keys you already use, and the tools you reach for daily are one window away.</dd>
+            <dt>What</dt><dd>One TOML file, <code>~/.config/herdr/config.toml</code>, holds keys, custom commands and the theme.</dd>
+            <dt>How</dt><dd>Start from the printed defaults, edit three sections, reload the server's config.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>prefix</dfn></dt><dd>The one key herdr reserves, <code>ctrl+b</code> by default; the next key you press goes to herdr, not to the program in the pane.</dd>
+            <dt><dfn>config.toml</dfn></dt><dd>herdr's settings file: <code>~/.config/herdr/config.toml</code> on Linux and macOS.</dd>
+            <dt><dfn>custom command</dfn></dt><dd>A <code>[[keys.command]]</code> entry: a key that runs a command of your choice.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.30-0" data-accept="agent wait|herdr agent wait" data-hint="Not yet. One command waits on text in a pane; the other waits on the agent's state. Which is the second?">
+            <fieldset>
+              <legend>From AGT.29: which herdr command waits for a coding agent to be done or blocked?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>herdr agent wait</code>, with <code>--until</code> for the states you accept.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a default that collides</h2>
+          <p>The keyboard docs explain the prefix: programs inside a pane “already use most key combinations”, so herdr takes one key and waits for the next. That one key can still collide.</p>
+          <p>Here is a case from the same page. In copy mode, <code>ctrl+b</code> normally pages up. But with the default prefix, “ctrl+b enters prefix mode instead of paging up, so use a different prefix if you want ctrl+b for copy-mode page-up.”</p>
+          <form class="check" data-check="AGT.30-1" data-accept="prefix|prefix mode|enters prefix mode" data-hint="Not yet. herdr checks its prefix before anything else. What does ctrl+b mean to herdr?">
+            <fieldset>
+              <legend>Your turn. Default config, you are in copy mode, you press <code>ctrl+b</code> to page up. What happens instead?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>herdr enters prefix mode and waits for a second key. The configured prefix keeps its meaning in copy mode.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: one file the server reads</h2>
+          <p>herdr's settings live in one TOML file, <code>~/.config/herdr/config.toml</code> on Linux and macOS (<code>%APPDATA%\herdr\config.toml</code> on Windows). The docs say <code>herdr --help</code> shows the path it actually uses.</p>
+          <p>You don't need to guess key names. <code>herdr --default-config</code> prints the full default config. After an edit, <code>herdr server reload-config</code> applies it, or you pick “reload config” in the global menu.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> The config file is a recipe card pinned in a kitchen that never closes. You change the card and tell the cook to re-read it. Nobody has to rebuild the kitchen, and the dishes on the stove (your panes) keep cooking.</p>
+            <p>Where the analogy breaks: a kitchen has one card. herdr lets <code>HERDR_CONFIG_PATH</code> point at a different file, and named sessions all share the same global config.</p>
+          </aside>
+          <form class="check" data-check="AGT.30-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why start from <code>herdr --default-config</code> instead of a blank file?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It prints every setting with its real name and default, so you edit values that exist instead of inventing key names. Redirecting it over an existing file replaces that file, so copy yours first.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: keys, a popup, a theme</h2>
+          <p>Every line below comes from the configuration docs. It sets the prefix, gives “next tab” two keys, adds a popup, and turns on light and dark switching.</p>
+          <pre><code class="language-text">[keys]
+prefix = "ctrl+b"
+next_tab = ["prefix+n", "ctrl+alt+]"]
+
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "lazygit"
+description = "run lazygit"
+width = "80%"
+height = "80%"
+
+[theme]
+name = "catppuccin"
+auto_switch = true
+light_name = "catppuccin-latte"
+dark_name = "catppuccin"</code></pre>
+          <p>Read it in three parts.</p>
+          <ol>
+            <li><strong>Keys.</strong> A binding is a string such as <code>prefix+n</code>. An array gives one action several keys.</li>
+            <li><strong>Custom commands.</strong> Each <code>[[keys.command]]</code> has a <code>key</code>, a <code>type</code> and a <code>command</code>. The <code>description</code> shows in the <code>prefix+?</code> help. The type decides where it runs: <code>popup</code> opens a modal, <code>pane</code> opens a temporary zoomed pane that closes when the command exits, <code>shell</code> “runs detached in the background”, and <code>plugin_action</code> calls a plugin (AGT.31).</li>
+            <li><strong>Theme.</strong> <code>auto_switch</code> is off by default. When on, herdr uses <code>light_name</code> or <code>dark_name</code>. Set <code>name = "terminal"</code> instead to follow your terminal's own colours. Single colours go in <code>[theme.custom]</code>.</li>
+          </ol>
+          <p>Then run <code>herdr server reload-config</code>, press <code>prefix+alt+g</code>, and lazygit opens over your panes. Your agents keep running underneath.</p>
+          <form class="check" data-check="AGT.30-3" data-accept="shell|type shell" data-hint="Not yet. You want no popup and no pane, just the command running out of sight. Which type?">
+            <fieldset>
+              <legend>Your turn. You want <code>prefix+s</code> to run a sync script in the background, with nothing opening on screen. Which <code>type</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>type = "shell"</code>. It runs detached in the background. <code>popup</code> and <code>pane</code> both put the command on screen.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> This is the herdr TUI. The desktop app keeps its settings in a different place, <code>~/.config/herdr-app</code>, with files such as <code>settings.json</code> and <code>keys.json</code>; this TOML does nothing there. In the TUI, picking a theme by hand in Settings turns <code>auto_switch</code> off. And with <code>herdr --remote</code>, your local custom commands are not sent, “because those commands would run on the remote host.”</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Back up your config if you have one. Run <code>herdr --default-config</code> and read the <code>[keys]</code> and <code>[theme]</code> parts. Add one <code>[[keys.command]]</code> popup for a tool you use daily, with a <code>description</code>. Reload, press <code>prefix+?</code>, and find your description in the help. If keys get tangled, <code>herdr config reset-keys</code> backs up the file and removes <code>[keys]</code> and <code>[[keys.command]]</code>.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> One TOML file holds herdr's keys, commands and theme; print the defaults, change a little, and reload without stopping a single pane.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. You edited <code>config.toml</code>. How do you apply it without detaching?</legend>
+            <label><input type="radio" name="q-AGT.30-1" value="a" /> <code>herdr server stop</code>, then <code>herdr</code>.</label>
+            <label><input type="radio" name="q-AGT.30-1" value="b" /> <code>herdr server reload-config</code>, or “reload config” in the global menu.</label>
+            <label><input type="radio" name="q-AGT.30-1" value="c" /> <code>herdr --default-config</code>.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Reload applies the file. Stopping the server works too, but it ends every pane, which is the thing you wanted to avoid.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. What does <code>type = "pane"</code> do in a <code>[[keys.command]]</code>?</legend>
+            <label><input type="radio" name="q-AGT.30-2" value="a" /> Splits the current pane for good.</label>
+            <label><input type="radio" name="q-AGT.30-2" value="b" /> Runs the command in the background.</label>
+            <label><input type="radio" name="q-AGT.30-2" value="c" /> Opens a temporary zoomed pane that closes when the command exits.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> That is the docs' definition. Background is <code>shell</code>; a modal is <code>popup</code>.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. You want herdr's colours to match your terminal's own palette. What do you set?</legend>
+            <label><input type="radio" name="q-AGT.30-3" value="a" /> <code>name = "terminal"</code> under <code>[theme]</code>.</label>
+            <label><input type="radio" name="q-AGT.30-3" value="b" /> <code>auto_switch = true</code>.</label>
+            <label><input type="radio" name="q-AGT.30-3" value="c" /> <code>[theme.custom.dark]</code>.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The <code>terminal</code> theme follows the host terminal's ANSI palette. <code>auto_switch</code> swaps between two named themes.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://herdr.dev/tui/docs/configuration/">herdr docs, Configuration</a> ·
+            <a href="https://herdr.dev/tui/docs/keyboard/">herdr docs, Keyboard</a> ·
+            <a href="https://herdr.dev/tui/docs/persistence-remote/">herdr docs, Persistence and remote access</a> ·
+            <a href="https://herdr.dev/">herdr.dev (desktop app)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.29-herdr-agents-that-drive-herdr.html" rel="prev">← AGT.29</a>
+            <a href="AGT.31-herdr-write-a-plugin.html" rel="next">AGT.31 herdr: write a plugin →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cost and latency — Study Desk</title>
+    <meta name="description" content="AI cost and latency come from tokens, model choice, and request shape; measure them and trade with intent." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.20" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.20-cost-and-latency-budgets.html" aria-current="page">AIE.21</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.20 · about 5 min · 3 checks</p><h1>Cost and latency budgets</h1><p class="subtitle">After this you can explain what makes an AI call slow or expensive, and which levers to pull first.</p><p class="lesson-meta">Before this: <a href="AIE.19-evals.html">AIE.19 Evals</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A feature that works in a demo can be too slow or too costly in production.</dd><dt>What</dt><dd>Cost and latency come from tokens, model choice, tools, and request shape.</dd><dt>How</dt><dd>Measure first, then cut tokens, reuse work, parallelize, or pick a faster model tier.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>token budget</dfn></dt><dd>The amount of input and output tokens a request uses. More tokens usually mean more cost and time.</dd><dt><dfn>TTFT (time to first token)</dfn></dt><dd>How long until the model starts returning output.</dd><dt><dfn>caching</dfn></dt><dd>Reusing previously processed prompt work so repeated prefixes cost less and can start faster.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.20-0" data-accept="first token|start|ttft" data-hint="Not yet. AIE.20: TTFT is when output starts."><fieldset><legend>From AIE.20: what does TTFT measure?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Time to first token: how long until the response starts coming back.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the bill is part of the product</h2>
+          <p>Your feature answers well, but each request sends a huge prompt, waits 8 seconds, and costs enough to hurt at scale. Users feel the wait. You feel the bill.</p>
+          <p>OpenAI's latency guide says to measure where users wait before changing the model or prompt. Its principles are plain: process tokens faster, generate fewer tokens, use fewer input tokens, make fewer requests, parallelize, and do not default to an LLM when simpler code works.</p>
+          <form class="check" data-check="AIE.20-1" data-accept="tokens|input|output|model|measure" data-hint="Not yet. Think tokens, model speed, and request shape."><fieldset><legend>Your turn. Name one thing that can make an AI call slower or more expensive.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Large input/output token counts, a slower model, extra requests, tool round trips, or unnecessary reasoning/output. Any one is a real lever.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: two meters, one request</h2>
+          <p>Cost and latency are related but not the same. A fast model can still be costly at high volume. A cheap prompt can still feel slow if it waits on retrieval and tools. You watch both meters: tokens/money and time.</p>
+          <aside class="note"><p><strong>Analogy.</strong> A taxi ride. Distance affects price. Traffic affects time. A short ride in traffic is cheap-ish but slow; a long clear ride is fast but costs more.</p><p>Where the analogy breaks: AI requests also have fixed overhead and caching effects, so the same route is not always priced the same way.</p></aside>
+          <form class="check" data-check="AIE.20-2" data-accept="different|both|not same|trade" data-hint="Not yet. Fast and cheap can pull apart."><fieldset><legend>Your turn. Can the cheapest option also be the slowest? Why?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Yes. Cost and latency are different meters. A choice can save money but add wait, or save time but cost more.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: pull the right lever</h2>
+<pre><code class="language-ts">// before: huge prompt, long answer
+// after: shorter context, clear limit, cached prefix
+
+const answer = await llm({
+  model: "fast-enough-model",
+  input: shortPrompt,
+  max_output_tokens: 200
+});</code></pre>
+          <ol>
+            <li><strong>Cut waste.</strong> Shorter prompts and only-needed output reduce both cost and wait.</li>
+            <li><strong>Reuse work.</strong> Prompt caching reuses an unchanged prefix, so repeated input can be cheaper and faster.</li>
+            <li><strong>Pick the right model.</strong> Use the smallest/fastest model that passes your evals for that task.</li>
+          </ol>
+          <form class="check" data-check="AIE.20-3" data-accept="cache|prefix|reuse" data-hint="Not yet. Same prompt start, repeated many times."><fieldset><legend>Your turn. When does prompt caching help most?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>When many requests share the same long prompt prefix. The unchanged prefix can be reused instead of processed from scratch.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Do not make a wrong answer cheaper. A smaller model, shorter context, or aggressive cap can break quality. Use evals (AIE.19) to prove the cheaper/faster version is still good enough.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Take one prompt you would send to a model. Mark which parts are stable (good cache prefix) and which parts change per user. Then cut 20% of words without losing the task.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> measure first, then spend fewer tokens or reuse them on purpose.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. What is a good first move for latency work?</legend><label><input type="radio" name="q-AIE.20-1" value="a" /> Switch models blindly</label><label><input type="radio" name="q-AIE.20-1" value="b" /> Measure where users wait</label><label><input type="radio" name="q-AIE.20-1" value="c" /> Add more tokens</label><p class="quiz__why" hidden><strong>Why:</strong> the latency guide starts with measurement so you fix the real bottleneck.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. Prompt caching helps when...</legend><label><input type="radio" name="q-AIE.20-2" value="a" /> Requests share an unchanged prompt prefix</label><label><input type="radio" name="q-AIE.20-2" value="b" /> Every request is totally different</label><label><input type="radio" name="q-AIE.20-2" value="c" /> You want more random output</label><p class="quiz__why" hidden><strong>Why:</strong> caching reuses work from a matching prefix.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. Why keep evals when optimizing cost?</legend><label><input type="radio" name="q-AIE.20-3" value="a" /> Evals make tokens free</label><label><input type="radio" name="q-AIE.20-3" value="b" /> Cost never affects quality</label><label><input type="radio" name="q-AIE.20-3" value="c" /> A cheaper/faster change can also hurt quality</label><p class="quiz__why" hidden><strong>Why:</strong> optimization is only good if the task still passes your quality bar.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://developers.openai.com/api/docs/guides/latency-optimization">OpenAI, Latency optimization</a>; <a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI, Prompt caching</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.19-evals.html" rel="prev">← AIE.19 Evals</a><a href="AIE.21-caching.html" rel="next">AIE.21 Caching →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

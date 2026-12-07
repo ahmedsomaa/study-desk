@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCP servers you actually use — Study Desk</title>
+    <meta name="description" content="Connect an agent to the outside systems you use, one server per job, at the right scope, with secrets kept out of git, and leave the rest unconnected." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.40" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.40-mcp-servers-you-actually-use.html" aria-current="page">AGT.40</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.40 · about 6 min · 3 checks</p>
+          <h1>MCP servers you actually use</h1>
+          <p class="subtitle">After this you can decide whether a job needs an MCP server at all, add one at the right scope without putting a secret in git, and say what not to connect.</p>
+          <p class="lesson-meta">Before this: <a href="../../curriculum/aie-ai-engineering.html#AIE.08">AIE.08 MCP</a> and <a href="AGT.02-tools-what-a-model-can-call.html">AGT.02 Tools</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Every connected server costs context and is one more source of text the model trusts.</dd>
+            <dt>What</dt><dd>Connect one server per job you actually do, and only when no CLI does the job.</dd>
+            <dt>How</dt><dd>Name the job, try the CLI, add the server at a scope, keep the key in an environment variable, check <code>/mcp</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">MCP</a></dt><dd>from AGT.04; the protocol in depth is AIE.08</dd>
+            <dt><dfn>transport</dfn></dt><dd>How Claude Code talks to the server: <code>http</code> for a remote server, <code>stdio</code> for a local process.</dd>
+            <dt><dfn>scope</dfn></dt><dd>Where the server's config lives, and so who gets it: local, project or user.</dd>
+            <dt><dfn><code>.mcp.json</code></dfn></dt><dd>The project-scope file at the repo root, committed so the team shares the same servers.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.40-0" data-accept="tool names|names|names and instructions" data-hint="Not yet. AGT.04: with tool search on, the full schemas wait. What loads at the start?">
+            <fieldset>
+              <legend>From AGT.04: what does an MCP server put in context at session start, by default?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Its tool names and server instructions. Full schemas load when Claude needs a tool.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: connected is not free</h2>
+          <p>It is tempting to connect every service you have an account for. The best-practices page names the cost: “Connected servers add their tool names and instructions to the context even when you're not using them.”</p>
+          <p>There is a second cost. The MCP docs warn: “Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk.” Text a server brings back lands in the model's context, next to your instructions.</p>
+          <p>And some jobs need no server. The same page: “If that system has a CLI, that's usually the easiest way in.”</p>
+          <form class="check" data-check="AGT.40-1" data-accept="no|not|don t|do not" data-hint="Not yet. Reread the last quote. GitHub has a CLI.">
+            <fieldset>
+              <legend>Your turn. <code>gh</code> is installed and signed in. Do you need a GitHub MCP server for Claude to open pull requests? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The docs: “With <code>gh</code> installed and signed in, for example, Claude will open pull requests and read review comments without any explanation from you.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: one server per job</h2>
+          <p>An MCP server connects Claude Code to one outside system: an issue tracker, a database, a design tool. The rule for this lesson: a server earns its place by doing a job you do this month, that no CLI already does.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> AGT.04 called MCP a phone line to another company. Keep that picture and add a speed-dial list: you put on it only the numbers you call. A long list makes the right number harder to find.</p>
+            <p>Where the analogy breaks: a phone line only carries what you say. An MCP server can send text back that the model may read as instructions. That is the prompt injection the docs warn about, and a phone has no version of it.</p>
+          </aside>
+          <form class="check" data-check="AGT.40-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why is a server that fetches web pages riskier to connect than one that reads your own database?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Anyone can write a web page, and its text reaches the model's context. Hidden instructions there can steer the agent. The docs single out servers “that fetch external content” for this reason.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: name the job, then add</h2>
+          <p>Say the job is “read the project specs we keep in Notion”. Notion has no CLI in your setup, so a server it is. The docs' example:</p>
+          <pre><code class="language-bash">claude mcp add --transport http notion https://mcp.notion.com/mcp</code></pre>
+          <p>Without <code>--scope</code>, that is local scope: this project only, private to you, stored in <code>~/.claude.json</code>. The three scopes:</p>
+          <table>
+            <caption>MCP installation scopes, from the MCP docs</caption>
+            <thead>
+              <tr><th scope="col">Scope</th><th scope="col">Loads in</th><th scope="col">Shared with team</th><th scope="col">Stored in</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Local</th><td>Current project only</td><td>No</td><td><code>~/.claude.json</code></td></tr>
+              <tr><th scope="row">Project</th><td>Current project only</td><td>Yes, via version control</td><td><code>.mcp.json</code> in project root</td></tr>
+              <tr><th scope="row">User</th><td>All your projects</td><td>No</td><td><code>~/.claude.json</code></td></tr>
+            </tbody>
+          </table>
+          <p>For a team server that needs a key, commit <code>.mcp.json</code> and leave the key out of it. The file expands environment variables, so each person sets <code>API_KEY</code> in their own shell. This is the docs' example:</p>
+          <pre><code class="language-json">{
+  "mcpServers": {
+    "api-server": {
+      "type": "http",
+      "url": "${API_BASE_URL:-https://api.example.com}/mcp",
+      "headers": {
+        "Authorization": "Bearer ${API_KEY}"
+      }
+    }
+  }
+}</code></pre>
+          <p>Then check. <code>claude mcp list</code> shows each server with a status such as <code>✔ Connected</code> or <code>✘ Failed to connect</code>. Inside a session, <code>/mcp</code> shows the same and lets you toggle a server off “without losing its configuration”.</p>
+          <p>What not to connect: a server you haven't checked; one that fetches outside content when you don't need it; one that repeats a CLI you already have; one you haven't used in a month.</p>
+          <form class="check" data-check="AGT.40-3" data-accept="env|environment|variable|variables|mcp.json" data-hint="Not yet. Which file is shared through git, and how does it avoid holding the token itself?">
+            <fieldset>
+              <legend>Your turn. Your team should share a docs server that needs a token. The token must never be committed. Where does the config go, and how does the token get in?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>In <code>.mcp.json</code> at the repo root, with the token written as <code>${API_KEY}</code>. Claude Code expands the environment variable from each person's shell, so git only sees the placeholder.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> In an interactive session, Claude Code asks before it uses a project server from <code>.mcp.json</code>. In <code>claude -p</code> runs it “can't show that prompt: it loads project-scoped servers without asking.” If you run an agent unattended on a repo you cloned, block servers with <code>disabledMcpjsonServers</code> or start with <code>--strict-mcp-config</code>.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Run <code>claude mcp list</code>. Next to each server, write the last job it did for you. For each one with no answer, open <code>/mcp</code> in a session and toggle it off. For each one that has a CLI, try the same job through the CLI once.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Connect a server for a job you do and no CLI covers, at the narrowest scope that works, with the key in an environment variable, and treat everything it returns as text from outside.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. You run <code>claude mcp add --transport http stripe https://mcp.stripe.com</code> with no <code>--scope</code>. Who gets the server?</legend>
+            <label><input type="radio" name="q-AGT.40-1" value="a" /> Everyone who clones the repo</label>
+            <label><input type="radio" name="q-AGT.40-1" value="b" /> You, in every project</label>
+            <label><input type="radio" name="q-AGT.40-1" value="c" /> You, in this project only</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Local scope is the default. A local-scoped server loads only in the project where you added it and stays private to you.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. You put your servers under <code>mcpServers</code> in <code>.claude/settings.json</code>. They never appear. Why?</legend>
+            <label><input type="radio" name="q-AGT.40-2" value="a" /> <code>settings.json</code> doesn't read an <code>mcpServers</code> key; use <code>.mcp.json</code> at the root</label>
+            <label><input type="radio" name="q-AGT.40-2" value="b" /> You need to restart twice</label>
+            <label><input type="radio" name="q-AGT.40-2" value="c" /> Servers must be added through the desktop app</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> debug-your-config lists this symptom: project servers go in <code>.mcp.json</code> at the repo root, or use <code>claude mcp add --scope user</code>.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. A server is configured in both local and user scope with different URLs. Which one connects?</legend>
+            <label><input type="radio" name="q-AGT.40-3" value="a" /> Both, merged</label>
+            <label><input type="radio" name="q-AGT.40-3" value="b" /> The local one; local outranks project and user</label>
+            <label><input type="radio" name="q-AGT.40-3" value="c" /> The user one, because it is wider</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the precedence list runs local, project, user, and “fields are not merged across scopes.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/mcp.md">Claude Code docs, Connect Claude Code to tools via MCP</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Best practices</a> ·
+            <a href="https://code.claude.com/docs/en/debug-your-config.md">Debug your configuration</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.39-hooks-and-slash-commands-that-block.html" rel="prev">← AGT.39</a>
+            <a href="AGT.41-permissions-and-sandboxing.html" rel="next">AGT.41 Permissions and sandboxing →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The verify step you can't skip — Study Desk</title>
+    <meta name="description" content="An agent that says done without running a check has written a draft. Give it a pass-or-fail check and ask for evidence." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.08" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.08-the-verify-step-you-cant-skip.html" aria-current="page">AGT.08</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.08 · about 5 min · 3 checks</p>
+          <h1>The verify step you can't skip</h1>
+          <p class="subtitle">After this you can explain why an agent's “done” means nothing without a pass-or-fail check, name the kinds of check, and say how strictly each one is enforced.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.07-plan-before-edits.html">AGT.07 Plan before edits</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Without a check, the agent's “done” only means the work looks done.</dd>
+            <dt>What</dt><dd>A check is something the agent can run that comes back pass or fail.</dd>
+            <dt>How</dt><dd>Put the check in the prompt, a goal or a Stop hook, and ask for the output as evidence.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>check</dfn></dt><dd>Something the agent can run that comes back pass or fail: a test, a build, a linter, a screenshot.</dd>
+            <dt><dfn>Stop hook</dfn></dt><dd>A script Claude Code runs when Claude tries to end its turn; exit code 2 sends Claude back to work.</dd>
+            <dt><a href="AGT.06-one-loop-written-down.html">evidence</a></dt><dd>from AGT.06: the command and its output, not a summary.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.08-0" data-accept="edit|edits|editing|change files|write files|touch files" data-hint="Not yet. It reads and proposes. What is blocked?">
+            <fieldset>
+              <legend>Your turn. From memory: in plan mode, what does Claude not do until you approve?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It does not edit your source. It reads, explores with shell commands and writes a plan.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: done is a claim</h2>
+          <p>An agent ends its turn when it believes the task is finished. The Claude Code docs list the most common way that goes wrong: “Claude said it was done and it wasn't quite, usually because it had no way to check its own work.”</p>
+          <p>Say you ask for a type change in a shared module. The agent edits four files and stops. Nothing ran. The fifth file that imports the old type is broken, and you learn that from a teammate.</p>
+          <form class="check" data-check="AGT.08-1" data-accept="looks|how it looks|looks done|appearance|nothing|a guess|guess" data-hint="Not yet. With nothing to run, what is left for the agent to judge by?">
+            <fieldset>
+              <legend>Your turn. If the agent has nothing to run that comes back pass or fail, what is its “done” based on?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Only on how the work looks. The docs: “If it has nothing to run that tells it whether the work actually is done, ‘looks done’ is all it has to go on.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: something that comes back pass or fail</h2>
+          <p>The docs' rule is short: “Give Claude something it can run that comes back pass or fail.” With that, the agent closes the loop itself. It makes the change, runs the check, reads the output if something broke, fixes it, and runs the check again.</p>
+          <p>The check “can be almost anything, as long as Claude can read the result”: a test file, a build's exit code, a linter, a script that diffs output against a fixture, or a browser screenshot next to the mockup.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> At the post office the parcel goes on the scale. Nobody asks the sender how heavy they think it is.</p>
+            <p>Where the analogy breaks: a scale measures one thing, and so does a check. A green test proves only what the test asks. A change can pass every test you have and still be wrong where no test looks.</p>
+          </aside>
+          <form class="check" data-check="AGT.08-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why ask for the command and its output instead of accepting “all tests pass”?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A sentence can be wrong or stale; output shows what ran and what it said. The docs: “reading the output is faster than rerunning the check yourself. For a session you weren't watching, it's also the only evidence you have.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four ways to make it stick</h2>
+          <p>The docs list ways to add a check, from “Claude decides” to “Claude Code enforces”:</p>
+          <ol>
+            <li><strong>In the prompt.</strong> “run the auth tests after, and keep going until they pass”. No setup. Claude decides when it is satisfied.</li>
+            <li><strong>As a goal.</strong> <code>/goal</code> sets a condition that “a separate model checks against the conversation after every turn”. Useful for long background runs.</li>
+            <li><strong>As a Stop hook.</strong> Claude Code runs your script whenever Claude tries to end its turn. Exit code 2 sends Claude back to work, and what the script prints to stderr becomes the reason.</li>
+            <li><strong>By someone who didn't write the code.</strong> That is review, in <a href="AGT.09-agent-reviews-agent.html">AGT.09</a>.</li>
+          </ol>
+          <p>Here is the docs' Stop hook example, in <code>.claude/settings.json</code>. It runs a typecheck and blocks the stop if it fails. The docs' example uses pnpm; swap in your own project's typecheck command.</p>
+          <pre><code class="language-json">{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "pnpm tsc --noEmit 1&gt;&amp;2 || exit 2" }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+          <p>Whichever way you pick, ask for the evidence. The cheapest version is one line in <code>CLAUDE.md</code>: the docs call the command that runs your check “the single most useful line in your <code>CLAUDE.md</code>”. Hooks themselves are <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">AGT.04</a>.</p>
+          <form class="check" data-check="AGT.08-3" data-accept="screenshot|screenshots|verify|browser|look at it|visual" data-hint="Not yet. Tests and types passed. What check looks at the page itself?">
+            <fieldset>
+              <legend>Your turn. You changed a CSS layout. Tests and typecheck pass, but the page looks broken. Which kind of check from this lesson would have caught it?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A browser screenshot next to the mockup, or <code>/verify</code>, which has Claude build and run the app and look at the result. The docs say that “catches the kind of problem that tests and typechecks miss.”</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A check is only as good as what it covers. If the agent edits the test to match the bug, the check passes and the work is still wrong; that is why review comes next. And even a Stop hook has a limit: after eight blocked stops in a row with no tool call in between, Claude Code lets the turn end.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Find your project's check command: tests, typecheck or build. Add it as one line to <code>CLAUDE.md</code>. Then ask the agent for a small change and end the prompt with: “show me the command you ran and its output.” Compare what it printed with what it said.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> “Done” without a pass-or-fail check and its output is a draft, not a result.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Which of these is a check in this lesson's sense?</legend>
+            <label><input type="radio" name="q-AGT.08-1" value="a" /> The agent's summary saying the feature works</label>
+            <label><input type="radio" name="q-AGT.08-1" value="b" /> A build's exit code</label>
+            <label><input type="radio" name="q-AGT.08-1" value="c" /> A longer prompt asking the agent to be careful</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> A check comes back pass or fail. An exit code does; a summary and a careful prompt do not.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. What makes a Stop hook stricter than a line in the prompt?</legend>
+            <label><input type="radio" name="q-AGT.08-2" value="a" /> Claude Code runs it every time Claude tries to stop, whatever the model decides</label>
+            <label><input type="radio" name="q-AGT.08-2" value="b" /> It uses a stronger model</label>
+            <label><input type="radio" name="q-AGT.08-2" value="c" /> It runs only in plan mode</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> A hook is enforced by the harness. A prompt line is read by the model, which decides what to do with it.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. The tests pass, but the agent changed a test so it matches the buggy output. Which step should catch this?</legend>
+            <label><input type="radio" name="q-AGT.08-3" value="a" /> Verify, by running the tests again</label>
+            <label><input type="radio" name="q-AGT.08-3" value="b" /> Plan</label>
+            <label><input type="radio" name="q-AGT.08-3" value="c" /> Review, by someone who did not write the code</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Running the edited test again still passes. A reviewer reading the diff can see the test was changed.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a> ·
+            <a href="https://code.claude.com/docs/en/code-review-local.md">Claude Code docs, Review locally with /code-review</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.07-plan-before-edits.html" rel="prev">← AGT.07 Plan before edits</a>
+            <a href="AGT.09-agent-reviews-agent.html" rel="next">AGT.09 Agent reviews agent →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

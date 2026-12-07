@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCP — Study Desk</title>
+    <meta name="description" content="MCP is a standard way to connect AI apps to tools and data through hosts, clients, and servers. Use it when the same tool must fit many apps." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.08" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.08-mcp.html" aria-current="page">AIE.08</a></li></ol></nav>
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.08 · about 5 min · 3 checks</p>
+          <h1>MCP</h1>
+          <p class="subtitle">After this you can explain what MCP connects, the host/client/server roles, and when plain tool calling is enough.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.05-tool-calling.html">AIE.05 Tool calling</a></p>
+        </header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Every app wiring every tool by hand does not scale.</dd><dt>What</dt><dd>MCP is an open standard for connecting AI apps to external systems.</dd><dt>How</dt><dd>A host uses a client to talk to a server that exposes tools, resources, and prompts.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>MCP (Model Context Protocol)</dfn></dt><dd>An open-source standard for connecting AI applications to external systems.</dd><dt><dfn>MCP host</dfn></dt><dd>The AI application the user uses, like an AI app or agent runtime.</dd><dt><dfn>MCP server</dfn></dt><dd>A service that exposes capabilities such as tools, resources, or prompts.</dd><dt><a href="AIE.05-tool-calling.html">tool calling</a></dt><dd>from AIE.05</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.08-0" data-accept="your code|server|app|application" data-hint="Not yet. AIE.05: who runs a client tool?"><fieldset><legend>From AIE.05: when a model calls a client tool, who runs the tool?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Your application/server code runs it. The model only requests the call.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: one tool, many apps</h2>
+          <p>You build a calendar tool for your app. Next month another app needs the same calendar. Then an agent runtime needs it too. If every app has its own custom wiring, you repeat work and bugs.</p>
+          <p>MCP exists for this wiring problem. The MCP intro says: "MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems." It compares MCP to a USB-C port: one standard plug for many connections.</p>
+          <form class="check" data-check="AIE.08-1" data-accept="standard|plug|connect|many apps|reuse" data-hint="Not yet. Think: one tool, many AI apps."><fieldset><legend>Your turn. Why use MCP instead of a custom one-off tool hookup?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Because MCP is a standard connector. A tool/server built for MCP can be reused by different MCP hosts, instead of wiring a custom integration for each app.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: host, client, server</h2>
+          <p>MCP splits the job into roles. The <strong>host</strong> is the AI app. Inside it, an MCP <strong>client</strong> keeps a connection to an MCP <strong>server</strong>. The server exposes capabilities.</p>
+          <ul>
+            <li><strong>Tools</strong>: functions the model can ask to run.</li>
+            <li><strong>Resources</strong>: context/data the app can read.</li>
+            <li><strong>Prompts</strong>: reusable prompt templates/workflows.</li>
+          </ul>
+          <aside class="note"><p><strong>Analogy.</strong> A power strip standard. Devices do not invent a new plug for every house; they follow the plug shape.</p><p>Where the analogy breaks: an MCP tool can run code and touch data. A plug does not decide what to execute.</p></aside>
+          <form class="check" data-check="AIE.08-2"><fieldset><legend>Your turn. In your own words: what is the difference between an MCP host and an MCP server?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The host is the AI app the user interacts with. The server provides capabilities (tools/resources/prompts) that the host can connect to through a client.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: a tiny server, and when not to</h2>
+          <p>An MCP server can expose a tool over stdio. The official build guide shows a TypeScript server with <code>@modelcontextprotocol/server</code> and Zod. (Run with Node as documented; the Bun command is the same idea, but test your runtime.)</p>
+<pre><code class="language-ts">import { McpServer } from "@modelcontextprotocol/server";
+import { z } from "zod";
+const server = new McpServer({ name: "orders", version: "1.0.0" });
+server.registerTool("get_order", {
+  description: "Look up one order by id",
+  inputSchema: z.object({ id: z.string() }),
+}, async ({ id }) => ({ content: [{ type: "text", text: `order ${id}` }] }));</code></pre>
+          <p>Use MCP when the same capability must plug into many hosts, or when you want a clean boundary. Skip MCP when one app needs one tool: plain tool calling (AIE.05) is simpler.</p>
+          <form class="check" data-check="AIE.08-3" data-accept="one app|simple|plain tool|overkill|local" data-hint="Not yet. MCP adds a protocol boundary. When is that extra layer not worth it?"><fieldset><legend>Your turn. You have one app and one internal weather function. MCP or plain tool calling? Why?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Plain tool calling. MCP is useful when the plug must fit many apps; for one tool in one app it is extra moving parts.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> MCP is not "safe by default". MCP tools can run code and touch data. The spec's security notes say tool descriptions/annotations should be treated as untrusted unless from a trusted server, and hosts must get explicit user consent before invoking tools. Also log to stderr in stdio servers; stdout can corrupt protocol messages.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Pick one capability in your app (calendar, docs, orders). Write two lines: who would be the MCP host, and what one tool the server would expose. Then answer: do two different apps need it?</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> MCP is a standard plug for tools and data; use it for reuse across apps, not as a default for one local tool.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">1. What is MCP for?</legend><label><input type="radio" name="q-AIE.08-1" value="a" /> Connecting AI applications to external systems through a standard</label><label><input type="radio" name="q-AIE.08-1" value="b" /> Training a model faster</label><label><input type="radio" name="q-AIE.08-1" value="c" /> Replacing your database</label><p class="quiz__why" hidden><strong>Why:</strong> the MCP intro defines it as an open-source standard for connecting AI applications to external systems.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. Which role exposes tools/resources/prompts?</legend><label><input type="radio" name="q-AIE.08-2" value="a" /> The user</label><label><input type="radio" name="q-AIE.08-2" value="b" /> The model weights</label><label><input type="radio" name="q-AIE.08-2" value="c" /> The MCP server</label><p class="quiz__why" hidden><strong>Why:</strong> servers provide capabilities. Hosts are the AI apps; clients connect hosts to servers.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. When is plain tool calling usually enough?</legend><label><input type="radio" name="q-AIE.08-3" value="a" /> When many unrelated apps must reuse the same tool</label><label><input type="radio" name="q-AIE.08-3" value="b" /> When one app needs one local tool</label><label><input type="radio" name="q-AIE.08-3" value="c" /> When you need a public protocol for every case</label><p class="quiz__why" hidden><strong>Why:</strong> MCP adds value for reuse and standard boundaries. One app/one tool is simpler as plain tool calling.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP, What is MCP?</a> · <a href="https://modelcontextprotocol.io/docs/develop/build-server">MCP, Build an MCP server</a> · <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/index">MCP spec (2025-11-25), basic protocol</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.07-designing-tools-an-agent-can-use.html" rel="prev">← AIE.07</a><a href="AIE.09-webmcp-tools-a-web-page-offers.html" rel="next">AIE.09 WebMCP →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

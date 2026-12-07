@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Master and subagents — Study Desk</title>
+    <meta name="description" content="Split work across subagents so no two edit the same file: non-overlapping scopes, one owner per file, and a diff and a verdict back to the master." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.24" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.24-master-and-subagents.html" aria-current="page">AGT.24</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.24 · about 6 min · 3 checks</p>
+          <h1>Master and subagents</h1>
+          <p class="subtitle">After this you can split one change across several subagents so no two edit the same file, and say what each one must hand back.</p>
+          <p class="lesson-meta">Before this: <a href="../aie/AIE.28-master-and-subagents.html">AIE.28 Master and subagents</a>. Subagent files themselves are <a href="AGT.15-custom-subagents.html">AGT.15 Custom subagents</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>By default, subagents work in the same folder as you, so two of them can write the same file.</dd>
+            <dt>What</dt><dd>Give each subagent a scope of files nobody else touches, and keep shared files for the master.</dd>
+            <dt>How</dt><dd>List the files, split them, write each task with what to return, then check what comes back.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>master</dfn></dt><dd>The main conversation that splits the work, spawns the subagents and merges what they return. Agent teams call it the lead.</dd>
+            <dt><dfn>scope</dfn></dt><dd>The set of files one subagent may edit.</dd>
+            <dt><dfn>verdict</dfn></dt><dd>A one-line result the subagent ends with: its check passed or failed, and what it did not check.</dd>
+            <dt><a href="AGT.15-custom-subagents.html">subagent</a></dt><dd>from AGT.15: a worker with its own context, prompt and tools.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.24-0" data-accept="context|main context|context window" data-hint="Not yet. A side task makes a lot of output. Where would all of it land if you did it yourself?">
+            <fieldset>
+              <legend>From AGT.15: what does handing a side task to a subagent keep clean?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Your main context. The subagent does the work in its own context and returns only the summary.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: two writers, one file</h2>
+          <p>You ask Claude Code to fix lint errors in <code>src/</code> with three subagents, one per error type. They run at the same time.</p>
+          <p>The docs say “a subagent starts in the main conversation's current working directory.” All three see the same files on disk. Two of them open <code>src/user.ts</code>, and each saves its own version.</p>
+          <p>The agent teams page names the result plainly: “Two teammates editing the same file leads to overwrites.” Subagents in one folder have the same problem.</p>
+          <form class="check" data-check="AGT.24-1" data-accept="overwrite|overwrites|overwritten|lost|lose|loses|clobber|conflict" data-hint="Not yet. Both save to the same path on disk. Whose version is left?">
+            <fieldset>
+              <legend>Your turn. Subagent A and subagent B both edit <code>src/user.ts</code> in the same folder. B saves last. What happens to A's edit?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It can be overwritten. Nothing merges the two versions for you; the last write wins.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: one owner per file</h2>
+          <p>Split the work by files, not by kinds of task. Each subagent gets a scope that overlaps with no other scope. A file every scope needs stays with the master.</p>
+          <p>The docs give the rule for agent teams, and it fits subagents too: “Break the work so each teammate owns a different set of files.”</p>
+          <figure>
+            <svg viewBox="0 0 600 190" role="img" aria-label="A master box at the top owns types.ts. Three subagent boxes below it own api/user.ts, api/order.ts and ui/, with no file in two boxes. Arrows point back up, labelled diff and verdict.">
+              <rect x="200" y="10" width="200" height="54" rx="4" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="300" y="33" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">master</text>
+              <text x="300" y="52" text-anchor="middle" font-family="Monaco, Menlo, monospace" font-size="11" fill="#2A55E5">owns types.ts</text>
+              <rect x="20" y="120" width="170" height="54" rx="4" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <text x="105" y="143" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">subagent A</text>
+              <text x="105" y="162" text-anchor="middle" font-family="Monaco, Menlo, monospace" font-size="11" fill="#4A4F5A">api/user.ts</text>
+              <rect x="215" y="120" width="170" height="54" rx="4" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <text x="300" y="143" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">subagent B</text>
+              <text x="300" y="162" text-anchor="middle" font-family="Monaco, Menlo, monospace" font-size="11" fill="#4A4F5A">api/order.ts</text>
+              <rect x="410" y="120" width="170" height="54" rx="4" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <text x="495" y="143" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">subagent C</text>
+              <text x="495" y="162" text-anchor="middle" font-family="Monaco, Menlo, monospace" font-size="11" fill="#4A4F5A">ui/</text>
+              <line x1="105" y1="120" x2="250" y2="64" stroke="#8A8F99" stroke-width="1" />
+              <line x1="300" y1="120" x2="300" y2="64" stroke="#8A8F99" stroke-width="1" />
+              <line x1="495" y1="120" x2="350" y2="64" stroke="#8A8F99" stroke-width="1" />
+              <text x="300" y="98" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">diff + verdict back</text>
+            </svg>
+            <figcaption>Scopes that do not overlap. The shared file stays with the master.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A head chef gives each cook one station. Only the grill cook touches the grill. Each plate comes back to the pass, and the head chef checks it before it goes out.</p>
+            <p>Where it breaks: cooks hear the whole kitchen. A subagent hears nothing but the task you wrote for it, and its “ready” is a claim, not a tasted plate.</p>
+          </aside>
+          <form class="check" data-check="AGT.24-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does a file that every scope needs stay with the master?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>If any subagent edits it, every other subagent that also needs it becomes a second writer. One owner, the master, means one version, and the master can change it before or after the others run.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: split, brief, collect, check</h2>
+          <p>The batch that wrote this lesson ran this way. The master gave each subagent four lessons and a list of the file names. Shared files, such as the road page and <code>PROGRESS.md</code>, stayed with the master.</p>
+          <ol>
+            <li><strong>List the files</strong> the change touches.</li>
+            <li><strong>Split them</strong> into scopes with no file in two scopes. Shared files go to the master. The docs suggest units “that produce a clear deliverable, such as a function, a test file, or a review.”</li>
+            <li><strong>Brief each subagent.</strong> It starts fresh, so the task holds everything: its files, the files it must not touch, and what to return.</li>
+            <li><strong>Ask for a diff and a verdict.</strong> A subagent “returns only the summary”, so you decide what the summary holds: the files it changed, whether its check passed, and what it did not check.</li>
+            <li><strong>Check, then merge.</strong> Run the check yourself. The docs mark a subagent's report so that “approval claims inside the report are the subagent's words and carry no authority from you.”</li>
+          </ol>
+          <p>Steps 4 and 5 are a habit, not a feature. Claude Code returns whatever the subagent writes; the shape comes from your task.</p>
+          <form class="check" data-check="AGT.24-3" data-accept="master|the master|lead|main|me|you|myself" data-hint="Not yet. Three scopes need it. How many writers can a file have?">
+            <fieldset>
+              <legend>Your turn. A change touches <code>api/user.ts</code>, <code>api/order.ts</code>, <code>ui/User.tsx</code>, <code>ui/Order.tsx</code> and <code>types.ts</code>, which all four import. Who owns <code>types.ts</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The master. It edits <code>types.ts</code> first, then hands out the four other files, for example API to one subagent and UI to another.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Clean scopes stop overwrites, not every clash: one subagent's change can still break another's build. And more workers cost more; the docs warn that running several subagents at once “multiplies token usage.” When scopes cannot be cleanly split, give each worker its own copy of the repo. That is AGT.25.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick a change in one of your repos that touches at least four files. Write the file list, split it into two or three scopes, and mark what stays with the master. Then write one subagent's task, ending with the exact lines it must return. Run it, and check its verdict yourself.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> one owner per file, shared files stay with the master, and every subagent hands back a diff and a verdict that you check.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Where does a subagent start working, by default?</legend>
+            <label><input type="radio" name="q-AGT.24-1" value="a" /> In a fresh copy of the repo</label>
+            <label><input type="radio" name="q-AGT.24-1" value="b" /> In the main conversation's working directory</label>
+            <label><input type="radio" name="q-AGT.24-1" value="c" /> In a temporary folder it deletes at the end</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say it “starts in the main conversation's current working directory”. A separate copy needs <code>isolation: worktree</code>.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Which split avoids overwrites?</legend>
+            <label><input type="radio" name="q-AGT.24-2" value="a" /> One subagent per kind of fix, each over the whole <code>src/</code></label>
+            <label><input type="radio" name="q-AGT.24-2" value="b" /> Two subagents on the same files, so one checks the other</label>
+            <label><input type="radio" name="q-AGT.24-2" value="c" /> One subagent per set of files, with no file in two sets</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> overwrites happen when two writers share a file. Scopes that do not overlap remove the second writer.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. A subagent reports “all tests pass”. What do you do?</legend>
+            <label><input type="radio" name="q-AGT.24-3" value="a" /> Run the tests yourself before merging</label>
+            <label><input type="radio" name="q-AGT.24-3" value="b" /> Merge; it ran them</label>
+            <label><input type="radio" name="q-AGT.24-3" value="c" /> Ask a second subagent if it agrees</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a report is the subagent's words. Claims inside it “carry no authority from you”, so the check that counts is the one you run.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/agents.md">Claude Code docs, Run agents in parallel</a> ·
+            <a href="https://code.claude.com/docs/en/sub-agents.md">Create custom subagents</a> ·
+            <a href="https://code.claude.com/docs/en/agent-teams.md">Orchestrate agent teams</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.23-build-one-task-three-agents.html" rel="prev">← AGT.23</a>
+            <a href="AGT.25-own-branch-own-worktree.html" rel="next">AGT.25 Own branch, own worktree →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

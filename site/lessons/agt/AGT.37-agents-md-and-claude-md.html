@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGENTS.md and CLAUDE.md — Study Desk</title>
+    <meta name="description" content="The rules file is the brief every agent reads first: stack facts, commands, do-nots and house style. Which file Claude Code reads, and how to keep it short and true." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.37" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.37-agents-md-and-claude-md.html" aria-current="page">AGT.37</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.37 · about 6 min · 3 checks</p>
+          <h1>AGENTS.md and CLAUDE.md</h1>
+          <p class="subtitle">After this you can say which rules file Claude Code reads in a repo, write the four kinds of line that belong in it, and cut the lines that don't.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">AGT.04 Rules, skills, tools, MCP, hooks: side by side</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Every session starts cold, so you end up explaining the same facts again and again.</dd>
+            <dt>What</dt><dd>A rules file is the brief the agent reads first; AGENTS.md is the shared format, CLAUDE.md is Claude Code's own.</dd>
+            <dt>How</dt><dd>Stack facts, commands, do-nots and house style, each line concrete, and nothing the agent could find by reading the code.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">CLAUDE.md</a></dt><dd>from AGT.04</dd>
+            <dt><a href="AGT.19-opencode-reads-your-claude-md.html">AGENTS.md</a></dt><dd>from AGT.19</dd>
+            <dt><dfn>import</dfn></dt><dd>A line such as <code>@AGENTS.md</code> inside a CLAUDE.md. The named file loads into context with it.</dd>
+            <dt><dfn>CLAUDE.local.md</dfn></dt><dd>Your personal, uncommitted project instructions. The docs say to add it to <code>.gitignore</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.37-0" data-accept="claude.md" data-hint="Not yet. AGT.19: opencode looks for AGENTS.md first. What does it fall back to?">
+            <fieldset>
+              <legend>From AGT.19: a repo has a CLAUDE.md and no AGENTS.md. Which file does opencode read for its rules?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>CLAUDE.md. opencode falls back to it when there is no AGENTS.md.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: every session starts cold</h2>
+          <p>This repo uses Bun. An agent that has never seen it reaches for <code>npm install</code>, because most JavaScript projects use npm. You correct it. Tomorrow, in a new session, it does the same thing.</p>
+          <p>The Claude Code memory docs name the fix: “Treat CLAUDE.md as the place you write down what you'd otherwise re-explain.” They list the moments to add a line, starting with “Claude makes the same mistake a second time”.</p>
+          <p>This repo has no CLAUDE.md in its root today. It has an AGENTS.md. The docs give the rule for that case: Claude Code reads your AGENTS.md when there is “no <code>CLAUDE.md</code> or <code>CLAUDE.local.md</code> in your working directory or above it”. Your own <code>~/.claude/CLAUDE.md</code> doesn't count, and it keeps loading alongside.</p>
+          <form class="check" data-check="AGT.37-1" data-accept="no|stops|not|doesn t|does not" data-hint="Not yet. Which files count as “a CLAUDE.md” for that check? Read the quote again.">
+            <fieldset>
+              <legend>Your turn. In this repo you add a <code>CLAUDE.local.md</code> with your own notes. Does Claude Code still read AGENTS.md by default? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. A <code>CLAUDE.local.md</code> counts, so Claude reads it instead of AGENTS.md. The docs' fix: set Project instructions to <code>claude-md-and-agents-md</code> in <code>/config</code>, or import AGENTS.md from a CLAUDE.md.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: the brief the agent reads first</h2>
+          <p>A rules file is a Markdown file of instructions the agent loads at the start of every session. CLAUDE.md is Claude Code's name for it. AGENTS.md is an open format that agents.md calls “a README for agents”, and many tools read it: Codex, opencode, Cursor and others on that page.</p>
+          <p>The format is plain. agents.md: “No. AGENTS.md is just standard Markdown. Use any headings you like.” That answer is to “Are there required fields?”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> It is the one-page brief you hand a contractor on day one: which tools we use, how to run the checks, what not to touch, how we like things done.</p>
+            <p>Where the analogy breaks: a contractor reads the brief once and remembers. The agent rereads it at every session start, so every line costs context every time. And the docs say Claude treats it “as context, not enforced configuration”. The contractor can sign a contract; the agent can't.</p>
+          </aside>
+          <form class="check" data-check="AGT.37-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does the docs' advice “Use 2-space indentation” beat “Format code properly”?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It can be checked. The docs ask for instructions “concrete enough to verify”; a vague line can be read several ways, and the agent may pick the wrong one.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four kinds of line, then cut</h2>
+          <p>The road page tags this lesson with four kinds of line. This repo's own <a href="../../../AGENTS.md">AGENTS.md</a> has all four. These lines are copied from it:</p>
+          <pre><code class="language-markdown">## Stack rules                         ← stack facts
+- Tailwind v4 only, CSS-first: `@import "tailwindcss"` and `@theme`. No v3 config file.
+
+| Tests             | Bun (`bun test`)                    ← commands
+| Package manager   | Bun (`bun install`, `bun add`)
+
+- No Jest, no Vitest, no npm, no yarn, no pnpm. If a dependency forces one, flag it.   ← do-not
+7. **Don't touch `DESIGN.md`** unless I ask. It is pre-existing work.                  ← do-not
+
+- No hype words: revolutionary, game-changing, seamless, effortless, unlock, supercharge, delve.   ← house style</code></pre>
+          <p>The arrows are mine. Each line is something the agent can't guess from the code, and each one can be checked.</p>
+          <p>Now cut. The best-practices page gives a two-question test for every line: “Could it find this by reading the code? Would it actually go and look? If both are yes, leave it out.” A folder layout the agent can list fails the test. A rule decided in a meeting passes it.</p>
+          <p>Keep the file short. The memory docs: “target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence.” Run <code>wc -l AGENTS.md</code> to see where this repo stands.</p>
+          <p>If you need both files, don't copy one into the other. Put an import in a CLAUDE.md next to AGENTS.md, then add the Claude-only lines below it:</p>
+          <pre><code class="language-markdown">@AGENTS.md
+
+## Claude Code
+
+Use plan mode for changes under `src/billing/`.</code></pre>
+          <p>That is the docs' own example. Then check what loaded: run <code>/context all</code> and look under <strong>Memory files</strong>, or run <code>/memory</code> and look for the AGENTS.md path.</p>
+          <form class="check" data-check="AGT.37-3" data-accept="agents.md|import|@agents.md" data-hint="Not yet. Claude reads the CLAUDE.md. What one line in it pulls AGENTS.md in?">
+            <fieldset>
+              <legend>Your turn. A repo has AGENTS.md for every agent and a CLAUDE.md with two Claude-only notes. Claude ignores the AGENTS.md rules. What one line do you add to the CLAUDE.md?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>@AGENTS.md</code>. With a CLAUDE.md present, Claude reads only the CLAUDE.md by default. The docs: “Claude Code skips an <code>AGENTS.md</code> it has already loaded, so one that your <code>CLAUDE.md</code> imports or symlinks to isn't read twice.”</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A rules file asks; it doesn't enforce. “Don't touch <code>DESIGN.md</code>” holds almost every time, not every time. The docs: “To block an action regardless of what Claude decides, use a PreToolUse hook instead.” AGT.39 builds that hook. And if two files disagree, “Claude may pick one arbitrarily.”</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Open this repo's AGENTS.md. Tag each line as stack fact, command, do-not or house style. Run the two-question test on every line you can't tag, and strike the ones that fail. Then start <code>claude</code> in the repo, run <code>/memory</code>, and confirm which file it loaded.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> The rules file holds what the agent can't find in the code, in lines concrete enough to check, and it stays a request until a hook or a rule enforces it.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. A repo has AGENTS.md and a <code>.claude/CLAUDE.md</code>. With default settings, what does Claude Code read?</legend>
+            <label><input type="radio" name="q-AGT.37-1" value="a" /> Both, AGENTS.md first</label>
+            <label><input type="radio" name="q-AGT.37-1" value="b" /> The CLAUDE.md files only</label>
+            <label><input type="radio" name="q-AGT.37-1" value="c" /> AGENTS.md only</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>.claude/CLAUDE.md</code> counts as a CLAUDE.md, so the default <code>claude-md-or-agents-md</code> setting reads the CLAUDE.md files and skips AGENTS.md.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Which line fails the “could it find this by reading the code?” test?</legend>
+            <label><input type="radio" name="q-AGT.37-2" value="a" /> “We agreed not to publish from a laptop; CI publishes.”</label>
+            <label><input type="radio" name="q-AGT.37-2" value="b" /> “Integration tests need the TEST_DB_URL variable.”</label>
+            <label><input type="radio" name="q-AGT.37-2" value="c" /> “Components live in src/components/.”</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the agent can list the folders. A decision from a meeting and an environment variable are not in the repo, which is what the docs say to write down.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. You split a long CLAUDE.md into four files with <code>@path</code> imports. What happens to its context cost?</legend>
+            <label><input type="radio" name="q-AGT.37-3" value="a" /> Nothing; imported files load with the file that imports them</label>
+            <label><input type="radio" name="q-AGT.37-3" value="b" /> It drops, because imports load only when needed</label>
+            <label><input type="radio" name="q-AGT.37-3" value="c" /> It drops to the first 200 lines</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say imports “help you organize a long file but don't reduce its context cost”. Path-scoped rules and skills are what load later.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/memory.md">Claude Code docs, How Claude remembers your project (CLAUDE.md and AGENTS.md)</a> ·
+            <a href="https://agents.md/">AGENTS.md, the open format</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices</a> ·
+            <a href="../../../AGENTS.md">this repo's AGENTS.md</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.36-measure-cost-per-task.html" rel="prev">← AGT.36</a>
+            <a href="AGT.38-skills-for-work-you-repeat.html" rel="next">AGT.38 Skills for work you repeat →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

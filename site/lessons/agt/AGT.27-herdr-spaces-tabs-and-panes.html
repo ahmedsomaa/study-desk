@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>herdr: spaces, tabs and panes — Study Desk</title>
+    <meta name="description" content="A space for each repo, a tab for each task, a pane for each terminal. Read herdr's sidebar states and move around with the prefix keys." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.27" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.27-herdr-spaces-tabs-and-panes.html" aria-current="page">AGT.27</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.27 · about 6 min · 3 checks</p>
+          <h1>herdr: spaces, tabs and panes</h1>
+          <p class="subtitle">After this you can lay out your agents as a space per repo and a tab per task, read their states in the sidebar, and move between them with the keys.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.26-herdr-what-it-is-and-why.html">AGT.26 herdr: what it is and why</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Ten agents in one flat row is as hard to read as ten loose windows.</dd>
+            <dt>What</dt><dd>Three levels: a space holds tabs, a tab holds panes, and the sidebar shows each agent's state.</dd>
+            <dt>How</dt><dd>A prefix key, <code>ctrl+b</code>, then one letter for each move.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>space</dfn></dt><dd>The top level, one per repo. The app's page says “space”; the TUI docs say <dfn>workspace</dfn>. Same idea.</dd>
+            <dt><dfn>tab</dfn></dt><dd>One task inside a space. A tab can be split into several panes.</dd>
+            <dt><dfn>prefix</dfn></dt><dd>A key you press first, so the next key goes to herdr and not to the program in the pane. The default is <code>ctrl+b</code>.</dd>
+            <dt><a href="AGT.26-herdr-what-it-is-and-why.html">pane</a></dt><dd>from AGT.26: one terminal, where an agent runs.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.27-0" data-accept="working blocked idle|working blocked or idle|working blocked and idle" data-hint="Not yet. One means busy, one means it waits on you, one means nothing is happening.">
+            <fieldset>
+              <legend>From AGT.26: the README marks every pane with one of three states. Name them.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Working, blocked or idle. The docs add a fourth, done, in the sidebar filters.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a flat list doesn't scale</h2>
+          <p>Say you work on three repos, with two tasks in each, and one agent per task. Put them all side by side and you get six tabs in one row, from three projects, with no sign of which belongs where.</p>
+          <p>herdr fixed the stuck-agent problem in AGT.26. A flat list brings back a smaller version of it: you scan every row to find the one you want.</p>
+          <form class="check" data-check="AGT.27-1" data-accept="3|three" data-hint="Not yet. Group by repo. How many repos are there?">
+            <fieldset>
+              <legend>Your turn. Same six tasks, but now one space per repo. How many spaces do you have?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Three, each with two tabs. You pick the repo first, then the task.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: space, tab, pane</h2>
+          <p>herdr's own advice is one line: “Use a space for each repo and a tab for each task.” Inside a tab, you split the screen into panes, such as the agent in one and your tests in the other.</p>
+          <figure>
+            <svg viewBox="0 0 600 200" role="img" aria-label="A sidebar on the left lists two spaces, study-desk and api, with a state next to each agent. On the right, the study-desk space has two tabs. The open tab, AGT.24, is split into two panes: an agent on the left and tests on the right.">
+              <rect x="10" y="10" width="160" height="180" rx="4" fill="#F2F3EF" stroke="#8A8F99" stroke-width="1" />
+              <text x="20" y="32" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">sidebar</text>
+              <text x="20" y="58" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">study-desk</text>
+              <text x="32" y="80" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">AGT.24 · working</text>
+              <text x="32" y="100" font-family="Gentium Book Plus, serif" font-size="12" fill="#2A55E5">AGT.25 · blocked</text>
+              <text x="20" y="130" font-family="Gentium Book Plus, serif" font-size="14" fill="#15171C">api</text>
+              <text x="32" y="152" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">auth fix · idle</text>
+              <rect x="185" y="10" width="405" height="180" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+              <rect x="195" y="20" width="90" height="24" rx="3" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+              <text x="240" y="37" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#15171C">AGT.24</text>
+              <rect x="292" y="20" width="90" height="24" rx="3" fill="#F2F3EF" stroke="#8A8F99" stroke-width="1" />
+              <text x="337" y="37" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">AGT.25</text>
+              <rect x="195" y="54" width="190" height="126" rx="3" fill="#fff" stroke="#8A8F99" stroke-width="1" />
+              <text x="290" y="122" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">pane: agent</text>
+              <rect x="390" y="54" width="190" height="126" rx="3" fill="#fff" stroke="#8A8F99" stroke-width="1" />
+              <text x="485" y="122" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">pane: tests</text>
+            </svg>
+            <figcaption>One space per repo in the sidebar, one tab per task, panes inside a tab. The blocked agent is the one that needs you.</figcaption>
+          </figure>
+          <p>The sidebar is “the main Herdr dashboard”. Each agent shows a state. The config docs list them: “blocked, working, done, idle, and unknown”. By default they are “compact colored dots”; you can choose distinct symbols, so the state does not depend on colour alone.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A building, floors and rooms. The space is the building, one per project. Tabs are floors, one per job. Panes are rooms on that floor, side by side.</p>
+            <p>Where it breaks: you walk between buildings with one key press, and a pane can be zoomed to fill the whole floor.</p>
+          </aside>
+          <form class="check" data-check="AGT.27-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why give each task its own tab, instead of one more pane in a shared tab?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A tab keeps a task's panes together, its agent and its tests, so you switch whole tasks at once. Many tasks as panes in one tab would shrink each pane and mix their output.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the prefix and five keys</h2>
+          <p>Programs in a pane already use most keys. So herdr waits for the prefix: “press <code>ctrl+b</code>, release, then press <code>c</code>.” The keyboard docs say to learn these five first:</p>
+          <table>
+            <thead><tr><th>Action</th><th>Key</th></tr></thead>
+            <tbody>
+              <tr><td>New tab</td><td><code>prefix+c</code></td></tr>
+              <tr><td>Split right / down</td><td><code>prefix+v</code> / <code>prefix+minus</code></td></tr>
+              <tr><td>Move between panes</td><td><code>prefix+h/j/k/l</code></td></tr>
+              <tr><td>Workspace navigation</td><td><code>prefix+w</code></td></tr>
+              <tr><td>Detach, leave everything running</td><td><code>prefix+q</code></td></tr>
+            </tbody>
+          </table>
+          <p>A worked layout for this repo. <code>prefix+shift+n</code> makes a new workspace; name it with <code>prefix+shift+w</code>. <code>prefix+c</code> opens a tab for the task; <code>prefix+shift+t</code> renames it “AGT.24”. Start the agent, then <code>prefix+v</code> to split right for the tests. <code>prefix+h</code> and <code>prefix+l</code> move left and right.</p>
+          <p>To find who needs you, open the Goto picker with <code>prefix+g</code>. It lists “each agent or terminal on its own row, grouped by workspace.” Outside search, “<code>b</code>/<code>w</code>/<code>i</code>/<code>d</code> filter blocked, working, idle, or done agents”. When you forget a key, <code>prefix+?</code> shows every active binding.</p>
+          <form class="check" data-check="AGT.27-3" data-accept="b|blocked" data-hint="Not yet. The filters use the first letter of each state.">
+            <fieldset>
+              <legend>Your turn. You opened the Goto picker. Which key shows only the agents waiting on you?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>b</code>, for blocked. A blocked agent has stopped and needs an answer.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> These keys come from the TUI docs; the app keeps its own keys in <code>keys.json</code>, so check its help before you trust a key. Every binding, the prefix included, can be changed, so <code>prefix+?</code> is the source of truth. And a state shows only for agents that report one.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Make one space for a repo you work in. Add two tabs, one per task, and split one of them into an agent pane and a test pane. Then, from memory, draw the sidebar on paper: spaces, tabs and the state of each agent. Check it against the screen.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a space per repo, a tab per task, panes inside the tab; the sidebar tells you which agent is blocked, and <code>prefix+?</code> tells you the keys.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. Why does herdr use a prefix key?</legend>
+            <label><input type="radio" name="q-AGT.27-1" value="a" /> Programs in a pane already use most key combinations</label>
+            <label><input type="radio" name="q-AGT.27-1" value="b" /> The mouse can't reach panes</label>
+            <label><input type="radio" name="q-AGT.27-1" value="c" /> To make shortcuts harder to hit by mistake</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> if herdr grabbed common keys directly, “it would break the programs inside it.” The prefix reserves one key instead.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. You want the agent and its tests side by side. Which key, after a fresh tab?</legend>
+            <label><input type="radio" name="q-AGT.27-2" value="a" /> <code>prefix+c</code></label>
+            <label><input type="radio" name="q-AGT.27-2" value="b" /> <code>prefix+q</code></label>
+            <label><input type="radio" name="q-AGT.27-2" value="c" /> <code>prefix+v</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>prefix+v</code> splits right. <code>prefix+c</code> opens a new tab and <code>prefix+q</code> detaches.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Which states can the sidebar show?</legend>
+            <label><input type="radio" name="q-AGT.27-3" value="a" /> running and stopped</label>
+            <label><input type="radio" name="q-AGT.27-3" value="b" /> blocked, working, done, idle and unknown</label>
+            <label><input type="radio" name="q-AGT.27-3" value="c" /> success and failure</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the config docs list those five states.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://herdr.dev/docs/keyboard/">herdr docs, Keyboard</a> ·
+            <a href="https://herdr.dev/docs/configuration/">herdr docs, Configuration</a> ·
+            <a href="https://herdr.dev/">herdr.dev, the Herdr app</a> ·
+            <a href="https://github.com/herdrdev/herdr">herdr README</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.26-herdr-what-it-is-and-why.html" rel="prev">← AGT.26</a>
+            <a href="AGT.28-herdr-detach-reattach-restore.html" rel="next">AGT.28 herdr: detach, reattach, restore →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

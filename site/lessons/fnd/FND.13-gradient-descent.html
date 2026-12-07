@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gradient descent — Study Desk</title>
+    <meta name="description" content="Training is a loop: measure the loss, find which way lowers it, take a small step, repeat. The learning rate sets the step." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.13" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.13-gradient-descent.html" aria-current="page">FND.13</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.13 · about 5 min · 3 checks</p>
+          <h1>Gradient descent</h1>
+          <p class="subtitle">After this you can take one gradient descent step by hand, and explain why a learning rate that is too big never settles.</p>
+          <p class="lesson-meta">Before this: <a href="FND.12-a-neuron.html">FND.12 A neuron</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A network starts with random weights, and you need a way to make them less wrong.</dd>
+            <dt>What</dt><dd>Measure how wrong you are (the loss), find which way lowers it (the gradient), step a little that way.</dd>
+            <dt>How</dt><dd>You run the loop on one weight by hand, with a small step and with a big one.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>loss</dfn></dt><dd>“a numerical metric that describes how wrong a model's predictions are.” Lower is better.</dd>
+            <dt><dfn>gradient</dfn></dt><dd>The slope of the loss: which way, and how steeply, the loss changes when you nudge a weight.</dd>
+            <dt><dfn>learning rate</dfn></dt><dd>A number you set. The step is the gradient times the learning rate.</dd>
+            <dt><a href="FND.06-training-vs-inference.html">training</a></dt><dd>From FND.06: changing the weights by showing the model examples.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.13-0" data-accept="0|zero" data-hint="Not yet. FND.12: what does ReLU do to anything below zero?">
+            <fieldset>
+              <legend>Your turn. From memory: a neuron's weighted sum is −4. What does ReLU output?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>0. ReLU is max(0, x), so every negative sum becomes 0.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: random weights, wrong answers</h2>
+          <p>In FND.12 you picked the weights yourself. A real network doesn't get that luxury. Micrograd starts every weight at a random number between −1 and 1. Even the crash course's small example network has 21 of them.</p>
+          <p>You need a number for how wrong the model is, and a rule for which way to move each weight to shrink it.</p>
+          <p>The first is the <dfn>loss</dfn>. A common one is squared loss: the difference between the prediction and the real answer, squared. The crash course's example: a model predicts 23.1 miles per gallon for a car that really gets 24. The loss is (24 − 23.1)² = 0.81.</p>
+          <form class="check" data-check="FND.13-1" data-accept="up|increase|higher|bigger|raise|larger|more" data-hint="Not yet. Nudging up made things better. So which way do you keep going?">
+            <fieldset>
+              <legend>Your turn. Predict: you nudge a weight from 1.0 to 1.1 and the loss drops. Should you move the weight up or down next?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Up. The loss went down when the weight went up, so the slope points that way downhill. That slope is what the gradient tells you, without the trial nudge.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: feel the slope, step downhill</h2>
+          <p>Gradient descent “iteratively finds the weights and bias that produce the model with the lowest loss.” The crash course gives it as four steps:</p>
+          <ol>
+            <li>“Calculate the loss with the current weight and bias.”</li>
+            <li>“Determine the direction to move the weights and bias that reduce loss.”</li>
+            <li>“Move a small amount in the direction of the negative slope to get the next weight and bias.”</li>
+            <li>“Return to step one and repeat the process until the model can't reduce the loss any further.”</li>
+          </ol>
+          <p>When more steps stop lowering the loss, the model has <dfn>converged</dfn>.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> You stand on a hillside in thick fog and want to reach the valley floor. You can't see it. You can feel the slope under your feet, so you step downhill, feel again, and step again. The height is the loss. The slope under your feet is the gradient.</p>
+            <p>Where the analogy breaks: a hill has two directions to walk. A network has one per weight.</p>
+          </aside>
+          <form class="check" data-check="FND.13-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why step against the slope (the negative gradient) and not along it?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The gradient points the way the loss goes up. You want the loss to go down, so you step the opposite way.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one weight, by hand</h2>
+          <p>Take a model with one weight <code>w</code>. It predicts <code>w × x</code>. One example: <code>x = 2</code>, the right answer is <code>y = 6</code>. So the best weight is 3. The loss is <code>(w × 2 − 6)²</code>, and its slope (from school calculus) is <code>2 × (w × 2 − 6) × 2</code>.</p>
+          <p>Start at <code>w = 1</code>. The prediction is 2, the loss is 16, the slope is 2 × (−4) × 2 = −16. Negative slope: the loss falls as <code>w</code> rises.</p>
+          <p>The step is the gradient times the <dfn>learning rate</dfn>: “The model multiplies the gradient by the learning rate”. Subtract it.</p>
+          <ul>
+            <li><strong>Learning rate 0.1.</strong> New <code>w</code> = 1 − 0.1 × (−16) = 2.6. Prediction 5.2, loss 0.64.</li>
+            <li><strong>Learning rate 0.5.</strong> New <code>w</code> = 1 − 0.5 × (−16) = 9. Prediction 18, loss 144. The step jumped clean over the valley and landed higher than it started.</li>
+          </ul>
+          <p>That is the crash course's warning in numbers. A rate that is too large “never converges because each iteration either causes the loss to bounce around” or grow. One that is too small “can take too many iterations to converge.” Smaller steps don't overshoot, but they cost more steps.</p>
+          <form class="check" data-check="FND.13-3" data-accept="1.8" data-hint="Not yet. New w = old w − learning rate × slope. The slope at w = 1 is −16.">
+            <fieldset>
+              <legend>Your turn. Same model, start at w = 1, but the learning rate is 0.05. What is w after one step?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>1.8. The step is 0.05 × (−16) = −0.8, and 1 − (−0.8) = 1.8. The loss drops from 16 to 5.76: right way, slower than 0.1.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Real training rarely computes the gradient over every example at once. The <dfn>batch size</dfn> is “the number of examples the model processes before updating its weights”. Stochastic gradient descent uses one example per step, and mini-batch is “a compromise between full-batch and SGD.” Each step then follows a noisy estimate of the slope, not the exact one.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Run the one-weight model for five steps with learning rate 0.1, and write <code>w</code> and the loss after each. Then try 0.25 for three steps and compare.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> gradient descent measures the loss, finds which way lowers it, steps a learning rate's worth that way, and repeats until the loss stops falling.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. What does the loss measure?</legend>
+            <label><input type="radio" name="q-FND.13-1" value="a" /> How wrong the model's predictions are</label>
+            <label><input type="radio" name="q-FND.13-1" value="b" /> How many weights the model has</label>
+            <label><input type="radio" name="q-FND.13-1" value="c" /> How long training takes</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> loss is one number for wrongness. Training tries to make it smaller.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">2. The slope of the loss at the current weight is negative. Which way does gradient descent move the weight?</legend>
+            <label><input type="radio" name="q-FND.13-2" value="a" /> Down</label>
+            <label><input type="radio" name="q-FND.13-2" value="b" /> Up</label>
+            <label><input type="radio" name="q-FND.13-2" value="c" /> It leaves it alone</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> new w = w − rate × slope. Subtracting a negative number moves w up.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. The loss bounces around and never settles. What is the likely cause?</legend>
+            <label><input type="radio" name="q-FND.13-3" value="a" /> The learning rate is too small</label>
+            <label><input type="radio" name="q-FND.13-3" value="b" /> The model has too few examples</label>
+            <label><input type="radio" name="q-FND.13-3" value="c" /> The learning rate is too large</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> big steps jump over the low point. Too small is slow, not bouncy.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://developers.google.com/machine-learning/crash-course/linear-regression/loss">Google Machine Learning Crash Course, Linear regression: loss</a> ·
+            <a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent">Google Machine Learning Crash Course, Linear regression: gradient descent</a> ·
+            <a href="https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters">Google Machine Learning Crash Course, Linear regression: hyperparameters</a> ·
+            <a href="https://github.com/karpathy/micrograd">Andrej Karpathy, micrograd</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.12-a-neuron.html" rel="prev">← FND.12 A neuron</a>
+            <a href="FND.14-backpropagation.html" rel="next">FND.14 Backpropagation →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

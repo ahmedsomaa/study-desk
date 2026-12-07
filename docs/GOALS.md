@@ -8,9 +8,9 @@ Update the **Written** column when a lesson page lands. **Done** is kept by the 
 
 | Path | Road | Curriculum | Lessons | Written | Done |
 | --- | --- | --- | --- | --- | --- |
-| AI | FND Foundations | [`site/curriculum/fnd-ai-foundations.html`](../site/curriculum/fnd-ai-foundations.html) | 21 | 11 (FND.01–FND.11) | in the browser |
-| AI | AGT Agentic workflow for development | [`site/curriculum/agt-agentic-workflow.html`](../site/curriculum/agt-agentic-workflow.html) | 34 | 0 | in the browser |
-| AI | AIE Building AI-powered apps | [`site/curriculum/aie-ai-engineering.html`](../site/curriculum/aie-ai-engineering.html) | 37 | 0 | in the browser |
+| AI | FND Foundations | [`site/curriculum/fnd-ai-foundations.html`](../site/curriculum/fnd-ai-foundations.html) | 21 | 21 (FND.01–FND.21) | in the browser |
+| AI | AGT Agentic workflow for development | [`site/curriculum/agt-agentic-workflow.html`](../site/curriculum/agt-agentic-workflow.html) | 45 | 39 (AGT.01–AGT.45) | in the browser |
+| AI | AIE Building AI-powered apps | [`site/curriculum/aie-ai-engineering.html`](../site/curriculum/aie-ai-engineering.html) | 43 | 0 | in the browser |
 | Backend & Systems | BKE Backend concepts, from noob to expert | [`site/curriculum/bke-backend.html`](../site/curriculum/bke-backend.html) | 10 | 0 | in the browser |
 | Backend & Systems | NJS Node.js, Bun and Nest.js | [`site/curriculum/njs-node-bun-nest.html`](../site/curriculum/njs-node-bun-nest.html) | 17 | 0 | in the browser |
 | Backend & Systems | DBS Database internals | [`site/curriculum/dbs-databases.html`](../site/curriculum/dbs-databases.html) | 15 | 0 | in the browser |

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Small vs large models — Study Desk</title>
+    <meta name="description" content="Bigger models cost more on every request. Data, distillation and your own tests decide when a small one is enough." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.18" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.18-small-vs-large-models.html" aria-current="page">FND.18</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.18 · about 5 min · 3 checks</p>
+          <h1>Small vs large models</h1>
+          <p class="subtitle">After this you can explain why a bigger model is not always the better pick, how a small model can learn from a large one, and how to choose per task.</p>
+          <p class="lesson-meta">Before this: <a href="FND.06-training-vs-inference.html">FND.06 Training vs inference</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Every answer runs the whole model, so a bigger model costs more on every request.</dd>
+            <dt>What</dt><dd>Size is one lever. Training data is another, and a small model can be trained to copy a large one.</dd>
+            <dt>How</dt><dd>Distillation trains the small model on the large model's probabilities; then you test the small one on your task first.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>parameters</dfn></dt><dd>The count of <a href="FND.05-model-vs-program.html">weights</a> in a model. “70B” means 70 billion.</dd>
+            <dt><dfn>scaling law</dfn></dt><dd>A measured rule for how a model's error falls as you add parameters, data or training compute.</dd>
+            <dt><dfn>distillation</dfn></dt><dd>Training a small model to match the output probabilities of a large one.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.18-0" data-accept="inference" data-hint="Not yet. One of the two happens once and changes the weights. The other happens on every request.">
+            <fieldset>
+              <legend>From <a href="FND.06-training-vs-inference.html">FND.06</a>: which happens every time a user sends a message, training or inference?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Inference. Training is paid once; inference is paid on every request, by every user, for as long as the model runs.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: size is paid on every request</h2>
+          <p>Inference runs the model's weights to produce each answer. More weights means more work per answer, every time, for every user.</p>
+          <p>Hoffmann et al. (2022) tested this trade. They trained Chinchilla, a 70-billion-parameter model, with the same training compute as Gopher, which has 280 billion. Chinchilla got four times more training data instead of more size.</p>
+          <form class="check" data-check="FND.18-1" data-accept="chinchilla|smaller|the small one|70b" data-hint="Not yet. Training cost was the same. Which one has fewer weights to read on every answer?">
+            <fieldset>
+              <legend>Your turn. Both cost the same to train. Which is cheaper to run for each answer, and why?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Chinchilla. It is four times smaller, and the authors write that its “reduced model size reduces inference cost considerably”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: size is one lever, not the only one</h2>
+          <p>Kaplan et al. (2020) measured how a language model's loss, its error at <a href="FND.04-next-token-not-thinking.html">next-token prediction</a>, falls as you add parameters, data and compute. It falls smoothly, as a power law, with “some trends spanning more than seven orders of magnitude”. Bigger does help.</p>
+          <p>Chinchilla added the missing half. The authors found many large models “significantly undertrained”: they grew in size while the training data stayed about the same. Their rule: “for every doubling of model size the number of training tokens should also be doubled.”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A large model is a chartered plane. A small model is a taxi. Most trips are two miles.</p>
+            <p>Where the analogy breaks: a taxi always gets you there, just slower on long trips. A small model may simply fail the task. You only know by testing it.</p>
+          </aside>
+          <form class="check" data-check="FND.18-2">
+            <fieldset>
+              <legend>Your turn. In your own words: how did a 70B model beat a 280B model trained with the same compute?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It spent the same budget differently: fewer parameters, four times more data. Gopher was undertrained for its size.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: distil, then pick per task</h2>
+          <p>Hinton, Vinyals and Dean (2015) call the move from a large model to a small one distillation.</p>
+          <p>The trick is to train on the large model's full probability list, not just the right answer. Their example: an image of a BMW has a tiny chance of being mistaken for a garbage truck, “but that mistake is still many times more probable than mistaking it for a carrot.” Those tiny numbers say what looks like what.</p>
+          <ol>
+            <li>Run the large model on a set of inputs, with a raised <a href="FND.11-sampling.html">temperature</a> so the small probabilities become visible. These are the “soft targets”.</li>
+            <li>Train the small model, at the same temperature, to match them.</li>
+            <li>Optionally also train it on the correct labels. The authors found this helps.</li>
+          </ol>
+          <p>Then choose per task. Anthropic's model guide suggests an “efficiency-first” start for many applications: begin with a faster, cheaper model, test your use case, and “upgrade only if necessary”. Its first step: build your own tests.</p>
+          <form class="check" data-check="FND.18-3" data-accept="dog|dogs|similar|looks like|resemble|resembles" data-hint="Not yet. Look at the 0.09. What is the large model saying about this cat picture?">
+            <fieldset>
+              <legend>Your turn. For one photo the large model says: cat 0.90, dog 0.09, car 0.01. The plain label just says “cat”. What does the small model learn from the soft target that the label hides?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>That this cat looks somewhat like a dog and not at all like a car. The label carries one fact; the soft target carries how the large model generalises.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Scaling laws measure loss on next-token prediction, not your task. A lower loss does not promise a better answer to your question. And distillation loses something: the paper notes the small model “cannot exactly match the soft targets”. Only your own test says whether the gap matters.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick one real task you do with a model, like summarising an email. Write five inputs and what a good answer looks like. Run them on the smallest model you can reach, then on the largest. Count how many each gets right.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> size costs you on every request; try the small model on your own task first, and upgrade only when it fails.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">2015</span> Hinton, Vinyals and Dean, “Distilling the Knowledge in a Neural Network”. <span class="lesson__id">2020</span> Kaplan et al., “Scaling Laws for Neural Language Models”. <span class="lesson__id">2022</span> Hoffmann et al., “Training Compute-Optimal Large Language Models” (Chinchilla). <a href="../../timeline.html#FND.18">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What did the Chinchilla paper find about many large models?</legend>
+            <label><input type="radio" name="q-FND.18-1" value="a" /> They were too small for their data</label>
+            <label><input type="radio" name="q-FND.18-1" value="b" /> They were undertrained: size grew, data did not</label>
+            <label><input type="radio" name="q-FND.18-1" value="c" /> Size made no difference at all</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the paper says size and training tokens should grow together, doubling for doubling.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. In distillation, what does the small model train on?</legend>
+            <label><input type="radio" name="q-FND.18-2" value="a" /> The large model's probabilities for every class, its soft targets</label>
+            <label><input type="radio" name="q-FND.18-2" value="b" /> A copy of the large model's weights</label>
+            <label><input type="radio" name="q-FND.18-2" value="c" /> Only the correct labels</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the small probabilities on wrong answers carry how the large model generalises.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. A scaling law shows loss falling with size. What does it not tell you?</legend>
+            <label><input type="radio" name="q-FND.18-3" value="a" /> That more parameters lower next-token loss</label>
+            <label><input type="radio" name="q-FND.18-3" value="b" /> That data and compute matter too</label>
+            <label><input type="radio" name="q-FND.18-3" value="c" /> Whether the bigger model is better at your task</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> it measures loss on text, not your use case. Test that yourself.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://arxiv.org/abs/2001.08361">Kaplan et al., Scaling Laws for Neural Language Models (2020)</a> ·
+            <a href="https://arxiv.org/abs/2203.15556">Hoffmann et al., Training Compute-Optimal Large Language Models (2022)</a> ·
+            <a href="https://arxiv.org/abs/1503.02531">Hinton, Vinyals, Dean, Distilling the Knowledge in a Neural Network (2015)</a> ·
+            <a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model">Anthropic, Choosing the right model</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.17-pretraining-to-alignment.html" rel="prev">← FND.17 Pretraining to alignment</a>
+            <a href="FND.19-multimodal-models.html" rel="next">FND.19 Multimodal models →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

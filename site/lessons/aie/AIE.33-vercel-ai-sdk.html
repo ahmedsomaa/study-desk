@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vercel AI SDK — Study Desk</title>
+    <meta name="description" content="The AI SDK packages three things you built by hand: streaming (streamText), chat UI state (useChat) and the agent loop (ToolLoopAgent). Know what each replaces and what it hides." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.33" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.33-vercel-ai-sdk.html" aria-current="page">AIE.33</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.33 · about 5 min · 3 checks</p><h1>Vercel AI SDK</h1><p class="subtitle">After this you can map the AI SDK's three layers onto the streaming, UI states and agent loop you built by hand, and name one thing each layer hides.</p><p class="lesson-meta">Before this: <a href="AIE.04-streaming.html">AIE.04 Streaming</a>, <a href="AIE.30-streaming-ui.html">AIE.30 Streaming UI</a>. Uses <a href="AIE.27-the-agent-loop.html">AIE.27</a> and <a href="AIE.32-raw-call-or-a-library.html">AIE.32</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Every AI app rewrites the same three pieces: a stream reader, chat UI state, and a tool loop.</dd><dt>What</dt><dd>The AI SDK is a TypeScript toolkit with one layer for each: Core, UI and Agents.</dd><dt>How</dt><dd>Stream on the server with <code>streamText</code>, render with <code>useChat</code>, loop with <code>ToolLoopAgent</code>, and set the defaults you would have set by hand.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>AI SDK Core</dfn></dt><dd>Functions such as <code>generateText</code> and <code>streamText</code>: one API for text, structured output and tool calls across providers.</dd><dt><dfn>AI SDK UI</dfn></dt><dd>Framework-agnostic hooks, such as <code>useChat</code>, for chat and generative interfaces.</dd><dt><dfn>ToolLoopAgent</dfn></dt><dd>The SDK's agent class: a model, tools and a loop with stopping conditions.</dd><dt><a href="AIE.32-raw-call-or-a-library.html">lock-in</a></dt><dd>from AIE.32: how much code you must change to switch away.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.33-0" data-accept="obscure|hide|prompt|request|debug|can't see|cannot see|underlying" data-hint="Not yet. AIE.32: what does a framework's abstraction hide?"><fieldset><legend>From AIE.32: what is the main debugging cost of a library?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It can obscure the underlying prompts and responses. Keep that in mind for each layer below: what does it do that you no longer see?</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the same three pieces, every time</h2>
+          <p>In AIE.04 you read stream events by hand. In AIE.30 you tracked four UI states by hand. In AIE.27 you wrote the tool loop by hand. A second app needs all three again, and a second provider needs the stream reader rewritten.</p>
+          <p>The AI SDK docs open with the problem: integrating LLMs “is complicated and heavily dependent on the specific model provider you use.” Their answer is one toolkit for the three pieces. But a toolkit makes choices for you. One of them, from the <code>streamText</code> docs: it “immediately starts streaming and suppresses errors to prevent server crashes.”</p>
+          <form class="check" data-check="AIE.33-1" data-accept="nothing|no error|silent|empty|not logged|no log|swallow|hidden|suppress" data-hint="Not yet. Re-read what streamText does with errors."><fieldset><legend>Predict. Your API key is wrong. You call <code>streamText</code> with no error callback. What shows up in your server log?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Nothing from the error itself: <code>streamText</code> suppresses errors so the server does not crash. The docs say to use the <code>onError</code> callback to log them.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: three layers, three old lessons</h2>
+          <p>The docs call it “the TypeScript toolkit designed to help developers build AI-powered applications and agents.” Each layer replaces a piece you already know:</p>
+          <table>
+            <thead><tr><th scope="col">You built</th><th scope="col">AI SDK layer</th><th scope="col">What it hides</th></tr></thead>
+            <tbody>
+              <tr><td>Stream reading (AIE.04)</td><td>Core: <code>streamText</code></td><td>Errors, unless you add <code>onError</code></td></tr>
+              <tr><td>Four UI states (AIE.30)</td><td>UI: <code>useChat</code>, with <code>status</code>, <code>stop</code>, <code>regenerate</code></td><td>The request it sends to your endpoint</td></tr>
+              <tr><td>The tool loop (AIE.27)</td><td>Agents: <code>ToolLoopAgent</code></td><td>Its default stop: 20 steps</td></tr>
+            </tbody>
+          </table>
+          <aside class="note"><p><strong>Analogy.</strong> A travel plug adapter. One plug shape on your side, many sockets on the other, so your devices work in any country.</p><p>Where the analogy breaks: an adapter passes the same electricity everywhere. Providers do not offer the same features; the AI SDK's own provider table lists different capabilities for different providers.</p></aside>
+          <form class="check" data-check="AIE.33-2" data-accept="usechat|ui|hook|status" data-hint="Not yet. Which layer gives you status, stop and regenerate?"><fieldset><legend>Your turn. Which AI SDK layer replaces the four-state code from AIE.30?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>AI SDK UI, through <code>useChat</code>. Its <code>status</code> is the same four values: submitted, streaming, ready, error.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: server, client, loop</h2>
+          <p><strong>Server.</strong> The docs' chat endpoint, shown as a Next.js route handler. This repo builds with Vite, so you need your own server endpoint; check the docs for your server before copying.</p>
+<pre><code class="language-ts">const result = streamText({
+  model: "anthropic/claude-sonnet-5.5",
+  instructions: "You are a helpful assistant.",
+  messages: await convertToModelMessages(messages),
+  onError({ error }) { console.error(error); }, // added: errors are suppressed otherwise
+});
+return createUIMessageStreamResponse({
+  stream: toUIMessageStream({ stream: result.stream }),
+});</code></pre>
+          <p><strong>Client.</strong> <code>useChat</code> sends to that endpoint and hands back messages and state. Render <code>message.parts</code>; the docs recommend parts over <code>content</code> because a part can be text, a tool call or a tool result.</p>
+<pre><code class="language-tsx">const { messages, sendMessage, status, stop } = useChat({
+  transport: new DefaultChatTransport({ api: "/api/chat" }),
+});</code></pre>
+          <p><strong>Loop.</strong> <code>ToolLoopAgent</code> is AIE.27's loop. The docs: by default it “stops after 20 steps using <code>isStepCount(20)</code>,” as “a safety measure to prevent runaway loops,” and logs a warning if that limit cuts off a loop. Set <code>stopWhen</code> yourself so the limit is a decision, not a default.</p>
+<pre><code class="language-ts">const agent = new ToolLoopAgent({ model, tools, stopWhen: isStepCount(8) });
+const result = await agent.generate({ prompt });
+console.log(result.steps); // every step the loop took</code></pre>
+          <form class="check" data-check="AIE.33-3" data-accept="20|twenty|default|step|stopwhen|iscount|isstepcount|limit" data-hint="Not yet. What is ToolLoopAgent's default stop?"><fieldset><legend>Apply it. A research agent built on <code>ToolLoopAgent</code> keeps ending half done, with a warning in the log. You never set <code>stopWhen</code>. What is happening?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It hits the default limit of 20 steps (<code>isStepCount(20)</code>). Decide the limit for this task and set <code>stopWhen</code> explicitly, and check <code>result.steps</code> to see where the steps went.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> This lesson is written from the docs as fetched on 7 December 2026. The SDK changes fast; names like <code>isStepCount</code> and <code>toUIMessageStream</code> may differ in your installed version, so check the docs for it. The docs' examples pass the model as a string such as <code>"anthropic/claude-sonnet-5.5"</code>; how a string id is routed and billed depends on your provider setup, so read the providers page before you ship.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Take your AIE.04 streaming code. Rewrite only the server half with <code>streamText</code>, with an <code>onError</code>. Break the API key on purpose and confirm the error reaches your log. Then count the lines you deleted and the lines you added.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> Core streams, UI holds the states, Agents run the loop; set the error handler and the step limit yourself.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. Without <code>onError</code>, a failed <code>streamText</code> call...</legend><label><input type="radio" name="q-AIE.33-1" value="a" /> Crashes the server</label><label><input type="radio" name="q-AIE.33-1" value="b" /> Has its error suppressed, so you may never see it</label><label><input type="radio" name="q-AIE.33-1" value="c" /> Retries forever</label><p class="quiz__why" hidden><strong>Why:</strong> it suppresses errors to prevent server crashes; <code>onError</code> is how you log them.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. <code>ToolLoopAgent</code>'s default stopping condition is...</legend><label><input type="radio" name="q-AIE.33-2" value="a" /> None; it runs until the model stops</label><label><input type="radio" name="q-AIE.33-2" value="b" /> 5 steps</label><label><input type="radio" name="q-AIE.33-2" value="c" /> 20 steps</label><p class="quiz__why" hidden><strong>Why:</strong> <code>isStepCount(20)</code>, as a safety measure against runaway loops.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">3. Why render <code>message.parts</code> instead of <code>content</code>?</legend><label><input type="radio" name="q-AIE.33-3" value="a" /> Parts can be text, tool calls or tool results</label><label><input type="radio" name="q-AIE.33-3" value="b" /> Content is always empty</label><label><input type="radio" name="q-AIE.33-3" value="c" /> Parts are faster to render</label><p class="quiz__why" hidden><strong>Why:</strong> the docs recommend parts because they support different message types.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: AI SDK docs: <a href="https://ai-sdk.dev/docs/introduction">Introduction</a>, <a href="https://ai-sdk.dev/docs/ai-sdk-core/generating-text">Generating Text</a>, <a href="https://ai-sdk.dev/docs/ai-sdk-ui/chatbot">Chatbot</a>, <a href="https://ai-sdk.dev/docs/agents/overview">Agents overview</a>, <a href="https://ai-sdk.dev/docs/agents/loop-control">Loop Control</a> (all fetched 7 December 2026)</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.32-raw-call-or-a-library.html" rel="prev">← AIE.32 Raw call or a library?</a><a href="AIE.34-tanstack-ai.html" rel="next">AIE.34 TanStack AI →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

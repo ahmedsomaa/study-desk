@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build: ask the docs — Study Desk</title>
+    <meta name="description" content="Build a chat over this repo's docs/ that cites the file it answered from: chunks and embeddings, a Nest endpoint that streams with the AI SDK, a React + Vite client, an eval set and a cost per question." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.39" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.39-build-ask-the-docs.html" aria-current="page">AIE.39</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.39 · build, a few sessions · 3 checks</p><h1>Build: ask the docs</h1><p class="subtitle">After this you have a working chat over this repo's <code>docs/</code> folder that cites its source file, with an eval set and a measured cost per question.</p><p class="lesson-meta">Before this: <a href="AIE.18-citations-and-grounded-answers.html">AIE.18 Citations and grounded answers</a>, <a href="AIE.33-vercel-ai-sdk.html">AIE.33 Vercel AI SDK</a>. Uses AIE.13–AIE.14, AIE.19, AIE.20, AIE.30.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>Reading about retrieval is not the same as making one answer come back with the right file name.</dd><dt>What</dt><dd>A small RAG app: index the docs, retrieve the closest chunks, stream a cited answer, then measure it.</dd><dt>How</dt><dd>Four parts, built in order: index, endpoint, client, measurements. It is done when the measurements exist.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><a href="AIE.13-chunking.html">chunk</a></dt><dd>from AIE.13: a piece of a document, here one Markdown section.</dd><dt><a href="AIE.14-vector-search.html">top-k</a></dt><dd>from AIE.14: the k chunks whose embeddings are closest to the question's.</dd><dt><dfn>cost per question</dfn></dt><dd>Embedding tokens plus model input and output tokens for one question, times your provider's prices.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.39-0" data-accept="refuse|don't know|do not know|not in|unsupported|say so|decline|no answer" data-hint="Not yet. AIE.18: what should a grounded app do without support?"><fieldset><legend>From AIE.18: what should a grounded answer do when the retrieved text does not support an answer?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Say it does not know, instead of answering from the model's own memory. Your eval set will test exactly this.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the repo knows things the model does not</h2>
+          <p>Ask any model, “Where does Study Desk store quiz scores?” It has never seen this repo. It will still answer, fluently, with something plausible (FND.07). The real answer is in <code>docs/lessons.md</code> and <code>AGENTS.md</code>: under <code>aistudy:quiz:&lt;lessonId&gt;</code> in the browser.</p>
+          <form class="check" data-check="AIE.39-1" data-accept="invent|make up|made up|guess|hallucinat|wrong|plausible|fluent" data-hint="Not yet. What does a model do with a question it has no data for?"><fieldset><legend>Predict. You send that question straight to the model, with no retrieval. What comes back?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>A confident guess. The model continues the text plausibly; nothing in the request contains the answer, and nothing checks it.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: four parts and a finish line</h2>
+          <ol>
+            <li><strong>Index.</strong> Split each file in <code>docs/</code> at its Markdown headings (AIE.13). Keep the file path and heading with each chunk. Embed all chunks with <code>embedMany</code> and save them.</li>
+            <li><strong>Endpoint.</strong> A Nest controller: embed the question, rank chunks with <code>cosineSimilarity</code>, keep the top few, and stream an answer with <code>streamText</code>.</li>
+            <li><strong>Client.</strong> React + Vite with <code>useChat</code>: the four states from AIE.30, and the cited file shown under each answer.</li>
+            <li><strong>Measure.</strong> An eval set and a cost per question. Without these, the build is not done.</li>
+          </ol>
+          <aside class="note"><p><strong>Analogy.</strong> An open-book exam. The student may only answer from the pages they flipped to, and must write the page number next to each answer.</p><p>Where it breaks: a student knows when they flipped to the wrong page. Your app does not; if retrieval returns the wrong chunk, the model may answer from it confidently. That is why the eval checks the cited file, not only the text.</p></aside>
+          <form class="check" data-check="AIE.39-2" data-accept="check|verify|wrong chunk|retrieval|grade|eval|trust|source|open" data-hint="Not yet. What does a file name let you, or the eval, do?"><fieldset><legend>Your turn. Why must each answer name the file it came from, even when the text is right?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>So the reader can check it (AIE.31), and so the eval can grade retrieval separately: a right answer from the wrong file is luck, not a working system.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: the build</h2>
+          <p><strong>1. Set up.</strong> A new folder with two apps, <code>web/</code> (React + Vite) and <code>api/</code> (Nest), and a <code>README.md</code> that says how to run both. Follow the Vite guide and the NestJS docs listed in <code>RESOURCES.md</code>. Bun for installs and tests.</p>
+          <p><strong>2. Index.</strong> A script that reads <code>docs/*.md</code>, splits at headings, and embeds. From the AI SDK embeddings docs:</p>
+<pre><code class="language-ts">const { embeddings } = await embedMany({ model: EMBEDDING_MODEL, values: chunks.map((c) =&gt; c.text) });
+// save [{ file, heading, text, embedding }] to index.json; pgvector (AIE.15) when it outgrows a file</code></pre>
+          <p><strong>3. Endpoint.</strong> The AI SDK's Nest.js example pipes the stream into the Express response. Add retrieval before it and usage logging after it:</p>
+<pre><code class="language-ts">@Post("/chat")
+async chat(@Body() body: { question: string }, @Res() res: Response) {
+  const { embedding } = await embed({ model: EMBEDDING_MODEL, value: body.question });
+  const top = index
+    .map((c) =&gt; ({ ...c, score: cosineSimilarity(embedding, c.embedding) }))
+    .sort((a, b) =&gt; b.score - a.score)
+    .slice(0, 4);
+
+  const result = streamText({
+    model: CHAT_MODEL,
+    instructions: "Answer only from the sources. Cite the file and heading. If they do not contain the answer, say you don't know.",
+    prompt: `${formatSources(top)}\n\nQuestion: ${body.question}`,
+    onError: ({ error }) =&gt; console.error(error),
+    onEnd: ({ totalUsage }) =&gt; logUsage(totalUsage), // input for the cost per question
+  });
+  pipeUIMessageStreamToResponse({ response: res, stream: toUIMessageStream({ stream: result.stream }) });
+}</code></pre>
+          <p><strong>4. Client.</strong> <code>useChat</code> against <code>/chat</code>; Stop while streaming, sources shown only when ready (AIE.30).</p>
+          <p><strong>5. Measure.</strong> The finish line:</p>
+          <ul>
+            <li>An eval file of at least 10 questions, each with the file that should be cited, and at least 2 whose answer is not in <code>docs/</code> (expected: “I don't know”). A <code>bun test</code> runs it and prints how many cite the right file (AIE.19).</li>
+            <li>Cost per question: average the logged tokens over the eval run and multiply by your provider's current prices, linked in the README (AIE.20). No price from memory.</li>
+            <li>The README says how to run the index, the API, the web app and the eval.</li>
+          </ul>
+          <form class="check" data-check="AIE.39-3" data-accept="don't know|do not know|not in|refuse|no source|decline|unsupported" data-hint="Not yet. What is the expected output when docs/ has no answer?"><fieldset><legend>Apply it. Write the expected result for the eval question “What is the CEO's phone number?”</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>“I don't know,” with no citation. The docs do not contain it; any other answer is a failure, however polite.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> The code is a sketch: <code>formatSources</code>, <code>logUsage</code>, <code>index</code> and the model constants are yours to write, and the AI SDK names come from its docs as fetched on 7 December 2026. Pure cosine similarity misses exact terms such as <code>aistudy:quiz</code>; if your eval shows that, add keyword search (AIE.16). And <code>docs/</code> is small enough that putting all of it in the prompt might work; measure both and keep the cheaper one that passes.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Before writing code, write the eval file: ten questions you would really ask about this repo, the file each should cite, and two that should get “I don't know.” Build until the test passes.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> a RAG build is done when its eval passes and its cost per question is a measured number.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. Which AI SDK function embeds all chunks at once?</legend><label><input type="radio" name="q-AIE.39-1" value="a" /> <code>embed</code></label><label><input type="radio" name="q-AIE.39-1" value="b" /> <code>embedMany</code></label><label><input type="radio" name="q-AIE.39-1" value="c" /> <code>streamText</code></label><p class="quiz__why" hidden><strong>Why:</strong> <code>embedMany</code> batch-embeds and returns the embeddings in input order.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. The build is done when...</legend><label><input type="radio" name="q-AIE.39-2" value="a" /> The chat answers one question correctly</label><label><input type="radio" name="q-AIE.39-2" value="b" /> The UI looks finished</label><label><input type="radio" name="q-AIE.39-2" value="c" /> The eval passes and cost per question is measured</label><p class="quiz__why" hidden><strong>Why:</strong> a working demo is not proof; the eval and the cost are.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">3. Your eval shows misses on questions with exact ids like <code>aistudy:quiz</code>. Next step?</legend><label><input type="radio" name="q-AIE.39-3" value="a" /> Add keyword search alongside vectors</label><label><input type="radio" name="q-AIE.39-3" value="b" /> Raise the model temperature</label><label><input type="radio" name="q-AIE.39-3" value="c" /> Remove the citations</label><p class="quiz__why" hidden><strong>Why:</strong> vector search is weak on exact terms; hybrid search (AIE.16) covers them.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I built it, the eval passes, and I can explain each part out loud.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: AI SDK docs: <a href="https://ai-sdk.dev/docs/ai-sdk-core/embeddings">Embeddings</a>, <a href="https://ai-sdk.dev/docs/ai-sdk-core/generating-text">Generating Text</a> (<code>onEnd</code>, usage), <a href="https://ai-sdk.dev/cookbook/api-servers/nest">Nest.js</a>, <a href="https://ai-sdk.dev/docs/ai-sdk-ui/chatbot">Chatbot</a> (fetched 7 December 2026)</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.38-claude-agent-sdk.html" rel="prev">← AIE.38 Claude Agent SDK</a><a href="AIE.40-build-a-study-agent.html" rel="next">AIE.40 Build: a study agent →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

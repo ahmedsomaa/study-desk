@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>herdr: detach, reattach, restore — Study Desk</title>
+    <meta name="description" content="What keeps running when you close herdr, what comes back after a server restart, and what is lost." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.28" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.28-herdr-detach-reattach-restore.html" aria-current="page">AGT.28</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.28 · about 5 min · 3 checks</p>
+          <h1>herdr: detach, reattach, restore</h1>
+          <p class="subtitle">After this you can say what keeps running when you close herdr, what comes back after a server restart, and what is lost.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.27-herdr-spaces-tabs-and-panes.html">AGT.27 herdr: spaces, tabs and panes</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Agents that live inside a window die with the window, or with your SSH connection.</dd>
+            <dt>What</dt><dd>herdr splits the window (the client) from the place the panes run (the server).</dd>
+            <dt>How</dt><dd>Detach keeps every process alive; a server restart brings back the layout, not the processes.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>server</dfn></dt><dd>The background herdr process that owns the panes and everything running in them.</dd>
+            <dt><dfn>client</dfn></dt><dd>The herdr screen in your terminal. It draws the panes and sends your keys; it can leave and come back.</dd>
+            <dt><dfn>detach</dfn></dt><dd>Close the client and leave the server running: <code>prefix+q</code>, which is <code>ctrl+b</code> then <code>q</code> by default.</dd>
+            <dt><dfn>snapshot restore</dfn></dt><dd>After the server stops and starts again, herdr rebuilds the saved workspaces, tabs, panes, folders and layout.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.28-0" data-accept="tab|a tab" data-hint="Not yet. A space holds one repo. What holds one task inside it?">
+            <fieldset>
+              <legend>From AGT.27: herdr suggests a space for each repo and a what for each task?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A tab. The herdr site says: “Use a space for each repo and a tab for each task.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the window is not a safe home</h2>
+          <p>You start three agents on a server over SSH. Your laptop sleeps and the SSH connection drops. If those agents were tied to that terminal, the work is gone and you start again.</p>
+          <p>The herdr README names this first: herdr “keeps terminals running in a background server when you close the client or lose your SSH connection.” On Linux and macOS the server also ignores SIGHUP, the hangup signal, “so a hangup from its launching shell does not stop the panes.”</p>
+          <p>This lesson follows the herdr TUI docs, the terminal app. The desktop app is a separate program; the caveat below says how it differs.</p>
+          <form class="check" data-check="AGT.28-1" data-accept="yes|still running|keeps running|keeps going" data-hint="Not yet. Detach closes the client. Which process owns the pane: the client or the server?">
+            <fieldset>
+              <legend>Your turn. A test suite runs in a pane. You press <code>ctrl+b</code> then <code>q</code>. Is the test suite still running?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Yes. Detach closes only the client. The keyboard docs list <code>prefix+q</code> as “Detach, leave everything running”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: two programs, two kinds of survival</h2>
+          <p>herdr runs as two parts. The server owns the panes. The client draws them. Closing the client touches nothing the server owns.</p>
+          <p>So there are two very different events. Detach ends the client. A server stop ends the processes. The docs call detach “the strongest persistence path because the original processes never stop.”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> The server is a theatre and the client is your seat. You can walk out for a coffee and the play goes on. Come back and it is further along.</p>
+            <p>Where the analogy breaks: if the theatre closes for the night, herdr rebuilds the stage set the next day (the layout), but the actors' performance is gone. Some agents can pick up their own script again; ordinary programs cannot.</p>
+          </aside>
+          <form class="check" data-check="AGT.28-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why is detach a stronger kind of persistence than a server restart?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Detach never stops the original processes, so the agent, its screen and its work continue. A restart has to rebuild from saved state, and the README says “the original processes do not survive”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the commands, and what comes back</h2>
+          <p>The everyday loop is three commands, from the persistence docs:</p>
+          <pre><code class="language-bash"># inside herdr: ctrl+b, then q    detach, panes keep running
+herdr                # reattach
+herdr server stop    # stop the session and its panes</code></pre>
+          <p>Named sessions give you separate servers, for example <code>herdr session attach work</code> and <code>herdr session list</code>. Each one has its own panes, but they share one config file.</p>
+          <p>When the server stops and starts again, herdr restores “workspaces, tabs, panes, cwd, layout, and focus”. Then each pane takes the strongest restore path it has:</p>
+          <ul>
+            <li><strong>Native agent session restore</strong> is on by default. If a supported agent reported its session through a current official herdr integration, herdr resumes it. For Claude Code the docs list integration version 6 and the command <code>claude --resume &lt;id&gt;</code>.</li>
+            <li><strong>Pane screen history</strong> is off by default, “because pane output can include secrets, tokens, prompts, and command output.” Turn it on with <code>pane_history = true</code> under <code>[experimental]</code>.</li>
+            <li><strong>Everything else</strong> comes back as “new shells in their saved directories.”</li>
+          </ul>
+          <p>A worked case. Pane <code>w1:p1</code> runs Claude Code with the integration installed. Pane <code>w1:p2</code> runs <code>npm run dev</code>. The server restarts. <code>w1:p1</code> comes back with the conversation resumed. <code>w1:p2</code> comes back as a fresh shell in the same folder, and the dev server is not running until you start it.</p>
+          <form class="check" data-check="AGT.28-3" data-accept="layout|the layout" data-hint="Not yet. Snapshot restore saves the shape of the session. Which of the three is shape, not a process?">
+            <fieldset>
+              <legend>Your turn. A reboot stops the server. You had a dev server, a running <code>pytest</code> and the layout. With no integrations and no history, which one comes back?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The layout. Snapshot restore “does not preserve running shells, servers, tests, or arbitrary processes.” The panes return as shells in their old folders; you rerun the dev server and the tests.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> All of this is the herdr TUI. The desktop app runs agents in herdr-core instead; its site says that if the machine reboots or herdr-core stops, panes come back with a shell in the same folder, but it “doesn't restart an agent or resume its work in progress.” Also, live handoff across updates (<code>herdr update --handoff</code>) is marked experimental, and the shutdown save on reboot is Linux-only, with systemd-logind.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>In a throwaway herdr session, run a command that prints forever, such as <code>ping localhost</code>, in one pane and open a shell in another folder in a second pane. Detach with <code>ctrl+b</code> then <code>q</code>, wait a minute, run <code>herdr</code>, and check the output kept going. Then run <code>herdr server stop</code> (this ends every pane in that session), run <code>herdr</code> again, and write down what came back and what did not.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Detach keeps the processes; a server restart keeps only the shape, plus agent conversations that herdr knows how to resume.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Your SSH connection drops while agents run inside herdr on the server. What happens to the agents?</legend>
+            <label><input type="radio" name="q-AGT.28-1" value="a" /> They stop, and come back as shells next time.</label>
+            <label><input type="radio" name="q-AGT.28-1" value="b" /> They keep running in the server; run <code>herdr</code> to reattach.</label>
+            <label><input type="radio" name="q-AGT.28-1" value="c" /> They pause until a client attaches.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The server keeps terminals running when the client closes or the SSH connection is lost. Nothing pauses.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Why is pane screen history off by default?</legend>
+            <label><input type="radio" name="q-AGT.28-2" value="a" /> It slows the server down.</label>
+            <label><input type="radio" name="q-AGT.28-2" value="b" /> It only works for Claude Code.</label>
+            <label><input type="radio" name="q-AGT.28-2" value="c" /> Pane output can include secrets, tokens and prompts, and it is saved to disk.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs give exactly that reason, and say to treat the herdr session directory like terminal history.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. After a server restart, a Claude Code pane comes back as a plain shell. What is the likely cause?</legend>
+            <label><input type="radio" name="q-AGT.28-3" value="a" /> No current official herdr integration reported its session.</label>
+            <label><input type="radio" name="q-AGT.28-3" value="b" /> You detached with <code>prefix+q</code> before the restart.</label>
+            <label><input type="radio" name="q-AGT.28-3" value="c" /> Snapshot restore never brings back agents.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Native restore needs a session reference from a current integration; missing or stale references restore as normal shells. Check with <code>herdr integration status</code>.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://github.com/herdrdev/herdr">herdr README</a> ·
+            <a href="https://herdr.dev/tui/docs/persistence-remote/">herdr docs, Persistence and remote access</a> ·
+            <a href="https://herdr.dev/tui/docs/session-state/">herdr docs, Session state and restore</a> ·
+            <a href="https://herdr.dev/tui/docs/keyboard/">herdr docs, Keyboard</a> ·
+            <a href="https://herdr.dev/">herdr.dev (desktop app)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.27-herdr-spaces-tabs-and-panes.html" rel="prev">← AGT.27</a>
+            <a href="AGT.29-herdr-agents-that-drive-herdr.html" rel="next">AGT.29 herdr: agents that drive herdr →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

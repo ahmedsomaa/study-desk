@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>herdr: what it is and why — Study Desk</title>
+    <meta name="description" content="herdr runs your coding agents in panes it owns, marks each one working, blocked or idle, and keeps them running when you close the window. The app and the TUI, and which is which." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.26" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.26-herdr-what-it-is-and-why.html" aria-current="page">AGT.26</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.26 · about 5 min · 3 checks</p>
+          <h1>herdr: what it is and why</h1>
+          <p class="subtitle">After this you can say what problem herdr solves, why your agents keep running when you close it, and which herdr a given doc page is about.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.25-own-branch-own-worktree.html">AGT.25 Own branch, own worktree</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>With many agents in many terminals, you can't see which one is waiting on you.</dd>
+            <dt>What</dt><dd>herdr owns the agents' terminals, marks each one's state, and keeps them in a background server.</dd>
+            <dt>How</dt><dd>Two programs share the name: the desktop app on <code>herdr-core</code> and the original terminal app, Herdr TUI.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>pane</dfn></dt><dd>One terminal inside herdr. An agent runs in a pane.</dd>
+            <dt><dfn>agent state</dfn></dt><dd>What herdr shows for each agent: working, blocked (waiting on you), idle or done.</dd>
+            <dt><dfn>detach</dfn></dt><dd>Close the window while the server keeps every terminal running.</dd>
+            <dt><a href="AGT.25-own-branch-own-worktree.html">worktree</a></dt><dd>from AGT.25: one copy of the repo per agent.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.26-0" data-accept="hotfix|a branch|branch|new branch" data-hint="Not yet. Besides the folder, git makes one more thing, named after the last part of the path.">
+            <fieldset>
+              <legend>From AGT.25: <code>git worktree add ../hotfix</code> makes a folder. What else does it make?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A new branch named <code>hotfix</code>, checked out in that folder.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: which one is stuck?</h2>
+          <p>AGT.24 and AGT.25 gave you several agents, each in its own worktree. Now you have five terminals open. One agent finished ten minutes ago. Another stopped to ask “May I run the migration?” and has been waiting since.</p>
+          <p>Nothing tells you which. You click through every terminal to find out. The more agents you run, the more time goes into checking on them.</p>
+          <form class="check" data-check="AGT.26-1" data-accept="check|look|each|every|all|one by one|click" data-hint="Not yet. No window tells you its state. What is left for you to do?">
+            <fieldset>
+              <legend>Your turn. Five agents in five plain terminal windows, one blocked on a question. How do you find the blocked one?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>You check each window, one by one. That is the job herdr takes over.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: the runtime your agents live on</h2>
+          <p>The README calls herdr “the runtime your coding agents live on.” It does not replace Claude Code or Codex. In its words, “herdr doesn't wrap or replace them; it owns their terminals.”</p>
+          <p>Owning the terminals buys two things. First, “every pane is marked working, blocked, or idle. when an agent stops and needs an answer, herdr says so.” Second, herdr “keeps terminals running in a background server when you close the client or lose your SSH connection.”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A nurses' station on a hospital ward. Every bed has a call light. The nurse sees which patient needs help from the desk, without walking into every room. If the nurse goes on a break, the patients are still in their beds.</p>
+            <p>Where it breaks: a patient presses a button. An agent's state only shows if the agent reports it to herdr. The app's FAQ says an agent that doesn't “still runs, just without a status.”</p>
+          </aside>
+          <form class="check" data-check="AGT.26-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does closing the herdr window not stop your agents?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The agents' terminals belong to a background server, not to the window. The window is only a client looking at them. Close it, and the server keeps them running.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: two herdrs, one name</h2>
+          <p>The name covers two separate programs. Read the top of any doc page to see which one it means.</p>
+          <ul>
+            <li><strong>Herdr app.</strong> The page at herdr.dev. “A native app for running coding agents.” Your agents “run in herdr-core, a small server on your machine, not in the window.” Its settings live in <code>~/.config/herdr-app</code>. This is the one you have installed.</li>
+            <li><strong>Herdr TUI.</strong> “The original Herdr: a terminal app with its own server.” The GitHub README and the docs under herdr.dev/docs describe it; those pages are headed “herdr tui”. Its config is <code>~/.config/herdr/config.toml</code>.</li>
+          </ul>
+          <p>The app's FAQ is clear: “They don't share agents, so what runs in one doesn't show up in the other.”</p>
+          <p>To try the TUI, the README gives these commands. Start it where the work lives:</p>
+          <pre><code class="language-bash">brew install herdr
+herdr</code></pre>
+          <p>Then, in its words: “run your agents, split panes, walk away. <code>ctrl+b q</code> detaches, <code>herdr</code> reattaches.”</p>
+          <form class="check" data-check="AGT.26-3" data-accept="no|not|doesn t|does not|won t|will not" data-hint="Not yet. The TUI has its own server. Does the app read from it?">
+            <fieldset>
+              <legend>Your turn. You start Claude Code inside Herdr TUI, then open the Herdr app. Does that agent appear in the app's sidebar? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. “Agents started in Herdr TUI live in its own server, so they don't show up in the app.”</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> “Keeps running” has a limit. After a server or machine restart the TUI “restores the saved layout and can resume supported agent sessions; the original processes do not survive.” The app says the same: panes come back with a shell, and herdr “doesn't restart an agent or resume its work in progress.” AGT.28 covers this.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Open the Herdr app and start one agent in a repo. Give it a task that ends in a question to you. If the agent reports its state, watch it change in the sidebar; if it shows none, note that. Then quit the app, reopen it, and check the agent is still there. Write one line on what you saw.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> herdr owns your agents' terminals, so it can show which one needs you and keep them running when the window closes; the app and the TUI are separate programs that don't share agents.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. What does herdr do to Claude Code?</legend>
+            <label><input type="radio" name="q-AGT.26-1" value="a" /> Replaces it with its own agent</label>
+            <label><input type="radio" name="q-AGT.26-1" value="b" /> Wraps it and rewrites its prompts</label>
+            <label><input type="radio" name="q-AGT.26-1" value="c" /> Runs it unchanged, in a terminal herdr owns</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “herdr doesn't wrap or replace them; it owns their terminals.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. Where do the app's agents actually run?</legend>
+            <label><input type="radio" name="q-AGT.26-2" value="a" /> In herdr-core, a small server on your machine</label>
+            <label><input type="radio" name="q-AGT.26-2" value="b" /> Inside the app window</label>
+            <label><input type="radio" name="q-AGT.26-2" value="c" /> On herdr's servers in the cloud</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the app says agents “run in herdr-core, a small server on your machine, not in the window.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Your machine reboots. What comes back?</legend>
+            <label><input type="radio" name="q-AGT.26-3" value="a" /> Every agent, mid-task</label>
+            <label><input type="radio" name="q-AGT.26-3" value="b" /> The layout; the original processes are gone</label>
+            <label><input type="radio" name="q-AGT.26-3" value="c" /> Nothing; you rebuild the layout</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> herdr restores the saved layout, but “the original processes do not survive.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://herdr.dev/">herdr.dev, the Herdr app</a> ·
+            <a href="https://github.com/herdrdev/herdr">herdr README (Herdr TUI)</a> ·
+            <a href="https://herdr.dev/docs/configuration/">herdr docs, Configuration</a> ·
+            <a href="https://herdr.dev/docs/keyboard/">herdr docs, Keyboard</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.25-own-branch-own-worktree.html" rel="prev">← AGT.25</a>
+            <a href="AGT.27-herdr-spaces-tabs-and-panes.html" rel="next">AGT.27 herdr: spaces, tabs and panes →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rules, skills, tools, MCP, hooks: side by side — Study Desk</title>
+    <meta name="description" content="CLAUDE.md, rules, skills, built-in tools, MCP servers, hooks and subagents in one table: what each is, when it loads, who triggers it, and an example." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.04" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.04-rules-skills-tools-mcp-hooks-side.html" aria-current="page">AGT.04</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.04 · about 6 min · 3 checks</p>
+          <h1>Rules, skills, tools, MCP, hooks: side by side</h1>
+          <p class="subtitle">After this you can say, for any instruction you want Claude Code to follow, which feature it belongs in and why.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.03-claude-code-what-it-is-and.html">AGT.03 Claude Code: what it is and its parts</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A rule in the wrong place costs context all day, or never runs when it must.</dd>
+            <dt>What</dt><dd>Each feature plugs into a different part of the loop; they differ by when they load and who triggers them.</dd>
+            <dt>How</dt><dd>One table; then ask: must it always hold, or is it needed sometimes?</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>CLAUDE.md</dfn></dt><dd>A markdown file of instructions Claude Code loads at the start of every session.</dd>
+            <dt><dfn>skill</dfn></dt><dd>A <code>SKILL.md</code> file of instructions; Claude uses it when relevant, or you run it with <code>/skill-name</code>.</dd>
+            <dt><dfn>MCP</dfn></dt><dd>Model Context Protocol, an open standard; MCP servers give Claude tools for outside systems.</dd>
+            <dt><dfn>hook</dfn></dt><dd>A command Claude Code runs at a point in its lifecycle, such as after every edit.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.04-0" data-accept="summary|a summary" data-hint="Not yet. The subagent's tool calls stay out of your context. What does come back?">
+            <fieldset>
+              <legend>From AGT.03: what does your session get back when a subagent finishes?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A summary. The subagent worked in its own context window.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a request is not a guarantee</h2>
+          <p>You write “never edit <code>.env</code>” in CLAUDE.md. Later, Claude edits <code>.env</code>. Why?</p>
+          <p>The Claude Code docs say Claude “treats CLAUDE.md files as context, not enforced configuration”. An instruction there “is a request, not a guarantee.” The rule needed a feature that enforces.</p>
+          <form class="check" data-check="AGT.04-1" data-accept="no|not|isn t|is not" data-hint="Not yet. Does Claude Code enforce CLAUDE.md, or read it as context?">
+            <fieldset>
+              <legend>Your turn. You add “never run <code>rm -rf</code>” to CLAUDE.md. Is the command now impossible? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. CLAUDE.md is context the model reads as an instruction; nothing in Claude Code stops the call. A <code>PreToolUse</code> hook that blocks the command is enforcement.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: same loop, different plug points</h2>
+          <p>The docs' “Extend Claude Code” page puts it in one line: “Extensions plug into different parts of the agentic loop.” Two questions tell them apart: when does it load, and who sets it off?</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Think of an office. CLAUDE.md is the house rules on the wall, read every morning. Skills are manuals on a shelf: you see the spines, you open one when needed. MCP is a phone line to another company. A hook is a motion-sensor light: it turns on whether anyone decides to or not.</p>
+            <p>Where the analogy breaks: the spines are not free. A skill's name and description sit in context on every request, so a shelf of a hundred manuals costs something even if you open none.</p>
+          </aside>
+          <form class="check" data-check="AGT.04-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why can a long style guide cost less as a skill than inside CLAUDE.md?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>CLAUDE.md loads in full at session start and stays in every request. A skill loads only its description at the start; the full text loads when it is used.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the table</h2>
+          <p>The sources for each row sit under the table.</p>
+          <table>
+            <caption>Claude Code features, side by side</caption>
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">What it is</th><th scope="col">When it loads</th><th scope="col">Who triggers it</th><th scope="col">Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">CLAUDE.md</th><td>Persistent context loaded every conversation</td><td>Session start, in every request</td><td>Nobody; it loads automatically</td><td>“Use pnpm, not npm. Run tests before committing.”</td></tr>
+              <tr><th scope="row"><code>.claude/rules/</code></th><td>Topic files of instructions</td><td>Session start, or when Claude opens a matching file</td><td>Automatic, or a matching file read or edit</td><td>API rules scoped to <code>src/api/**/*.ts</code></td></tr>
+              <tr><th scope="row">Skill</th><td>Instructions, knowledge and workflows Claude can use</td><td>Description at start; full text when used</td><td>You typing <code>/&lt;name&gt;</code>, or Claude matching the description</td><td><code>/deploy</code> runs your deployment checklist</td></tr>
+              <tr><th scope="row">Built-in tool</th><td>What Claude acts with: files, search, shell, web</td><td>Provided by Claude Code itself</td><td>Claude, from your prompt and what it learns</td><td>Run the test suite</td></tr>
+              <tr><th scope="row">MCP server</th><td>Connects Claude to external services</td><td>Tool names at start; full schemas on demand</td><td>Claude, when it needs a specific tool</td><td>Query your database, post to Slack</td></tr>
+              <tr><th scope="row">Hook</th><td>Script, HTTP request, MCP tool call, prompt or subagent run on an event</td><td>On trigger; nothing loads unless it returns output</td><td>A lifecycle event, “without Claude deciding”</td><td>Run ESLint after every file edit</td></tr>
+              <tr><th scope="row">Subagent</th><td>Isolated context that returns summarized results</td><td>When spawned</td><td>You or Claude</td><td>Research across many files</td></tr>
+            </tbody>
+          </table>
+          <p class="lesson-meta">Row sources: CLAUDE.md, skill, MCP, hook and subagent from <a href="https://code.claude.com/docs/en/features-overview.md">Extend Claude Code</a> (feature table, context-cost table, “Hook vs Skill”); <code>.claude/rules/</code> from <a href="https://code.claude.com/docs/en/memory.md">Memory</a>, “Path-specific rules”; built-in tool from <a href="https://code.claude.com/docs/en/how-claude-code-works.md">How Claude Code works</a>, “Tools”.</p>
+          <p>“When it loads” sorts them by cost. “Who triggers it” sorts them by trust: only a hook fires without Claude choosing. The docs say it straight: “If a rule must hold every time, make it a hook rather than a prompt instruction.”</p>
+          <p>The docs also give triggers: a convention Claude gets wrong twice goes in CLAUDE.md; a playbook pasted a third time becomes a skill; something that must happen every time is a hook.</p>
+          <form class="check" data-check="AGT.04-3" data-accept="hook|hooks|posttooluse|post tool use" data-hint="Not yet. It must run every time, the same way, without Claude choosing. Which row fires on an event?">
+            <fieldset>
+              <legend>Your turn. You want Prettier to run on every file Claude edits, every time, with no exceptions. Which feature?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A hook, on <code>PostToolUse</code> with a matcher for <code>Edit|Write</code>. The hooks guide shows this exact case. A skill or a CLAUDE.md line would only ask.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> More features is not better. The docs warn that every feature consumes context, and too much “can also add noise that makes Claude less effective; skills may not trigger correctly, or Claude may lose track of your conventions.” Vague or overlapping skill descriptions can load the wrong skill.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>List five things you have told a coding agent more than once. Give each a row from the table and say why. AGT.37 to AGT.40 build them for real.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> CLAUDE.md and skills are instructions Claude reads, MCP and built-in tools are things Claude calls, and only a hook runs on its own; pick by when it must load and whether Claude may choose.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">1. Which one fires on its event without Claude deciding?</legend>
+            <label><input type="radio" name="q-AGT.04-1" value="a" /> A skill</label>
+            <label><input type="radio" name="q-AGT.04-1" value="b" /> An MCP server</label>
+            <label><input type="radio" name="q-AGT.04-1" value="c" /> A hook</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a hook runs at a lifecycle event. Skills and MCP tools are used when Claude, or you, choose them.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. What does an MCP server put in context at session start, by default?</legend>
+            <label><input type="radio" name="q-AGT.04-2" value="a" /> Tool names; full schemas load when needed</label>
+            <label><input type="radio" name="q-AGT.04-2" value="b" /> Nothing until you type its name</label>
+            <label><input type="radio" name="q-AGT.04-2" value="c" /> Every tool's full JSON schema</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> with tool search on by default, only tool names and server instructions load; schemas stay deferred until Claude needs a tool.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Your API style guide is 400 lines and only matters when you touch the API. Where does it go?</legend>
+            <label><input type="radio" name="q-AGT.04-3" value="a" /> CLAUDE.md, so it is always there</label>
+            <label><input type="radio" name="q-AGT.04-3" value="b" /> A skill, or a rule scoped to the API paths</label>
+            <label><input type="radio" name="q-AGT.04-3" value="c" /> A hook</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say to keep CLAUDE.md under 200 lines and move reference material that is needed sometimes into skills or path-scoped rules.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/features-overview.md">Claude Code docs, Extend Claude Code</a> ·
+            <a href="https://code.claude.com/docs/en/memory.md">Memory (CLAUDE.md and rules)</a> ·
+            <a href="https://code.claude.com/docs/en/skills.md">Skills</a> ·
+            <a href="https://code.claude.com/docs/en/mcp.md">MCP</a> ·
+            <a href="https://code.claude.com/docs/en/hooks-guide.md">Hooks guide</a> ·
+            <a href="https://code.claude.com/docs/en/how-claude-code-works.md">How Claude Code works</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.03-claude-code-what-it-is-and.html" rel="prev">← AGT.03</a>
+            <a href="AGT.05-plugins-and-mods-for-claude-code.html" rel="next">AGT.05 Plugins and mods for Claude Code →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

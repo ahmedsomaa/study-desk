@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How AI actually works — Study Desk</title>
     <meta name="description" content="The AI foundations path: what to learn, in order." />
-    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../style.css" /><link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
@@ -115,37 +115,37 @@
 
         <h2>Part 3 — How it learns</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="FND.12" data-id="FND.12">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.12</span><span class="lesson__title">A neuron</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.12" data-id="FND.12">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.12</span><a class="lesson__title" href="../lessons/fnd/FND.12-a-neuron.html">A neuron</a></label>
             <p class="lesson__tags"><code class="tag">weighted sum</code> <code class="tag">activation</code> <code class="tag">one unit is dumb</code></p>
             <p class="lesson__desc">A neuron is a small amount of arithmetic. Alone it does nothing interesting. Stacked, it does.</p>
           </li>
-          <li class="lesson" id="FND.13" data-id="FND.13">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.13</span><span class="lesson__title">Gradient descent</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.13" data-id="FND.13">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.13</span><a class="lesson__title" href="../lessons/fnd/FND.13-gradient-descent.html">Gradient descent</a></label>
             <p class="lesson__needs">after <a href="#FND.12">FND.12</a></p>
             <p class="lesson__tags"><code class="tag">loss</code> <code class="tag">step size</code> <code class="tag">why smaller steps win</code></p>
             <p class="lesson__desc">Training is walking downhill in the dark, feeling the slope with your foot. Loss is the height. The gradient is the slope.</p>
           </li>
-          <li class="lesson" id="FND.14" data-id="FND.14">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.14</span><span class="lesson__title">Backpropagation</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.14" data-id="FND.14">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.14</span><a class="lesson__title" href="../lessons/fnd/FND.14-backpropagation.html">Backpropagation</a></label>
             <p class="lesson__needs">after <a href="#FND.13">FND.13</a></p>
             <p class="lesson__tags"><code class="tag">chain rule</code> <code class="tag">gradients flow back</code> <code class="tag">why deep networks train at all</code></p>
             <p class="lesson__desc">To fix a mistake at the output, you have to know how much each earlier weight contributed to it. Backprop is bookkeeping for blame.</p>
           </li>
-          <li class="lesson" id="FND.15" data-id="FND.15">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.15</span><span class="lesson__title">Attention</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.15" data-id="FND.15">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.15</span><a class="lesson__title" href="../lessons/fnd/FND.15-attention.html">Attention</a></label>
             <p class="lesson__needs">after <a href="#FND.09">FND.09</a></p>
             <p class="lesson__tags"><code class="tag">queries, keys, values</code> <code class="tag">attention weights</code> <code class="tag">context changes meaning</code></p>
             <p class="lesson__desc">Attention lets a token look at other tokens and decide which ones matter right now. It is how "bank" knows which bank it is.</p>
           </li>
-          <li class="lesson" id="FND.16" data-id="FND.16">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.16</span><span class="lesson__title">The transformer block</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.16" data-id="FND.16">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.16</span><a class="lesson__title" href="../lessons/fnd/FND.16-the-transformer-block.html">The transformer block</a></label>
             <p class="lesson__needs">after <a href="#FND.15">FND.15</a></p>
             <p class="lesson__tags"><code class="tag">attention plus MLP</code> <code class="tag">residuals and normalisation</code> <code class="tag">stacking blocks</code></p>
             <p class="lesson__desc">A transformer block is attention, then a small network, with shortcuts around both. A model is that block repeated.</p>
           </li>
-          <li class="lesson" id="FND.17" data-id="FND.17">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.17</span><span class="lesson__title">Pretraining to alignment</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.17" data-id="FND.17">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.17</span><a class="lesson__title" href="../lessons/fnd/FND.17-pretraining-to-alignment.html">Pretraining to alignment</a></label>
             <p class="lesson__needs">after <a href="#FND.16">FND.16</a></p>
             <p class="lesson__tags"><code class="tag">next-token pretraining</code> <code class="tag">instruction tuning</code> <code class="tag">preference tuning</code></p>
             <p class="lesson__desc">First the model learns language by finishing text. Then it learns to be useful, then to be preferred. Three different jobs, three different datasets.</p>
@@ -154,26 +154,26 @@
 
         <h2>Part 4 — Models in the world</h2>
         <ul class="lesson-list">
-          <li class="lesson" id="FND.18" data-id="FND.18">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.18</span><span class="lesson__title">Small vs large models</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.18" data-id="FND.18">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.18</span><a class="lesson__title" href="../lessons/fnd/FND.18-small-vs-large-models.html">Small vs large models</a></label>
             <p class="lesson__needs">after <a href="#FND.06">FND.06</a></p>
             <p class="lesson__tags"><code class="tag">capability vs cost</code> <code class="tag">distillation</code> <code class="tag">pick per task</code></p>
             <p class="lesson__desc">A large model is a chartered plane. A small model is a taxi. Most trips are two miles.</p>
           </li>
-          <li class="lesson" id="FND.19" data-id="FND.19">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.19</span><span class="lesson__title">Multimodal models</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.19" data-id="FND.19">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.19</span><a class="lesson__title" href="../lessons/fnd/FND.19-multimodal-models.html">Multimodal models</a></label>
             <p class="lesson__needs">after <a href="#FND.09">FND.09</a></p>
             <p class="lesson__tags"><code class="tag">images and audio as tokens</code> <code class="tag">shared space</code> <code class="tag">where it still fails</code></p>
             <p class="lesson__desc">If text can become tokens, so can an image. Multimodal models put more than one sense on the same map.</p>
           </li>
-          <li class="lesson" id="FND.20" data-id="FND.20">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.20</span><span class="lesson__title">Open vs closed models</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.20" data-id="FND.20">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.20</span><a class="lesson__title" href="../lessons/fnd/FND.20-open-vs-closed-models.html">Open vs closed models</a></label>
             <p class="lesson__needs">after <a href="#FND.06">FND.06</a></p>
             <p class="lesson__tags"><code class="tag">weights</code> <code class="tag">hosting</code> <code class="tag">what "open" does not mean</code></p>
             <p class="lesson__desc">Open weights mean you can run the model. They do not mean you can rebuild it, audit its data, or escape its licence.</p>
           </li>
-          <li class="lesson" id="FND.21" data-id="FND.21">
-            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.21</span><span class="lesson__title">Reading a benchmark</span><span class="lesson__status">not written</span></label>
+          <li class="lesson is-written" id="FND.21" data-id="FND.21">
+            <label class="lesson__head"><input type="checkbox" class="lesson__check" /><span class="lesson__id">FND.21</span><a class="lesson__title" href="../lessons/fnd/FND.21-reading-a-benchmark.html">Reading a benchmark</a></label>
             <p class="lesson__needs">after <a href="#FND.07">FND.07</a></p>
             <p class="lesson__tags"><code class="tag">what a score measures</code> <code class="tag">contamination</code> <code class="tag">your own eval</code></p>
             <p class="lesson__desc">A benchmark is an exam the model may have seen before. It is a signal, not a verdict, and never a substitute for your own test.</p>

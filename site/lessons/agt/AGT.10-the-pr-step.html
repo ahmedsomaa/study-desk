@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The PR step — Study Desk</title>
+    <meta name="description" content="The agent drafts the pull request. You own the wording, and you are the one who merges." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.10" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.10-the-pr-step.html" aria-current="page">AGT.10</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.10 · about 5 min · 3 checks</p>
+          <h1>The PR step</h1>
+          <p class="subtitle">After this you can explain what a pull request is for, what the agent can draft, and which two parts stay yours: the final wording and the merge.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.09-agent-reviews-agent.html">AGT.09 Agent reviews agent</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A PR description makes claims; if nobody checks them, nobody owns them.</dd>
+            <dt>What</dt><dd>A pull request is a proposal to merge, read by people before it lands.</dd>
+            <dt>How</dt><dd>Let the agent draft, rewrite the claims you can back, and merge it yourself.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>pull request (PR)</dfn></dt><dd>GitHub's “proposals to merge code changes into a project”, with a place to discuss and review them.</dd>
+            <dt><dfn>draft pull request</dfn></dt><dd>A PR marked not ready. On GitHub it “cannot be merged”.</dd>
+            <dt><dfn>merge</dfn></dt><dd>Taking the PR's changes into the target branch. The step you can't take back cleanly.</dd>
+            <dt><a href="AGT.09-agent-reviews-agent.html">finding</a></dt><dd>from AGT.09: one problem a reviewer reports.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.10-0" data-accept="reasoning|context|not seen|hasn t seen|never saw|didn t see|fresh" data-hint="Not yet. What does the writer have in its context that the reviewer does not?">
+            <fieldset>
+              <legend>Your turn. From memory: why does a reviewer agent with fresh context catch things the writer misses?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It has not seen the writer's reasoning, so it reads only what is in the diff and the code.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a description is a list of claims</h2>
+          <p>A PR description says what changed, why, and how you know it works. An agent can write all three in seconds. It can also write “tested” about something it never ran.</p>
+          <p>The Claude Code docs sort who decides what. Under “who has the last word”, the non-deterministic side is “Claude's summary of what it did”. The enforced side is “Branch protection, a person who approves the merge”.</p>
+          <form class="check" data-check="AGT.10-1" data-accept="mine|me|you|yours|myself|the author|author|the person who merged" data-hint="Not yet. Whose name is on the PR, and who clicked merge?">
+            <fieldset>
+              <legend>Your turn. The agent's PR description says “all tests pass”. Nobody ran them. You merge. Whose claim was that, once it is on the PR?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Yours. The PR goes out under your name and you merged it. The Claude Code docs put the last word with “a person who approves the merge”, not with “Claude's summary of what it did”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a proposal people read</h2>
+          <p>GitHub's docs define it: “Pull requests are proposals to merge code changes into a project.” It is “GitHub's key collaboration feature, letting you discuss and review changes before merging them.”</p>
+          <p>So the PR step has two parts. The agent drafts. You own what the draft claims, and you merge.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A ghostwriter drafts the letter; you sign it. Once it is signed, the words are yours.</p>
+            <p>Where the analogy breaks: a ghostwriter writes from what you told them. The agent writes from the diff and the conversation, and it can state results it never checked. Read it as a draft from a fast colleague who wasn't in the room for the tests.</p>
+          </aside>
+          <form class="check" data-check="AGT.10-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does it matter that a PR is a <em>proposal</em> and not a change?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Because nothing lands until someone reads it and merges. GitHub: a PR lets you “discuss and review changes before merging them.” That gap is where you check the agent's work.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: draft, rewrite, merge</h2>
+          <p>The Common workflows page gives the agent's part as three prompts:</p>
+          <pre><code class="language-text">summarize the changes I've made to the authentication module
+create a pr
+enhance the PR description with more context about the security improvements</code></pre>
+          <p>Its tip: “Review Claude's generated PR before submitting and ask Claude to highlight potential risks or considerations.” When Claude opens the PR with <code>gh pr create</code>, Claude Code links the session to it, and <code>claude --from-pr 1234</code> with your PR number finds that session later.</p>
+          <p>Then your part. Go through the draft line by line:</p>
+          <ol>
+            <li>Every “what changed” line matches the diff.</li>
+            <li>Every “tested” line points at evidence from <a href="AGT.08-the-verify-step-you-cant-skip.html">AGT.08</a>: the command and its result.</li>
+            <li>Every claim you can't back is cut.</li>
+          </ol>
+          <p>Before and after, for one line:</p>
+          <pre><code class="language-text">before: Thoroughly tested; all edge cases handled.
+after:  Checked: bun test src/middleware (14 pass). Not covered:
+        requests with no API key.</code></pre>
+          <p>The numbers in that example are made up for the illustration. Yours come from your own output.</p>
+          <p>Last, the merge. GitHub shows “the merge status” with “blockers, missing approvals, and other requirements before merging.” If you are still checking, keep the PR a draft: draft PRs “cannot be merged”.</p>
+          <form class="check" data-check="AGT.10-3" data-accept="merge|merging|merge it|the merge" data-hint="Not yet. Which step can&#x27;t you take back?">
+            <fieldset>
+              <legend>Your turn. An unattended agent run finishes at 2 a.m. and opens a PR. Name the one step it should not take on its own.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The merge. The docs' checklist for unattended runs ends with “a person approving the merge, the deploy, or anything else you can't take back.”</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Automated review on the PR does not take the decision from you either: Code Review by itself “doesn't approve or block the pull request.” Unless a repository's approval policy is set up to count it, the merge button is still a person's.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>On your next branch, ask the agent to “create a pr”. Then rewrite the description yourself: one line per change, and for each check the command you ran and what it printed. Cut every sentence you can't point to evidence for. Count how many you cut.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> The agent drafts the PR; the claims in it and the merge are yours.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. What is a pull request, in GitHub's words?</legend>
+            <label><input type="radio" name="q-AGT.10-1" value="a" /> A proposal to merge code changes into a project</label>
+            <label><input type="radio" name="q-AGT.10-1" value="b" /> A commit pushed to the main branch</label>
+            <label><input type="radio" name="q-AGT.10-1" value="c" /> An automatic review of a branch</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Pull requests are proposals to merge code changes into a project.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">2. Which line belongs in a PR description you are willing to sign?</legend>
+            <label><input type="radio" name="q-AGT.10-2" value="a" /> “Thoroughly tested.”</label>
+            <label><input type="radio" name="q-AGT.10-2" value="b" /> “Checked: bun test src/auth, output attached.”</label>
+            <label><input type="radio" name="q-AGT.10-2" value="c" /> “Should work in most cases.”</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> It names the command and points at the output. The other two are claims with nothing behind them.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. You are not done checking, but the PR is open. What stops an accidental merge on GitHub?</legend>
+            <label><input type="radio" name="q-AGT.10-3" value="a" /> Writing “WIP” in the title</label>
+            <label><input type="radio" name="q-AGT.10-3" value="b" /> Asking the agent not to merge</label>
+            <label><input type="radio" name="q-AGT.10-3" value="c" /> Keeping it a draft pull request</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> GitHub: “Draft pull requests cannot be merged.” A title or a request to the agent enforces nothing.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/common-workflows.md">Claude Code docs, Common workflows</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a> ·
+            <a href="https://code.claude.com/docs/en/code-review.md">Claude Code docs, Code Review</a> ·
+            <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests">GitHub Docs, About pull requests</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.09-agent-reviews-agent.html" rel="prev">← AGT.09 Agent reviews agent</a>
+            <a href="AGT.11-when-to-stop-the-agent.html" rel="next">AGT.11 When to stop the agent →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

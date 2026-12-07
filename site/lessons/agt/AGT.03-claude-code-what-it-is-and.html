@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Code: what it is and its parts — Study Desk</title>
+    <meta name="description" content="Claude Code is an agentic harness around a Claude model: its loop (gather, act, verify), its five kinds of built-in tools, what fills its context window, and why subagents get their own." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.03" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.03-claude-code-what-it-is-and.html" aria-current="page">AGT.03</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.03 · about 5 min · 3 checks</p>
+          <h1>Claude Code: what it is and its parts</h1>
+          <p class="subtitle">After this you can name the two parts of Claude Code, its loop, its five kinds of built-in tools, and say why a subagent gets its own context.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.02-tools-what-a-model-can-call.html">AGT.02 Tools: what a model can call, and how</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A model with tools still needs something to run those tools and decide what it sees.</dd>
+            <dt>What</dt><dd>Claude Code is that layer: a harness that gives a Claude model tools and manages its context.</dd>
+            <dt>How</dt><dd>It loops through gather, act and verify, fills one context window as it goes, and hands side work to subagents with their own.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>agentic harness</dfn></dt><dd>“The layer around the model that provides the tools and manages the context the model sees.”</dd>
+            <dt><dfn>subagent</dfn></dt><dd>A helper that works in its own context window and returns a summary.</dd>
+            <dt><a href="../fnd/FND.10-context-window.html">context window</a></dt><dd>from FND.10</dd>
+            <dt><a href="AGT.02-tools-what-a-model-can-call.html">client tool</a></dt><dd>from AGT.02</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.03-0" data-accept="app|application|your app|your code|my code|client|me|you" data-hint="Not yet. Client tools are named after where they run.">
+            <fieldset>
+              <legend>From AGT.02: who runs a client tool?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Your application. Claude writes a <code>tool_use</code> block; your code runs it and sends a <code>tool_result</code> back.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: someone has to run the tools</h2>
+          <p>In AGT.02, your code ran <code>get_weather</code> and sent the result back. To fix a bug, an agent needs many such tools (read a file, edit it, run the tests) and a program that runs each one, collects the output, and calls the model again.</p>
+          <p>You could write that program. Claude Code is one already written. The docs call it “an agentic assistant that runs in your terminal”, and say it can help with “anything you can do from the command line”, not only code.</p>
+          <form class="check" data-check="AGT.03-1" data-accept="gather|gathering|gather context|context" data-hint="Not yet. If nothing needs to change, which phase is enough?">
+            <fieldset>
+              <legend>Your turn. The loop has three phases: gather context, take action, verify results. You only ask a question about your code. Which phase might be all it needs?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Gather context. The docs say “a question about your codebase might only need context gathering”, while a bug fix “cycles through all three phases repeatedly”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a model, and the harness around it</h2>
+          <p>Claude Code has two parts: “models that reason and tools that act.” Claude Code itself is the layer around the model that provides the tools and manages what the model sees. The docs call that layer the <strong>agentic harness</strong>.</p>
+          <p>The docs are blunt about which part matters for agency: “Tools are what make Claude Code agentic.” Without them it can only reply with text, the chatbot from AGT.01.</p>
+          <p>The built-in tools “generally fall into five categories”:</p>
+          <dl class="terms">
+            <dt>File operations</dt><dd>read, edit, create, rename files</dd>
+            <dt>Search</dt><dd>find files by pattern, search content with regex</dd>
+            <dt>Execution</dt><dd>run shell commands, start servers, run tests, use git</dd>
+            <dt>Web</dt><dd>search the web, fetch documentation</dd>
+            <dt>Code intelligence</dt><dd>type errors, definitions, references; needs a code intelligence plugin</dd>
+          </dl>
+          <aside class="note">
+            <p><strong>Analogy.</strong> The model is a contractor who knows the trade. The harness is the van: the toolbox, and the clipboard of notes about this job. A good contractor with an empty van can only give advice.</p>
+            <p>Where the analogy breaks: the clipboard is wiped between jobs. “Each new session starts with a fresh context window”; only files like CLAUDE.md and auto memory carry over.</p>
+          </aside>
+          <form class="check" data-check="AGT.03-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does Claude Code need both parts, the model and the harness?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The model decides what to do but can only write text. The harness runs the tools it asks for and puts the results back in its context. Without the harness, no action; without the model, no decisions.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one task through the loop</h2>
+          <p>You type “fix the failing tests”. The docs list what Claude might do:</p>
+          <ol>
+            <li>Run the test suite to see what's failing.</li>
+            <li>Read the error output.</li>
+            <li>Search for the relevant source files.</li>
+            <li>Read those files.</li>
+            <li>Edit the files to fix the issue.</li>
+            <li>Run the tests again to verify.</li>
+          </ol>
+          <p>Steps 1 to 4 gather context, step 5 acts, step 6 verifies. You are in the loop too: you can interrupt at any point to steer.</p>
+          <p>Every step adds to one context window. The docs list what it holds: “your conversation history, file contents, command outputs, CLAUDE.md, auto memory, loaded skills, and system instructions.” When it fills up, Claude Code compacts the conversation into a summary, and “detailed instructions from early in the conversation may be lost.”</p>
+          <p>That is why <strong>subagents</strong> exist. A subagent works “in their own context window”. Its tool calls stay out of yours, and Claude gets back a summary when it finishes. A side task that reads forty files costs your main window one summary, not forty files.</p>
+          <form class="check" data-check="AGT.03-3" data-accept="subagent|sub agent|subagents|sub agents" data-hint="Not yet. Which part of Claude Code works in a separate context window and returns only a summary?">
+            <fieldset>
+              <legend>Your turn. You need to know which of 60 log files mention a timeout, but you don't want the logs in your session. Where should the reading happen?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>In a subagent. It reads the logs in its own context window and returns only the summary, so your main context stays small.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Undo covers files only. Checkpoints snapshot the files Claude edits, but “actions that affect remote systems (databases, APIs, deployments) can't be checkpointed.” For those, your permission mode decides what Claude may do without asking. AGT.13 (<a href="../../curriculum/agt-agentic-workflow.html#AGT.13">Permission modes</a>) covers that, and AGT.12 (<a href="../../curriculum/agt-agentic-workflow.html#AGT.12">The context window</a>) goes deeper on what fills it.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Start Claude Code in a small repo and ask it to explain one function. Watch the tools it calls and sort each one into gather, act or verify. Then run <code>/context</code> and write down the three biggest things in the window.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Claude Code is a harness around a model: it gives the model tools, loops through gather, act and verify, and keeps one context window that subagents protect by working in their own.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What do the docs say makes Claude Code agentic?</legend>
+            <label><input type="radio" name="q-AGT.03-1" value="a" /> The size of the model</label>
+            <label><input type="radio" name="q-AGT.03-1" value="b" /> Its tools</label>
+            <label><input type="radio" name="q-AGT.03-1" value="c" /> Running in a terminal</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Tools are what make Claude Code agentic.” Without them, Claude can only respond with text.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. A long session compacts. What can you lose?</legend>
+            <label><input type="radio" name="q-AGT.03-2" value="a" /> Detailed instructions from early in the conversation</label>
+            <label><input type="radio" name="q-AGT.03-2" value="b" /> Your files on disk</label>
+            <label><input type="radio" name="q-AGT.03-2" value="c" /> Your CLAUDE.md file</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the summary keeps your requests and key code, but early detail may go. Rules that must last belong in CLAUDE.md, which the docs say to use for that.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. What comes back to your session when a subagent finishes?</legend>
+            <label><input type="radio" name="q-AGT.03-3" value="a" /> Every file it read</label>
+            <label><input type="radio" name="q-AGT.03-3" value="b" /> Nothing at all</label>
+            <label><input type="radio" name="q-AGT.03-3" value="c" /> A summary</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the subagent's tool calls stay out of your context; Claude gets back a summary.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/how-claude-code-works.md">Claude Code docs, How Claude Code works</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.02-tools-what-a-model-can-call.html" rel="prev">← AGT.02</a>
+            <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html" rel="next">AGT.04 Rules, skills, tools, MCP, hooks: side by side →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

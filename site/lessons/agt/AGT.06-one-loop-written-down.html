@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One loop, written down — Study Desk</title>
+    <meta name="description" content="Six steps every agent task goes through: explore, plan, implement, verify, review, PR. Write yours down and follow it." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.06" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.06-one-loop-written-down.html" aria-current="page">AGT.06</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.06 · about 5 min · 3 checks</p>
+          <h1>One loop, written down</h1>
+          <p class="subtitle">After this you can name the six steps of a task loop, say what each one leaves behind for you to read, and write your own loop down.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.05-plugins-and-mods-for-claude-code.html">AGT.05 Plugins and mods for Claude Code</a>. Part 1 starts here; it uses the agent from <a href="AGT.01-agent-agentic-and-the-agent-loop.html">AGT.01 Agent, agentic, and the agent loop</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>An agent stops when the work <em>looks</em> done, so without a loop you end up as the test suite.</dd>
+            <dt>What</dt><dd>A loop is the same short list of steps for every task, each step leaving something you can read.</dd>
+            <dt>How</dt><dd>Write the steps down with your real commands, then run one task through them.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>task loop</dfn></dt><dd>Your fixed list of steps for a task: explore, plan, implement, verify, review, PR.</dd>
+            <dt><dfn>diff</dfn></dt><dd>The set of line changes a task makes to your files. It is what verify and review look at.</dd>
+            <dt><dfn>evidence</dfn></dt><dd>Output you can read: the command that ran and what it printed, or a screenshot. Not a summary.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.06-0">
+            <fieldset>
+              <legend>Your turn. From memory: what makes a system an <em>agent</em> rather than a fixed workflow?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>In an agent, the model directs its own steps and tool use. Anthropic's wording: “LLMs dynamically direct their own processes and tool usage”. A workflow runs on “predefined code paths”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: “looks done” is not done</h2>
+          <p>The Claude Code docs describe the problem in one line: “Claude stops when the work looks done.”</p>
+          <p>If nothing tells the agent whether the work <em>is</em> done, the only judge left is you. You read every change by eye, and every mistake waits until you happen to notice it.</p>
+          <p>The other common failure is upstream. The docs list it first among the ways a session goes wrong: “Claude built something different from what you had in mind.” Nobody checked the idea before the code was written.</p>
+          <form class="check" data-check="AGT.06-1" data-accept="you|me|i|myself|the user|user|human" data-hint="Not yet. If the agent has nothing to run, who is left to notice a mistake?">
+            <fieldset>
+              <legend>Your turn. You type “fix the login bug”. The repo has no test for it. The agent edits two files and says “done”. Who finds out whether it worked?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>You do. The docs put it plainly: with nothing to run, “looks done” is all the agent has, and “in practice that makes you the test suite.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: one loop, the same every time</h2>
+          <p>A task loop is a short, fixed list of steps that every task goes through. Each step leaves something behind that you can read in a minute: a list of files, a plan, a diff, a command's output, a list of findings, a pull request.</p>
+          <p>The six steps on this road come from the Claude Code docs, but the docs do not number them as one list. Putting them in order is this road's choice.</p>
+          <figure>
+            <svg viewBox="0 0 640 150" role="img" aria-label="Six boxes in a row joined by arrows: explore, plan, implement, verify, review, PR. Under each box, what it leaves behind: files, a plan, a diff, output, findings, a PR. Verify is highlighted.">
+              <g font-family="Gentium Book Plus, serif" text-anchor="middle">
+                <rect x="10" y="30" width="90" height="44" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+                <text x="55" y="57" font-size="15" fill="#15171C">explore</text>
+                <text x="55" y="100" font-size="12" fill="#4A4F5A">files</text>
+                <rect x="115" y="30" width="90" height="44" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+                <text x="160" y="57" font-size="15" fill="#15171C">plan</text>
+                <text x="160" y="100" font-size="12" fill="#4A4F5A">a plan</text>
+                <rect x="220" y="30" width="90" height="44" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+                <text x="265" y="57" font-size="15" fill="#15171C">implement</text>
+                <text x="265" y="100" font-size="12" fill="#4A4F5A">a diff</text>
+                <rect x="325" y="30" width="90" height="44" rx="4" fill="#fff" stroke="#2A55E5" stroke-width="2" />
+                <text x="370" y="57" font-size="15" fill="#15171C">verify</text>
+                <text x="370" y="100" font-size="12" fill="#2A55E5">output</text>
+                <rect x="430" y="30" width="90" height="44" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+                <text x="475" y="57" font-size="15" fill="#15171C">review</text>
+                <text x="475" y="100" font-size="12" fill="#4A4F5A">findings</text>
+                <rect x="535" y="30" width="90" height="44" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+                <text x="580" y="57" font-size="15" fill="#15171C">PR</text>
+                <text x="580" y="100" font-size="12" fill="#4A4F5A">a PR</text>
+              </g>
+              <g stroke="#8A8F99" stroke-width="1.5">
+                <line x1="100" y1="52" x2="115" y2="52" /><line x1="205" y1="52" x2="220" y2="52" />
+                <line x1="310" y1="52" x2="325" y2="52" /><line x1="415" y1="52" x2="430" y2="52" />
+                <line x1="520" y1="52" x2="535" y2="52" />
+              </g>
+              <path d="M 370 74 L 370 125 L 265 125 L 265 108" fill="none" stroke="#8A8F99" stroke-width="1" stroke-dasharray="4 3" />
+              <text x="318" y="140" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">fails? back to implement</text>
+            </svg>
+            <figcaption>The loop. Each step leaves something you can read. A failing check sends the work back one step.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A pilot runs the same checklist before a short hop and before a long flight. Nobody trusts memory for the steps that matter.</p>
+            <p>Where the analogy breaks: a pilot's checklist never shrinks. Yours does. A one-line typo does not need a plan, and the agent may run verify and review itself without asking you.</p>
+          </aside>
+          <form class="check" data-check="AGT.06-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does the review step use a reviewer that did not write the code?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The writer has its own reasoning in its context and tends to agree with it. The docs say <code>/code-review</code> works “in a fresh subagent that never saw your conversation” and “isn't swayed by the reasoning that produced the code.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the six steps, with their sources</h2>
+          <ol>
+            <li><strong>Explore.</strong> Ask before you change anything. The docs' recipe starts with prompts like “find the files that handle user authentication”.</li>
+            <li><strong>Plan.</strong> In plan mode, “Claude reads files and proposes a plan but makes no edits until you approve.” That is <a href="AGT.07-plan-before-edits.html">AGT.07</a>.</li>
+            <li><strong>Implement.</strong> One change, with a specific prompt: “name the file, describe the symptom, and say what ‘fixed’ looks like up front”.</li>
+            <li><strong>Verify.</strong> “Give Claude something it can run that comes back pass or fail.” That is <a href="AGT.08-the-verify-step-you-cant-skip.html">AGT.08</a>.</li>
+            <li><strong>Review.</strong> A reviewer that did not write the code reads the diff. That is <a href="AGT.09-agent-reviews-agent.html">AGT.09</a>.</li>
+            <li><strong>PR.</strong> The docs say where the result goes: “A PR, a comment, or a summary, and then a person approving the merge”. That is <a href="AGT.10-the-pr-step.html">AGT.10</a>.</li>
+          </ol>
+          <p>Now write it down with your real commands. Here is one for a repo that tests with Bun:</p>
+          <pre><code class="language-text">1. Explore   ask which files the change touches; read them
+2. Plan      Shift+Tab to plan mode; read the plan; approve or edit
+3. Implement one change; name the files and what "fixed" means
+4. Verify    bun test; paste the command and its output
+5. Review    /code-review on the branch
+6. PR        "create a pr"; I rewrite the description; I merge</code></pre>
+          <p>Every line names a command or a thing you can read. A line like “make sure it works” is not a step, because nothing comes back from it.</p>
+          <form class="check" data-check="AGT.06-3" data-accept="verify|verification|verifying|the verify step" data-hint="Not yet. Which step is about proof that the change works?">
+            <fieldset>
+              <legend>Your turn. The agent ends with “All tests pass.” It shows no command and no output. Which step of the loop is not finished yet?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Verify. The docs say to ask for evidence, “the command it ran and its output”, because “‘All tests pass’ on its own tells you very little.”</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The docs say that “in most cases, your first plain prompt in a fresh session already does the right thing”. The loop is for work where a wrong guess costs you. For a typo, run implement and verify and stop there. A loop you follow on every trivial change becomes a loop you stop following.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write your own six lines, with your project's real test or build command in the verify line. Run one real task through it today. Next to each step, note what it left behind and which step you were tempted to skip.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Explore, plan, implement, verify, review, PR: each step leaves something you can read, and “done” means you read it.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Why write the loop down instead of keeping it in your head?</legend>
+            <label><input type="radio" name="q-AGT.06-1" value="a" /> The agent cannot run a loop unless it is in a file</label>
+            <label><input type="radio" name="q-AGT.06-1" value="b" /> So every task gets the same steps, and each step names something you can read</label>
+            <label><input type="radio" name="q-AGT.06-1" value="c" /> Because the docs require a file named LOOP.md</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The point is repeatable steps with readable outputs. The docs do not require a loop file, and the agent can run steps either way.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. Which step catches “Claude built something different from what you had in mind” before any code exists?</legend>
+            <label><input type="radio" name="q-AGT.06-2" value="a" /> Plan</label>
+            <label><input type="radio" name="q-AGT.06-2" value="b" /> Verify</label>
+            <label><input type="radio" name="q-AGT.06-2" value="c" /> PR</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The plan is read before edits. Verify and PR come after the code is written.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. For a one-word typo fix, which steps does this lesson say to keep?</legend>
+            <label><input type="radio" name="q-AGT.06-3" value="a" /> All six, always</label>
+            <label><input type="radio" name="q-AGT.06-3" value="b" /> Only the PR</label>
+            <label><input type="radio" name="q-AGT.06-3" value="c" /> Implement and verify</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> A loop is for work where a wrong guess costs you. A typo still gets checked, but it does not need a plan.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a> ·
+            <a href="https://code.claude.com/docs/en/common-workflows.md">Claude Code docs, Common workflows</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.05-plugins-and-mods-for-claude-code.html" rel="prev">← AGT.05 Plugins and mods for Claude Code</a>
+            <a href="AGT.07-plan-before-edits.html" rel="next">AGT.07 Plan before edits →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Citations and grounded answers — Study Desk</title>
+    <meta name="description" content="Grounded answers use retrieved sources and show where claims came from. Citations make answers checkable and make missing evidence visible." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.18" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.18-citations-and-grounded-answers.html" aria-current="page">AIE.18</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.18 · about 5 min · 3 checks</p><h1>Citations and grounded answers</h1><p class="subtitle">After this you can explain why a good RAG answer should point to evidence, and what to do when the evidence is missing.</p><p class="lesson-meta">Before this: <a href="AIE.14-vector-search.html">AIE.14 Vector search</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>An answer without evidence is hard to trust and hard to debug.</dd><dt>What</dt><dd>A grounded answer is tied to source text; citations point to the exact supporting place.</dd><dt>How</dt><dd>Provide source documents, ask for grounded output, show citations, and refuse when support is missing.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>grounded answer</dfn></dt><dd>An answer based on provided source material, not just model memory.</dd><dt><dfn>citation</dfn></dt><dd>A pointer to the exact source location that supports a claim.</dd><dt><dfn>provenance</dfn></dt><dd>Where a claim came from.</dd><dt><a href="AIE.12-what-rag-is-and-why-it.html">RAG</a></dt><dd>from AIE.12</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.18-0" data-accept="outside|retriev|documents|source" data-hint="Not yet. AIE.12: RAG adds outside text before generation."><fieldset><legend>From AIE.12: what does RAG add before the model generates?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Retrieved outside text/documents as context.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: trust needs a receipt</h2>
+          <p>Your app answers: “You can return shoes within 45 days.” Maybe true. Maybe made up. The user needs to know where that came from. You also need to debug bad answers.</p>
+          <p>Claude's citations docs say citations help you “track and verify the sources behind each response”. The RAG paper also points to provenance for decisions. The reason is plain: checkable answers are safer than confident answers.</p>
+          <form class="check" data-check="AIE.18-1" data-accept="verify|check|trust|debug|source" data-hint="Not yet. What can a user do with a citation that they cannot do with a bare claim?"><fieldset><legend>Your turn. What does a citation let a user do?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Verify the claim. They can open the source and see whether the answer really came from it.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: answer plus evidence</h2>
+          <p>A grounded answer uses the provided documents as its base. A citation points to the supporting text location. Claude's citations feature returns cited text and document locations (like page or character ranges, depending on document type) so the claim is tied to source material.</p>
+          <aside class="note"><p><strong>Analogy.</strong> A school answer with “see page 12, line 4”. The teacher can check it fast.</p><p>Where the analogy breaks: a model can still cite a weak or irrelevant passage. A citation is evidence to inspect, not magic truth.</p></aside>
+          <form class="check" data-check="AIE.18-2"><fieldset><legend>Your turn. Is a citation enough to prove the answer is right? Why or why not?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>No. It shows where the claim came from, which helps a lot. But the cited passage might be irrelevant, outdated, or misread. You still need to check it.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: show the source or refuse</h2>
+<pre><code class="language-ts">// prompt shape
+const answer = await llm({
+  system: "Answer only from the provided documents. Cite sources. If not supported, say you don't know.",
+  user: `Documents:\n${docs}\n\nQuestion: ${q}`
+});
+// In product UI: show the answer and the cited chunk/page.</code></pre>
+          <p>Good grounded UX does two things: show where the answer came from, and make “not found” a normal outcome. A refusal is better than a clean fake answer.</p>
+          <form class="check" data-check="AIE.18-3" data-accept="say you don't know|refuse|don't know|not found|admit" data-hint="Not yet. The docs do not support the claim. What should the system do?"><fieldset><legend>Your turn. The retrieved docs do not contain the answer. What should the system do?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Say it does not know / cannot find support in the sources. Do not guess.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Citations can point to the wrong span, and users can over-trust them. Also citation systems have limits (document types, chunking, not all models/features). Use them as a verification aid, and still evaluate retrieval and answer quality.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Take one answer your app might give. Write the citation you would want under it: document name, section/page, and the exact sentence.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> a grounded answer shows its receipt; when there is no receipt, say so.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. A citation is mainly for...</legend><label><input type="radio" name="q-AIE.18-1" value="a" /> Making text longer</label><label><input type="radio" name="q-AIE.18-1" value="b" /> Pointing to supporting source text</label><label><input type="radio" name="q-AIE.18-1" value="c" /> Hiding the source</label><p class="quiz__why" hidden><strong>Why:</strong> citations connect a claim to the source location so it can be checked.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. If the sources do not support an answer, the system should...</legend><label><input type="radio" name="q-AIE.18-2" value="a" /> Say it does not know / not supported</label><label><input type="radio" name="q-AIE.18-2" value="b" /> Guess confidently</label><label><input type="radio" name="q-AIE.18-2" value="c" /> Cite a random page</label><p class="quiz__why" hidden><strong>Why:</strong> grounded systems should refuse when evidence is missing.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. A citation by itself means...</legend><label><input type="radio" name="q-AIE.18-3" value="a" /> The answer is guaranteed perfect</label><label><input type="radio" name="q-AIE.18-3" value="b" /> No human review needed ever</label><label><input type="radio" name="q-AIE.18-3" value="c" /> There is a source pointer to inspect</label><p class="quiz__why" hidden><strong>Why:</strong> citations help verification, but the cited passage can still be misused or irrelevant.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/citations">Claude docs, Citations</a> · <a href="https://arxiv.org/abs/2005.11401">Lewis et al., RAG (2020)</a></p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.17-reranking.html" rel="prev">← AIE.17</a><a href="AIE.19-evals.html" rel="next">AIE.19 Evals →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

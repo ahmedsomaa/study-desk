@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>opencode reads your CLAUDE.md — Study Desk</title>
+    <meta name="description" content="opencode reads AGENTS.md, and falls back to CLAUDE.md in any directory that has no AGENTS.md. One set of rules for Claude Code and opencode." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.19" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.19-opencode-reads-your-claude-md.html" aria-current="page">AGT.19</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.19 · about 5 min · 3 checks</p>
+          <h1>opencode reads your CLAUDE.md</h1>
+          <p class="subtitle">After this you can say, for any folder in a repo, which rule file opencode loads, and how to keep one set of rules for both Claude Code and opencode.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.18-opencode-what-it-is.html">AGT.18 opencode: what it is</a> and <a href="../../curriculum/agt-agentic-workflow.html#AGT.37">AGT.37 AGENTS.md and CLAUDE.md</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Two agents with two rule files means two copies that drift apart.</dd>
+            <dt>What</dt><dd>opencode reads <code>AGENTS.md</code>, and reads <code>CLAUDE.md</code> wherever there is no <code>AGENTS.md</code>.</dd>
+            <dt>How</dt><dd>Walk a repo folder by folder and say which file loads; then pick one file as the source.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">CLAUDE.md</a></dt><dd>from AGT.04: instructions Claude Code loads at the start of every session.</dd>
+            <dt><dfn>AGENTS.md</dfn></dt><dd>A markdown rules file read by several agents. opencode: “Add an <code>AGENTS.md</code> file to give OpenCode persistent project guidance.”</dd>
+            <dt><dfn>fallback</dfn></dt><dd>The file an agent reads when the file it looks for first is not there.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.19-0" data-accept="build" data-hint="Not yet. One agent plans, one edits. Which one is the default coding agent?">
+            <fieldset>
+              <legend>From AGT.18: which opencode agent is the default coding agent, the one that edits files?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>build</code>. <code>plan</code> proposes without editing normal project files.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: two files drift</h2>
+          <p>You spent weeks teaching Claude Code your repo. The lessons live in <code>CLAUDE.md</code>: use Bun, run the tests, don't touch <code>DESIGN.md</code>.</p>
+          <p>Now you open the same repo in opencode. If it ignored <code>CLAUDE.md</code>, you would copy the rules into a second file. In a month you fix a rule in one copy and forget the other. The two agents now follow different rules, and you don't notice until one of them breaks something.</p>
+          <form class="check" data-check="AGT.19-1" data-accept="yes|it does|reads it" data-hint="Not yet. What does opencode do in a directory that has no AGENTS.md?">
+            <fieldset>
+              <legend>Your turn. A repo has a <code>CLAUDE.md</code> at its root and no <code>AGENTS.md</code> anywhere. You start opencode there. Does opencode get your rules? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Yes. The Rules page: “In any directory without an <code>AGENTS.md</code>, OpenCode reads <code>CLAUDE.md</code> instead.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: AGENTS.md first, CLAUDE.md as the fallback</h2>
+          <p>opencode looks for <code>AGENTS.md</code>. In each directory where it doesn't find one, it reads <code>CLAUDE.md</code>. Two more lines from the Rules page complete the picture:</p>
+          <ul>
+            <li>Global: “Without a global <code>~/.config/opencode/AGENTS.md</code>, it reads <code>~/.claude/CLAUDE.md</code>.”</li>
+            <li>Both in one folder: “A directory's <code>AGENTS.md</code> always wins over its <code>CLAUDE.md</code>, so a symlink between the two loads once.”</li>
+          </ul>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A substitute teacher walks into a classroom. If the school's rule sheet is on the wall, they follow it. If it isn't, they read the class's own sheet that the usual teacher left behind.</p>
+            <p>Where the analogy breaks: the substitute reads the words, not the habits behind them. A line in your <code>CLAUDE.md</code> that names a Claude Code feature, such as a hook or a slash command, is only text to opencode. That part is my own reasoning, not the docs: check what opencode does with such a line before you rely on it.</p>
+          </aside>
+          <form class="check" data-check="AGT.19-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does a folder with both <code>AGENTS.md</code> and a <code>CLAUDE.md</code> symlink to it not load the rules twice?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>In any one folder <code>AGENTS.md</code> wins, so opencode reads it and skips <code>CLAUDE.md</code>. The fallback only fires when <code>AGENTS.md</code> is missing.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: walk the folders</h2>
+          <p>opencode can load more than one file. The Rules page shows the combined order for a monorepo:</p>
+          <pre><code class="language-text">~/.config/opencode/AGENTS.md
+packages/web/AGENTS.md
+packages/AGENTS.md
+AGENTS.md</code></pre>
+          <p>And one warning: “OpenCode combines the files and does not resolve conflicts between them.” If the root says “use npm” and a sub-folder says “use Bun”, the model sees both and has to guess.</p>
+          <p>So, to keep one set of rules for both agents, pick one of two shapes:</p>
+          <ol>
+            <li><strong>Keep only <code>CLAUDE.md</code>.</strong> opencode falls back to it. Nothing to sync.</li>
+            <li><strong>Make <code>AGENTS.md</code> the source and link the other name to it.</strong> This repo already has <code>AGENTS.md</code> and a <code>CLAUDE.md</code> that mirrors it, so opencode reads <code>AGENTS.md</code> at the root. A symlink does the mirroring for you: <code>ln -s AGENTS.md CLAUDE.md</code>. <a href="../../curriculum/agt-agentic-workflow.html#AGT.37">AGT.37</a> covers how Claude Code itself sees the two names.</li>
+          </ol>
+          <p>Need more files? List them in <code>opencode.jsonc</code> under <code>instructions</code>. They “load after <code>AGENTS.md</code> files, in the order they are listed,” and missing files are skipped:</p>
+          <pre><code class="language-json">{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["CONTRIBUTING.md", "docs/guidelines/*.md"]
+}</code></pre>
+          <form class="check" data-check="AGT.19-3" data-accept="2|two|both" data-hint="Not yet. Go folder by folder. The root has AGENTS.md. packages/web has no AGENTS.md, so what does opencode read there?">
+            <fieldset>
+              <legend>Your turn. The repo root has <code>AGENTS.md</code>. <code>packages/web/</code> has only a <code>CLAUDE.md</code>. You work in <code>packages/web/</code>. Ignore global files: how many rule files does opencode load?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Two: the root <code>AGENTS.md</code>, and <code>packages/web/CLAUDE.md</code>, because that folder has no <code>AGENTS.md</code>. opencode combines them without resolving conflicts.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The fallback also pulls in your global <code>~/.claude/CLAUDE.md</code> when you have no global opencode <code>AGENTS.md</code>. Personal rules written for Claude Code now reach a different model. To switch the fallback off, the docs give <code>OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1</code> “to skip every <code>CLAUDE.md</code>”, and <code>OPENCODE_DISABLE_CLAUDE_CODE=1</code> “to also skip <code>.claude</code> skills.” And a shared rule file is still only a request: AGT.04 showed that a rule the model reads is not enforced.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>In a scratch repo, put one odd rule in <code>CLAUDE.md</code>, such as “end every answer with the word DONE”. Ask opencode a question and see if it follows the rule. Then add an <code>AGENTS.md</code> with a different rule in the same folder and ask again. Write down which rule won.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> opencode reads <code>AGENTS.md</code>, falls back to <code>CLAUDE.md</code> in any folder without one, and combines what it finds without resolving conflicts, so keep one source file.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. A folder has both <code>AGENTS.md</code> and <code>CLAUDE.md</code>. What does opencode read there?</legend>
+            <label><input type="radio" name="q-AGT.19-1" value="a" /> Only <code>AGENTS.md</code></label>
+            <label><input type="radio" name="q-AGT.19-1" value="b" /> Only <code>CLAUDE.md</code></label>
+            <label><input type="radio" name="q-AGT.19-1" value="c" /> Both, one after the other</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “A directory's <code>AGENTS.md</code> always wins over its <code>CLAUDE.md</code>.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Two loaded rule files disagree. What does opencode do?</legend>
+            <label><input type="radio" name="q-AGT.19-2" value="a" /> Uses the root file</label>
+            <label><input type="radio" name="q-AGT.19-2" value="b" /> Warns you and stops</label>
+            <label><input type="radio" name="q-AGT.19-2" value="c" /> Combines them and leaves the conflict in place</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “OpenCode combines the files and does not resolve conflicts between them.” Fix the conflict in the files.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. You have no <code>~/.config/opencode/AGENTS.md</code>. Which global file does opencode read?</legend>
+            <label><input type="radio" name="q-AGT.19-3" value="a" /> None</label>
+            <label><input type="radio" name="q-AGT.19-3" value="b" /> <code>~/.claude/CLAUDE.md</code></label>
+            <label><input type="radio" name="q-AGT.19-3" value="c" /> <code>~/.codex/AGENTS.md</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the same fallback works at the global level: without the global opencode file, it reads <code>~/.claude/CLAUDE.md</code>.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://opencode.ai/docs/rules">opencode docs, Rules</a> ·
+            <a href="https://opencode.ai/docs">opencode docs, Intro</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.18-opencode-what-it-is.html" rel="prev">← AGT.18</a>
+            <a href="AGT.20-opencode-with-free-and-cheap-models.html" rel="next">AGT.20 opencode with free and cheap models →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

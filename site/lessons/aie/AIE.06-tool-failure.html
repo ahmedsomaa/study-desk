@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tool failure — Study Desk</title>
+    <meta name="description" content="When a tool fails, return a tool_result with is_error and a clear message. Retry transient errors, stop on bad calls, and keep tools narrow." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AIE.06" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li>
+          <li><a href="AIE.06-tool-failure.html" aria-current="page">AIE.06</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI engineering · Lesson AIE.06 · about 5 min · 3 checks</p>
+          <h1>Tool failure</h1>
+          <p class="subtitle">After this you can explain how to report a failed tool call, when to retry, and why a narrow tool fails more safely.</p>
+          <p class="lesson-meta">Before this: <a href="AIE.05-tool-calling.html">AIE.05 Tool calling</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A tool fails in real life; silence makes the model guess.</dd>
+            <dt>What</dt><dd>A failure is still a <code>tool_result</code>, marked with <code>is_error</code> and a useful message.</dd>
+            <dt>How</dt><dd>Catch errors, return clear text, retry only when it can help, and keep each tool small.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>is_error</dfn></dt><dd>A field on a <code>tool_result</code> set to <code>true</code> when the tool failed or the call was invalid.</dd>
+            <dt><dfn>transient error</dfn></dt><dd>A failure that may go away on its own, like a rate limit or a short network outage.</dd>
+            <dt><dfn>narrow tool</dfn></dt><dd>A tool that does one small job, so bad input and failures are easy to see.</dd>
+            <dt><a href="AIE.05-tool-calling.html">tool_result block</a></dt><dd>from AIE.05</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.06-0" data-accept="tool_use_id|id|matching id" data-hint="Not yet. AIE.05: what links a result to its request?">
+            <fieldset>
+              <legend>From AIE.05: what must a <code>tool_result</code> include so it matches the right tool call?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The matching <code>tool_use_id</code>. Even an error result must point back to the tool_use block it answers.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: silence becomes invention</h2>
+          <p>Your bot calls <code>get_order</code>. The orders service is down. Your code catches the exception and returns nothing. Now the model has no result, so it does what text models do: it writes a plausible answer.</p>
+          <p>The user sees “Order 1042 shipped yesterday.” That is worse than an error page. A loud failure gives the model something real to work with. A silent failure gives it a gap to fill.</p>
+          <form class="check" data-check="AIE.06-1" data-accept="guess|invent|make up|hallucinat|fill" data-hint="Not yet. No result came back. What will a text model do with a gap?">
+            <fieldset>
+              <legend>Your turn. The tool fails and your code sends no tool result. What is the model likely to do?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It is likely to guess or invent an answer. The model has no fact to ground on, so it fills the gap with plausible text.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: an error is still a result</h2>
+          <p>The Claude docs are direct: when a client tool fails or a call is invalid, send a <code>tool_result</code> block with <code>is_error</code> set to <code>true</code>. The message should say what went wrong.</p>
+          <p>The docs also give the rule for the loop: add one <code>tool_result</code> block for each <code>tool_use</code> block, even if the tool failed. Missing results break the conversation shape.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A clerk who comes back and says “the shelf is empty” is useful. A clerk who never comes back forces you to guess.</p>
+            <p>Where the analogy breaks: a human clerk may also fix the problem. A model can only react to the message you return, so your message must carry the next useful fact.</p>
+          </aside>
+          <form class="check" data-check="AIE.06-2">
+            <fieldset>
+              <legend>Your turn. Why is <code>"failed"</code> a bad error message to return to the model?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It gives no clue what to do next. A good error says what went wrong and what to try, like “Rate limit exceeded. Retry after 60 seconds.” or “Missing required 'id' parameter.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: report, decide, limit</h2>
+          <p>Wrap the tool in a small runner. Return errors as text. Count retries.</p>
+<pre><code class="language-ts">type ToolCall = { id: string; name: string; input: { id?: string } };
+
+async function runTool(call: ToolCall) {
+  try {
+    if (!call.input.id) {
+      return { tool_use_id: call.id, is_error: true,
+        content: "Error: Missing required 'id' parameter. Pass an order id like 1042." };
+    }
+    const order = await db.orders.find(call.input.id); // may throw
+    return { tool_use_id: call.id, content: order ?? "Not found." };
+  } catch (err) {
+    return { tool_use_id: call.id, is_error: true,
+      content: "ConnectionError: orders service unavailable (HTTP 500). Retry once." };
+  }
+}</code></pre>
+          <p>Then decide:</p>
+          <ul>
+            <li><strong>Retry</strong> when the error is transient and the same call may work later (rate limit, 500, timeout). Cap retries.</li>
+            <li><strong>Stop or change input</strong> when the call is invalid (missing field, unknown id). Retrying the same bad call just burns tokens.</li>
+            <li><strong>Keep tools narrow.</strong> A tool that “does everything” fails in many hidden ways. A tool that looks up one order has one clear failure mode.</li>
+          </ul>
+          <form class="check" data-check="AIE.06-3" data-accept="retry|wait|try again" data-hint="Not yet. The service is overloaded now but may be fine soon. Is that permanent or transient?">
+            <fieldset>
+              <legend>Your turn. The tool returns “Rate limit exceeded. Retry after 60 seconds.” Should your code retry or stop? Why?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Retry, after waiting, with a cap. It is transient: the same call may work later. A missing required field is different; retrying it unchanged will fail the same way.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Retries cost tokens and time, and a model can loop. The docs warn to limit retries when a tool fails. Also, a clear error message is not a security boundary: tool results can contain untrusted data, so keep them inside <code>tool_result</code> blocks and do not treat them as instructions.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick one tool you would build. Write three error messages for it: one transient, one invalid input, one “not found”. For each, say: retry or stop?</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> a failed tool must still return a clear <code>tool_result</code>; retry only the failures that can change.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. A client tool throws an exception. What should your code send back?</legend>
+            <label><input type="radio" name="q-AIE.06-1" value="a" /> A <code>tool_result</code> with <code>is_error: true</code> and a clear message</label>
+            <label><input type="radio" name="q-AIE.06-1" value="b" /> Nothing; the model will notice</label>
+            <label><input type="radio" name="q-AIE.06-1" value="c" /> A new user message saying “oops”</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> every tool_use needs a matching tool_result. <code>is_error: true</code> tells Claude the call failed, and the message gives it something useful.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Which error is usually worth retrying unchanged?</legend>
+            <label><input type="radio" name="q-AIE.06-2" value="a" /> Missing required parameter</label>
+            <label><input type="radio" name="q-AIE.06-2" value="b" /> Unknown order id</label>
+            <label><input type="radio" name="q-AIE.06-2" value="c" /> Temporary 500 from the service</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a temporary 500 is transient. A missing parameter or unknown id will fail the same way until the input changes.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Why keep tools narrow?</legend>
+            <label><input type="radio" name="q-AIE.06-3" value="a" /> Narrow tools cost no tokens</label>
+            <label><input type="radio" name="q-AIE.06-3" value="b" /> They fail in fewer, clearer ways and are easier to check</label>
+            <label><input type="radio" name="q-AIE.06-3" value="c" /> The API only allows one parameter</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> a small tool has a small surface. Its inputs, errors, and retries are easier to reason about than a do-everything tool.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">Claude docs, Handle tool calls</a> ·
+            <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use">Claude docs, How to implement tool use</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AIE.05-tool-calling.html" rel="prev">← AIE.05</a>
+            <a href="AIE.07-designing-tools-an-agent-can-use.html" rel="next">AIE.07 Designing tools an agent can use →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chunking — Study Desk</title>
+    <meta name="description" content="Chunking breaks documents into pieces small enough to embed and retrieve. Good chunks keep enough context to answer a question." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.13" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.13-chunking.html" aria-current="page">AIE.13</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.13 · about 5 min · 3 checks</p><h1>Chunking</h1><p class="subtitle">After this you can explain why retrieval needs chunks, what makes a chunk useful, and why "just split every 500 tokens" can fail.</p><p class="lesson-meta">Before this: <a href="../fnd/FND.09-embeddings.html">FND.09 Embeddings</a></p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A whole book does not fit well into search or context.</dd><dt>What</dt><dd>Chunking splits text into pieces you can embed, retrieve, and pass to the model.</dd><dt>How</dt><dd>Pick chunk boundaries by meaning and structure, then test retrieval quality.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>chunk</dfn></dt><dd>A small piece of a larger document used for indexing and retrieval.</dd><dt><dfn>chunk overlap</dfn></dt><dd>Repeated text between neighboring chunks so a split does not cut away needed context.</dd><dt><dfn>context window</dfn></dt><dd>The token limit an embedding model or LLM can process at once.</dd><dt><a href="AIE.12-what-rag-is-and-why-it.html">RAG</a></dt><dd>from AIE.12</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.13-0" data-accept="retriev|search|find|index" data-hint="Not yet. AIE.12: what happens before generation?"><fieldset><legend>From AIE.12: in RAG, what step happens before generation?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Retrieval. You find relevant text first, then give it to the model to generate from.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the whole document is the wrong unit</h2>
+          <p>You have a 40-page refund policy. A user asks, “Can I return shoes after 30 days?” If you embed the whole file as one block, the meaning gets blurry and the block may be too large. If you paste the whole file into the prompt, you burn context on pages that do not matter.</p>
+          <p>Pinecone's chunking guide gives two practical reasons: embedding models have context windows, and chunks must still contain information that is useful for search. Too big loses focus; too small loses context.</p>
+          <form class="check" data-check="AIE.13-1" data-accept="too big|too small|context|focus|meaning" data-hint="Not yet. Think about a chunk cut in the middle of a sentence."><fieldset><legend>Your turn. Why can a chunk that is too small be bad for retrieval?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It may lose context. A tiny fragment can miss who/what it is about, so it does not match the question well or is not useful when retrieved.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: a chunk is a search unit</h2>
+          <p>Chunking is the step where you decide what one retrievable unit looks like. A chunk might be a paragraph, a heading plus its section, a few sentences, or a fixed token window. There is no one best size.</p>
+          <p>Pinecone's rule of thumb: if a chunk makes sense to a human without the surrounding context, it will make more sense to the model too. That is a good start, not a law.</p>
+          <aside class="note"><p><strong>Analogy.</strong> Index cards in a book. A good card has one idea and enough words to stand on its own.</p><p>Where the analogy breaks: cards are made for humans to read. Chunks are also made for embedding models and token limits.</p></aside>
+          <form class="check" data-check="AIE.13-2"><fieldset><legend>Your turn. In your own words: what makes a chunk “good”?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit\">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>It is small enough to search and fit in context, but large enough to carry the meaning needed to answer a question.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id=\"how\">How: start simple, keep structure</h2>
+          <p>Common strategies (from Pinecone's guide):</p>
+          <ul>
+            <li><strong>Fixed-size.</strong> Split by token/character count. Easy baseline.</li>
+            <li><strong>Overlap.</strong> Repeat a little text between chunks so boundaries do not cut key context.</li>
+            <li><strong>Structure-aware.</strong> Split by headings, paragraphs, sentences, HTML/Markdown/code structure.</li>
+            <li><strong>Semantic/contextual.</strong> More advanced: split by meaning shifts or add context to chunks.</li>
+          </ul>
+<pre><code class="language-ts">// simple fixed-size with overlap (baseline)
+function chunk(text: string, size = 500, overlap = 50) {
+  const out: string[] = [];
+  for (let i = 0; i < text.length; i += size - overlap) {
+    out.push(text.slice(i, i + size));
+  }
+  return out;
+}
+// Better: split by headings/paragraphs first, then size-limit.</code></pre>
+          <p>Start with fixed-size chunks, measure retrieval, then try structure-aware splitting when results miss context.</p>
+          <form class="check" data-check="AIE.13-3" data-accept="overlap|repeat" data-hint="Not yet. What keeps a fact near a boundary from being cut in half?"><fieldset><legend>Your turn. What simple trick helps when an important sentence falls on a chunk boundary?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit\">Check</button></fieldset><output class=\"check__msg\"></output><details><summary>Show the answer</summary><p>Overlap. Repeating a small window between neighboring chunks keeps boundary context from being lost.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> Good chunking does not guarantee good retrieval. You can still embed the wrong thing, retrieve the wrong chunk, or miss the right one. Also, chunk size depends on your data, embedding model, and question shape; test it instead of copying a number.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try\">Try it</h2><p>Take one README or policy page. Split it two ways: by fixed 500 characters, and by headings/paragraphs. Which chunks would answer “How do I reset my password?” better?</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> chunking decides what retrieval can find; cut by meaning first, by size second.</p>
+        <section aria-labelledby="review"><h2 id="review\">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. Why chunk documents for RAG?</legend><label><input type="radio" name="q-AIE.13-1" value="a" /> To make files look prettier</label><label><input type="radio" name="q-AIE.13-1" value="b" /> To make pieces small enough to embed/retrieve while keeping useful meaning</label><label><input type="radio" name="q-AIE.13-1" value="c" /> To remove all context</label><p class="quiz__why" hidden><strong>Why:</strong> chunks must fit model limits and still carry enough context to be found and used.</p></fieldset>
+          <fieldset class="quiz__q\" data-answer="a"><legend class="quiz__prompt">2. What is overlap for?</legend><label><input type="radio" name="q-AIE.13-2" value="a" /> To reduce context lost at chunk boundaries</label><label><input type="radio" name="q-AIE.13-2" value="b" /> To make the index slower on purpose</label><label><input type="radio" name="q-AIE.13-2" value="c" /> To encrypt the document</label><p class="quiz__why" hidden><strong>Why:</strong> overlap repeats nearby text so an important fact near a split still appears in a chunk.</p></fieldset>
+          <fieldset class="quiz__q\" data-answer="c"><legend class="quiz__prompt">3. Best first move when choosing chunking?</legend><label><input type="radio" name="q-AIE.13-3" value="a" /> Copy a random number forever</label><label><input type="radio" name="q-AIE.13-3" value="b" /> Always use one sentence no matter what</label><label><input type="radio" name="q-AIE.13-3" value="c" /> Start simple, then test on real queries</label><p class="quiz__why" hidden><strong>Why:</strong> chunking depends on content and queries. A baseline plus evaluation beats guessing.</p></fieldset>
+          <button type="button" class="quiz__check\">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta\">Sources: <a href="https://www.pinecone.io/learn/chunking-strategies/">Pinecone, Chunking Strategies for LLM Applications</a> · <a href="https://www.anthropic.com/news/contextual-retrieval\">Anthropic, Contextual Retrieval</a></p><nav class="lesson-footer" aria-label="Lesson\"><a href="AIE.12-what-rag-is-and-why-it.html" rel="prev">← AIE.12</a><a href="AIE.14-vector-search.html" rel="next">AIE.14 Vector search →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer\"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

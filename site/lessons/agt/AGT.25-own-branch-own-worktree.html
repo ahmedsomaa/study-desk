@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Own branch, own worktree — Study Desk</title>
+    <meta name="description" content="Parallel agents need parallel copies of the repo: git worktree, one branch per agent, Claude Code's --worktree and isolation: worktree, and merging back." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.25" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.25-own-branch-own-worktree.html" aria-current="page">AGT.25</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.25 · about 6 min · 3 checks</p>
+          <h1>Own branch, own worktree</h1>
+          <p class="subtitle">After this you can give each agent its own copy of the repo on its own branch, and bring the work back into one branch.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.24-master-and-subagents.html">AGT.24 Master and subagents</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>One folder has one branch checked out, and every agent in it writes to the same files.</dd>
+            <dt>What</dt><dd>A git worktree is a second folder with its own files and branch, sharing the same history.</dd>
+            <dt>How</dt><dd>Make one per agent with git or with Claude Code, then merge the branches back.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>worktree</dfn></dt><dd>A working folder attached to a repository, with its own checked-out branch.</dd>
+            <dt><dfn>main worktree</dfn></dt><dd>The folder <code>git init</code> or <code>git clone</code> made. The others are <dfn>linked worktrees</dfn>.</dd>
+            <dt><dfn>merge</dfn></dt><dd>Bring another branch's commits into the branch you are on.</dd>
+            <dt><a href="AGT.24-master-and-subagents.html">scope</a></dt><dd>from AGT.24: the files one agent may edit.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.25-0" data-accept="master|the master|lead|main|me|you" data-hint="Not yet. A file every scope needs can only have one writer. Which one?">
+            <fieldset>
+              <legend>From AGT.24: a file that every subagent's scope needs goes to whom?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The master. One owner per file.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: one folder, one branch</h2>
+          <p>AGT.24 split work by files. Sometimes you cannot: one agent builds a feature while another fixes a bug, and both touch the same module.</p>
+          <p>A normal clone gives you one folder, and that folder has one branch checked out. Both agents would edit the same files on the same branch. Their changes mix, and you can't tell whose is whose.</p>
+          <form class="check" data-check="AGT.25-1" data-accept="no|not|can t|cannot" data-hint="Not yet. How many branches does one folder have checked out at a time?">
+            <fieldset>
+              <legend>Your turn. In one plain clone, can <code>feature-a</code> and <code>bugfix</code> both be checked out at the same moment? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The git docs say a repository can support several working trees, “allowing you to check out more than one branch at a time.” One folder alone can't.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a second desk, the same filing cabinet</h2>
+          <p>The Claude Code docs define it in one line: a git worktree is “a separate working directory with its own files and branch, sharing the same repository history and remote as your main checkout.”</p>
+          <p>Each agent gets its own worktree, so “one session can build a feature while a second fixes a bug.”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Two people at two desks, one filing cabinet. Each desk has its own papers spread out. Anything filed goes into the shared cabinet, and both can read it.</p>
+            <p>Where it breaks: the cabinet is strict. Git refuses to check out a branch that is already checked out in another worktree, unless you force it. Two desks cannot hold the same branch.</p>
+          </aside>
+          <form class="check" data-check="AGT.25-2">
+            <fieldset>
+              <legend>Your turn. In your own words: you commit in a linked worktree. Why can the main worktree see that commit straight away?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>They share one repository. Git commands in a worktree “write to the main repository's shared <code>.git</code> directory”, and branch refs are shared between worktrees. Only the files on disk are separate.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one worktree per agent, then merge</h2>
+          <p><strong>With git.</strong> From your repo, make one worktree per agent. The first command makes a new branch; the second checks out one that exists:</p>
+          <pre><code class="language-bash">git worktree add ../project-feature-a -b feature-a
+git worktree add ../project-bugfix fix-issue-456
+git worktree list</code></pre>
+          <p>Start an agent in each folder. Each one edits its own copy.</p>
+          <p><strong>With Claude Code.</strong> <code>claude --worktree feature-auth</code> makes the worktree under <code>.claude/worktrees/feature-auth/</code>, “on a new branch named <code>worktree-&lt;name&gt;</code>”. For a subagent, add <code>isolation: worktree</code> to its frontmatter (<a href="AGT.15-custom-subagents.html">AGT.15</a>).</p>
+          <p>One detail matters. New worktrees “branch from the repository's default branch”, not from what you have open. Your uncommitted work is not in them. The setting <code>worktree.baseRef: "head"</code> changes that.</p>
+          <p><strong>Merge back.</strong> Go back to the main worktree, on the branch you merge into, here <code>main</code>. <code>git merge</code> “incorporates changes from the named commits … into the current branch.” Then remove the folder; git removes only clean worktrees unless you pass <code>--force</code>:</p>
+          <pre><code class="language-bash">git merge feature-a
+git worktree remove ../project-feature-a</code></pre>
+          <form class="check" data-check="AGT.25-3" data-accept="refuse|refuses|refused|error|fail|fails|no|won t|will not" data-hint="Not yet. One branch, two desks. What did the analogy say git does?">
+            <fieldset>
+              <legend>Your turn. <code>feature-a</code> is checked out in <code>../project-feature-a</code>. A second agent runs <code>git worktree add ../review feature-a</code>. What does git do?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>It refuses. The branch is checked out elsewhere, and git “will refuse to create the worktree (unless <code>--force</code> is used)”. Give the reviewer its own branch, or a detached worktree with <code>-d</code>.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A worktree is a fresh checkout. Gitignored files such as <code>.env</code> and your installed dependencies are not there, so set them up again; Claude Code can copy listed files with a <code>.worktreeinclude</code> file. Claude Code warns that gitignored files don't count as work at exit, “so you can lose them”. And worktrees isolate files, not ideas: two branches can still conflict when you merge.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>In a repo you own, run <code>git worktree add ../try-a -b try-a</code>. Edit one file there and commit. Back in the main folder, run <code>git log try-a</code> and see the commit. Merge it, then remove the worktree and run <code>git worktree list</code> to check it is gone.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> one agent, one worktree, one branch; the files are separate, the history is shared, and you merge to bring it back.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What do two worktrees of one repo share?</legend>
+            <label><input type="radio" name="q-AGT.25-1" value="a" /> Their files on disk</label>
+            <label><input type="radio" name="q-AGT.25-1" value="b" /> The history and the remote</label>
+            <label><input type="radio" name="q-AGT.25-1" value="c" /> Nothing; each is a separate clone</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> each has its own files and branch, “sharing the same repository history and remote”.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. You start <code>claude --worktree fix</code> with uncommitted edits in your main folder. Are the edits in the new worktree?</legend>
+            <label><input type="radio" name="q-AGT.25-2" value="a" /> Yes, worktrees copy the folder</label>
+            <label><input type="radio" name="q-AGT.25-2" value="b" /> Yes, if they are staged</label>
+            <label><input type="radio" name="q-AGT.25-2" value="c" /> No, it branches from the default branch</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> new worktrees branch from the default branch unless <code>worktree.baseRef</code> is <code>"head"</code>, and even then only commits come along.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. How does the work in <code>feature-a</code> reach <code>main</code>?</legend>
+            <label><input type="radio" name="q-AGT.25-3" value="a" /> On <code>main</code>, run <code>git merge feature-a</code></label>
+            <label><input type="radio" name="q-AGT.25-3" value="b" /> <code>git worktree remove</code> copies it over</label>
+            <label><input type="radio" name="q-AGT.25-3" value="c" /> It appears in <code>main</code> on its own</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> merge brings the named branch's commits into the current branch. Removing a worktree deletes the folder; it moves no work.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://git-scm.com/docs/git-worktree">git-worktree documentation</a> ·
+            <a href="https://git-scm.com/docs/git-merge">git-merge documentation</a> ·
+            <a href="https://code.claude.com/docs/en/worktrees.md">Claude Code docs, Run parallel sessions with worktrees</a> ·
+            <a href="https://code.claude.com/docs/en/sub-agents.md">Create custom subagents</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.24-master-and-subagents.html" rel="prev">← AGT.24</a>
+            <a href="AGT.26-herdr-what-it-is-and-why.html" rel="next">AGT.26 herdr: what it is and why →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

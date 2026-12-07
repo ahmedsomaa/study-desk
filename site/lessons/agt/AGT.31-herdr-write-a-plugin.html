@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>herdr: write a plugin — Study Desk</title>
+    <meta name="description" content="What a herdr plugin is, how to write a one-action herdr-plugin.toml and link it, and why you read a plugin before you install it." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.31" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.31-herdr-write-a-plugin.html" aria-current="page">AGT.31</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.31 · about 6 min · 3 checks</p>
+          <h1>herdr: write a plugin</h1>
+          <p class="subtitle">After this you can explain what a herdr plugin is, write a manifest with one action, link it, and say why you read a plugin before you install it.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.30-herdr-config-keys-and-themes.html">AGT.30 herdr: config, keys and themes</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A workflow you repeat by hand belongs in one named action, and herdr keeps such workflows out of its core.</dd>
+            <dt>What</dt><dd>A plugin is a folder with a <code>herdr-plugin.toml</code> manifest and commands that call the herdr CLI.</dd>
+            <dt>How</dt><dd>Write the manifest, write one script, <code>herdr plugin link</code>, invoke the action, bind a key.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>plugin</dfn></dt><dd>A directory with a manifest and commands herdr can launch, in any language your machine runs.</dd>
+            <dt><dfn>manifest</dfn></dt><dd><code>herdr-plugin.toml</code>: the plugin's id, name, version, minimum herdr version, and the entry points herdr may run.</dd>
+            <dt><dfn>action</dfn></dt><dd>A named command in the manifest, run with <code>herdr plugin action invoke</code> or a key.</dd>
+            <dt><a href="AGT.29-herdr-agents-that-drive-herdr.html">CLI wrapper</a></dt><dd>from AGT.29</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.31-0" data-accept="plugin action|plugin_action" data-hint="Not yet. There are four types: popup, pane, shell, and one that calls a plugin. What is it called?">
+            <fieldset>
+              <legend>From AGT.30: which <code>[[keys.command]]</code> type calls an installed plugin?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>type = "plugin_action"</code>, with the action's full id as the <code>command</code>.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: workflows you keep retyping</h2>
+          <p>In AGT.29 you typed four commands to start a reviewer and wait for it. If you do that every day, it should be one action with one key.</p>
+          <p>herdr's answer is plugins. The docs say they exist “so Herdr can stay lean”: the core keeps to workspaces, panes, agents and the CLI, and everything else lives in packages people write and share.</p>
+          <form class="check" data-check="AGT.31-1" data-accept="yes" data-hint="Not yet. The docs say there is no separate SDK. What is the plugin API, then?">
+            <fieldset>
+              <legend>Your turn. Can a plugin run <code>herdr workspace list</code>, or does it get a smaller, restricted set of commands? (yes, it can run it; or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Yes. “There is no separate plugin SDK or restricted command set. The entire Herdr CLI is the plugin API.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a manifest and a command</h2>
+          <p>A plugin is “a directory with a herdr-plugin.toml manifest and commands Herdr can launch.” Herdr owns the host side: install, manifest checks, keys, panes, events and socket access. The plugin owns its language, its files and its state.</p>
+          <p>A manifest declares four kinds of entry point: <code>[[actions]]</code>, <code>[[events]]</code> such as <code>worktree.created</code>, <code>[[panes]]</code>, and <code>[[link_handlers]]</code>. You can't register new ones while herdr runs; in plugin v1 they are all declared in the manifest.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> herdr is a wall socket with a standard shape. The manifest is the plug. Anything with the right plug works: a Bash script, a Node app, a Rust binary.</p>
+            <p>Where the analogy breaks: a socket has a fuse that cuts the power when an appliance goes wrong. herdr has none. It “does not review or sandbox plugin code”, and plugin commands “run as your user”.</p>
+          </aside>
+          <form class="check" data-check="AGT.31-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why should a plugin keep an API token in <code>HERDR_PLUGIN_CONFIG_DIR</code> and not in <code>HERDR_PLUGIN_ROOT</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The root is the plugin's code; for a GitHub install it is a managed source checkout that updates replace. The config directory is herdr's place for user-editable files like <code>.env</code>, kept apart from the code.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one action, linked</h2>
+          <p>This is the docs' first plugin. Two files in one folder. The manifest:</p>
+          <pre><code class="language-text">id = "example.workspace-tools"
+name = "Workspace Tools"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Small workspace helpers"
+platforms = ["linux", "macos", "windows"]
+
+[[actions]]
+id = "list-workspaces"
+title = "List workspaces"
+contexts = ["workspace"]
+command = ["node", "index.js"]</code></pre>
+          <p>And <code>index.js</code>, which calls back into herdr through <code>HERDR_BIN_PATH</code>, the path of the running herdr binary:</p>
+          <pre><code class="language-javascript">const { spawnSync } = require("node:child_process");
+const herdr = process.env.HERDR_BIN_PATH ?? "herdr";
+const result = spawnSync(herdr, ["workspace", "list"], {
+  encoding: "utf8",
+  stdio: ["ignore", "pipe", "pipe"],
+});
+process.stdout.write(result.stdout);
+process.stderr.write(result.stderr);
+process.exit(result.status ?? 1);</code></pre>
+          <p>Link the folder while you work on it, then run the action. herdr qualifies an action as <code>plugin.id.action</code>:</p>
+          <pre><code class="language-bash">herdr plugin link /path/to/plugin
+herdr plugin action list --plugin example.workspace-tools
+herdr plugin action invoke example.workspace-tools.list-workspaces
+herdr plugin log list --plugin example.workspace-tools</code></pre>
+          <p>Last, bind it to a key in <code>config.toml</code> with a <code>[[keys.command]]</code> of <code>type = "plugin_action"</code> and that full id as <code>command</code>. One more rule matters: <code>command</code> is an argv array, and herdr does not run it through a shell.</p>
+          <form class="check" data-check="AGT.31-3" data-accept="literal|literally|not expanded|unexpanded|no expansion|isn t expanded|is not expanded|stays" data-hint="Not yet. Who would normally turn $HOME into your home folder? Does herdr start that program here?">
+            <fieldset>
+              <legend>Your turn. An action has <code>command = ["echo", "$HOME"]</code>. Does it print your home folder, or the literal text <code>$HOME</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The literal text. The shell expands <code>$HOME</code>, and herdr runs commands without one: “there is no shell expansion unless your command starts a shell itself.” Read the variable inside your script instead.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Linking skips build commands, but <code>herdr plugin install owner/repo</code> runs the plugin's build commands as you, before you ever use it. Read the manifest and its scripts first; the install preview shows them, and <code>--ref</code> pins a revision. v1 has no plugin storage API, so a plugin keeps its own files. And this is the herdr TUI: the desktop app's site shows “mods” in <code>~/.config/herdr-app</code>, a different system these docs don't cover.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Build the two-file plugin above in a new folder. Link it, invoke the action, and read its log. Then add a second action with <code>command = ["echo", "$HOME"]</code> and a third with <code>command = ["sh", "-c", "echo $HOME"]</code>, and compare what each prints. Finish with <code>herdr plugin unlink example.workspace-tools</code>, which unregisters it and leaves your files alone.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> A herdr plugin is a manifest plus commands that call the herdr CLI, and it runs with your full rights, so you read it before you install it.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Which four top-level manifest fields are required?</legend>
+            <label><input type="radio" name="q-AGT.31-1" value="a" /> <code>id</code>, <code>name</code>, <code>description</code>, <code>platforms</code></label>
+            <label><input type="radio" name="q-AGT.31-1" value="b" /> <code>id</code>, <code>name</code>, <code>version</code>, <code>min_herdr_version</code></label>
+            <label><input type="radio" name="q-AGT.31-1" value="c" /> <code>id</code>, <code>version</code>, <code>actions</code>, <code>command</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Those four are required. herdr refuses to link or install a plugin whose <code>min_herdr_version</code> is newer than the running binary.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. You are developing a plugin in <code>~/code/my-plugin</code>. Which command fits?</legend>
+            <label><input type="radio" name="q-AGT.31-2" value="a" /> <code>herdr plugin install ~/code/my-plugin</code></label>
+            <label><input type="radio" name="q-AGT.31-2" value="b" /> <code>herdr plugin update</code></label>
+            <label><input type="radio" name="q-AGT.31-2" value="c" /> <code>herdr plugin link ~/code/my-plugin</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>plugin install</code> accepts GitHub shorthand only. <code>plugin link</code> registers a local working folder and does not run build commands.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Why do the docs tell plugins to call herdr through <code>HERDR_BIN_PATH</code> rather than the raw socket?</legend>
+            <label><input type="radio" name="q-AGT.31-3" value="a" /> The socket transport differs by OS: a Unix socket, or a named pipe on Windows.</label>
+            <label><input type="radio" name="q-AGT.31-3" value="b" /> The socket is not available to plugins.</label>
+            <label><input type="radio" name="q-AGT.31-3" value="c" /> The CLI is sandboxed and the socket is not.</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> CLI calls through <code>HERDR_BIN_PATH</code> avoid that transport difference. Plugins also get <code>HERDR_SOCKET_PATH</code>; nothing is sandboxed.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://herdr.dev/tui/docs/plugins/">herdr docs, Plugins</a> ·
+            <a href="https://herdr.dev/tui/docs/configuration/">herdr docs, Configuration</a> ·
+            <a href="https://github.com/herdrdev/herdr">herdr README</a> ·
+            <a href="https://herdr.dev/">herdr.dev (desktop app)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.30-herdr-config-keys-and-themes.html" rel="prev">← AGT.30</a>
+            <a href="AGT.32-model-tiers.html" rel="next">AGT.32 Model tiers →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

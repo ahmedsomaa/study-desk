@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The agent loop — Study Desk</title>
+    <meta name="description" content="An agent is a while loop keyed on stop_reason: call the model, run the tools it asks for, send the results back. Your code owns the state and the hard stop." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.27" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.27-the-agent-loop.html" aria-current="page">AIE.27</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.27 · about 5 min · 3 checks</p><h1>The agent loop</h1><p class="subtitle">After this you can write the loop that turns tool calls into an agent, and say what makes it stop.</p><p class="lesson-meta">Before this: <a href="AIE.05-tool-calling.html">AIE.05 Tool calling</a>. The idea of the loop is in <a href="../agt/AGT.01-agent-agentic-and-the-agent-loop.html">AGT.01</a>; this lesson is the code.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>One tool call answers one step. Real tasks need many steps, and nothing in the API repeats them for you.</dd><dt>What</dt><dd>The agent loop is a <code>while</code> loop in your code: call the model, run the tools it asks for, send the results back, until it stops asking.</dd><dt>How</dt><dd>Keep the message list as state, key the loop on <code>stop_reason</code>, and add your own hard stop.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>agent loop</dfn></dt><dd>Your code calling the model again and again, feeding back tool results, until the model gives a final answer or a limit is hit.</dd><dt><dfn>stop_reason</dfn></dt><dd>A field on each response that says why the model stopped: <code>"tool_use"</code> means it wants a tool run.</dd><dt><dfn>stopping condition</dfn></dt><dd>A rule you add, such as a maximum number of iterations, that ends the loop even if the model would go on.</dd><dt><a href="AIE.05-tool-calling.html">tool_use / tool_result</a></dt><dd>from AIE.05: the model's request to run a tool, and your reply with the output.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.27-0" data-accept="your code|my code|app|application|client|you|i do" data-hint="Not yet. AIE.05: the model only asks."><fieldset><legend>From AIE.05: when the model returns a <code>tool_use</code> block, who actually runs the tool?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Your code. The model emits a structured request; your application runs the operation and sends the result back.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: one call is one step</h2>
+          <p>You ask a support bot: “Is order 812 late, and if so, refund the shipping.” The model asks for <code>get_order</code>. You run it and send back the result. The model now asks for <code>refund_shipping</code>.</p>
+          <p>If your code made one call and printed the answer, the user sees a tool request, not a refund. Each tool call is a round trip: the model asks, you run it, you report back, the model goes on. Something has to keep doing that until the job is done. That something is a loop you write.</p>
+          <form class="check" data-check="AIE.27-1" data-accept="tool|refund|another|again|second|asks|request" data-hint="Not yet. After the order lookup, the task is only half done."><fieldset><legend>Predict. You send back the <code>get_order</code> result. What does the next response most likely contain?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Another tool request: a <code>tool_use</code> block for <code>refund_shipping</code>, with <code>stop_reason: "tool_use"</code>. The loop must go round again.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: a while loop keyed on stop_reason</h2>
+          <p>Anthropic's agents guide says agents “are typically just LLMs using tools based on environmental feedback in a loop.” The Claude docs give the loop's shape: while <code>stop_reason</code> is <code>"tool_use"</code>, run the tools and continue the conversation.</p>
+          <p>Any other stop reason ends the loop: <code>"end_turn"</code>, <code>"max_tokens"</code>, <code>"stop_sequence"</code> or <code>"refusal"</code>. Only <code>end_turn</code> means a final answer. The others are cases your code must handle.</p>
+          <figure>
+            <svg viewBox="0 0 600 170" role="img" aria-label="A loop of three boxes: call the model, then if stop_reason is tool_use run the tools, then append the results, and back to call the model. Any other stop_reason exits to done, and a max-iterations check also exits.">
+              <g font-family="Gentium Book Plus, serif" font-size="13" fill="#15171C">
+                <rect x="20" y="60" width="140" height="44" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="90" y="86" text-anchor="middle">call the model</text>
+                <rect x="230" y="60" width="140" height="44" rx="3" fill="#fff" stroke="#15171C" />
+                <text x="300" y="86" text-anchor="middle">run the tools</text>
+                <rect x="230" y="120" width="140" height="40" rx="3" fill="#F2F3EF" stroke="#8A8F99" />
+                <text x="300" y="144" text-anchor="middle">append results</text>
+                <rect x="440" y="60" width="140" height="44" rx="3" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+                <text x="510" y="86" text-anchor="middle" fill="#2A55E5">stop</text>
+              </g>
+              <g stroke="#4A4F5A" fill="none" stroke-width="1.2">
+                <path d="M160 82 H226" /><path d="M300 104 V116" /><path d="M230 140 H90 V108" />
+                <path d="M90 60 V30 H510 V56" stroke="#2A55E5" />
+              </g>
+              <g font-family="Monaco, Menlo, Consolas, monospace" font-size="10" fill="#4A4F5A">
+                <text x="164" y="76">tool_use</text>
+                <text x="250" y="24" fill="#2A55E5">end_turn, other reason, or limit hit</text>
+              </g>
+            </svg>
+            <figcaption>The model decides whether to go round again. Your code decides whether it is allowed to.</figcaption>
+          </figure>
+          <aside class="note"><p><strong>Analogy.</strong> A cook and a runner. The cook (the model) shouts “get me eggs.” The runner (your loop) fetches them and says “here are the eggs.” The cook shouts the next order. The meal is done when the cook says “plate it.”</p><p>Where the analogy breaks: the cook forgets everything between shouts. The runner must repeat the whole order history each time, because the API keeps no state (<a href="AIE.01-the-model-api.html">AIE.01</a>).</p></aside>
+          <form class="check" data-check="AIE.27-2" data-accept="stateless|no state|forget|remember|history|whole|full|every request" data-hint="Not yet. Think about AIE.01: what does the API remember between calls?"><fieldset><legend>Your turn. Why must each loop turn send the whole message list, not only the new tool result?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The API is stateless. The model only sees what is in the request, so the message list is the agent's whole memory of the task.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: state, tools, stop</h2>
+          <p>The docs list the steps. Send the tools and the user message. On <code>"tool_use"</code>, run each tool and format the outputs as <code>tool_result</code> blocks. Send a new request with the original messages, the assistant's response, and a user message holding the results. Repeat.</p>
+<pre><code class="language-ts">const MAX_TURNS = 10; // your stop, not the model's
+
+const messages = [{ role: "user", content: task }];
+
+for (let turn = 0; turn &lt; MAX_TURNS; turn++) {
+  const res = await callModel({ messages, tools });
+  messages.push({ role: "assistant", content: res.content });
+
+  if (res.stop_reason !== "tool_use") return res; // end_turn, max_tokens, refusal…
+
+  const results = [];
+  for (const call of res.content.filter((b) =&gt; b.type === "tool_use")) {
+    results.push({ type: "tool_result", tool_use_id: call.id, content: await runTool(call) });
+  }
+  messages.push({ role: "user", content: results });
+}
+throw new Error("agent hit MAX_TURNS"); // stop and tell a human</code></pre>
+          <ol>
+            <li><strong>State is the message list.</strong> Each turn appends the assistant's reply and the tool results. Nothing else carries over.</li>
+            <li><strong>Tools are where the agent meets the world.</strong> The guide calls the tool results “ground truth” the agent uses to check its progress at each step.</li>
+            <li><strong>The stop is yours.</strong> The guide: “it’s also common to include stopping conditions (such as a maximum number of iterations) to maintain control.” A model that keeps asking for tools keeps costing you tokens.</li>
+          </ol>
+          <form class="check" data-check="AIE.27-3" data-accept="max_tokens|handle|cut|truncat|incomplete|not done|not an answer|raise|retry|error" data-hint="Not yet. Only one stop reason means a final answer."><fieldset><legend>Apply it. The loop above returns when <code>stop_reason</code> is <code>"max_tokens"</code>. Is that response a finished answer? What should your code do?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>No. The model ran out of output room mid-reply, so the answer may be cut off. Handle it as its own case: raise the limit and retry, or report it as incomplete. Only <code>end_turn</code> means done.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> This loop is for tools your code runs. Server tools such as web search run their own loop on Anthropic's side; when that loop hits its own iteration limit the response comes back with <code>stop_reason: "pause_turn"</code>, and you re-send the conversation to let it continue. And a loop that ends cleanly is not a loop that did the right thing: the guide warns that autonomy brings “higher costs, and the potential for compounding errors.”</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Take the order-812 task. On paper, write the message list after each turn: user task, assistant <code>tool_use</code>, user <code>tool_result</code>, and so on, until <code>end_turn</code>. Count the model calls. Then pick a <code>MAX_TURNS</code> for this task and say why that number.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> the model chooses the next step; your loop carries the state and owns the stop.</p>
+        <section aria-labelledby="timeline"><h2 id="timeline">Timeline entry</h2><p>December 2024: Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a> describes agents as LLMs using tools in a loop, with stopping conditions such as a maximum number of iterations. See the <a href="../../timeline.html#AIE.27">timeline</a>.</p></section>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. The loop goes round again when <code>stop_reason</code> is...</legend><label><input type="radio" name="q-AIE.27-1" value="a" /> <code>"end_turn"</code></label><label><input type="radio" name="q-AIE.27-1" value="b" /> <code>"tool_use"</code></label><label><input type="radio" name="q-AIE.27-1" value="c" /> <code>"max_tokens"</code></label><p class="quiz__why" hidden><strong>Why:</strong> <code>"tool_use"</code> means the model wants tools run; every other reason exits the loop.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">2. Where does an agent's memory of the task live between turns?</legend><label><input type="radio" name="q-AIE.27-2" value="a" /> On the model provider's server</label><label><input type="radio" name="q-AIE.27-2" value="b" /> In the model's weights</label><label><input type="radio" name="q-AIE.27-2" value="c" /> In the message list your code sends each time</label><p class="quiz__why" hidden><strong>Why:</strong> the API is stateless; your loop re-sends the history on every request.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">3. Why add a maximum number of iterations?</legend><label><input type="radio" name="q-AIE.27-3" value="a" /> So the loop ends under your control even if the model keeps asking for tools</label><label><input type="radio" name="q-AIE.27-3" value="b" /> Because the API rejects more than ten tool calls</label><label><input type="radio" name="q-AIE.27-3" value="c" /> To make the model answer faster</label><p class="quiz__why" hidden><strong>Why:</strong> the agents guide names a maximum number of iterations as a stopping condition “to maintain control.”</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">Claude docs, How tool use works</a> (the agentic loop, stop reasons, the server-side loop); <a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a> (Dec 2024)</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.26-excessive-agency-and-output-handling.html" rel="prev">← AIE.26 Excessive agency and output handling</a><a href="AIE.28-master-and-subagents.html" rel="next">AIE.28 Master and subagents →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

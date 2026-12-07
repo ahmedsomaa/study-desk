@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex: what it is and where it runs — Study Desk</title>
+    <meta name="description" content="Codex is OpenAI's coding agent. It runs in the Codex CLI, the IDE extension, Codex Cloud and the ChatGPT apps, and the ChatGPT Free plan includes it." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.21" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.21-codex-what-it-is-and-where.html" aria-current="page">AGT.21</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.21 · about 5 min · 3 checks</p>
+          <h1>Codex: what it is and where it runs</h1>
+          <p class="subtitle">After this you can say where Codex runs, what each place can reach, and which one to pick for a task.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.20-opencode-with-free-and-cheap-models.html">AGT.20 opencode with free and cheap models</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Where an agent runs decides which files and tools it can touch.</dd>
+            <dt>What</dt><dd>Codex is OpenAI's coding agent; it runs on your machine or in the cloud.</dd>
+            <dt>How</dt><dd>Install the CLI, sign in with ChatGPT, and pick the place by what the task needs.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>Codex</dfn></dt><dd>OpenAI's coding agent, in a CLI, an IDE extension, the ChatGPT apps and Codex Cloud.</dd>
+            <dt><dfn>Codex CLI</dfn></dt><dd>Codex in your terminal: “Inspect code, make changes, run commands, and automate repeatable work without leaving your terminal.”</dd>
+            <dt><dfn>Codex Cloud</dfn></dt><dd>Codex in the cloud: “Give Codex coding tasks to work through in the cloud.” Each task gets its own workspace.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.21-0" data-accept="check|checks|test|tests|verify|the checks" data-hint="Not yet. You change the model and keep two things. Which of them judges the result?">
+            <fieldset>
+              <legend>From AGT.20: you swap in a free model. What tells you if it was good enough for the task?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The same checks you always run, plus a read of the diff. They don't change when the model does.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the place sets the reach</h2>
+          <p>An agent can only work with what it can reach. Claude Code in your terminal sees your files, your installed tools and your uncommitted changes. An agent on someone else's server sees only what you sent it.</p>
+          <p>Codex runs in both kinds of place. Before you hand it a task, you need to know which one you are in.</p>
+          <form class="check" data-check="AGT.21-1" data-accept="no|not|can t|cannot" data-hint="Not yet. Where does a cloud task get its files from?">
+            <fieldset>
+              <legend>Your turn. You start a Codex Cloud task. A fix you made on your laptop is not committed or pushed. Can the cloud task see it? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. A cloud task works from “a cloud environment with the repositories and tools it needs”, for example a repository from your connected GitHub or GitLab account. Your unpushed change isn't there.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: one agent, two kinds of desk</h2>
+          <p>Codex is OpenAI's coding agent. The docs list where it is “available on”: the ChatGPT desktop app, the mobile app, ChatGPT on the web, the Codex CLI, the Codex IDE extension and Codex Cloud.</p>
+          <p>They fall into two groups:</p>
+          <ul>
+            <li><strong>On your machine:</strong> the CLI and the IDE extension. The CLI page: “Let Codex inspect files, make edits, and run the tools already installed on your machine.” For editors, “VS Code and compatible editors use the Codex extension; Xcode and JetBrains IDEs provide their own integrations.”</li>
+            <li><strong>In the cloud:</strong> Codex Cloud. “Each task has its own workspace and can keep working while your computer is asleep.” When you are happy with the result, you can “commit or open a pull request”.</li>
+          </ul>
+          <aside class="note">
+            <p><strong>Analogy.</strong> The same worker at two desks. At your desk (CLI, IDE) they use your files and your tools. At a rented office (Cloud) they get a fresh copy of the project and work while you are away.</p>
+            <p>Where the analogy breaks: a real worker carries what they learned between desks. A cloud task starts from the environment you set up, not from what is on your laptop.</p>
+          </aside>
+          <form class="check" data-check="AGT.21-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why can a Cloud task keep going while your laptop sleeps, when a CLI session can't?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The CLI runs on your laptop, with your files and tools, so it stops when the laptop does. A Cloud task has its own workspace on a server, so it doesn't need your machine.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: start with the CLI</h2>
+          <p>The CLI is the closest match to Claude Code, so start there. On macOS or Linux the docs give:</p>
+          <pre><code class="language-bash">curl -fsSL https://chatgpt.com/codex/install.sh | sh
+cd my-project
+codex</code></pre>
+          <p>“The first time you run Codex, choose <strong>Sign in with ChatGPT</strong> or another available sign-in method.” Then three commands to know first:</p>
+          <ul>
+            <li><code>/model</code>: “choose what model and reasoning effort to use”.</li>
+            <li><code>/permissions</code>: “choose what Codex is allowed to do”.</li>
+            <li><code>/init</code>: “create an AGENTS.md file with instructions for Codex”. AGT.22 covers that file.</li>
+          </ul>
+          <p>On a free plan: the pricing page says Codex is included in ChatGPT Free, Go, Plus, Pro, Business, Edu and Enterprise. Free is there to “Explore Codex capabilities on quick coding tasks.” The page also says “The number of messages you can send depends on the model used”. When this lesson was written it gave no message numbers for Free, so this lesson gives none.</p>
+          <form class="check" data-check="AGT.21-3" data-accept="cloud|codex cloud|the cloud" data-hint="Not yet. Your laptop will be asleep, and you want a pull request at the end. Which place keeps working without your machine?">
+            <fieldset>
+              <legend>Your turn. You want Codex to work on a bug in a GitHub repo overnight and have a pull request ready in the morning. Which place do you start it in?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Codex Cloud. Each task has its own workspace, keeps working while your computer sleeps, and can open a pull request.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Plans change. The pricing page itself says “These estimates are not fixed message limits”, and some Free features are “subject to rollout”. The docs also moved recently: the old developers.openai.com Codex pages now point to learn.chatgpt.com. Check the <a href="https://learn.chatgpt.com/docs/pricing">pricing page</a> before you rely on any limit.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Install the Codex CLI and sign in with your ChatGPT account. In a scratch folder, run <code>/model</code> and <code>/permissions</code> and write down what each shows you. Then ask one quick question about the folder. Note how much of your plan's usage that one question took, if the app shows it.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> Codex runs on your machine (CLI, IDE) with your files and tools, or in the cloud with its own workspace; pick the place by what the task needs to reach.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Which Codex surface uses the tools already installed on your machine?</legend>
+            <label><input type="radio" name="q-AGT.21-1" value="a" /> Codex Cloud</label>
+            <label><input type="radio" name="q-AGT.21-1" value="b" /> The Codex CLI</label>
+            <label><input type="radio" name="q-AGT.21-1" value="c" /> Neither</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the CLI runs in your terminal and can “run the tools already installed on your machine.” Cloud works in its own environment.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. What does the pricing page say the Free plan's Codex is for?</legend>
+            <label><input type="radio" name="q-AGT.21-2" value="a" /> Unlimited coding</label>
+            <label><input type="radio" name="q-AGT.21-2" value="b" /> Nothing; Free doesn't include Codex</label>
+            <label><input type="radio" name="q-AGT.21-2" value="c" /> Exploring Codex on quick coding tasks</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Explore Codex capabilities on quick coding tasks.” Limits depend on the model and are not fixed.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Which CLI command creates an AGENTS.md for Codex?</legend>
+            <label><input type="radio" name="q-AGT.21-3" value="a" /> <code>/init</code></label>
+            <label><input type="radio" name="q-AGT.21-3" value="b" /> <code>/model</code></label>
+            <label><input type="radio" name="q-AGT.21-3" value="c" /> <code>/permissions</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> <code>/init</code> “create[s] an AGENTS.md file with instructions for Codex”. <code>/model</code> picks the model; <code>/permissions</code> sets what Codex may do.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://learn.chatgpt.com/docs">ChatGPT Learn, Codex docs</a> ·
+            <a href="https://learn.chatgpt.com/codex/cli">Codex CLI</a> ·
+            <a href="https://learn.chatgpt.com/codex/ide">IDE extension</a> ·
+            <a href="https://learn.chatgpt.com/codex/cloud">Codex Cloud</a> ·
+            <a href="https://learn.chatgpt.com/docs/pricing">Pricing</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.20-opencode-with-free-and-cheap-models.html" rel="prev">← AGT.20</a>
+            <a href="AGT.22-codex-agents-md-and-its-config.html" rel="next">AGT.22 Codex: AGENTS.md and its config file →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

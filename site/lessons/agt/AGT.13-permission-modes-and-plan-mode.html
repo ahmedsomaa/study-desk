@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Permission modes and plan mode — Study Desk</title>
+    <meta name="description" content="How much Claude Code may do without asking: the six permission modes, how to switch between them, and when to make it plan first." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.13" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.13-permission-modes-and-plan-mode.html" aria-current="page">AGT.13</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.13 · about 5 min · 3 checks</p>
+          <h1>Permission modes and plan mode</h1>
+          <p class="subtitle">After this you can name the six permission modes, say what each one lets Claude do without asking, and pick one for a given job: unfamiliar code, a long task, or a CI run.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.03-claude-code-what-it-is-and.html">AGT.03 Claude Code: what it is and its parts</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Asking before every action is safe but slow; never asking is fast but risky.</dd>
+            <dt>What</dt><dd>A permission mode sets the baseline for which actions run without a prompt.</dd>
+            <dt>How</dt><dd>Cycle with <kbd>Shift+Tab</kbd>, start with <code>--permission-mode</code>, or set <code>permissions.defaultMode</code>.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>permission mode</dfn></dt><dd>The setting for “which actions Claude can take in a session without asking you first.”</dd>
+            <dt><dfn>classifier</dfn></dt><dd>In auto mode, a second model that reviews actions instead of you.</dd>
+            <dt><dfn>permission rule</dfn></dt><dd>An allow, ask or deny entry for a specific tool, layered on top of the mode.</dd>
+            <dt><a href="AGT.07-plan-before-edits.html">plan mode</a></dt><dd>from AGT.07: Claude researches and proposes, and edits stay blocked until you approve.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.13-0" data-accept="ctrl g|ctrl+g|control g|ctrlg" data-hint="Not yet. It is a Ctrl shortcut that opens the plan in your text editor.">
+            <fieldset>
+              <legend>Your turn. From memory: which key opens Claude's proposed plan in your editor before you approve it?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><kbd>Ctrl+G</kbd>. You edit the plan directly, then Claude proceeds from your version.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: too many prompts, or too few</h2>
+          <p>In Manual mode, “Claude Code stops and asks you before most actions that edit files, run shell commands, or reach the network.” On sensitive work that is what you want. On a long refactor you end up pressing yes again and again and stop reading what you approve.</p>
+          <p>The opposite is no prompts at all. Then nothing stands between the model's next guess and your disk. The docs put it plainly: “Each mode makes a different tradeoff between convenience and oversight.”</p>
+          <form class="check" data-check="AGT.13-1" data-accept="no|asks|prompt|prompts|ask" data-hint="Not yet. acceptEdits covers file edits and a short list of filesystem commands. Is a test runner on that list?">
+            <fieldset>
+              <legend>Your turn. You are in <code>acceptEdits</code> mode. Claude wants to run <code>npm test</code>. Predict: does it run without asking?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No, it prompts. <code>acceptEdits</code> auto-approves file edits and <code>mkdir</code>, <code>touch</code>, <code>rm</code>, <code>rmdir</code>, <code>mv</code>, <code>cp</code> and <code>sed</code> inside your working directory. “All other Bash commands except the built-in read-only set” still prompt.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: six baselines</h2>
+          <p>A mode is a baseline. The docs' table, shortened:</p>
+          <ul>
+            <li><code>default</code> (Manual): file reads and actions that need no approval. For “sensitive work, unfamiliar code”.</li>
+            <li><code>acceptEdits</code>: reads, file edits and common filesystem commands. For “iterating on code you're reviewing”.</li>
+            <li><code>plan</code>: reads, and no source edits until you approve a plan. For “exploring a codebase before changing it”.</li>
+            <li><code>auto</code>: “Everything, with background safety checks” by the classifier. For long tasks.</li>
+            <li><code>dontAsk</code>: reads and pre-approved tools; anything that would prompt is denied. For “locked-down CI and scripts”.</li>
+            <li><code>bypassPermissions</code>: everything. For “isolated containers and VMs only”.</li>
+          </ul>
+          <p>Permission rules sit on top. “Deny rules block in every mode, including <code>bypassPermissions</code>.”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> Keys to a house. A guest rings for every room. A cleaner has keys to the rooms. A surveyor may look but not touch. A house-sitter is watched by a guard. A delivery robot opens only the doors on its list. The master key opens everything.</p>
+            <p>Where the analogy breaks: a deny rule is a locked door even for the master key, and the auto mode “guard” is another model, not a person. It can be wrong.</p>
+          </aside>
+          <form class="check" data-check="AGT.13-2">
+            <fieldset>
+              <legend>Your turn. In your own words: what is the difference between <code>auto</code> and <code>dontAsk</code> when Claude tries something you did not pre-approve?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>In <code>auto</code>, a classifier reviews the action and lets it run unless it judges it risky. In <code>dontAsk</code>, nobody reviews it: anything not already allowed is denied. Auto is a reviewer; dontAsk is a fixed list.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: switch, start, default</h2>
+          <ol>
+            <li><strong>During a session,</strong> press <kbd>Shift+Tab</kbd>. From <code>auto</code>, the first press goes to <code>default</code>, then the cycle runs <code>default</code> → <code>acceptEdits</code> → <code>plan</code>. The status bar shows the mode, for example <code>⏸ plan mode on</code>.</li>
+            <li><strong>At startup,</strong> pass the flag: <code>claude --permission-mode plan</code>.</li>
+            <li><strong>As a default,</strong> set <code>permissions.defaultMode</code> in a settings file. For one prompt only, prefix it with <code>/plan</code>.</li>
+          </ol>
+          <p>A worked case. You open a repository you have never seen. Start in plan mode, read the plan, and approve with “Yes, manually approve edits” so you see each change. Later, a nightly job only needs to run the tests and read files. The docs give this setup:</p>
+          <pre><code class="language-bash">claude -p "run the test suite" --permission-mode dontAsk --allowedTools "Bash(npm test)" "Read"</code></pre>
+          <p>Nothing outside that list can run, and there is nobody to ask, so nothing waits.</p>
+          <form class="check" data-check="AGT.13-3" data-accept="plan|plan mode" data-hint="Not yet. Which mode lets Claude read and run exploring commands but blocks edits to your source?">
+            <fieldset>
+              <legend>Your turn. A teammate asks Claude to explain how the billing module works and suggest a fix, but wants no file touched yet. Which mode?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Plan mode. Claude “reads files, runs shell commands to explore, and writes a plan, but does not edit your source.”</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Check which mode you are in before you trust it. On recent versions, auto mode is the built-in starting mode for interactive terminal and VS Code sessions, and the docs warn that it “reduces permission prompts but does not guarantee safety.” Some actions prompt or are denied in every mode, such as recognized <code>rm</code> removals of critical paths.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Open Claude Code and press <kbd>Shift+Tab</kbd> until you have seen every mode in your cycle. Write down the status bar text for each. Then pick one small real task and run it twice, once in <code>default</code> and once in <code>acceptEdits</code>, and count the prompts each time.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> the mode decides who says yes: you (Manual), nobody for edits (acceptEdits), nobody until a plan is approved (plan), a classifier (auto), a fixed list (dontAsk), or no one at all (bypass).</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. Where do the docs say <code>bypassPermissions</code> belongs?</legend>
+            <label><input type="radio" name="q-AGT.13-1" value="a" /> Any long task on your laptop</label>
+            <label><input type="radio" name="q-AGT.13-1" value="b" /> Isolated containers and VMs only</label>
+            <label><input type="radio" name="q-AGT.13-1" value="c" /> Unfamiliar code</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> It runs everything without asking, so the docs pair it with isolation: “Isolated containers and VMs only”.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">2. You add a deny rule for a tool. In which modes does it block?</legend>
+            <label><input type="radio" name="q-AGT.13-2" value="a" /> Every mode, including bypassPermissions</label>
+            <label><input type="radio" name="q-AGT.13-2" value="b" /> Only default</label>
+            <label><input type="radio" name="q-AGT.13-2" value="c" /> Every mode except auto</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “Deny rules block in every mode, including bypassPermissions.” Modes set the baseline; rules sit on top.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">3. At the plan approval prompt you press Shift+Tab. What happens?</legend>
+            <label><input type="radio" name="q-AGT.13-3" value="a" /> You leave plan mode without approving</label>
+            <label><input type="radio" name="q-AGT.13-3" value="b" /> Nothing</label>
+            <label><input type="radio" name="q-AGT.13-3" value="c" /> The plan is approved</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “At the approval prompt, press Esc first, since pressing Shift+Tab there approves the plan.”</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/permission-modes.md">Claude Code docs, Choose a permission mode</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.12-the-context-window-and-what-fills.html" rel="prev">← AGT.12 The context window and what fills it</a>
+            <a href="AGT.14-sessions-checkpoints-and-rewind.html" rel="next">AGT.14 Sessions, checkpoints and rewind →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tools: what a model can call, and how — Study Desk</title>
+    <meta name="description" content="Tool use, also called function calling: the model returns a structured call, your app or Anthropic runs it, and the result comes back in a tool_result block." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.02" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.02-tools-what-a-model-can-call.html" aria-current="page">AGT.02</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.02 · about 5 min · 3 checks</p>
+          <h1>Tools: what a model can call, and how</h1>
+          <p class="subtitle">After this you can explain who runs a tool, and trace one tool call from request to answer.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.01-agent-agentic-and-the-agent-loop.html">AGT.01 Agent, agentic, and the agent loop</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>The loop in AGT.01 needs the model to act, but a model only writes text.</dd>
+            <dt>What</dt><dd>Tool use lets the model write a structured request to call a function; someone else runs it.</dd>
+            <dt>How</dt><dd>Define a tool, get a <code>tool_use</code> block back, run it, send a <code>tool_result</code> block.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>tool use</dfn></dt><dd>Also called function calling: the model asks to call a function “that you define or that Anthropic provides”.</dd>
+            <dt><dfn>client tool</dfn></dt><dd>A tool that runs in your application.</dd>
+            <dt><dfn>server tool</dfn></dt><dd>A tool that runs on Anthropic's infrastructure, such as <code>web_search</code>.</dd>
+            <dt><a href="AGT.01-agent-agentic-and-the-agent-loop.html">agent loop</a></dt><dd>from AGT.01</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.02-0" data-accept="feedback|environment|environmental feedback|results|result" data-hint="Not yet. Agents are “LLMs using tools based on ___ in a loop”. What fills the gap?">
+            <fieldset>
+              <legend>From AGT.01: an agent uses tools based on what, in a loop?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Environmental feedback. Each tool result is the feedback that picks the next step.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a model has no hands</h2>
+          <p>Ask a model “What's the weather in San Francisco?” It has weights and your message (<a href="../fnd/FND.05-model-vs-program.html">FND.05</a>). It has no thermometer and no network. All it can do is write the next tokens.</p>
+          <p>So how does an agent “run the tests” or “read a file”? The model never does. It writes a request in a fixed shape, and a program does the work.</p>
+          <form class="check" data-check="AGT.02-1" data-accept="no|not|doesn t|does not" data-hint="Not yet. A model only produces tokens. Who could actually fetch the weather?">
+            <fieldset>
+              <legend>Your turn. You give a model a <code>get_weather</code> tool. Does the model itself fetch the weather? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. It returns “a structured call that your application runs (client tools) or that Anthropic runs (server tools)”. The model only writes the request.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: the model writes the order, someone else runs it</h2>
+          <p>The Claude docs define it in one line: “Tool use (also called function calling) lets Claude call functions that you define or that Anthropic provides.” Claude decides when to call a tool “based on the user's request and the tool's description”.</p>
+          <p>Tools differ “primarily by where the code runs”:</p>
+          <ul>
+            <li><strong>Client tools</strong> run in your application. That includes tools you write yourself, and tools whose schema Anthropic publishes, such as <code>bash</code> and <code>text_editor</code>. Your code runs them and sends back the result.</li>
+            <li><strong>Server tools</strong>, such as <code>web_search</code> and <code>code_execution</code>, run on Anthropic's infrastructure. You get the results without writing a handler.</li>
+          </ul>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A waiter writes your order on a ticket and hands it to a kitchen. The model is the waiter: it writes the ticket. A client tool sends the ticket to your kitchen. A server tool sends it to Anthropic's.</p>
+            <p>Where the analogy breaks: a waiter writes what you ordered. The model decides on its own whether to write a ticket at all, and it may fill in a field you never gave it (see the caveat).</p>
+          </aside>
+          <form class="check" data-check="AGT.02-2" data-accept="anthropic|anthropic s|server" data-hint="Not yet. Is web_search a client tool or a server tool? Where do server tools run?">
+            <fieldset>
+              <legend>Your turn. Claude calls <code>web_search</code>. Who runs the search: your app or Anthropic?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Anthropic. <code>web_search</code> is a server tool, so it runs on Anthropic's infrastructure and the results come back in the same response.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one round trip</h2>
+          <p>The docs walk through a client tool called <code>get_weather</code>. Here is the trip, step by step.</p>
+          <p><strong>1. Define the tool.</strong> You send a name, a description and an <code>input_schema</code> with the request:</p>
+<pre><code class="language-json">{
+  "name": "get_weather",
+  "description": "Get the current weather for a given location.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "location": { "type": "string", "description": "City and state, e.g. San Francisco, CA" }
+    },
+    "required": ["location"]
+  }
+}</code></pre>
+          <p><strong>2. Claude asks.</strong> The response comes back with <code>stop_reason: "tool_use"</code> and a <code>tool_use</code> block naming the tool and its input, here <code>{"location": "San Francisco, CA"}</code>.</p>
+          <p><strong>3. Your code runs it.</strong> You do the real lookup. In the docs' example, the result is <code>"15 degrees Celsius, partly cloudy"</code>.</p>
+          <p><strong>4. Send it back.</strong> A second request carries the earlier messages plus a <code>tool_result</code> block with the same <code>tool_use_id</code>. Claude reads it and writes the answer.</p>
+          <p>That is one turn of the AGT.01 loop. An agent repeats it: tool call, result, next decision.</p>
+          <form class="check" data-check="AGT.02-3" data-accept="tool_result|tool result|toolresult" data-hint="Not yet. Claude asked with a tool_use block. What block type answers it?">
+            <fieldset>
+              <legend>Your turn. You add a client tool <code>read_file</code>. Claude replies with <code>stop_reason: "tool_use"</code>. What block must your next request carry?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A <code>tool_result</code> block, with the <code>tool_use_id</code> of Claude's call and the file contents. Without it, Claude never sees the file.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Claude may guess a missing value. The docs show a <code>get_weather</code> call for “What's the weather?” with no city, where Claude filled in <code>"New York, NY"</code> itself, and they say asking first “is not guaranteed”. Tools also cost <a href="../fnd/FND.08-tokens.html">tokens</a>: names, descriptions and schemas are input tokens on every request that includes them.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write the tool definition for a tool you wish your agent had, such as <code>list_open_prs</code>. Give it a name, a one-line description and an <code>input_schema</code>. Then write, by hand, the <code>tool_use</code> block Claude would send and the <code>tool_result</code> you would send back. AIE.05 (<a href="../../curriculum/aie-ai-engineering.html#AIE.05">Tool calling</a>) builds it for real.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> the model never runs a tool; it writes a <code>tool_use</code> request, your app or Anthropic runs it, and the answer comes back as a <code>tool_result</code>.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. What mainly separates a client tool from a server tool?</legend>
+            <label><input type="radio" name="q-AGT.02-1" value="a" /> Where the code runs</label>
+            <label><input type="radio" name="q-AGT.02-1" value="b" /> Which model calls it</label>
+            <label><input type="radio" name="q-AGT.02-1" value="c" /> Whether it has a description</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say tools differ “primarily by where the code runs”: your app, or Anthropic's infrastructure.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. How does Claude decide to call a tool?</legend>
+            <label><input type="radio" name="q-AGT.02-2" value="a" /> It calls every tool on every turn</label>
+            <label><input type="radio" name="q-AGT.02-2" value="b" /> Only when the user types the tool's name</label>
+            <label><input type="radio" name="q-AGT.02-2" value="c" /> From the user's request and the tool's description</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs say Claude “determines when to call a tool based on the user’s request and the tool’s description”. With the default <code>tool_choice</code> of auto, it may also answer directly.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Your code ran the tool. How does Claude see the result?</legend>
+            <label><input type="radio" name="q-AGT.02-3" value="a" /> It reads your server's logs</label>
+            <label><input type="radio" name="q-AGT.02-3" value="b" /> You send a new request with a <code>tool_result</code> block</label>
+            <label><input type="radio" name="q-AGT.02-3" value="c" /> The result updates the model's weights</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the model sees only what is in the request. The result has to be sent back, matched to the call by <code>tool_use_id</code>.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Claude API docs, Tool use with Claude</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.01-agent-agentic-and-the-agent-loop.html" rel="prev">← AGT.01</a>
+            <a href="AGT.03-claude-code-what-it-is-and.html" rel="next">AGT.03 Claude Code: what it is and its parts →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

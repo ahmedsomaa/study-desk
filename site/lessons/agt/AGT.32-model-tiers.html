@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Model tiers — Study Desk</title>
+    <meta name="description" content="Route each step of a task to the cheapest model that does it well: model aliases, opusplan, a subagent's model field, and effort." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.32" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.32-model-tiers.html" aria-current="page">AGT.32</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.32 · about 5 min · 3 checks</p>
+          <h1>Model tiers</h1>
+          <p class="subtitle">After this you can route each step of a task to the cheapest model that does it well, set that up in Claude Code, and say why for each step.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.12-the-context-window-and-what-fills.html">AGT.12 The context window and what fills it</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>One model for every step spends the strongest model on work a small one does fine.</dd>
+            <dt>What</dt><dd>Three tiers: a strong model to plan, a cheaper one for the mechanics, and a free tool where it is enough.</dd>
+            <dt>How</dt><dd>Use <code>/model</code>, the <code>opusplan</code> alias, a subagent's <code>model</code> field, and effort.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>model alias</dfn></dt><dd>A short name such as <code>opus</code>, <code>sonnet</code> or <code>haiku</code> that points to the recommended version of that model for your provider.</dd>
+            <dt><dfn>effort level</dfn></dt><dd>A setting from <code>low</code> to <code>max</code> that trades depth of reasoning for speed and cost inside one model.</dd>
+            <dt><a href="AGT.12-the-context-window-and-what-fills.html">prompt caching</a></dt><dd>from AGT.12: the API reuses the unchanged start of a request.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.32-0" data-accept="slow|slower|uncached|no cache|cache miss|expensive|costly|whole history|reprocess" data-hint="Not yet. Think back to AGT.12: does each model share one cache?">
+            <fieldset>
+              <legend>Your turn. From memory: halfway through a task you switch models with <code>/model</code>. What is the next turn like?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Slower and more costly. “Each model has its own cache,” so the next request reads the whole conversation with no cache hits.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the strongest model does everything</h2>
+          <p>On a Pro plan, Claude Code's <code>default</code> model setting resolves to Opus 5.5, according to the model configuration page when this lesson was written, in December 2026. So unless you change something, every step runs on Opus: listing files, renaming a variable, planning a refactor.</p>
+          <p>That costs you. The Help Center says your usage depends on, among other things, “which Claude model you're chatting with, and the effort level you've selected.” The cost docs say it plainly: “Sonnet handles most coding tasks well and costs less than Opus. Reserve Opus for complex architectural decisions or multi-step reasoning.”</p>
+          <p>The default also spreads. A subagent you define “runs on the same model as the conversation that starts it” unless you set its model.</p>
+          <form class="check" data-check="AGT.32-1" data-accept="opus|same|parent|inherit|inherits|same model" data-hint="Not yet. With no model field, where does a subagent take its model from?">
+            <fieldset>
+              <legend>Your turn. Your session runs on Opus. You start a subagent whose file has no <code>model</code> field, to list the files that import a module. Which model does it run on?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Opus, the same model as your session. A strong model now does a lookup that a small one handles. The fix is one line in the subagent file, shown below.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: three tiers, one reason each</h2>
+          <p>Route each step to the cheapest model that does it well, and write down why. The aliases describe the tiers for you:</p>
+          <ul>
+            <li><strong>Strong, for planning.</strong> <code>opus</code> is “for complex reasoning tasks”. For the hardest and longest work there is also <code>fable</code>.</li>
+            <li><strong>Middle, for the build.</strong> <code>sonnet</code> is “for daily coding tasks”.</li>
+            <li><strong>Small, for mechanics.</strong> <code>haiku</code> is “the fast and efficient Haiku model for simple tasks”.</li>
+            <li><strong>Free, where it is enough.</strong> opencode (<a href="AGT.20-opencode-with-free-and-cheap-models.html">AGT.20</a>) and Codex (<a href="AGT.21-codex-what-it-is-and-where.html">AGT.21</a>) can run models from other providers. That work does not touch your Claude plan.</li>
+          </ul>
+          <p>Anthropic's model guide gives two ways to start. Efficiency first: start on Haiku and “upgrade only if necessary for specific capability gaps.” Capability first: start on Opus, then try lower effort or smaller models over time. It also says “tuning effort is often a better lever than switching models.”</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A kitchen. The head chef plans the menu; the line cooks chop and plate. You don't pay the head chef to peel potatoes.</p>
+            <p>Where the analogy breaks: in a kitchen, handing a task to another cook is free. In Claude Code, switching the main session's model throws away the cache (AGT.12). So you route by subagent or by session, not by flipping <code>/model</code> every few turns.</p>
+          </aside>
+          <form class="check" data-check="AGT.32-2">
+            <fieldset>
+              <legend>Your turn. In your own words: mid-task, why can lowering effort be a better move than switching to a cheaper model?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Switching models starts a fresh cache, so the next turn reprocesses the whole history. With a Claude subscription, changing effort on Opus 5.5, Sonnet 5.5 and Haiku 5.5 keeps the cache. You save on later turns without paying for a cold start now.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one task, routed</h2>
+          <p>Take one task: “add input validation to the login function in auth.ts”. Here is a route for it.</p>
+          <ol>
+            <li><strong>Plan on Opus, build on Sonnet.</strong> Run <code>/model opusplan</code>. It “uses <code>opus</code> during plan mode, then switches to <code>sonnet</code> for execution.” Reason: the plan is where a wrong guess costs the most.</li>
+            <li><strong>Lookups on Haiku.</strong> Give a lookup subagent its own model. The best-practices page suggests <code>model: haiku</code> for simple work “like collecting the files that import a module or checking links in the docs.”</li>
+            <li><strong>Quick back-and-forth at low effort.</strong> <code>/effort low</code> for a rename or a first sketch you will steer anyway.</li>
+            <li><strong>A second read outside the plan.</strong> A free tool reviews the diff. That is <a href="AGT.34-the-second-opinion-pass.html">AGT.34</a>.</li>
+          </ol>
+          <p>The lookup subagent is one file, <code>.claude/agents/finder.md</code>:</p>
+          <pre><code class="language-markdown">---
+name: finder
+description: Finds the files that use a given function or module. Use before editing.
+tools: Read, Grep, Glob
+model: haiku
+---
+List every file that imports or calls the name you are given,
+with the line number. Return the list only. Do not edit anything.</code></pre>
+          <p>To check where the usage went, run <code>/usage</code>. On Pro it breaks recent usage down by skill, subagent, plugin and MCP server.</p>
+          <form class="check" data-check="AGT.32-3" data-accept="haiku|small|smallest|cheap|cheapest|free|opencode|codex" data-hint="Not yet. Is this planning, building, or mechanics?">
+            <fieldset>
+              <legend>Your turn. A new step: check that every link in your <code>docs/</code> folder still points to a real file. Which tier gets it?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The small tier: a Haiku subagent, or a free tool. It is a mechanical check with a clear right answer, and the docs name it as Haiku work.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Aliases “point to the recommended version for your provider and update over time”, and plan defaults change too, so check <code>/model</code> rather than trusting this page's model names. And a cheap model is only cheap if it gets the step right. If it fails and you redo the step on Opus, you paid twice. That last point is reasoning, not a quote from the docs; the model guide's answer is to test on your own tasks before you settle.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write down the steps of your last real task. Label each one strong, middle, small or free, with one reason each. Then create the <code>finder</code> subagent above, use it once, and open <code>/usage</code> to find its share.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> plan on the strong model, build on the middle one, hand lookups to the small one, and route by subagent or session, not by switching models mid-task.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What does the <code>opusplan</code> alias do?</legend>
+            <label><input type="radio" name="q-AGT.32-1" value="a" /> Runs Opus for every step and writes a plan file</label>
+            <label><input type="radio" name="q-AGT.32-1" value="b" /> Uses Opus in plan mode, then Sonnet for execution</label>
+            <label><input type="radio" name="q-AGT.32-1" value="c" /> Uses Haiku to plan and Opus to build</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The docs: “uses <code>opus</code> during plan mode, then switches to <code>sonnet</code> for execution.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. A subagent file has no <code>model</code> field. Which model does it use?</legend>
+            <label><input type="radio" name="q-AGT.32-2" value="a" /> Always Haiku</label>
+            <label><input type="radio" name="q-AGT.32-2" value="b" /> Always Sonnet</label>
+            <label><input type="radio" name="q-AGT.32-2" value="c" /> The model of the conversation that starts it, unless something else sets one</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> By default it runs on the parent's model. A per-call model, the <code>model</code> field, or <code>CLAUDE_CODE_SUBAGENT_MODEL</code> come first when set.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Why not switch the main session between Opus and Haiku every few turns?</legend>
+            <label><input type="radio" name="q-AGT.32-3" value="a" /> Each model has its own cache, so each switch reprocesses the whole history</label>
+            <label><input type="radio" name="q-AGT.32-3" value="b" /> Claude Code blocks more than one switch per session</label>
+            <label><input type="radio" name="q-AGT.32-3" value="c" /> Haiku can't read files</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> A switch means the next request reads the entire conversation with no cache hits. Route by subagent instead.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/model-config.md">Claude Code docs, Model configuration</a> ·
+            <a href="https://code.claude.com/docs/en/costs.md">Claude Code docs, Manage costs effectively</a> ·
+            <a href="https://code.claude.com/docs/en/sub-agents.md">Claude Code docs, Create custom subagents</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices</a> ·
+            <a href="https://code.claude.com/docs/en/prompt-caching.md">Claude Code docs, How Claude Code uses prompt caching</a> ·
+            <a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model">Claude docs, Choosing the right model</a> ·
+            <a href="https://support.claude.com/en/articles/11647753">Claude Help Center, How do usage and length limits work?</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.31-herdr-write-a-plugin.html" rel="prev">← AGT.31 herdr: write a plugin</a>
+            <a href="AGT.33-plan-the-message-budget.html" rel="next">AGT.33 Plan the message budget →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

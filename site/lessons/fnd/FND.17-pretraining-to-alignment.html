@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pretraining to alignment — Study Desk</title>
+    <meta name="description" content="A chat model is trained three times: on raw text, on demonstrations, then on human preferences. Three jobs, three datasets." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="FND.17" data-path="aistudy:progress:fnd-ai-foundations.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/fnd-ai-foundations.html">FND</a></li>
+          <li><a href="FND.17-pretraining-to-alignment.html" aria-current="page">FND.17</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">AI foundations · Lesson FND.17 · about 5 min · 3 checks</p>
+          <h1>Pretraining to alignment</h1>
+          <p class="subtitle">After this you can name the three training stages behind a chat model, and say what data each one learns from.</p>
+          <p class="lesson-meta">Before this: <a href="FND.16-the-transformer-block.html">FND.16 The transformer block</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A model trained to finish web text is not trained to follow your instructions.</dd>
+            <dt>What</dt><dd>So it is trained again: first on written examples of good answers, then on which answers people prefer.</dd>
+            <dt>How</dt><dd>The 2022 InstructGPT recipe: demonstrations, a reward model, then reinforcement learning against it.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>pretraining</dfn></dt><dd>The first, largest stage: <a href="FND.04-next-token-not-thinking.html">next-token prediction</a> on a huge amount of text.</dd>
+            <dt><dfn>instruction tuning</dfn></dt><dd>Supervised fine-tuning (SFT) on prompts paired with answers that people wrote.</dd>
+            <dt><dfn>preference tuning</dfn></dt><dd>Training on which of two answers a judge prefers. With human judges it is called RLHF, reinforcement learning from human feedback.</dd>
+            <dt><dfn>reward model</dfn></dt><dd>A model trained to predict which answer the judges would prefer, used as a score.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="FND.17-0" data-accept="no|not|never" data-hint="Not yet. Which of the two changes the weights: training or inference?">
+            <fieldset>
+              <legend>From <a href="FND.06-training-vs-inference.html">FND.06</a>: when you chat with a model, do its weights change? (yes or no)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. Chatting is inference, which only reads the weights. Every stage below is training, done before you type.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: finishing text is a different job</h2>
+          <p>Pretraining teaches a model to continue text. It does not give it the habit of doing what you ask.</p>
+          <p>The InstructGPT paper (Ouyang et al., 2022) puts it plainly. The objective used for many large models, “predicting the next token on a webpage from the internet”, is different from the objective “follow the user's instructions helpfully and safely”. The authors call the first objective “misaligned”.</p>
+          <p>The symptoms they list: models make up facts, produce biased or toxic text, or “simply not following user instructions”.</p>
+          <form class="check" data-check="FND.17-1" data-accept="no|not|doesn t|does not" data-hint="Not yet. The paper's first line of the abstract answers this. Does size change the objective?">
+            <fieldset>
+              <legend>Your turn. Predict: if you keep the same pretraining objective but make the model ten times bigger, does it start following instructions? What would the paper say?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The abstract opens: “Making language models bigger does not inherently make them better at following a user's intent.” A bigger model is a better text-finisher, still aimed at the wrong target.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: three jobs, three datasets</h2>
+          <p>A chat model is trained three times. Each stage has its own data.</p>
+          <figure>
+            <svg viewBox="0 0 600 130" role="img" aria-label="Three boxes left to right. Pretraining learns from raw text. Instruction tuning learns from written demonstrations. Preference tuning learns from ranked comparisons. Arrows pass the model from one stage to the next.">
+              <rect x="10" y="30" width="170" height="70" rx="4" fill="#F2F3EF" stroke="#15171C" stroke-width="1.5" />
+              <text x="95" y="60" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">pretraining</text>
+              <text x="95" y="82" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">raw text</text>
+              <line x1="180" y1="65" x2="215" y2="65" stroke="#15171C" stroke-width="1.5" />
+              <rect x="215" y="30" width="170" height="70" rx="4" fill="#fff" stroke="#15171C" stroke-width="1.5" />
+              <text x="300" y="60" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">instruction tuning</text>
+              <text x="300" y="82" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#4A4F5A">written demonstrations</text>
+              <line x1="385" y1="65" x2="420" y2="65" stroke="#15171C" stroke-width="1.5" />
+              <rect x="420" y="30" width="170" height="70" rx="4" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
+              <text x="505" y="60" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="15" fill="#15171C">preference tuning</text>
+              <text x="505" y="82" text-anchor="middle" font-family="Gentium Book Plus, serif" font-size="12" fill="#2A55E5">ranked comparisons</text>
+            </svg>
+            <figcaption>Same model, three stages. Each stage changes the weights using a different kind of data.</figcaption>
+          </figure>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A new hire reads every book in the library (pretraining). Then a senior colleague shows them how a few dozen real requests should be answered (instruction tuning). Then, for months, a manager looks at two drafts and says “this one” (preference tuning).</p>
+            <p>Where the analogy breaks: the manager in RLHF is not one person. It is a reward model, trained on many people's picks, that scores every draft automatically.</p>
+          </aside>
+          <p>In the paper's human evaluations, answers from a 1.3-billion-parameter InstructGPT model were preferred to answers from the 175-billion-parameter GPT-3, “despite having over 100x fewer parameters”. Same architecture. The only difference was the extra training on human data.</p>
+          <form class="check" data-check="FND.17-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why can a much smaller model win here?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Because the judges scored how well the answer did the job they asked for, and only the small model had been trained on that job. Size improves the text-finisher; the later stages change what it is aiming at.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: the InstructGPT recipe</h2>
+          <p>The paper starts from a pretrained GPT-3 and runs three steps.</p>
+          <ol>
+            <li><strong>Demonstrations.</strong> Labelers write the desired answer to real prompts. GPT-3 is fine-tuned on these pairs with ordinary supervised learning. This is instruction tuning.</li>
+            <li><strong>Comparisons.</strong> The model writes several answers to one prompt. Labelers rank them. A reward model is trained “to predict the human-preferred output”.</li>
+            <li><strong>Reinforcement learning.</strong> The fine-tuned model writes answers, the reward model scores each one, and an algorithm called PPO nudges the weights toward higher scores.</li>
+          </ol>
+          <form class="check" data-check="FND.17-3" data-accept="2|two|step 2|comparison|comparisons|ranking|rankings" data-hint="Not yet. Which step uses “which one is better” rather than “here is the answer”?">
+            <fieldset>
+              <legend>Your turn. A team has thousands of thumbs-up / thumbs-down votes on pairs of answers, but no written ideal answers. Which step can they feed directly?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Step 2, the comparisons. Picks between answers train the reward model. Step 1 needs a written ideal answer, which they don't have.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> “Aligned” here means aligned to the people who gave the feedback. The paper says the model follows “the stated preferences of a specific group of people (mostly our labelers and researchers)”, not “human values”. Tuning also has a cost: InstructGPT got worse on some public tests, which the paper calls an “alignment tax”. And the judge need not be human. Constitutional AI (Bai et al., 2022) trains the preference model on AI-made picks, guided by a written list of principles.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Write one prompt, then write two answers to it: one good, one plausible but worse. Now write the one-line reason a labeler would pick the good one. You have just made one row of step 2's data.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> pretraining teaches the model to finish text, instruction tuning shows it good answers, and preference tuning teaches it which answers people pick.</p>
+
+        <section aria-labelledby="timeline">
+          <h2 id="timeline">On the timeline</h2>
+          <p><span class="lesson__id">2022</span> March: Ouyang et al., “Training language models to follow instructions with human feedback” (InstructGPT). December: Bai et al., “Constitutional AI”, preference tuning from AI feedback. <a href="../../timeline.html#FND.17">See it on the timeline</a>.</p>
+        </section>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What does instruction tuning learn from?</legend>
+            <label><input type="radio" name="q-FND.17-1" value="a" /> Raw web text</label>
+            <label><input type="radio" name="q-FND.17-1" value="b" /> Prompts paired with answers people wrote</label>
+            <label><input type="radio" name="q-FND.17-1" value="c" /> Rankings of several answers</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> step 1 is supervised learning on demonstrations. Rankings feed the reward model in step 2.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. What is the reward model for?</legend>
+            <label><input type="radio" name="q-FND.17-2" value="a" /> It writes the final answers to users</label>
+            <label><input type="radio" name="q-FND.17-2" value="b" /> It stores the facts learned in pretraining</label>
+            <label><input type="radio" name="q-FND.17-2" value="c" /> It scores answers by predicting which one people would prefer</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> its score is the reward that reinforcement learning pushes the model toward.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Whose preferences does an RLHF model follow?</legend>
+            <label><input type="radio" name="q-FND.17-3" value="a" /> The people who gave the feedback</label>
+            <label><input type="radio" name="q-FND.17-3" value="b" /> All of humanity's values</label>
+            <label><input type="radio" name="q-FND.17-3" value="c" /> Nobody's; it is neutral</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the InstructGPT paper says so directly: mostly its labelers and researchers.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://arxiv.org/abs/2203.02155">Ouyang et al., Training language models to follow instructions with human feedback (2022)</a> ·
+            <a href="https://arxiv.org/abs/2212.08073">Bai et al., Constitutional AI: Harmlessness from AI Feedback (2022)</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="FND.16-the-transformer-block.html" rel="prev">← FND.16 The transformer block</a>
+            <a href="FND.18-small-vs-large-models.html" rel="next">FND.18 Small vs large models →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

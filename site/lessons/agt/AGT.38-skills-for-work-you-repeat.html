@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skills for work you repeat — Study Desk</title>
+    <meta name="description" content="Write a SKILL.md once instead of pasting the same procedure every session: the description, who may start it, and what stays in context." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.38" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.38-skills-for-work-you-repeat.html" aria-current="page">AGT.38</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.38 · about 6 min · 3 checks</p>
+          <h1>Skills for work you repeat</h1>
+          <p class="subtitle">After this you can turn a procedure you keep pasting into a skill, decide who may start it, and say what it costs in context before and after it runs.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">AGT.04 Rules, skills, tools, MCP, hooks: side by side</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A procedure pasted every session, or parked in CLAUDE.md, costs you typing or costs context on every task.</dd>
+            <dt>What</dt><dd>A skill is a folder with a <code>SKILL.md</code>: a description that says when to use it, and a body that loads only when it runs.</dd>
+            <dt>How</dt><dd>Write the description first, pick who may start it, keep the body short, and test both ways in.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><a href="AGT.04-rules-skills-tools-mcp-hooks-side.html">skill</a></dt><dd>from AGT.04</dd>
+            <dt><dfn>frontmatter</dfn></dt><dd>The YAML between <code>---</code> markers at the top of <code>SKILL.md</code>. It configures the skill.</dd>
+            <dt><dfn>description</dfn></dt><dd>The frontmatter field Claude reads to decide when to load the skill.</dd>
+            <dt><dfn>dynamic context injection</dfn></dt><dd>A <code>!`command`</code> line in a skill. Claude Code runs it and puts the output in its place before Claude reads the skill.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.38-0" data-accept="200|two hundred" data-hint="Not yet. AGT.37 quoted the memory docs: “target under … lines per CLAUDE.md file”.">
+            <fieldset>
+              <legend>From AGT.37: the memory docs say to keep each CLAUDE.md under how many lines?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>200. Longer files “consume more context and reduce adherence.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the paste you keep making</h2>
+          <p>Every time you start a lesson in this repo, you tell the agent the same five things: read <code>docs/lessons.md</code>, read <code>PROGRESS.md</code>, copy the FND.01 shape, open the source first, link real URLs. You could put that in AGENTS.md. Then it loads on every task, including the ones that have nothing to do with lessons.</p>
+          <p>The skills docs name this moment: “Create a skill when you keep pasting the same instructions, checklist, or multi-step procedure into chat, or when a section of CLAUDE.md has grown into a procedure rather than a fact.”</p>
+          <form class="check" data-check="AGT.38-1" data-accept="description|the description|name and description|name" data-hint="Not yet. The body loads when the skill runs. What small part does Claude see in every session so it knows the skill exists?">
+            <fieldset>
+              <legend>Your turn. You move a long release checklist from CLAUDE.md into a skill. On an unrelated bug fix, what part of the skill is still in context?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Its name and description. The docs: “a skill's body loads only when it's used, so long reference material costs almost nothing until you need it.”</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a label you see, a body you open</h2>
+          <p>A skill is a folder holding a <code>SKILL.md</code> file. The folder name, or the <code>name</code> field, becomes the command you type. The <code>description</code> is how Claude decides to load it by itself.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A recipe card in a drawer with a clear label on the tab. You read the labels at a glance. You pull out a card only when you cook that dish.</p>
+            <p>Where the analogy breaks: once pulled out, the card doesn't go back. The docs say the skill's content “enters the conversation as a single message and stays there across later turns”, and Claude Code “does not re-read the skill file on later turns”. A long body is a cost for the rest of the session.</p>
+          </aside>
+          <form class="check" data-check="AGT.38-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why does a vague description make a skill fail even when the body is perfect?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Claude sees only the description until the skill runs, so it matches your request against those words. If they don't say what the skill does and when to use it, Claude never loads the body. The docs' first fix for “Skill not triggering” is to check the description has the words users would say.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one skill for this repo</h2>
+          <p>Save this as <code>.claude/skills/new-lesson/SKILL.md</code>. A project skill loads in “Sessions in this repository”, and committing it gives it to everyone who works here.</p>
+          <pre><code class="language-markdown">---
+description: Start a Study Desk lesson page. Use when asked to write or scaffold a lesson.
+argument-hint: [lesson-id]
+disable-model-invocation: true
+---
+
+Write lesson $ARGUMENTS.
+
+1. Read docs/lessons.md and docs/PROGRESS.md before anything else.
+2. Copy the structure of site/lessons/fnd/FND.01-where-it-started.html.
+3. Open the source before writing. Cut any claim it does not cover.
+4. Link a term that PROGRESS.md already lists; do not define it again.
+5. End with the list of sources you opened.</code></pre>
+          <p>Three fields do the work. <code>description</code> says what and when. <code>argument-hint</code> shows <code>[lesson-id]</code> in autocomplete, and <code>$ARGUMENTS</code> becomes whatever you type after the name: <code>/new-lesson FND.22</code>. <code>disable-model-invocation: true</code> means only you can start it, because it writes files.</p>
+          <p>That last field changes the cost too. The docs' table:</p>
+          <table>
+            <caption>Who can start a skill, and what sits in context</caption>
+            <thead>
+              <tr><th scope="col">Frontmatter</th><th scope="col">You</th><th scope="col">Claude</th><th scope="col">In context before it runs</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">(default)</th><td>Yes</td><td>Yes</td><td>Description</td></tr>
+              <tr><th scope="row"><code>disable-model-invocation: true</code></th><td>Yes</td><td>Not on its own</td><td>Not the description</td></tr>
+              <tr><th scope="row"><code>user-invocable: false</code></th><td>No</td><td>Yes</td><td>Description</td></tr>
+            </tbody>
+          </table>
+          <p>Keep the body short; the docs say “every line is a recurring token cost.” Long reference material goes in a second file in the same folder, linked from <code>SKILL.md</code>, so it loads only when Claude needs it. The docs' limit: “Keep <code>SKILL.md</code> under 500 lines.”</p>
+          <p>Test it two ways. Run <code>/skills</code> and find it in the list. Then type <code>/new-lesson FND.22</code>. For a skill Claude may start, also ask in plain words, such as “What did I change?” for the docs' <code>summarize-changes</code> example, and see whether it loads.</p>
+          <form class="check" data-check="AGT.38-3" data-accept="user invocable|user invocable false" data-hint="Not yet. Look at the table: which row lets Claude start it but hides it from your / menu?">
+            <fieldset>
+              <legend>Your turn. A skill explains how an old billing system works. Claude should use it when relevant, but <code>/legacy-billing</code> is not an action anyone should type. Which frontmatter field?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>user-invocable: false</code>. The docs' own case is a <code>legacy-system-context</code> skill: “Claude should know this when relevant, but <code>/legacy-system-context</code> isn't a meaningful action for users to take.”</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> A skill is still an instruction Claude reads. If it skips a step that must hold every time, the docs say to move that step into a hook. After compaction, Claude Code keeps only “the first 5,000 tokens” of each re-attached skill, so put the important steps at the top. And with many skills, descriptions can be dropped to fit the listing, starting with the skills you use least.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Find one thing you have pasted into an agent three times: a PR description format, a test checklist, a review list. Write it as a <code>SKILL.md</code> with a description that names when to use it. Decide who may start it and set the field. Run <code>/skills</code>, then start it both ways and see which one loads it.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> A skill is a description Claude always sees and a body it loads on use; write the description for matching, keep the body short, and turn off model invocation for anything with side effects.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. A <code>/deploy</code> skill has <code>disable-model-invocation: true</code>. Claude decides the code looks ready and tries to run it. What happens?</legend>
+            <label><input type="radio" name="q-AGT.38-1" value="a" /> Claude Code blocks the call; you run <code>/deploy</code> yourself</label>
+            <label><input type="radio" name="q-AGT.38-1" value="b" /> It runs, because the description matches</label>
+            <label><input type="radio" name="q-AGT.38-1" value="c" /> It asks Claude to confirm</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the docs: if Claude tries when your message doesn't include <code>/deploy</code>, “Claude Code blocks the call.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. You save a skill as <code>.claude/skills/review.md</code>. It never shows in <code>/skills</code>. Why?</legend>
+            <label><input type="radio" name="q-AGT.38-2" value="a" /> The description is too short</label>
+            <label><input type="radio" name="q-AGT.38-2" value="b" /> Skills need a restart to load</label>
+            <label><input type="radio" name="q-AGT.38-2" value="c" /> A skill is a folder with <code>SKILL.md</code> inside: <code>.claude/skills/review/SKILL.md</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the debug-your-config page lists this exact symptom and fix.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. Claude followed your skill in its first reply and drifted from it later. The skill said “Run the tests.” What does the docs' fix change?</legend>
+            <label><input type="radio" name="q-AGT.38-3" value="a" /> Nothing; re-invoke it every turn</label>
+            <label><input type="radio" name="q-AGT.38-3" value="b" /> Write it as a standing rule: “Run the tests after every edit”</label>
+            <label><input type="radio" name="q-AGT.38-3" value="c" /> Move it to the description</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> the skill is read once and not re-read, so guidance must apply to the whole task. A rule with no exceptions goes in a hook.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/skills.md">Claude Code docs, Extend Claude with skills</a> ·
+            <a href="https://code.claude.com/docs/en/debug-your-config.md">Debug your configuration</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Best practices</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.37-agents-md-and-claude-md.html" rel="prev">← AGT.37</a>
+            <a href="AGT.39-hooks-and-slash-commands-that-block.html" rel="next">AGT.39 Hooks and slash commands that block →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

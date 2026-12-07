@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LangChain agents — Study Desk</title>
+    <meta name="description" content="LangChain's createAgent is the AIE.27 loop plus a harness: model, tools, prompt, and middleware for retries, approvals and guardrails. Build one agent with one tool and read its messages." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.35" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.35-langchain-agents.html" aria-current="page">AIE.35</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.35 · about 5 min · 3 checks</p><h1>LangChain agents</h1><p class="subtitle">After this you can build a LangChain agent with one tool, add behaviour with middleware instead of <code>if</code>s in the loop, and read what the loop did.</p><p class="lesson-meta">Before this: <a href="AIE.27-the-agent-loop.html">AIE.27 The agent loop</a>. Uses <a href="AIE.32-raw-call-or-a-library.html">AIE.32</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>A real agent loop collects retries, approvals and filters until the loop is mostly special cases.</dd><dt>What</dt><dd>LangChain splits an agent into the model and a harness. <code>createAgent</code> builds the harness; middleware adds one concern at a time.</dd><dt>How</dt><dd>Create the agent with a model and a tool, add middleware for each concern, then read the messages it returns.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>harness</dfn></dt><dd>LangChain's word for everything around the model loop: the prompt, the tools, and any middleware. “Agent = Model + Harness.”</dd><dt><dfn>createAgent</dfn></dt><dd>LangChain's function that builds a configurable harness. In the Python docs it is <code>create_agent</code>.</dd><dt><dfn>middleware</dfn></dt><dd>A piece that handles one concern, such as retries or approval, and hooks into the agent loop at the right moment.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.35-0" data-accept="max|limit|iteration|turn|stop|step" data-hint="Not yet. AIE.27: the stop you add yourself."><fieldset><legend>From AIE.27: besides the model saying it is done, what should end an agent loop?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Your own stopping condition, such as a maximum number of iterations. Keep it in mind: every library has to answer “who sets the limit?”</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the loop that grew <code>if</code>s</h2>
+          <p>Your AIE.27 loop works. Then the requests come. Retry when the model times out. Retry a flaky tool twice. Ask a human before any file write. Strip email addresses from tool results before the model sees them.</p>
+          <p>Each request is an <code>if</code> inside the loop. After four of them the loop is forty lines of special cases, and the next person cannot tell which line enforces which rule. LangChain's docs describe the same pressure: some policies “need to be enforced deterministically regardless of what the model does.”</p>
+          <form class="check" data-check="AIE.35-1" data-accept="hard|tangle|mess|unclear|can't tell|cannot tell|special case|break|bug|read" data-hint="Not yet. Think of the next person who edits the loop."><fieldset><legend>Predict. You add a fifth rule as one more <code>if</code> inside that loop. What goes wrong over time?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The loop gets harder to read and to change safely. Rules sit next to each other with no boundary, so a change to one can break another.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: model plus harness</h2>
+          <p>The LangChain docs: “An agent is a model calling tools in a loop until a given task is complete.” Around that loop is the harness: “the prompt, the tools, and any middleware that shapes the model's behavior.” Its job, in their words: “get the model the right context at the right time.”</p>
+          <p>“LangChain provides create_agent: a minimal, highly configurable agent harness.” In TypeScript it is <code>createAgent</code>. Middleware is how you extend it: “each piece handles one concern, hooks into the agent loop at the right moment, and composes freely with any other.”</p>
+          <aside class="note"><p><strong>Analogy.</strong> Airport checkpoints. Passport, then security, then boarding: each desk does one job, and you can add a desk without rebuilding the airport.</p><p>Where the analogy breaks: you can watch a traveller pass each desk. Middleware runs inside the library, so to see what the model finally received you need logs or a trace (AIE.32's warning, and AIE.37).</p></aside>
+          <form class="check" data-check="AIE.35-2" data-accept="one concern|one job|separate|own|isolat|compose|add|remove|each" data-hint="Not yet. What does each middleware handle?"><fieldset><legend>Your turn. Why is “one middleware per concern” easier to maintain than four <code>if</code>s in the loop?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>Each rule lives in one named piece you can add, remove or test on its own. The loop stays the loop.</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: one agent, one tool, then middleware</h2>
+          <p>The docs' first agent, in TypeScript:</p>
+<pre><code class="language-ts">import { createAgent, tool } from "langchain";
+import * as z from "zod";
+
+const getWeather = tool((input) =&gt; `It's always sunny in ${input.city}!`, {
+  name: "get_weather",
+  description: "Get the weather for a given city",
+  schema: z.object({ city: z.string().describe("The city to get the weather for") }),
+});
+
+const agent = createAgent({ model: "gpt-6.1-sol", tools: [getWeather] });
+const result = await agent.invoke({
+  messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
+});</code></pre>
+          <p><strong>Read what the loop did.</strong> Every agent's state holds a sequence of messages. Print <code>result.messages</code> and you see the AIE.27 pattern: the user message, the model's tool call, the tool result, the final answer.</p>
+          <p><strong>Add the four rules as middleware.</strong> Each comes from the docs:</p>
+<pre><code class="language-ts">middleware: [
+  modelRetryMiddleware({ maxRetries: 3 }),                          // model timeouts
+  toolRetryMiddleware({ maxRetries: 2 }),                           // flaky tools
+  humanInTheLoopMiddleware({ interruptOn: { writeFile: true } }),   // ask before writes
+  piiMiddleware("email"),                                           // strip emails
+],</code></pre>
+          <p><strong>When it fits.</strong> The overview offers three tools from the same company. <code>createAgent</code> for a customizable harness. LangGraph, “our low-level orchestration framework, for advanced needs combining deterministic and agentic workflows” (AIE.36). Deep Agents for a harness with planning, file tools and subagents already assembled.</p>
+          <form class="check" data-check="AIE.35-3" data-accept="humanintheloop|human in the loop|human-in-the-loop|interrupt|approval|steering" data-hint="Not yet. Which middleware pauses for a person?"><fieldset><legend>Apply it. Your agent has a <code>sendInvoice</code> tool. A person must approve every invoice before it goes out. Which middleware, and on which tool?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p><code>humanInTheLoopMiddleware</code> with <code>interruptOn: { sendInvoice: true }</code>. The agent pauses; a human approves, edits or rejects; then it continues.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> This lesson follows the JavaScript docs fetched on 7 December 2026, and they mix in Python names in places (the text says <code>system_prompt=</code>; check the TypeScript reference). The docs list call limits under fault tolerance, but this lesson did not check their name or whether <code>createAgent</code> has a default step limit; find out before you ship, because AIE.27's rule still applies. Middleware also adds the cost from AIE.32: one more layer between you and the exact request.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Build the weather agent. Print <code>result.messages</code> and label each one: user, tool call, tool result, answer. Then add <code>humanInTheLoopMiddleware</code> on <code>get_weather</code> and see where the run stops.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> the loop stays the loop; each extra rule is one middleware you can name.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">1. In LangChain's terms, an agent is...</legend><label><input type="radio" name="q-AIE.35-1" value="a" /> A model with a long prompt</label><label><input type="radio" name="q-AIE.35-1" value="b" /> Model + harness: prompt, tools and middleware around the loop</label><label><input type="radio" name="q-AIE.35-1" value="c" /> A graph of nodes</label><p class="quiz__why" hidden><strong>Why:</strong> “Agent = Model + Harness.”</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. What does one middleware handle?</legend><label><input type="radio" name="q-AIE.35-2" value="a" /> One concern, hooked into the loop at the right moment</label><label><input type="radio" name="q-AIE.35-2" value="b" /> The whole agent</label><label><input type="radio" name="q-AIE.35-2" value="c" /> Only the system prompt</label><p class="quiz__why" hidden><strong>Why:</strong> each piece handles one concern and composes with the others.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">3. Where do you see the steps an agent took?</legend><label><input type="radio" name="q-AIE.35-3" value="a" /> Nowhere; they are hidden</label><label><input type="radio" name="q-AIE.35-3" value="b" /> In the tool's source code</label><label><input type="radio" name="q-AIE.35-3" value="c" /> In the state's message sequence, such as <code>result.messages</code></label><p class="quiz__why" hidden><strong>Why:</strong> every agent's state includes the sequence of messages from the run.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: LangChain JavaScript docs: <a href="https://docs.langchain.com/oss/javascript/langchain/overview">LangChain overview</a>, <a href="https://docs.langchain.com/oss/javascript/langchain/agents">Agents</a> (fetched 7 December 2026)</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.34-tanstack-ai.html" rel="prev">← AIE.34 TanStack AI</a><a href="AIE.36-langgraph.html" rel="next">AIE.36 LangGraph →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

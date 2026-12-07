@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Agent SDK — Study Desk</title>
+    <meta name="description" content="The Claude Agent SDK is Claude Code as a library: built-in tools, the agent loop and context management. Run it with query(), and set the limits and permissions it does not set for you." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" /></head>
+  <body data-lesson="AIE.38" data-path="aistudy:progress:aie-ai-engineering.html">
+    <header class="site-header"><p class="site-title"><a href="../../index.html">Study Desk</a></p><p class="site-subtitle">Learn it, answer it, review it tomorrow</p><nav class="site-nav" aria-label="Site"><ul><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../about.html">About</a></li></ul></nav></header>
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../curriculum/index.html">Paths</a></li><li><a href="../../curriculum/aie-ai-engineering.html">AIE</a></li><li><a href="AIE.38-claude-agent-sdk.html" aria-current="page">AIE.38</a></li></ol></nav>
+      <article>
+        <header><p class="lesson-meta">AI engineering · Lesson AIE.38 · about 5 min · 3 checks</p><h1>Claude Agent SDK</h1><p class="subtitle">After this you can say when the Agent SDK beats writing your own loop, run one agent with <code>query()</code>, and set the turn limit, budget and permissions it leaves open by default.</p><p class="lesson-meta">Before this: <a href="AIE.27-the-agent-loop.html">AIE.27 The agent loop</a>. Claude Code itself is in <a href="../agt/AGT.03-claude-code-what-it-is-and.html">AGT.03</a>; its permission modes in <a href="../agt/AGT.13-permission-modes-and-plan-mode.html">AGT.13</a>.</p></header>
+        <section aria-labelledby="map"><h2 id="map">In this lesson</h2><dl class="map"><dt>Why</dt><dd>An agent that works on files and commands needs a lot of tools and safety code before it does anything useful.</dd><dt>What</dt><dd>The Agent SDK gives you Claude Code's tools, loop and context management as a library in Python and TypeScript.</dd><dt>How</dt><dd>Call <code>query()</code> with a prompt and options, read the stream of messages, and set limits and permissions yourself.</dd></dl></section>
+        <section aria-labelledby="terms"><h2 id="terms">Key terms</h2><dl class="terms"><dt><dfn>Agent SDK</dfn></dt><dd>A library that runs the Claude Code binary inside your own application, with its built-in tools, permissions, sessions and hooks.</dd><dt><dfn>query()</dfn></dt><dd>The SDK's main entry point. It starts the agent loop and returns an async iterator of messages.</dd><dt><dfn>ResultMessage</dfn></dt><dd>The last message of a run. Its subtype says how it ended, for example <code>error_max_turns</code>.</dd><dt><a href="../agt/AGT.13-permission-modes-and-plan-mode.html">permission mode</a></dt><dd>from AGT.13: how much the agent may do without asking.</dd></dl></section>
+        <section aria-labelledby="warm-up"><h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AIE.38-0" data-accept="20|twenty" data-hint="Not yet. AIE.33: ToolLoopAgent's default."><fieldset><legend>From AIE.33: how many steps does the AI SDK's <code>ToolLoopAgent</code> allow by default?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>20 steps (<code>isStepCount(20)</code>). Hold that number; the Agent SDK's default is different.</p></details></form>
+        </section>
+        <section aria-labelledby="why"><h2 id="why">Why: the tools take longer than the loop</h2>
+          <p>You want an agent that reviews a repository, runs the tests and fixes what fails. The AIE.27 loop is twenty lines. Then you need tools to read, search and edit files, run shell commands safely, ask before risky edits, and compact the history when it fills. That is weeks of work, and Claude Code already does all of it.</p>
+          <p>The docs describe the SDK as giving you “the same tools, agent loop, and context management that power Claude Code, programmable in Python and TypeScript.”</p>
+          <form class="check" data-check="AIE.38-1" data-accept="tool|file|edit|bash|command|permission|safety|compaction|context" data-hint="Not yet. What does a coding agent need beyond the loop?"><fieldset><legend>Predict. If you write the repository agent on the plain Messages API, which part takes the most work: the loop, or something else? Name it.</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The tools and their safety: file reading and editing, search, shell commands, permission checks, and context management. The loop itself is the easy part.</p></details></form>
+        </section>
+        <section aria-labelledby="what"><h2 id="what">What: Claude Code as a library</h2>
+          <p>The docs list four Claude tools and who runs what. The <strong>Agent SDK</strong> embeds Claude Code's agent in your application, “in a process you operate.” The <strong>CLI</strong> is for interactive work. The <strong>Client SDK</strong> calls the API directly, and “you write the tool loop yourself.” <strong>Managed Agents</strong> has Anthropic host the agent.</p>
+          <p>What you get in the SDK: built-in tools (read, write, edit, run commands, search the web), hooks, subagents, MCP, permissions, sessions, and the skills, commands and memory from your project's <code>.claude/</code> folder.</p>
+          <aside class="note"><p><strong>Analogy.</strong> Hiring a contractor who brings their own tools, versus buying the tools and doing the job yourself.</p><p>Where it breaks: a contractor knows when to stop. By default, the SDK's loop has no turn limit and no budget limit; the docs say it “runs until Claude finishes on its own.”</p></aside>
+          <form class="check" data-check="AIE.38-2" data-accept="client sdk|messages api|api|raw|your own|own loop|loop yourself" data-hint="Not yet. Which option says you write the loop?"><fieldset><legend>Your turn. Your app tags support tickets: one call, one tool, no files. Agent SDK or Client SDK? Why?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p>The Client SDK. The task needs none of Claude Code's file and shell tools, so running the Claude Code binary adds weight for nothing (AIE.32's rule: price what the library saves).</p></details></form>
+        </section>
+        <section aria-labelledby="how"><h2 id="how">How: query, read, limit</h2>
+          <p>The quickstart's agent, in TypeScript, with two lines added for limits:</p>
+<pre><code class="language-ts">import { query } from "@anthropic-ai/claude-agent-sdk";
+
+for await (const message of query({
+  prompt: "Review utils.py for bugs that would cause crashes. Fix any issues you find.",
+  options: {
+    allowedTools: ["Read", "Glob"], // auto-approve these tools
+    permissionMode: "acceptEdits",  // auto-approve file edits
+    maxTurns: 12,                   // added: no limit by default
+    maxBudgetUsd: 2,                // added: no limit by default
+  },
+})) {
+  if (message.type === "result") console.log(`Done: ${message.subtype}`);
+}</code></pre>
+          <ol>
+            <li><strong>Stream the messages.</strong> <code>query()</code> returns an async iterator: assistant messages, tool calls, then a result.</li>
+            <li><strong>Set the limits.</strong> <code>maxTurns</code> and <code>maxBudgetUsd</code> both default to no limit. Count one extra turn for the final text answer; without it the run ends with <code>error_max_turns</code> and no final response.</li>
+            <li><strong>Choose the permission mode.</strong> The docs: <code>"default"</code> with an approval callback for interactive apps, <code>"acceptEdits"</code> for agents that edit files on a dev machine, and <code>"bypassPermissions"</code> only for CI, containers or other isolated environments.</li>
+            <li><strong>Check the result subtype.</strong> <code>error_max_turns</code> or <code>error_max_budget_usd</code> means the run did not finish.</li>
+          </ol>
+          <form class="check" data-check="AIE.38-3" data-accept="default|callback|canusetool|approval|ask" data-hint="Not yet. Which mode routes approvals to your code?"><fieldset><legend>Apply it. You put the agent behind a web app where a user must approve each file change in the browser. Which permission mode?</legend><label>Your answer <input name="answer" autocomplete="off" /></label><button type="submit">Check</button></fieldset><output class="check__msg"></output><details><summary>Show the answer</summary><p><code>"default"</code> with a <code>canUseTool</code> callback that shows the change to the user. With no callback, calls that need approval are denied.</p></details></form>
+        </section>
+        <div class="warning"><p><strong>Where it stops being true.</strong> The SDK reads your project's <code>.claude/</code> folder and <code>~/.claude/</code> by default, “same as Claude Code,” so rules and skills meant for your own editor can shape an agent you ship; check what loads. Automatic compaction summarises older messages, so early instructions may be lost; the docs say persistent rules belong in <code>CLAUDE.md</code>. And the docs say third-party products may not offer claude.ai login or its rate limits unless approved; use an API key.</p></div>
+        <section class="try" aria-labelledby="try"><h2 id="try">Try it</h2><p>Run the quickstart agent on a small file with a planted bug. Run it once with <code>maxTurns: 1</code> and once with <code>maxTurns: 12</code>. Write down each result subtype and what was fixed.</p></section>
+        <p class="takeaway"><strong>Remember this:</strong> the Agent SDK brings Claude Code's tools and loop; you bring the limits and the permission mode.</p>
+        <section aria-labelledby="review"><h2 id="review">Review tomorrow</h2><p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p></section>
+        <div class="quiz" data-quiz><h2>Check yourself</h2><p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+          <fieldset class="quiz__q" data-answer="c"><legend class="quiz__prompt">1. By default, the Agent SDK's loop...</legend><label><input type="radio" name="q-AIE.38-1" value="a" /> Stops after 20 turns</label><label><input type="radio" name="q-AIE.38-1" value="b" /> Stops after $1</label><label><input type="radio" name="q-AIE.38-1" value="c" /> Has no turn or budget limit</label><p class="quiz__why" hidden><strong>Why:</strong> both <code>maxTurns</code> and <code>maxBudgetUsd</code> default to no limit.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="a"><legend class="quiz__prompt">2. <code>"bypassPermissions"</code> belongs in...</legend><label><input type="radio" name="q-AIE.38-2" value="a" /> CI, containers or other isolated environments</label><label><input type="radio" name="q-AIE.38-2" value="b" /> A user-facing web app</label><label><input type="radio" name="q-AIE.38-2" value="c" /> Every agent, for speed</label><p class="quiz__why" hidden><strong>Why:</strong> it runs tool calls without asking, so the docs reserve it for isolated environments.</p></fieldset>
+          <fieldset class="quiz__q" data-answer="b"><legend class="quiz__prompt">3. A run ends with subtype <code>error_max_turns</code>. That means...</legend><label><input type="radio" name="q-AIE.38-3" value="a" /> The task finished</label><label><input type="radio" name="q-AIE.38-3" value="b" /> It hit the turn limit before finishing</label><label><input type="radio" name="q-AIE.38-3" value="c" /> The API key is wrong</label><p class="quiz__why" hidden><strong>Why:</strong> the result subtype reports which limit stopped the loop.</p></fieldset>
+          <button type="button" class="quiz__check">Check answers</button><p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p></div>
+        <div class="done" data-done><p class="done__title">Mark this lesson done</p><label class="done__label"><input type="checkbox" class="done__check" /><span>I can explain this lesson out loud, without the page.</span></label><p class="done__state" data-done-state>Not marked yet.</p></div>
+        <footer><p class="lesson-meta">Sources: Claude Agent SDK docs: <a href="https://code.claude.com/docs/en/agent-sdk/overview">Overview</a>, <a href="https://code.claude.com/docs/en/agent-sdk/quickstart">Quickstart</a>, <a href="https://code.claude.com/docs/en/agent-sdk/agent-loop">Agent loop</a> (fetched 7 December 2026)</p><nav class="lesson-footer" aria-label="Lesson"><a href="AIE.37-langsmith.html" rel="prev">← AIE.37 LangSmith</a><a href="AIE.39-build-ask-the-docs.html" rel="next">AIE.39 Build: ask the docs →</a></nav></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p></footer>
+    <script src="../app.js"></script>
+  </body>
+</html>

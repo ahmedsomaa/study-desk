@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>opencode with free and cheap models — Study Desk</title>
+    <meta name="description" content="Run opencode on free, pay-per-request or local models: the same AGENTS.md, a different model, and the same checks at the end." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.20" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.20-opencode-with-free-and-cheap-models.html" aria-current="page">AGT.20</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">The agentic workflow · Lesson AGT.20 · about 6 min · 3 checks</p>
+          <h1>opencode with free and cheap models</h1>
+          <p class="subtitle">After this you can name the ways to run opencode without your main plan, and say what stays the same and what changes when you swap the model.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.19-opencode-reads-your-claude-md.html">AGT.19 opencode reads your CLAUDE.md</a></p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Small tasks don't need your main plan's budget, but a cheaper model is a different worker.</dd>
+            <dt>What</dt><dd>Keep the rules file and the checks; change only the provider and the model.</dd>
+            <dt>How</dt><dd><code>/connect</code>, <code>/models</code>, run the task, run the same checks, and read the model's data terms first.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>Console models</dfn></dt><dd>Models the opencode team has tested, sold through OpenCode Console. The docs call it “completely optional”.</dd>
+            <dt><dfn>pay per request</dfn></dt><dd>You buy credits and each request spends some. The Console page: “You are charged per request and can add credits to your account.”</dd>
+            <dt><dfn>local model</dfn></dt><dd>A model that runs on your own machine, for example through Ollama.</dd>
+            <dt><a href="AGT.08-the-verify-step-you-cant-skip.html">verify step</a></dt><dd>from AGT.08: tests, types, lint and build run after the agent says it is done.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.20-0" data-accept="agents.md|agents" data-hint="Not yet. CLAUDE.md is the fallback. What does opencode look for first?">
+            <fieldset>
+              <legend>From AGT.19: a folder has both rule files. Which one does opencode read?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p><code>AGENTS.md</code>. It always wins over the same folder's <code>CLAUDE.md</code>.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: not every task needs your best model</h2>
+          <p>Claude Code on your Pro plan is your main agent. Every message spends part of that plan. Renaming a variable across ten files or writing a first draft of a test doesn't need the same budget as a hard bug.</p>
+          <p>opencode lets you send those small tasks to another model: one that costs per request, one that is free for now, or one on your own laptop. The catch is that a different model is a different worker.</p>
+          <form class="check" data-check="AGT.20-1" data-accept="no|not|different|won t|will not" data-hint="Not yet. The rules file is the same. Is the thing reading it the same?">
+            <fieldset>
+              <legend>Your turn. Same repo, same <code>AGENTS.md</code>, same prompt, but a different model. Do you get the same diff? (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No, not by default. The rules are the same text, but a different model reads them and makes its own choices. That is why the checks at the end don't change.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: swap the model, keep the rules and the checks</h2>
+          <p>Three parts of a run: the rules the agent reads, the model that does the work, and the checks you run after. To try a cheaper model, change only the middle one. Then the checks tell you if the cheaper model is good enough for this task.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A recipe card, a cook and a taste test. Hand the same card to a new cook and taste the dish the same way. If it passes, the new cook can make this dish.</p>
+            <p>Where the analogy breaks: a taste test catches a bad dish. Your checks only catch what they test. A cheap model can pass <code>bun test</code> and still edit a file the rules told it to leave alone, so read the diff too.</p>
+          </aside>
+          <p>The opencode docs list these ways in, as read on the day this lesson was written:</p>
+          <ul>
+            <li><strong>Console models.</strong> Pay per request from credits. Some are free: one entry reads “free on OpenCode for a limited time.” Free chat models there also require opencode, so you can't use them from another client.</li>
+            <li><strong>OpenCode Go.</strong> “An optional subscription for coding models tested by the OpenCode team.”</li>
+            <li><strong>Local models.</strong> Start Ollama and pull a model; opencode lists it in <code>/models</code> with no account connection.</li>
+            <li><strong>A plan you already pay for.</strong> The Providers page shows a ChatGPT Plus or Pro sign-in, and a “Claude Agent” connection that “runs Claude Code on your machine” to “use your Claude plan”.</li>
+          </ul>
+          <form class="check" data-check="AGT.20-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why do the checks matter more when you switch to a free model?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>You don't know yet how well that model follows your rules on your code. The checks are the only part of the run that doesn't change, so they are the fair way to judge it.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: one task on a free model</h2>
+          <ol>
+            <li>Read the <a href="https://opencode.ai/docs/zen">Console models page</a> today. Note which models are marked free and what each one's data terms say.</li>
+            <li>In opencode, run <code>/connect</code>, select <strong>OpenCode</strong>, and sign in with your opencode account.</li>
+            <li>Run <code>/models</code> and pick a free model.</li>
+            <li>Give it a small task in a repo with an <code>AGENTS.md</code>.</li>
+            <li>Run the same checks you run after Claude Code, then read the diff.</li>
+          </ol>
+          <p>For a local model instead, the Providers page shows:</p>
+          <pre><code class="language-bash">ollama serve
+ollama pull qwen3:8b</code></pre>
+          <p>Step 1 matters. The Console page says its providers follow a zero-retention policy and don't train on your data, “with the following exceptions”. Some free models are exceptions. For one: “During its free period, collected data may be used to improve the model.” For another: “Trial use only — do not submit personal or confidential data.”</p>
+          <form class="check" data-check="AGT.20-3" data-accept="no|not|don t|do not|local" data-hint="Not yet. Read the free model's data note again. Where does the client's code go?">
+            <fieldset>
+              <legend>Your turn. You work on a client's private repo. The free model's note says collected data may be used to improve the model. Do you use it for this repo? (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. The client's code would be data the provider may keep and learn from. Use a model whose terms allow it, a local model, or your own plan.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> This list changes. Free models are free “for a limited time”, names come and go, and prices and data terms are set per model. This lesson names no free model on purpose. Check the <a href="https://opencode.ai/docs/zen">Console models page</a> and the <a href="https://opencode.ai/docs/providers">Providers page</a> on the day you use them.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick one task you did with Claude Code this week. Run it again in opencode on a free or local model, in a scratch branch. Run the same checks. Write one line: passed or failed, and what you had to fix by hand.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> to try a cheaper model, change only the model; keep the rules file and the checks, and read the model's data terms before you send it code.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. You swap Claude for a free model in opencode. What should stay the same?</legend>
+            <label><input type="radio" name="q-AGT.20-1" value="a" /> The diff</label>
+            <label><input type="radio" name="q-AGT.20-1" value="b" /> The rules file and the checks</label>
+            <label><input type="radio" name="q-AGT.20-1" value="c" /> The cost</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> change one thing, the model, and keep the rest, so the checks can judge the new model fairly.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. How do Console models charge?</legend>
+            <label><input type="radio" name="q-AGT.20-2" value="a" /> A fixed monthly fee only</label>
+            <label><input type="radio" name="q-AGT.20-2" value="b" /> Nothing, all of them are free</label>
+            <label><input type="radio" name="q-AGT.20-2" value="c" /> Per request, from credits you add</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “You are charged per request and can add credits to your account.” Some models are free for a limited time.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Which way needs no account connection at all?</legend>
+            <label><input type="radio" name="q-AGT.20-3" value="a" /> A local model through Ollama</label>
+            <label><input type="radio" name="q-AGT.20-3" value="b" /> A free Console model</label>
+            <label><input type="radio" name="q-AGT.20-3" value="c" /> OpenCode Go</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> opencode finds the local Ollama models and lists them without an account. Console models and Go both need an opencode account.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://opencode.ai/docs/zen">opencode docs, Console models</a> ·
+            <a href="https://opencode.ai/docs/providers">Providers</a> ·
+            <a href="https://opencode.ai/docs/rules">Rules</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.19-opencode-reads-your-claude-md.html" rel="prev">← AGT.19</a>
+            <a href="AGT.21-codex-what-it-is-and-where.html" rel="next">AGT.21 Codex: what it is and where it runs →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

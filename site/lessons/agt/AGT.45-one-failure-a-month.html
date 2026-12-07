@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One failure a month — Study Desk</title>
+    <meta name="description" content="A monthly routine: write up one agent failure without blame, sort its cause into one of four kinds, and leave a rule, a hook or a skill behind." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.45" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.45-one-failure-a-month.html" aria-current="page">AGT.45</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.45 · about 5 min · 3 checks</p>
+          <h1>One failure a month</h1>
+          <p class="subtitle">After this you can write up one agent failure without blame, sort its cause into one of four kinds, and pick what it leaves behind: a <code>CLAUDE.md</code> line, a skill, a check or a hook.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.44-one-real-task-a-month.html">AGT.44 One real task a month</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>A failure that leaves nothing behind comes back, and blame makes you stop looking at it.</dd>
+            <dt>What</dt><dd>A short, blameless write-up of one failure a month, ending in one change to your setup.</dd>
+            <dt>How</dt><dd>Fill the template, sort the cause into one of four kinds, and add the matching fix.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>postmortem</dfn></dt><dd>A written record of an incident: what happened, its impact, what fixed it, its causes and the follow-up actions.</dd>
+            <dt><dfn>blameless</dfn></dt><dd>Written to find the contributing causes, assuming everyone involved meant well, not to find someone to shame.</dd>
+            <dt><a href="AGT.44-one-real-task-a-month.html">task log</a></dt><dd>from AGT.44: what each step of a run left behind, written during the run.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.45-0" data-accept="twice|two|2|corrected twice" data-hint="Not yet. How many times must you have made the same correction?">
+            <fieldset>
+              <legend>Your turn. From memory: by the docs, which correction from your task log earns a line in <code>CLAUDE.md</code>?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>One you have had to make twice. The docs: “Anything you've had to correct twice already”.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: a failure with no write-up comes back</h2>
+          <p>Say an agent run deletes a fixture file and the tests still pass. You restore it, sigh, and move on. Next month it happens again, because nothing about your setup changed.</p>
+          <p>Google's SRE book names a second trap: blame. Where people are shamed for doing the “wrong” thing, “people will not bring issues to light for fear of punishment.” Working alone, the same trap looks different: “the model is dumb” or “I should have watched closer”. Both end the inquiry. That last point is my own reading, not the book's.</p>
+          <form class="check" data-check="AGT.45-1">
+            <fieldset>
+              <legend>Your turn. You write the failure up as “the agent was careless”. Predict what you change in your setup because of that sentence.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Probably nothing. “Careless” names no cause you can act on. A blameless write-up asks what was missing: information, a check, or an enforced rule.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: a small blameless postmortem</h2>
+          <p>The SRE book defines a postmortem as “a written record of an incident, its impact, the actions taken to mitigate or resolve it, the root cause(s), and the follow-up actions to prevent the incident from recurring.” A blameless one “must focus on identifying the contributing causes”.</p>
+          <p>Your version is one page, once a month, about one agent failure. It must end with one follow-up: a rule, a hook or a skill left behind. Once a month is my own rhythm, matched to AGT.44.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A recipe card with a note in the margin: “oven runs hot, take it out at 25 minutes.” You don't blame the cake. You change the card so the next bake goes right.</p>
+            <p>Where the analogy breaks: the oven always runs hot. An agent may get the same task right nine times and wrong once, so one failure is a hint about a gap, not proof of one.</p>
+          </aside>
+          <form class="check" data-check="AGT.45-2">
+            <fieldset>
+              <legend>Your turn. In your own words: how is a failure write-up different from the task log in AGT.44?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The task log records what each step did in a normal run. The write-up goes deep on one thing that went wrong: why it happened, and which change stops it happening again.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: four causes, four fixes</h2>
+          <p>The Claude Code best practices say a session that goes wrong is “almost always one of these” four. Each has its own kind of fix:</p>
+          <ol>
+            <li><strong>Missing information.</strong> Claude built the wrong thing or rediscovers the same fact every session. Fix: a line in <code>CLAUDE.md</code>, or a skill for a whole procedure.</li>
+            <li><strong>No check.</strong> “Claude said it was done and it wasn't quite”. Fix: a test or command it can run, or a <code>Stop</code> hook that enforces it.</li>
+            <li><strong>A must-never rule broke.</strong> “A prompt alone can't guarantee” it. Fix: a hook or a deny rule.</li>
+            <li><strong>Too costly.</strong> Right result, but more “time, tokens, or permission prompts than the task was worth.” Fix: change a default, or do it by hand (<a href="AGT.43-when-not-to-use-an-agent.html">AGT.43</a>).</li>
+          </ol>
+          <p>The template:</p>
+          <pre><code class="language-text">Failure — YYYY-MM
+What broke:     what I saw, with the command and output
+Impact:         what it cost: time, a revert, a bad merge
+What fixed it:  the steps that got it back
+Cause:          missing info / no check / must-never broke / too costly
+Why that cause: one or two lines, no blame words
+Left behind:    the CLAUDE.md line, skill, test, hook or deny rule
+Proof:          I reran the task (or a test) and it held</code></pre>
+          <p>The fixture case, filled in. What broke: the agent deleted <code>fixtures/users.json</code> while “cleaning up”. Cause: a must-never rule broke; <code>CLAUDE.md</code> said not to touch fixtures. Left behind: a <code>PreToolUse</code> hook that blocks edits under <code>fixtures/</code>. The docs give the reason: “If you keep adding emphasis to a CLAUDE.md line and Claude still misses it, that's a sign the line belongs in a hook.”</p>
+          <form class="check" data-check="AGT.45-3" data-accept="no check|check|test|stop hook|a test|2|two" data-hint="Not yet. What did the agent lack that would have told it the work was not done?">
+            <fieldset>
+              <legend>Your turn. The agent said “Fixed!”, but the page still crashed when you opened it. Nothing in the repo tests that page. Which of the four causes is it?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No check (cause 2). It stopped when the work looked done. Leave behind a test for that page, or a screenshot check, and put its command in <code>CLAUDE.md</code>.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> Not every failure should become a hook. The docs: “a hook is for a rule with zero exceptions”, and “If you ever find yourself at forty of them, most are probably preferences that Claude could have weighed on its own.” If a write-up's fix is a preference, make it a <code>CLAUDE.md</code> line, or no change at all. And delete old rules that no longer earn their place.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Pick the agent failure from the last month that cost you the most. Fill in the template in ten minutes, with no blame words. Add the one thing on the “Left behind” line, then rerun the task or a test and write what happened on the “Proof” line.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> One failure a month, written without blame, sorted into missing info, no check, must-never or too costly, and it leaves one rule, hook or skill behind.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">1. Why does the SRE book want postmortems blameless?</legend>
+            <label><input type="radio" name="q-AGT.45-1" value="a" /> Under blame, people stop bringing issues to light</label>
+            <label><input type="radio" name="q-AGT.45-1" value="b" /> Nobody is ever responsible for an incident</label>
+            <label><input type="radio" name="q-AGT.45-1" value="c" /> It makes postmortems shorter</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> “people will not bring issues to light for fear of punishment.” Blameless means looking for contributing causes.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. A CLAUDE.md line says “never edit .env”, and the agent edited it anyway. What do you leave behind?</legend>
+            <label><input type="radio" name="q-AGT.45-2" value="a" /> The same line, in capitals</label>
+            <label><input type="radio" name="q-AGT.45-2" value="b" /> A longer CLAUDE.md</label>
+            <label><input type="radio" name="q-AGT.45-2" value="c" /> A hook or a deny rule</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> A must-never rule needs something Claude Code applies every time. The docs say piling on emphasis “mostly makes Claude over-apply the rule.”</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">3. A write-up's fix turns out to be a style preference. What should it become?</legend>
+            <label><input type="radio" name="q-AGT.45-3" value="a" /> A hook, so it is enforced</label>
+            <label><input type="radio" name="q-AGT.45-3" value="b" /> A CLAUDE.md line, or no change</label>
+            <label><input type="radio" name="q-AGT.45-3" value="c" /> A new subagent</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Hooks are for rules with zero exceptions. Preferences are guidelines Claude can weigh, and every hook has to be maintained.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://sre.google/sre-book/postmortem-culture/">Google, Site Reliability Engineering, Postmortem Culture</a> ·
+            <a href="https://code.claude.com/docs/en/best-practices.md">Claude Code docs, Best practices for Claude Code</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.44-one-real-task-a-month.html" rel="prev">← AGT.44 One real task a month</a>
+            <a href="../../curriculum/agt-agentic-workflow.html" rel="next">Back to the AGT road →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

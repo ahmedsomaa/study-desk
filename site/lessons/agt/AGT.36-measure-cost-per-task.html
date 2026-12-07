@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Measure cost per task — Study Desk</title>
+    <meta name="description" content="Keep one table per task: type, model, messages, minutes and plan usage. Then use /usage, /insights or OpenTelemetry to see where it goes." />
+    <link rel="stylesheet" href="../../style.css" /><link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-lesson="AGT.36" data-path="aistudy:progress:agt-agentic-workflow.html">
+    <header class="site-header">
+      <p class="site-title"><a href="../../index.html">Study Desk</a></p>
+      <p class="site-subtitle">Learn it, answer it, review it tomorrow</p>
+      <nav class="site-nav" aria-label="Site">
+        <ul>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrapper">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../../curriculum/index.html">Paths</a></li>
+          <li><a href="../../curriculum/agt-agentic-workflow.html">AGT</a></li>
+          <li><a href="AGT.36-measure-cost-per-task.html" aria-current="page">AGT.36</a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <header>
+          <p class="lesson-meta">Agentic workflow · Lesson AGT.36 · about 5 min · 3 checks</p>
+          <h1>Measure cost per task</h1>
+          <p class="subtitle">After this you can keep a one-table log of what each task cost you, read where your usage goes in Claude Code, and change a model or a habit because of a number.</p>
+          <p class="lesson-meta">Before this: <a href="AGT.33-plan-the-message-budget.html">AGT.33 Plan the message budget</a>.</p>
+        </header>
+
+        <section aria-labelledby="map">
+          <h2 id="map">In this lesson</h2>
+          <dl class="map">
+            <dt>Why</dt><dd>Without numbers, “Opus is worth it for this” is a feeling.</dd>
+            <dt>What</dt><dd>One row per task: type, model, messages, minutes, and plan usage before and after.</dd>
+            <dt>How</dt><dd>Fill it from Settings › Usage, <code>/usage</code> and your own count; go deeper with <code>/insights</code> or OpenTelemetry.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="terms">
+          <h2 id="terms">Key terms</h2>
+          <dl class="terms">
+            <dt><dfn>task log</dfn></dt><dd>Your own table with one row per finished task and the same columns every time.</dd>
+            <dt><dfn>usage attribution</dfn></dt><dd>The part of <code>/usage</code> that shows recent usage by skill, subagent, plugin and MCP server, as a percentage.</dd>
+            <dt><dfn>OpenTelemetry</dfn></dt><dd>An open standard for exporting metrics and events; Claude Code can export its token, cost and time counters through it.</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="warm-up">
+          <h2 id="warm-up">Warm-up</h2>
+          <form class="check" data-check="AGT.36-0" data-accept="five|5|weekly|week|session" data-hint="Not yet. AGT.33: one window is counted in hours, the other in days.">
+            <fieldset>
+              <legend>Your turn. From memory: name the two usage windows on a Pro plan.</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>A five-hour session limit and a weekly limit, both shared across Claude and Claude Code.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="why">
+          <h2 id="why">Why: the dollar figure is not your bill</h2>
+          <p>You want to know if the planning step on Opus pays off, or if Haiku is enough for lookups (<a href="AGT.32-model-tiers.html">AGT.32</a>). That needs a number per task.</p>
+          <p>The obvious number is wrong for you. <code>/usage</code> shows a line like <code>Estimated cost: $0.55</code>, computed locally at list price. But the docs say: “Claude Pro, Max, and Ultra subscribers have usage included in their subscription, so the session cost figure isn't relevant for billing purposes.”</p>
+          <form class="check" data-check="AGT.36-1" data-accept="no|not|included|subscription|estimate|list price" data-hint="Not yet. On a subscription, what is the session cost figure for?">
+            <fieldset>
+              <legend>Your turn. On Pro, <code>/usage</code> says the session cost $0.55. Is that what the session charged you? (yes or no, and why)</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>No. Usage is included in the subscription; the figure is a local estimate at API list price. What you spend is plan usage, shown as bars.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="what">
+          <h2 id="what">What: one row per task</h2>
+          <p>Keep one table. Every finished task gets a row with the same columns:</p>
+          <table>
+            <thead>
+              <tr><th scope="col">Task type</th><th scope="col">Model</th><th scope="col">Messages</th><th scope="col">Minutes</th><th scope="col">Plan % before → after</th><th scope="col">Done?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>bug fix</td><td>opusplan</td><td>your count</td><td>your clock</td><td>from Settings › Usage</td><td>yes / no</td></tr>
+            </tbody>
+          </table>
+          <p>Messages and minutes you count yourself. Plan percentage comes from the bars. The “Done?” column matters: a cheap run that failed is not cheap.</p>
+          <aside class="note">
+            <p><strong>Analogy.</strong> A fuel log for a car: trip, distance, litres. After ten trips you know which route burns the most.</p>
+            <p>Where the analogy breaks: litres measure only your car. The plan bars also move with claude.ai chats and other devices, so a row is noisy if you chatted during the task.</p>
+          </aside>
+          <form class="check" data-check="AGT.36-2">
+            <fieldset>
+              <legend>Your turn. In your own words: why log messages and minutes, and not only the plan percentage?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>The percentage is shared with everything else you did in that window, and the Help Center says limits can be adjusted. Messages and minutes are yours: they show your effort and your time, and they compare across tools like opencode and Codex that do not touch the Claude bars.</p></details>
+          </form>
+        </section>
+
+        <section aria-labelledby="how">
+          <h2 id="how">How: fill the row, then look deeper</h2>
+          <ol>
+            <li><strong>Before:</strong> note both bars in Settings › Usage, and the clock.</li>
+            <li><strong>During:</strong> count your prompts.</li>
+            <li><strong>After:</strong> note the bars, the minutes and whether it worked.</li>
+            <li><strong>Each week:</strong> open <code>/usage</code> and press <code>w</code> for the last 7 days. The attribution shows which skills, subagents, plugins and MCP servers took your usage, and the recommendations flag any pattern behind at least 10% of it. Run <code>/insights</code> for a report on how you work, saved to <code>~/.claude/usage-data/report.html</code>.</li>
+          </ol>
+          <p>For exact token counts, Claude Code can export OpenTelemetry metrics. The console exporter prints them in your terminal:</p>
+          <pre><code class="language-bash">CLAUDE_CODE_ENABLE_TELEMETRY=1 OTEL_METRICS_EXPORTER=console claude</code></pre>
+          <p>Look for <code>claude_code.token.usage</code>, split by <code>type</code> (input, output, cacheRead, cacheCreation) and <code>model</code>, and <code>claude_code.active_time.total</code>, which excludes idle time.</p>
+          <form class="check" data-check="AGT.36-3" data-accept="haiku|cheaper|smaller|small|switch|downgrade|free" data-hint="Not yet. Same messages, same minutes, same result. Which model should do it next time?">
+            <fieldset>
+              <legend>Your turn. Your log shows doc-link checks take the same messages and minutes on Haiku as on Opus, and both succeed. What do you change?</legend>
+              <label>Your answer <input name="answer" autocomplete="off" /></label>
+              <button type="submit">Check</button>
+            </fieldset>
+            <output class="check__msg"></output>
+            <details><summary>Show the answer</summary><p>Run them on Haiku from now on, for example with <code>model: haiku</code> in the subagent that does them. Same result, smaller model, less plan usage. The decision came from your rows, not a feeling.</p></details>
+          </form>
+        </section>
+
+        <div class="warning">
+          <p><strong>Where it stops being true.</strong> The <code>/usage</code> breakdown is “approximate and computed from local session history on this machine, so usage from other devices or claude.ai is not included.” The cost figures in Claude Code are estimates at list price. A handful of rows is a hint, not a result. And plans and limits change, so a row from last month may not compare with one from today.</p>
+        </div>
+
+        <section class="try" aria-labelledby="try">
+          <h2 id="try">Try it</h2>
+          <p>Make the table in a note. Log your next three tasks, one row each, with every column filled. At the end of the week, open <code>/usage</code>, press <code>w</code>, and write one change you will make because of what you see.</p>
+        </section>
+
+        <p class="takeaway"><strong>Remember this:</strong> on a subscription, measure plan usage, messages and minutes per task, not the dollar estimate, and change a model or habit only when the rows say so.</p>
+
+        <section aria-labelledby="review">
+          <h2 id="review">Review tomorrow</h2>
+          <p>The three checks above come back tomorrow on the <a href="../../curriculum/index.html#review">Paths page</a>, mixed with checks from other lessons. Answer them from memory.</p>
+        </section>
+
+        <div class="quiz" data-quiz>
+          <h2>Check yourself</h2>
+          <p class="quiz__intro">Three questions. Nothing is sent anywhere.</p>
+
+          <fieldset class="quiz__q" data-answer="b">
+            <legend class="quiz__prompt">1. What does the attribution in <code>/usage</code> show on a Pro plan?</legend>
+            <label><input type="radio" name="q-AGT.36-1" value="a" /> Your monthly invoice</label>
+            <label><input type="radio" name="q-AGT.36-1" value="b" /> Recent usage by skill, subagent, plugin and MCP server, as percentages</label>
+            <label><input type="radio" name="q-AGT.36-1" value="c" /> Usage from every device and from claude.ai</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> It splits recent usage by those sources, from local history on this machine only.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="c">
+            <legend class="quiz__prompt">2. Which OpenTelemetry metric counts tokens by type and model?</legend>
+            <label><input type="radio" name="q-AGT.36-2" value="a" /> <code>claude_code.session.count</code></label>
+            <label><input type="radio" name="q-AGT.36-2" value="b" /> <code>claude_code.commit.count</code></label>
+            <label><input type="radio" name="q-AGT.36-2" value="c" /> <code>claude_code.token.usage</code></label>
+            <p class="quiz__why" hidden><strong>Why:</strong> The token counter carries <code>type</code> (input, output, cacheRead, cacheCreation) and <code>model</code>.</p>
+          </fieldset>
+
+          <fieldset class="quiz__q" data-answer="a">
+            <legend class="quiz__prompt">3. Why does the log have a “Done?” column?</legend>
+            <label><input type="radio" name="q-AGT.36-3" value="a" /> A cheap run that failed is not cheap; you pay again to redo it</label>
+            <label><input type="radio" name="q-AGT.36-3" value="b" /> Claude Code needs it to compute cost</label>
+            <label><input type="radio" name="q-AGT.36-3" value="c" /> It resets the weekly limit</label>
+            <p class="quiz__why" hidden><strong>Why:</strong> Comparing models only makes sense between runs that reached the same result.</p>
+          </fieldset>
+
+          <button type="button" class="quiz__check">Check answers</button>
+          <p class="quiz__score" data-quiz-score role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="done" data-done>
+          <p class="done__title">Mark this lesson done</p>
+          <label class="done__label">
+            <input type="checkbox" class="done__check" />
+            <span>I can explain this lesson out loud, without the page.</span>
+          </label>
+          <p class="done__state" data-done-state>Not marked yet.</p>
+        </div>
+
+        <footer>
+          <p class="lesson-meta">
+            Sources:
+            <a href="https://code.claude.com/docs/en/costs.md">Claude Code docs, Manage costs effectively</a> ·
+            <a href="https://code.claude.com/docs/en/monitoring-usage.md">Claude Code docs, Monitoring</a> ·
+            <a href="https://support.claude.com/en/articles/9797557">Claude Help Center, Usage limit best practices</a> ·
+            <a href="https://support.claude.com/en/articles/11647753">Claude Help Center, How do usage and length limits work?</a>
+          </p>
+          <nav class="lesson-footer" aria-label="Lesson">
+            <a href="AGT.35-cheap-context.html" rel="prev">← AGT.35 Cheap context</a>
+            <a href="../../curriculum/agt-agentic-workflow.html#AGT.37" rel="next">AGT.37 AGENTS.md and CLAUDE.md →</a>
+          </nav>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 ahmedsomaa · Study Desk · <a href="../../../LICENSE">MIT License</a></p>
+    </footer>
+
+    <script src="../app.js"></script>
+  </body>
+</html>

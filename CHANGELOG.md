@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- FND.01 explains the imitation game in two steps: the original man/woman/interrogator game, then the machine in A's place, with a two-card comparison figure, Turing's own sample exchange, a roles check, and a clearer caveat that passing is not understanding.
 - The FND and AGT cards no longer show a "written" count.
 - Links to `LICENSE`, `AGENTS.md` and `docs/` now point to GitHub, so they work on GitHub Pages.
 

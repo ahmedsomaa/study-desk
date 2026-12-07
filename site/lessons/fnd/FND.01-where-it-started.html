@@ -41,111 +41,116 @@
           <dl class="map">
             <dt>Why</dt><dd>“Can machines think?” is a question nobody can settle by arguing about words.</dd>
             <dt>What</dt><dd>Turing replaced it with a game you can run, then put a machine in it.</dd>
-            <dt>How</dt><dd>A sample exchange shows why typed answers hide who is who. Five years later, a proposal named the field.</dd>
+            <dt>How</dt><dd>A sample exchange shows why typed answers hide who is who. Five years later, a proposal named the field and made a bet.</dd>
           </dl>
         </section>
 
         <section aria-labelledby="terms">
           <h2 id="terms">Key terms</h2>
           <dl class="terms">
-            <dt><dfn>imitation game</dfn></dt><dd>Turing's game: an <dfn>interrogator</dfn> asks typed questions and decides who is who. Then a machine takes one player's part.</dd>
-            <dt><dfn>artificial intelligence</dfn></dt><dd>The name used in the 1955 Dartmouth proposal for “making a machine behave in ways that would be called intelligent”.</dd>
+            <dt><dfn>imitation game</dfn></dt><dd>Turing's three-player guessing game: an <dfn>interrogator</dfn> reads typed answers from two hidden players and guesses who is who. In Turing's version, a machine takes one player's seat.</dd>
+            <dt><dfn>artificial intelligence</dfn></dt><dd>The name the 1955 Dartmouth proposal gave the field. Its working meaning: get a machine to do things you would call intelligent if a person did them.</dd>
           </dl>
         </section>
 
         <section aria-labelledby="why">
           <h2 id="why">Why: a question you can't settle</h2>
           <p>In 1950 Alan Turing opened a paper with one line: “I propose to consider the question, ‘Can machines think?’”</p>
-          <p>Try to answer it and you get stuck on the word “think”. A calculator adds two five-digit numbers faster than you. Does it think? Most people say no. A program that beats you at chess? Some say yes, some say no, and nobody can point to the line between them.</p>
-          <p>Turing saw the same trap. If “think” means whatever people usually mean by it, the answer depends on what people happen to believe. So he set the definition aside and asked about something you can watch: how a machine answers questions.</p>
-          <form class="check" data-check="FND.01-1" data-accept="poll|gallup|survey|vote|opinion poll" data-hint="Not yet. If the meaning comes from how most people use a word, how would you find out what most people say?">
+          <p>Try to answer it and you get stuck on the word “think”. A calculator adds faster than you: does it think? Most say no. A chess program that beats you? People split, and nobody can point to the line.</p>
+          <p>Turing saw the trap. If “think” means whatever most people mean by it, you would settle the question by asking people. He says the answer would then be “sought in a statistical survey such as a Gallup poll. But this is absurd.”</p>
+          <p>In plain words: a poll would tell you what people believe about machines. It would not tell you anything about the machines.</p>
+          <form class="check" data-check="FND.01-1" data-accept="opinion|opinions|belief|beliefs|believe|believed|what people think|feel|feelings|guess|nothing about the machine|not the machine" data-hint="Not yet. A poll measures something about the people who answer it. What, and is that the thing you wanted to know?">
             <fieldset>
-              <legend>Your turn. If “think” means whatever most people use it to mean, what kind of study would answer “Can machines think?”</legend>
+              <legend>Your turn. Why would polling people be a poor way to settle “Can machines think?”</legend>
               <label>Your answer <input name="answer" autocomplete="off" /></label>
               <button type="submit">Check</button>
             </fieldset>
             <output class="check__msg"></output>
-            <details><summary>Show the answer</summary><p>A poll. Turing says the answer would have to be “sought in a statistical survey such as a Gallup poll. But this is absurd.”</p></details>
+            <details><summary>Show the answer</summary><p>A poll measures people's opinions about the word “think”. It never looks at what a machine can actually do. So Turing set the definition aside and asked about something you can watch: how a machine answers questions.</p></details>
           </form>
         </section>
 
         <section aria-labelledby="what">
           <h2 id="what">What: replace the question with a game</h2>
-          <p>Turing swapped the question for a game, built in two steps. Keep them apart.</p>
-          <p><strong>The original game has no machine.</strong> Three people play: a man (A), a woman (B) and an interrogator (C) in a separate room. C must say which one is the man. A tries to make C pick wrong; B helps C.</p>
-          <p>Answers are typed, ideally over a teleprinter, so C can't use a voice or a face. C sees only two labels, X and Y.</p>
-          <p><strong>Then a machine takes A's place.</strong> Turing asks: “What will happen when a machine takes the part of A in this game?” C and B keep their jobs. Does C now pick wrong as often as with the man? “These questions replace our original, ‘Can machines think?’”</p>
+          <p>Turing swapped the question for a game, built in two steps.</p>
+          <p><strong>Step 1: the original game has no machine.</strong> Three people play. A man (A) and a woman (B) sit in one room. An interrogator (C) sits in another and must guess which one is the man. A tries to make C guess wrong. B tries to help C.</p>
+          <p>C can't see or hear them. Answers come back typed, labelled X and Y, so C has only the words.</p>
           <figure>
-            <svg viewBox="0 0 600 610" role="img" aria-label="Two cards. Card 1, the original game: interrogator C, at the top, decides which of X and Y is the man; typed questions and answers go to A, a man, who imitates and tries to make C pick wrong, and B, a woman, who helps C by telling the truth. Card 2, the modified game: the same, except A is now a machine, highlighted, which plays A's part. B is a person who still helps C.">
+            <svg viewBox="0 0 600 300" role="img" aria-label="The original game. Interrogator C, at the top, decides which of X and Y is the man. Typed questions and answers go to A, a man, who tries to make C pick wrong, and B, a woman, who helps C by telling the truth.">
               <g font-family="Gentium Book Plus, serif" text-anchor="middle" fill="#15171C">
-                <g>
-                  <rect x="0.75" y="0.75" width="598.5" height="298.5" rx="8" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
-                  <text x="20" y="32" text-anchor="start" font-size="17" font-weight="700">1. The original game: no machine</text>
-                  <circle cx="300" cy="52" r="7" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <path d="M289 74 a11 11 0 0 1 22 0" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <text x="300" y="98" font-size="15" font-weight="700">C — the interrogator</text>
-                  <text x="300" y="116" font-size="12" fill="#4A4F5A">Decides which of X and Y is the man</text>
-                  <path d="M206 130 v16 M202 142 l4 4 4-4 M214 146 v-16 M210 134 l4-4 4 4" fill="none" stroke="#4A4F5A" stroke-width="1.5" />
-                  <text x="310" y="143" font-size="12" fill="#4A4F5A">Typed questions and answers</text>
-                  <rect x="20" y="158" width="275" height="118" rx="6" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
-                  <circle cx="157.5" cy="176" r="7" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <path d="M146.5 198 a11 11 0 0 1 22 0" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <text x="157.5" y="221" font-size="15" font-weight="700">A — a man</text>
-                  <rect x="117.5" y="229" width="80" height="20" rx="10" fill="#F2F3EF" />
-                  <text x="157.5" y="243" font-size="12" fill="#4A4F5A">Imitating</text>
-                  <text x="157.5" y="266" font-size="12" fill="#4A4F5A">Tries to make C pick wrong</text>
-                  <rect x="305" y="158" width="275" height="118" rx="6" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
-                  <circle cx="442.5" cy="176" r="7" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <path d="M431.5 198 a11 11 0 0 1 22 0" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <text x="442.5" y="221" font-size="15" font-weight="700">B — a woman</text>
-                  <rect x="402.5" y="229" width="80" height="20" rx="10" fill="#F2F3EF" />
-                  <text x="442.5" y="243" font-size="12" fill="#4A4F5A">Helping</text>
-                  <text x="442.5" y="266" font-size="12" fill="#4A4F5A">Tells the truth to help C</text>
-                  <text x="300" y="292" font-size="12" fill="#8A8F99">C sees only typed text, labelled X and Y.</text>
-                </g>
-                <g transform="translate(0 310)">
-                  <rect x="0.75" y="0.75" width="598.5" height="298.5" rx="8" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
-                  <text x="20" y="32" text-anchor="start" font-size="17" font-weight="700">2. The modified game: a machine takes A's place</text>
-                  <circle cx="300" cy="52" r="7" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <path d="M289 74 a11 11 0 0 1 22 0" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <text x="300" y="98" font-size="15" font-weight="700">C — the interrogator</text>
-                  <text x="300" y="116" font-size="12" fill="#4A4F5A">Same job: decide which is which</text>
-                  <path d="M206 130 v16 M202 142 l4 4 4-4 M214 146 v-16 M210 134 l4-4 4 4" fill="none" stroke="#4A4F5A" stroke-width="1.5" />
-                  <text x="310" y="143" font-size="12" fill="#4A4F5A">Typed questions and answers</text>
-                  <rect x="20" y="158" width="275" height="118" rx="6" fill="#fff" stroke="#2A55E5" stroke-width="1.5" />
-                  <path d="M157.5 176 v-5" stroke="#2A55E5" stroke-width="1.5" />
-                  <rect x="147.5" y="176" width="20" height="16" rx="4" fill="none" stroke="#2A55E5" stroke-width="1.5" />
-                  <circle cx="153.5" cy="184" r="1.8" fill="#2A55E5" />
-                  <circle cx="161.5" cy="184" r="1.8" fill="#2A55E5" />
-                  <text x="157.5" y="221" font-size="15" font-weight="700">A — a machine</text>
-                  <rect x="102.5" y="229" width="110" height="20" rx="10" fill="#fff" stroke="#2A55E5" />
-                  <text x="157.5" y="243" font-size="12" fill="#2A55E5">Imitating · new</text>
-                  <text x="157.5" y="266" font-size="12" fill="#4A4F5A">Plays A's part: make C pick wrong</text>
-                  <rect x="305" y="158" width="275" height="118" rx="6" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
-                  <circle cx="442.5" cy="176" r="7" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <path d="M431.5 198 a11 11 0 0 1 22 0" fill="none" stroke="#15171C" stroke-width="1.5" />
-                  <text x="442.5" y="221" font-size="15" font-weight="700">B — a person</text>
-                  <rect x="402.5" y="229" width="80" height="20" rx="10" fill="#F2F3EF" />
-                  <text x="442.5" y="243" font-size="12" fill="#4A4F5A">Helping</text>
-                  <text x="442.5" y="266" font-size="12" fill="#4A4F5A">Same job: help C</text>
-                  <text x="300" y="292" font-size="12" fill="#8A8F99">Only A changed. C still sees only typed text.</text>
-                </g>
+                <rect x="0.75" y="0.75" width="598.5" height="298.5" rx="8" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
+                <text x="20" y="32" text-anchor="start" font-size="17" font-weight="700">Step 1. The original game: no machine</text>
+                <circle cx="300" cy="52" r="7" fill="none" stroke="#15171C" stroke-width="1.5" />
+                <path d="M289 74 a11 11 0 0 1 22 0" fill="none" stroke="#15171C" stroke-width="1.5" />
+                <text x="300" y="98" font-size="15" font-weight="700">C — the interrogator</text>
+                <text x="300" y="116" font-size="12" fill="#4A4F5A">Guesses which of X and Y is the man</text>
+                <path d="M206 130 v16 M202 142 l4 4 4-4 M214 146 v-16 M210 134 l4-4 4 4" fill="none" stroke="#4A4F5A" stroke-width="1.5" />
+                <text x="310" y="143" font-size="12" fill="#4A4F5A">Typed questions and answers</text>
+                <rect x="20" y="158" width="275" height="118" rx="6" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
+                <circle cx="157.5" cy="176" r="7" fill="none" stroke="#15171C" stroke-width="1.5" />
+                <path d="M146.5 198 a11 11 0 0 1 22 0" fill="none" stroke="#15171C" stroke-width="1.5" />
+                <text x="157.5" y="221" font-size="15" font-weight="700">A — a man</text>
+                <rect x="117.5" y="229" width="80" height="20" rx="10" fill="#F2F3EF" />
+                <text x="157.5" y="243" font-size="12" fill="#4A4F5A">Fooling</text>
+                <text x="157.5" y="266" font-size="12" fill="#4A4F5A">Tries to make C guess wrong</text>
+                <rect x="305" y="158" width="275" height="118" rx="6" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
+                <circle cx="442.5" cy="176" r="7" fill="none" stroke="#15171C" stroke-width="1.5" />
+                <path d="M431.5 198 a11 11 0 0 1 22 0" fill="none" stroke="#15171C" stroke-width="1.5" />
+                <text x="442.5" y="221" font-size="15" font-weight="700">B — a woman</text>
+                <rect x="402.5" y="229" width="80" height="20" rx="10" fill="#F2F3EF" />
+                <text x="442.5" y="243" font-size="12" fill="#4A4F5A">Helping</text>
+                <text x="442.5" y="266" font-size="12" fill="#4A4F5A">Tells the truth to help C</text>
+                <text x="300" y="292" font-size="12" fill="#8A8F99">C sees only typed text, labelled X and Y.</text>
               </g>
             </svg>
-            <figcaption>Only A changes. Later in the paper Turing has a man play B. “A computer against a human” is a later simplification of this setup.</figcaption>
+            <figcaption>Step 1. Three people, typed answers. C's job is to spot the man.</figcaption>
+          </figure>
+          <p><strong>Step 2: a machine takes A's seat.</strong> Turing asks: “What will happen when a machine takes the part of A in this game?” B still helps, C still guesses. Does C now guess wrong as often as with the man?</p>
+          <p>Then: “These questions replace our original, ‘Can machines think?’” In plain words: stop arguing about what thinking is, and count how often C is fooled.</p>
+          <figure>
+            <svg viewBox="0 0 600 300" role="img" aria-label="The modified game. Same as step 1, except A is now a machine, marked new, which plays A's part and tries to make C guess wrong. B is a person who still helps C. C still sees only typed text.">
+              <g font-family="Gentium Book Plus, serif" text-anchor="middle" fill="#15171C">
+                <rect x="0.75" y="0.75" width="598.5" height="298.5" rx="8" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
+                <text x="20" y="32" text-anchor="start" font-size="17" font-weight="700">Step 2. A machine takes A's seat</text>
+                <circle cx="300" cy="52" r="7" fill="none" stroke="#8A8F99" stroke-width="1.5" />
+                <path d="M289 74 a11 11 0 0 1 22 0" fill="none" stroke="#8A8F99" stroke-width="1.5" />
+                <text x="300" y="98" font-size="15" font-weight="700" fill="#4A4F5A">C — the interrogator</text>
+                <text x="300" y="116" font-size="12" fill="#8A8F99">Same job: guess which is which</text>
+                <path d="M206 130 v16 M202 142 l4 4 4-4 M214 146 v-16 M210 134 l4-4 4 4" fill="none" stroke="#8A8F99" stroke-width="1.5" />
+                <text x="310" y="143" font-size="12" fill="#8A8F99">Typed questions and answers</text>
+                <rect x="20" y="158" width="275" height="118" rx="6" fill="#fff" stroke="#15171C" stroke-width="2.5" />
+                <path d="M157.5 176 v-5" stroke="#15171C" stroke-width="1.5" />
+                <rect x="147.5" y="176" width="20" height="16" rx="4" fill="none" stroke="#15171C" stroke-width="1.5" />
+                <circle cx="153.5" cy="184" r="1.8" fill="#15171C" />
+                <circle cx="161.5" cy="184" r="1.8" fill="#15171C" />
+                <text x="157.5" y="221" font-size="15" font-weight="700">A — a machine</text>
+                <rect x="117.5" y="229" width="80" height="20" rx="10" fill="#15171C" />
+                <text x="157.5" y="243" font-size="12" fill="#fff">New</text>
+                <text x="157.5" y="266" font-size="12" fill="#4A4F5A">Same goal: make C guess wrong</text>
+                <rect x="305" y="158" width="275" height="118" rx="6" fill="#fff" stroke="#D5D8D0" stroke-width="1.5" />
+                <circle cx="442.5" cy="176" r="7" fill="none" stroke="#8A8F99" stroke-width="1.5" />
+                <path d="M431.5 198 a11 11 0 0 1 22 0" fill="none" stroke="#8A8F99" stroke-width="1.5" />
+                <text x="442.5" y="221" font-size="15" font-weight="700" fill="#4A4F5A">B — a person</text>
+                <rect x="402.5" y="229" width="80" height="20" rx="10" fill="#F2F3EF" />
+                <text x="442.5" y="243" font-size="12" fill="#4A4F5A">Helping</text>
+                <text x="442.5" y="266" font-size="12" fill="#8A8F99">Same job: help C</text>
+                <text x="300" y="292" font-size="12" fill="#8A8F99">Only A changed. C still sees only typed text.</text>
+              </g>
+            </svg>
+            <figcaption>Step 2. Only A changes. B is “a person” because later in the paper Turing has a man play B.</figcaption>
           </figure>
           <aside class="note">
-            <p><strong>Analogy.</strong> A driving test doesn't define “a good driver”. It watches you drive and decides. Turing does the same with thinking: watch the behaviour and leave the definition alone.</p>
+            <p><strong>Analogy.</strong> A driving test doesn't define “a good driver”. It watches you drive and scores what it sees. Turing does something similar: instead of defining thinking, he picks a behaviour you can watch and score.</p>
             <p>Where it breaks: a driving test checks a skill everyone agrees on. The game only checks whether a person is fooled.</p>
           </aside>
-          <form class="check" data-check="FND.01-2" data-accept="man|player a|part of a" data-hint="Not yet. Picture the first card. Which box changes in the second one, and what was that player trying to do?">
+          <form class="check" data-check="FND.01-2" data-accept="man|player a|part of a" data-hint="Not yet. Picture the two figures. Which box changes in step 2, and what was that player trying to do?">
             <fieldset>
               <legend>Your turn. From memory: in the modified game, which player does the machine replace, and what is that player trying to do?</legend>
               <label>Your answer <input name="answer" autocomplete="off" /></label>
               <button type="submit">Check</button>
             </fieldset>
             <output class="check__msg"></output>
-            <details><summary>Show the answer</summary><p>A, the man. The goal stays the same: make the interrogator pick wrong. B still helps, and C still decides who is who. You can run that game and count C's mistakes without first agreeing on what “think” means.</p></details>
+            <details><summary>Show the answer</summary><p>A, the man. The goal stays the same: make C guess wrong. You can run that game and count C's mistakes without first agreeing on what “think” means.</p></details>
           </form>
         </section>
 
@@ -156,12 +161,13 @@
             <p>Q: Please write me a sonnet on the subject of the Forth Bridge.<br />A: Count me out on this one. I never could write poetry.</p>
             <p>Q: Add 34957 to 70764.<br />A: (Pause about 30 seconds and then give as answer) 105621.</p>
           </blockquote>
-          <p>Add it yourself: the right sum is 105721. The answer is slow and slightly wrong, like a person adding in their head. Turing notes that a man pretending to be a machine “would be given away at once by slowness and inaccuracy in arithmetic.” With no face or voice, that text is all C has.</p>
-          <p>Five years later the question got a field. On 31 August 1955, McCarthy, Minsky, Rochester and Shannon proposed “a 2 month, 10 man study of artificial intelligence” at Dartmouth for 1956. That is where the name comes from. It rested on one bet:</p>
+          <p>Add it yourself: the right sum is 105721. The answer is slow and a little wrong, like a person adding in their head. So who typed it? You can't tell, and that is the point. With no face or voice, the text is all C has.</p>
+          <p>Five years later the question got a name. On 31 August 1955, McCarthy, Minsky, Rochester and Shannon proposed “a 2 month, 10 man study of artificial intelligence” at Dartmouth for 1956. It rested on one bet:</p>
           <blockquote>
             <p>“every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.”</p>
           </blockquote>
-          <p>Hold on to that bet. FND.02 is what happened when people tried.</p>
+          <p>In plain words: if you can write down exactly how a smart skill works, step by step, a machine can follow the steps and do it too. The skills they had in mind: to make machines “use language, form abstractions and concepts, solve kinds of problems now reserved for humans”.</p>
+          <p>The proposal calls this a conjecture: a bet, not a result. Turing asked how to <em>test</em> a machine; Dartmouth bet on how to <em>build</em> one. FND.02 is what happened when people tried.</p>
           <form class="check" data-check="FND.01-3" data-accept="no|not|doesn t|does not" data-hint="Not yet. Which question does the game answer: the original one, or the one Turing put in its place?">
             <fieldset>
               <legend>Your turn. A chatbot fools most judges in five-minute chats. By Turing's own framing, has it answered “Can machines think?” (yes or no, and why)</legend>
@@ -174,15 +180,16 @@
         </section>
 
         <div class="warning">
-          <p><strong>Where it stops being true.</strong> Passing the game shows a person was fooled by text. It does not show the machine is conscious or understands what it says, or that its answers are true. Turing grants a “mystery about consciousness” but says his question doesn't need it solved. FND.04 shows how a modern model can sound sure and still be wrong.</p>
+          <p><strong>Where it stops being true.</strong> Passing the game shows a person was fooled by text. It does not show the machine understands, or that its answers are true. Turing grants a “mystery about consciousness” but says his question doesn't need it solved. FND.04 shows how a modern model can sound sure and still be wrong.</p>
         </div>
 
         <section class="try" aria-labelledby="try">
           <h2 id="try">Try it</h2>
-          <p>Write down five questions you would ask as the interrogator to tell a chatbot from a person in five minutes. Next to each one, write what answer would give the machine away. Then ask a chatbot your questions and see which ones still work.</p>
+          <p>Play the game yourself. Write five questions you would ask as the interrogator. Send them to a friend by text, and paste the same five into a chatbot. Ask someone else to mix the two sets of answers and label them X and Y. Now guess which is the person, and write down which answer gave it away.</p>
+          <p>Whatever you guess, it shows which answers convinced you. It does not show whether either player thinks.</p>
         </section>
 
-        <p class="takeaway"><strong>Remember this:</strong> Turing turned “Can machines think?” into a game where a machine takes the man's part, which tests whether people are fooled, not whether the machine understands; the 1955 Dartmouth proposal then named the field.</p>
+        <p class="takeaway"><strong>Remember this:</strong> Turing swapped “Can machines think?” for a game that tests whether a person is fooled, not whether the machine understands; five years later the Dartmouth proposal named the field and bet that intelligence could be described precisely enough to program.</p>
 
         <section aria-labelledby="timeline">
           <h2 id="timeline">On the timeline</h2>

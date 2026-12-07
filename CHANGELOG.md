@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- FND.01 made simpler: the two game steps each get their own greyscale figure under their paragraph, every quote is followed by a plain-words line, the Dartmouth bet is explained and contrasted with Turing's test, check 1 asks why a poll fails instead of naming it, key terms match the body, and Try it runs a real blind game.
+- `AGENTS.md`: lesson rules for plain-words quotes, exact quotation marks, key terms that match the body, checks that test reasoning, and one figure per step.
+- `AGENTS.md` (and so `CLAUDE.md`): commit messages follow Conventional Commits, with the changelog updated in the same commit.
 - FND.01 explains the imitation game in two steps: the original man/woman/interrogator game, then the machine in A's place, with a two-card comparison figure, Turing's own sample exchange, a roles check, and a clearer caveat that passing is not understanding.
 - The favicon is now the Duoicons `book-2` icon (MIT) in the site blue, in place of the orange tick.
 - The FND and AGT cards no longer show a "written" count.
